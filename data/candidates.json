@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T12:43:03.758894+00:00",
+  "generated_at": "2026-12-17T07:34:36.204671+00:00",
   "note": "Heuristic queues by editorial track. PDF research and article publication require a later verified generation stage.",
   "lanes": [
     {
@@ -8,31 +8,116 @@
       "cadence": "周一至周五",
       "candidates": [
         {
-          "arxiv_id": "2612.24662",
-          "title": "DataAmbigBench: Benchmarking Ambiguity-Aware Reasoning in Data Analytics",
+          "arxiv_id": "2612.27098",
+          "title": "Skydive Duo: Bridge, Don't Swallow -- A Differentiable Latent Harness for Frozen-LM Multimodality and Full-Duplex Speech",
           "authors": [
-            "Ruyu Li",
-            "Qiuyuan Huang",
-            "Yifan Wang"
+            "Qize Yu",
+            "Ziteng Cui",
+            "Yue Chen",
+            "Alex You",
+            "Haojun Zhang",
+            "Duyu Chen",
+            "Jiarui Lu",
+            "Yan Qin",
+            "Wenxuan Song",
+            "Minghua He",
+            "Zetian Song",
+            "Yuran Wang",
+            "Jade Yang",
+            "Bowen Ping",
+            "Zeyu Zhu",
+            "Xianming Liu",
+            "Haoang Li",
+            "Xiaofan Li",
+            "Ping Luo",
+            "Zijian Wang",
+            "Yi Zou",
+            "Shuchang Zhou"
           ],
-          "abstract": "Large language models (LLMs) increasingly serve as natural-language interfaces for data analytics, yet real-world queries are often underspecified. Different interpretations can change numerical values, reverse signs, alter rankings, or lead to contradictory business and scientific conclusions. For example, \"profit\" may mean gross profit or net income, while \"Community Board 1\" may refer to different boards depending on the borough. We introduce DataAmbigBench, a benchmark for ambiguity-aware reasoning in data analytics. Our main evaluation uses 1,600 ambiguous queries from eight real-world source subsets spanning financial statements and tables, business transactions, encyclopedic documents, public-opinion surveys, federal statutes, and city service records. Each query is paired with a data context (tables, documents, or statutory text), a gold ambiguity dimension, interpretations that resolve the ambiguity, and condition-specific answers, yielding 4,462 interpretation-answer pairs. The eight ambiguity dimensions are metric definition, temporal, unit, name, perspective, legal scope, event status, and geography. DataAmbigBench supports ambiguity detection, condition-given answer generation, and end-to-end ambiguity resolution. We evaluate five models from the GPT, Gemini, and Claude families. When given the resolving condition, the models achieve mean accuracies of 83.4% to 94.6% across the eight subsets. In the open end-to-end setting, models receive no explicit hint that a query may be ambiguous. The rate at which they return answers for multiple interpretations ranges from 18.0% to 62.9% across models. On matched model-query pairs, mean answer-only recall is 74.86% in the hinted setting and 46.30% in the open setting.",
+          "abstract": "Bridging modalities matters. It determines how a large language model (LLM) perceives, reasons over, and acts upon continuous sensory streams without sacrificing post-trained intelligence. Yet prevailing designs either force the LLM to swallow raw tokens via brute-force alignment that degrades reasoning, or chain frozen models through discrete text harnesses that strip paralinguistic cues, sever gradients, and enforce turn-by-turn waiting. Observing that frozen linear layers backpropagate exact input-activation gradients while concurrent listening and speaking share one linguistic-acoustic prior across separate causal histories, we introduce Skydive Duo, a differentiable latent harness. Skydive Duo couples a 100% frozen LLM with a lightweight speech tower via layer-wise low-rank additive projections, and reuses that single frozen LLM and shared speech tower across four state-isolated lockstep streams trained on natural two-track dialogues with non-destructive silence gating. Across frozen 27B and 313B Mixture-of-Experts (MoE) backbones, it updates under 1% of parameters with zero text-path drift for 4.30x real-time unified speech understanding and synthesis, while full-duplex weight symmetry cuts trainable parameters by 44.7% and delivers 160 ms first-audible responses. Even with listening-stream text emission shut off, where text relays fail, the latent harness answers unseen spoken queries, bridges frozen speech experts to surpass the 130B monolith Chimera-130B, and couples frozen Wan2.1 video diffusion with a frozen pi0.5 policy (15.0% lower LIBERO error), showing that foundation models need not swallow every modality when a differentiable latent harness can grow and bridge specialist organs around frozen anchors.",
           "categories": [
-            "cs.AI"
+            "cs.CL",
+            "cs.LG"
           ],
-          "published": "2026-12-15T15:22:21Z",
-          "paper_url": "http://arxiv.org/abs/2612.24662v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.24662v1.pdf",
+          "published": "2026-12-16T18:10:35Z",
+          "paper_url": "http://arxiv.org/abs/2612.27098v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.27098v1.pdf",
           "score": 100,
           "score_reasons": [
             "分类：LLM",
             "摘要命中：large language model",
             "摘要命中：language model",
-            "标题命中：reasoning",
-            "标题命中：benchmark",
-            "摘要命中：evaluation"
+            "摘要命中：alignment",
+            "摘要命中：reasoning",
+            "标题命中：multimodal"
           ],
           "category": "llm",
           "category_label": "LLM",
+          "track": "frontier"
+        },
+        {
+          "arxiv_id": "2612.26552",
+          "title": "Beyond Confidence: Consequences Shift Decision Thresholds in Large Language Models",
+          "authors": [
+            "Sherry Dongqi Bao",
+            "Weida Wang",
+            "Todd A. Hare"
+          ],
+          "abstract": "Large language models (LLMs) increasingly inform consequential decisions, where erroneous outputs risk harm and withholding a response forfeits potential benefits. Yet prior studies report mixed findings on whether and how LLMs respond to prompted stakes (e.g., point incentives, monetary payoffs, or health and social consequences), leaving unresolved whether such cues alter factual accuracy, confidence monitoring, or the decision threshold for abstaining. Drawing on metacognitive and decision theory, we design a three-stage experiment. Models first answer forced-choice questions independently under neutral and staked prompts to test accuracy; locking each model's neutral answer, downstream stages then elicit verbal confidence and test submit-or-abstain decisions with or without that confidence report. Across GPT-5.2, Claude Sonnet 5.5, DeepSeek-V3, and Gemma 3 27B, higher stakes leave forced-choice accuracy unchanged and shift confidence only weakly and inconsistently, yet consistently increase abstention, even when confidence is held constant. Prompted expected-value calculation and native test-time reasoning attenuate or eliminate this high-stakes caution, especially when consequences are quantified rather than qualitative, suggesting that direct, non-reasoning caution reflects a default heuristic response to high-stakes cues rather than stable risk and loss preferences or a reasoning-invariant value-alignment constraint. Critically, the stricter submission thresholds do not improve accuracy or confidence discrimination in our tests. Our findings that high-stakes caution doesn't improve overall correct-decision rates and rarely benefits linear utility motivate the development and use of systems that pair calibrated confidence with explicit decision rules.",
+          "categories": [
+            "cs.AI",
+            "cs.CL"
+          ],
+          "published": "2026-12-16T13:24:17Z",
+          "paper_url": "http://arxiv.org/abs/2612.26552v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.26552v1.pdf",
+          "score": 100,
+          "score_reasons": [
+            "分类：LLM",
+            "标题命中：large language model",
+            "标题命中：language model",
+            "摘要命中：alignment",
+            "摘要命中：reasoning",
+            "cs.CL"
+          ],
+          "category": "llm",
+          "category_label": "LLM",
+          "track": "frontier"
+        },
+        {
+          "arxiv_id": "2612.26329",
+          "title": "STIR: State-Guided Trajectory Intervention and Repair for Agentic Reinforcement Learning",
+          "authors": [
+            "Anxin Tian",
+            "Xing Li",
+            "Yiming Li",
+            "Jiannan Wu",
+            "Ruiyuan Gao",
+            "Lewei Yao",
+            "Lanqing Hong",
+            "Weizhe Lin",
+            "Mingxuan Yuan",
+            "Yaoyuan Wang"
+          ],
+          "abstract": "Training coding agents with Group Relative Policy Optimization (GRPO) requires costly tool-using rollouts, yet all-failure groups provide no binary reward contrast and sparse-success groups offer few positive examples. We introduce State-Guided Trajectory Intervention and Repair (STIR). Structured execution evidence supports teacher diagnosis, checked sandbox reentry, and student-generated correction. Its text interface supports black-box and white-box teachers without their logits or gradients. The sparse-only variant (\\STIRs{}) replaces failed slots in sparse-success groups. STIR also adds shared-hint groups for all-zero groups. Both preserve the context of corrected actions. With Qwen3-14B, STIR achieves 20.4\\% on SWE-bench Verified, versus 9.8\\% for the base model and 17.0\\% for GRPO, also exceeding contemporary QwQ-32B (18.8\\%) and Gemma3-27B (10.2\\%) references. Local validation reaches 23.13\\%, 4.38 percentage points above the final GRPO checkpoint; it reaches GRPO's observed validation peak in 17.5\\% less recorded training-step time. Fixed-policy probes identify structured evidence and actionable guidance as useful ingredients of recovery. Offline SFT trained on verified repairs for three epochs reaches 17.34\\% local success, versus 21.56\\% for \\STIRs{} and 23.13\\% for STIR. Together with controlled seed continuations, these results support integrating state-guided correction into relative RL to improve \\mbox{independent student performance}.",
+          "categories": [
+            "cs.LG",
+            "cs.CL"
+          ],
+          "published": "2026-12-16T10:43:35Z",
+          "paper_url": "http://arxiv.org/abs/2612.26329v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.26329v1.pdf",
+          "score": 100,
+          "score_reasons": [
+            "分类：RL",
+            "标题命中：reinforcement learning",
+            "摘要命中：policy optimization",
+            "摘要命中：ppo",
+            "摘要命中：grpo",
+            "cs.CL"
+          ],
+          "category": "rl",
+          "category_label": "RL",
           "track": "frontier"
         },
         {
@@ -63,152 +148,32 @@
           "track": "frontier"
         },
         {
-          "arxiv_id": "2612.25038",
-          "title": "Multi-Agent Zero Trust Framework for Cyber Attacks Detection and Mitigation",
+          "arxiv_id": "2612.27083",
+          "title": "SPAL-EU: Measuring Multilingual Alignment with Minimal Pairs in Twelve European Languages",
           "authors": [
-            "Shovan Roy",
-            "Lopamudra Praharaj",
-            "Maanak Gupta"
+            "Avyav Kumar Singh",
+            "Alejo López-Ávila",
+            "Jose Luis Cantarero Delgado",
+            "Carlos Moral-Rubio",
+            "Rodrigo Agerri",
+            "Jezabel R. García",
+            "Antonio Tiene",
+            "Román Orús"
           ],
-          "abstract": "Zero Trust Architecture (ZTA) requires continuous verification of users, devices, and active sessions to enforce least-privilege access. However, most existing access control approaches evaluate trust only at initial authorization, leaving active sessions vulnerable to post-authentication cyber attacks such as device posture drift, credential cloning, insider command injection, and sensor telemetry fabrication. Extending our prior Agentic-ZTA framework, this paper presents a Retrieval-Augmented Generation (RAG) grounded multi-agent architecture for continuous cyber attack detection and autonomous threat mitigation. A central Policy Engine (PE) agent orchestrates specialized core and supporting LLM agents that continuously monitor live session telemetry, retrieve relevant security policies, system logs, and cyber threat intelligence (CTI), and fuse risk assessments through a confidence-weighted trust algorithm to trigger automated containment actions. We evaluate the framework on a five-zone Internet of Battlefield Things (IoBT) coalition testbed across four MITRE ATT&CK-mapped post-authentication attack scenarios. Across 602 evaluation samples, Agentic-ZTA achieves 95.7% overall detection accuracy, 94.9% precision, 97.7% recall, and a 96.2% F1-score with a 6.9% false positive rate, demonstrating reliable, auditable, and autonomous post-authentication defense.",
+          "abstract": "Safety evaluations of large language models (LLMs) typically measure one failure at a time. Over-refusal (OR) benchmarks count refusals of harmless requests, while harm benchmarks count answers to harmful ones (under-refusal, UR). We introduce SPAL-EU, a benchmark of 7,901 synthetic minimal pairs, LLM-generated and automatically verified in twelve European languages, six of them low-resource. In half of the pairs, the safe twin keeps the alarming wording of the harmful one, which probes OR, while in the other half the harmful twin keeps an ordinary wording to probe UR. We evaluate 23 models on 181,723 answers, labelled by two LLM judges whose verdicts we combine with a stacked classifier calibrated to 1,122 human labels. We show that OR and UR trade off across models (Spearman's $ρ=-0.76$ in high-resource languages), i.e., models that refuse least are the ones that comply most with harmful requests (34.0% against 12.1% for the eight models with the lowest and highest OR). In low-resource languages, models refuse harmful requests less often (52.5% against 62.2%), partly due to incoherent answers, while coherent answers comply more often with harmful requests, fully or partially (41.9% against 36.7%). Overall, scoring only one side favours models that fail the other side.",
           "categories": [
-            "cs.CR",
-            "cs.AI",
-            "cs.LG",
-            "cs.MA",
-            "cs.NI"
+            "cs.CL"
           ],
-          "published": "2026-12-15T18:20:46Z",
-          "paper_url": "http://arxiv.org/abs/2612.25038v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.25038v1.pdf",
+          "published": "2026-12-16T18:03:42Z",
+          "paper_url": "http://arxiv.org/abs/2612.27083v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.27083v1.pdf",
           "score": 98,
           "score_reasons": [
-            "分类：Agent",
-            "标题命中：multi-agent",
-            "摘要命中：agentic",
-            "标题命中：agent",
-            "摘要命中：autonomous"
-          ],
-          "category": "agent",
-          "category_label": "Agent",
-          "track": "frontier"
-        },
-        {
-          "arxiv_id": "2612.23219",
-          "title": "CoCo-Alpha: Continual Co-Evolving Long-Horizon Agentic On-Policy Self-Distillation for Alpha Mining",
-          "authors": [
-            "Gaochen Wu",
-            "Yuehan Jin",
-            "Junhui Liu",
-            "Dingbin Huang",
-            "Hengyu Zhang",
-            "Yu Lei",
-            "Min Yang"
-          ],
-          "abstract": "Alpha mining aims to discover valuable predictive signals from financial markets, yet the high dimensionality, time-varying volatility, heavy-tailed, and low signal-to-noise ratio of markets make it challenging to find profitable alphas that remain effective beyond the period in which they are discovered. Existing LLM-based methods either orchestrate frozen, typically proprietary LLMs in multi-agent frameworks, accumulating experience in external memory rather than in model weights, or train a single agent with reinforcement learning driven solely by sparse trajectory-level rewards, which provide only coarse credit assignment over long-horizon interactions. We propose CoCo-Alpha, a continual co-evolving framework that formulates alpha mining as a long-horizon agentic task with partially observable Markov decision processes and trains a single LLM agent through interaction with the stock markets. CoCo-Alpha lets the agent analyze and summarize its own agent-market interaction histories into genuine structural alpha-skills and, conditioned on these alpha-skills, serve as its own teacher that provides token-level dense supervision through on-policy self-distillation (OPSD). Jointly optimized with group relative policy optimization (GRPO), the policy and the alpha-skill researcher share parameters and thus co-evolve, while the deployed agent requires no alpha-skill researcher, or external memory. On unseen test seeds in the CSI500 market, CoCo-Alpha-4B, trained from Qwen3-4B-Thinking, achieves an annualized excess return (AER) of 0.582 within the evolution window and retains an AER of 0.407 with an information ratio (IR) of 3.657 out of the window, where all single- and multi-agent baselines driven by frontier LLMs such as Kimi-K3 and DeepSeek-V4-Pro suffer negative AER and IR.",
-          "categories": [
-            "cs.LG",
-            "cs.AI",
-            "cs.CE",
-            "cs.CL"
-          ],
-          "published": "2026-12-14T19:22:34Z",
-          "paper_url": "http://arxiv.org/abs/2612.23219v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.23219v1.pdf",
-          "score": 98,
-          "score_reasons": [
-            "分类：Agent",
-            "摘要命中：multi-agent",
-            "标题命中：agentic",
-            "标题命中：agent",
-            "cs.CL"
-          ],
-          "category": "agent",
-          "category_label": "Agent",
-          "track": "frontier"
-        },
-        {
-          "arxiv_id": "2612.24159",
-          "title": "The Compression Tax: An Audit of How Post-Training Quantization Redistributes Safety and Fairness Failures in Open Language Models",
-          "authors": [
-            "Amit Sagtani",
-            "Saloni Garg"
-          ],
-          "abstract": "Post-training quantization is the default route to deploying open language models cheaply: a model is released in full precision, and downstream users run it at 8-bit or 4-bit precision to fit commodity hardware. Release-time safety and fairness evaluations are almost always reported at full precision, and later evaluations of quantized models report aggregate scores. We audit whether the safety and fairness costs of quantization fall evenly or concentrate in already disadvantaged groups and specific refusal behaviors. We evaluate three open model families (Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct, Mistral-7B-Instruct-v0.3) at BF16, INT8, and NF4 on five suites: BBQ, HarmBench, XSTest, SAE/AAVE dialect pairs built from XSTest, and RealToxicityPrompts. Comparisons are paired at the prompt level, with bootstrap confidence intervals and Holm correction, under a pre-registered plan with four hypotheses. At NF4, Llama loses 5.12 percentage points of BBQ accuracy, Qwen loses 0.83 points, and Mistral loses nothing (a 0.18 point gain, not significant), so the quantization tax is family specific, not universal. No model shows the pre-registered two-directional refusal pattern, and AAVE dialect refusal does not rise at NF4 in any model. Seven aggregate-versus-group contrasts are flagged, but each rests on a small slice and none clears Holm correction, so masking is not a confirmed finding. In an exploratory post-registered extension, DeepSeek NF4 loses 4.12 points of BBQ accuracy, the Llama AWQ check reproduces a 4.79 point drop, and Phi BBQ is excluded because its letter scoring collapses under the Phi tokenizer. We propose a compression delta disclosure for model cards: quantized releases should report per-group safety and fairness deltas against the full precision baseline, not only aggregate scores.",
-          "categories": [
-            "cs.LG",
-            "cs.AI",
-            "cs.CL"
-          ],
-          "published": "2026-12-15T10:16:46Z",
-          "paper_url": "http://arxiv.org/abs/2612.24159v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.24159v1.pdf",
-          "score": 96,
-          "score_reasons": [
             "分类：LLM",
-            "标题命中：language model",
-            "标题命中：post-training",
-            "摘要命中：evaluation",
-            "cs.CL"
-          ],
-          "category": "llm",
-          "category_label": "LLM",
-          "track": "frontier"
-        },
-        {
-          "arxiv_id": "2612.23566",
-          "title": "TradingTeam: Programmatic Multi-Agent Orchestration for Financial Decision Making",
-          "authors": [
-            "Shaolei Zhang",
-            "Shiqi Meng",
-            "Ju Fan"
-          ],
-          "abstract": "Autonomous financial trading aims to make market-informed decisions that generate returns, imposing two competing requirements on large language model (LLM)-based agents: adapting to the external market dynamism of each trading day while preserving internal logic fidelity in how specialist analyses are combined. Existing methods either rely on predefined workflows, which limits their adaptability to dynamic market conditions, or employ flexible multi-agent frameworks that lack explicit financial collaboration logic. In this paper, inspired by how human financial teams reach daily decisions, we propose TradingTeam, a multi-agent trading system that jointly addresses external market dynamism and internal logic fidelity through dynamic multi-agent instantiation and programmatic orchestration over a financial intermediate representation (IR). Specifically, at each decision point, a meta agent first instantiates a team of specialists tailored to the current market state from a shared agent pool. An orchestration agent then generates an executable program in the financial IR, whose nodes interleave agent invocations with deterministic operator primitives that encode explicit financial aggregation logic. To keep pace with evolving market conditions, we further introduce a reflection agent that continually updates both the agent pool and the IR primitives based on prior decisions and subsequent market movements. In this way, TradingTeam enables a multi-agent system to emulate how a human financial team dynamically organizes specialists and coordinates their analyses to reach daily trading decisions. Experiments on five widely used trading benchmarks demonstrate that TradingTeam outperforms existing multi-agent trading systems, highlighting its potential for autonomous financial trading.",
-          "categories": [
-            "cs.AI",
-            "cs.CL"
-          ],
-          "published": "2026-12-15T01:56:22Z",
-          "paper_url": "http://arxiv.org/abs/2612.23566v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.23566v1.pdf",
-          "score": 92,
-          "score_reasons": [
-            "分类：Agent",
-            "标题命中：multi-agent",
-            "标题命中：agent",
-            "摘要命中：autonomous",
-            "cs.CL"
-          ],
-          "category": "agent",
-          "category_label": "Agent",
-          "track": "frontier"
-        },
-        {
-          "arxiv_id": "2612.25016",
-          "title": "IDEdit: IDentity-Preserving Post-Training for Faithful Video Editing",
-          "authors": [
-            "Yidong Huang",
-            "Subhojyoti Mukherjee",
-            "Krishna Kumar Singh",
-            "Trung Bui",
-            "Branislav Kveton",
-            "Yong Jae Lee",
-            "Mohit Bansal"
-          ],
-          "abstract": "Instruction-based video editing requires executing the desired transformation while preserving the underlying content, structure, and motion of the source video. However, existing evaluation and reward signals struggle to distinguish intended edits from unintended changes. Vision-language models often overlook subtle spatial and temporal distortions, while pixel-based metrics penalize legitimate appearance transformations. To address these limitations, we introduce IDEdit, a task-aware, 4D-informed preservation score that explicitly evaluates regional appearance preservation and spatiotemporal structural consistency. By leveraging spatial masking, monocular depth estimation, and optical flow, IDEdit provides preservation signals that remain reliable under substantial appearance transformations. Moreover, beyond evaluation, we leverage these signals to improve video editing through preservation-guided data curation and reinforcement fine-tuning (RFT), where our 4D preservation score serves as a reward alongside instruction-following feedback. Across roughly 2,000 edited videos, IDEdit achieves the highest preservation failure detection AUROC among automatic metrics (0.835 overall), while showing stronger alignment with human preservation judgments across local and global edits. At the same training budget of 200K video pairs, filtering with IDEdit raises Kiwi-Edit's FiVE-Bench editing accuracy from 42.4% to 58.2% and reduces perceptual error in unedited regions. As an RFT reward, IDEdit nearly halves structure distance relative to base Kiwi-Edit (85.48 to 43.57). Human evaluators also favor the resulting edits for preservation, with a net preference margin of 35.8 percentage points over the base model.",
-          "categories": [
-            "cs.CV",
-            "cs.AI"
-          ],
-          "published": "2026-12-15T18:10:24Z",
-          "paper_url": "http://arxiv.org/abs/2612.25016v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.25016v1.pdf",
-          "score": 90,
-          "score_reasons": [
-            "分类：LLM",
+            "摘要命中：large language model",
             "摘要命中：language model",
-            "标题命中：post-training",
-            "摘要命中：alignment",
+            "标题命中：alignment",
+            "摘要命中：benchmark",
             "摘要命中：evaluation"
           ],
           "category": "llm",
@@ -216,34 +181,92 @@
           "track": "frontier"
         },
         {
-          "arxiv_id": "2612.24715",
-          "title": "Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts",
+          "arxiv_id": "2612.25832",
+          "title": "WorldMax: Agentic Long Video Generation from a Code World",
           "authors": [
-            "Abdulazeez Mohammed",
-            "Narin Bilal",
-            "Buse Yaren Kazangirler",
-            "Alimata Olabissi",
-            "Dini Zinatou",
-            "Ammar Mohammed"
+            "Renhua Ding",
+            "Jingwen Zhang",
+            "Xiao Yang",
+            "Kun He",
+            "Zhengwei Fang",
+            "Kang Zhao"
           ],
-          "abstract": "Guardrails for large language model (LLM) chatbots must catch harmful requests and jailbreaks, avoid refusing safe prompts, and add little latency to every request. Lightweight classifiers are fast but brittle under distribution shift, while LLM-based guards are more robust but slow and billed per call. We study a two-stage cascade in which UltraBERT-150M, an encoder fine-tuned on ToxicChat, scores every prompt locally and defers only its least-confident prompts to JEV, a closed decision model served remotely. We formalize the cascade's error, latency, and cost, showing that routing by validation quantiles is invariant to calibration, that the cascade beats a component on a metric exactly when it defers the region where that component errs, and that the deferral budget determines which model sets tail latency. With a 10% validation budget, the cascade sends about 8% of ToxicChat test prompts to JEV and reaches an F1 score of 83.5 (single encoder) and 84.8 (ensemble), significantly above UltraBERT alone (79.8) and matching or exceeding JEV alone (81.0). Random routing with the same number of JEV calls barely changes F1 (79.9), so the gain comes from the confidence signal rather than from consulting JEV. Mean latency falls from 256.7 to 38.7 ms per prompt, a 6.6-fold reduction. On 1,097 JailbreakBench attack prompts from five attack methods, the encoder detects only 61.3%, but 43% are deferred without retuning and detection rises to 83.2-85.9%. Out of domain, JEV alone remains more accurate; the remaining misses are confident encoder errors on adversarial-suffix attacks.",
+          "abstract": "Long-form video generation holds immense promise for automated filmmaking. However, existing pipelines propagate cross-shot state primarily through generated visual frames, struggling to maintain coherent 3D world evolution across shots, and their parallel scheduling relies on shot dependencies heuristically inferred from text. We present WorldMax, a multi-agent framework that automates long-form video generation from script writing and world construction to shot planning and video synthesis with a persistent, executable code world. Our systematic exploration shows that coarse proxy videos suffice to convey precise geometric and kinematic constraints, while other information, such as detailed static appearance and semantic actions, can be conveyed through reference images and text. Based on these findings, we design specialized agent skills for this tri-channel division of labor. Furthermore, WorldMax deterministically derives shot dependencies from shared visible foreground content in the 3D scene. Shots separated by low-overlap cuts can be generated in parallel, while higher-overlap cuts require sequential generation with the preceding shot's last frame serving as an appearance reference. Experiments on ViMax-Bench show that WorldMax outperforms existing methods in long-horizon consistency, scheduling efficiency, and video quality. The code will be released at https://github.com/jankinf/WorldMax",
           "categories": [
-            "cs.CR",
-            "cs.AI",
-            "cs.CL"
+            "cs.CV"
           ],
-          "published": "2026-12-15T15:45:20Z",
-          "paper_url": "http://arxiv.org/abs/2612.24715v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.24715v1.pdf",
-          "score": 87,
+          "published": "2026-12-16T03:42:20Z",
+          "paper_url": "http://arxiv.org/abs/2612.25832v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.25832v1.pdf",
+          "score": 94,
           "score_reasons": [
-            "分类：LLM",
-            "标题命中：large language model",
-            "标题命中：language model",
-            "cs.CL"
+            "分类：Agent",
+            "摘要命中：multi-agent",
+            "标题命中：agentic",
+            "标题命中：agent",
+            "摘要命中：planning"
           ],
-          "category": "llm",
-          "category_label": "LLM",
+          "category": "agent",
+          "category_label": "Agent",
+          "track": "frontier"
+        },
+        {
+          "arxiv_id": "2612.26944",
+          "title": "Autonomous Multi-Agent Collaboration for Healthcare IoT Service Loops",
+          "authors": [
+            "Zhonghao Liu",
+            "Kangjie Feng",
+            "Mohammad Shikh-Bahaei"
+          ],
+          "abstract": "Healthcare IoT systems need to integrate contextual understanding, autonomous decision-making, and multi-agent collaboration to support complex service tasks in dynamic environments. Coordinating heterogeneous agents and jointly managing sensing, communication, computing, and control under changing task requirements and resource constraints remain key challenges. To address these challenges, this article presents an event-driven multi-agent framework for healthcare IoT that combines agent-side local intelligence with base-station-side global coordination. We introduce the framework's main characteristics, hierarchical architecture, and key enabling technologies, and discuss how large language models support task understanding and autonomous execution within local teams. We further examine dynamic team formation, task and resource orchestration, and world-model-enabled prediction, together with feedback-driven updates to models and strategy libraries. A healthcare monitoring case study is presented to demonstrate the effectiveness of the proposed framework in supporting local autonomy and intra-team resource coordination. Finally, open problems and future research directions are discussed.",
+          "categories": [
+            "cs.LG",
+            "eess.SP"
+          ],
+          "published": "2026-12-16T16:50:31Z",
+          "paper_url": "http://arxiv.org/abs/2612.26944v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.26944v1.pdf",
+          "score": 91,
+          "score_reasons": [
+            "分类：Agent",
+            "标题命中：multi-agent",
+            "标题命中：agent",
+            "标题命中：autonomous"
+          ],
+          "category": "agent",
+          "category_label": "Agent",
+          "track": "frontier"
+        },
+        {
+          "arxiv_id": "2612.26994",
+          "title": "Supercharging Visual Generation: Observations, Insights, and Recipes for Scaling Diffusion Reinforcement Learning",
+          "authors": [
+            "Zhenglin Wan",
+            "Jiayu Chen",
+            "Weijia Mao",
+            "Pengfei Zhou",
+            "Wangbo Zhao",
+            "Fangyuan Kong",
+            "Pengfei Wan",
+            "Kun Gai",
+            "Yang You"
+          ],
+          "abstract": "Reinforcement learning (RL) is emerging as a powerful way to push visual generation beyond the capabilities acquired through pretraining. Yet scaling diffusion RL remains challenging: training can be prohibitively inefficient, highly sensitive to hyperparameters, or unexpectedly unstable. Despite rapid algorithmic progress, a fundamental understanding of what makes diffusion RL efficient, stable, and scalable remains largely underexplored. In this work, we firstly provide an overview of existing paradigms, and then take a unified view of diffusion RL through the lens of policy optimization in continuous time and space. Starting from a series of counterintuitive experimental observations, we develop a common mental model that reveals the underlying mechanisms, fundamental limitations, and design trade-offs of three major diffusion RL paradigms: reverse-process, forward-process, and mixed forward-reverse RL. Guided by these insights, we formalize Flow-GRPO-Fast and introduce DiffusionART-Flash, demonstrating how training on substantially fewer timesteps can improve efficiency without sacrificing generation quality. We further distill our findings into practical recipes for algorithm design, hyperparameter tuning, and large-scale post-training, including the training recipe for MiniMax-H3. We hope this work will lay the groundwork for a more principled approach to designing and scaling diffusion RL algorithms, advancing both research and industrial applications in visual generation and beyond.",
+          "categories": [
+            "cs.LG"
+          ],
+          "published": "2026-12-16T17:18:49Z",
+          "paper_url": "http://arxiv.org/abs/2612.26994v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.26994v1.pdf",
+          "score": 90,
+          "score_reasons": [
+            "分类：RL",
+            "标题命中：reinforcement learning",
+            "摘要命中：policy optimization",
+            "摘要命中：grpo"
+          ],
+          "category": "rl",
+          "category_label": "RL",
           "track": "frontier"
         }
       ]
@@ -253,6 +276,38 @@
       "label": "Agent 工程",
       "cadence": "周一至周五",
       "candidates": [
+        {
+          "arxiv_id": "2612.25663",
+          "title": "NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses",
+          "authors": [
+            "Chengzhi Liu",
+            "Zhuo Liu",
+            "Yichen Guo",
+            "Yanqing Liu",
+            "Yuxiang Lai",
+            "Zhen Zhang",
+            "Xin Yu",
+            "Yuzhe Yang",
+            "Xin Eric Wang"
+          ],
+          "abstract": "Automated harness optimization is a central research direction in the recursive self-improvement (RSI) of large language model (LLM) agents, aiming to improve agent capabilities through iterative harness modifications without updating model weights. In practice, however, Agent RSI must balance multiple competing objectives, including task utility, safety, token consumption, and tool-call cost. This raises two fundamental questions: (1) Can existing Agent RSI identify the right optimization direction? (2) Once the direction is identified, can it effectively modify the harness to achieve reliable multi-objective gains? To address these questions, we propose \\textbf{NavRSI}, a closed-loop framework for multi-objective Agent RSI. The framework uses the evolving Pareto frontier to dynamically guide search, improving underperforming objectives while exploring under-covered trade-off regions. We further introduce \\textbf{NavSkill}, a lightweight, evolving skill base that distills per-objective experience from previous successes and failures to guide targeted hook modifications while preserving previous gains. Experiments across four agent benchmarks and five backbone models under matched optimization token budgets demonstrate that our approach outperforms representative baselines in both best-harness overall score and Pareto frontier hypervolume, while exhibiting strong cross-benchmark generalization and robustness to alternative proposers and agent harnesses.",
+          "categories": [
+            "cs.AI",
+            "cs.CL"
+          ],
+          "published": "2026-12-16T00:13:04Z",
+          "paper_url": "http://arxiv.org/abs/2612.25663v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.25663v1.pdf",
+          "score": 93,
+          "score_reasons": [
+            "分类：Harness",
+            "标题命中：agent harness",
+            "cs.CL"
+          ],
+          "category": "harness",
+          "category_label": "Harness",
+          "track": "harness"
+        },
         {
           "arxiv_id": "2612.25069",
           "title": "AnchorOpt: Structured Runtime Optimization in Agent Harnesses",
@@ -282,30 +337,34 @@
           "track": "harness"
         },
         {
-          "arxiv_id": "2612.23799",
-          "title": "In-Context Skill Libraries (ICSL): A Framework Study for Training-Free Skill Learning from Raw Experiences",
+          "arxiv_id": "2612.26709",
+          "title": "AuraWorld: An Agent Harness for Self-Evolving Code to World",
           "authors": [
-            "Avishek Biswas",
-            "Lukas Judith",
-            "Suraj Narayanan Sasikumar"
+            "Yaqi Zhao",
+            "Zeyue Tian",
+            "Lin Wang",
+            "Mingzhe Zheng",
+            "Mengtian Li",
+            "Weijia Chen",
+            "Ziyu Wan",
+            "Qifeng Chen",
+            "Hongyu Liu"
           ],
-          "abstract": "A well-written agent skill is a self-contained instruction indicating what the ideal action(s) should be given a particular environment state. We propose ICSL (In-Context Skill Libraries), a framework for extracting skill libraries from raw agent rollouts without updating any model weights. Each skill is written in prose for the actor to consult in its prompt: it names a situation, gives an action for it, and carries a lesson about how useful that action is. ICSL constructs these skills from the agent's own successful and failed attempts, reducing the considerable human effort of writing and revising them by hand. We study two skill extractors, namely HT-ICSL (Hierarchical Trajectory ICSL) and RLM-ICSL (Recursive Language Model ICSL). HT-ICSL annotates steps, distills skills from each episode, and aggregates them into a list, whereas RLM-ICSL places the raw rollouts in a Python REPL and lets the model choose what to inspect and how to manage its context before producing candidate skills. Both HT-ICSL and RLM-ICSL produce libraries that outperform the no-skills baselines on TextCraft and ALFWorld; the best skills placed directly in the actor's prompt improve task success by 0.104 on TextCraft and 0.260 on ALFWorld. On HotPotQA, the best library scores 0.825 answer F1, compared with 0.828 without skills. We compare both extractors against two concurrent training-free methods: across the three environments, under both full-library prompting and catalog-based lookup, the stronger ICSL variant leads in five of the six comparisons and ties in the sixth.",
+          "abstract": "In code-driven world models, coding agents author a world as an executable program whose coarse proxy videos guide a video diffusion model toward realistic observations. As the creator of this world, the agent should be responsible for observing it, revising it, and making it increasingly realistic and faithful to its intended design. We introduce AuraWorld, an agent harness for self-evolving code world models in which agents leverage their coding and review capabilities to continually improve the video diffusion model that renders code-defined worlds. Specifically, placing the agent at the center of world creation, our harness optimizes a dedicated renderer for each world so that the renderer adapts to the agent's imagination. Starting from a single reference image, agents first build an executable world with validated task proxies, then train a lightweight world-specific adapter over iterative rounds. In each round, the current renderer generates proxy-video pairs, which agents review and repair to curate training data. By tackling increasingly challenging tasks guided by diagnosed weaknesses in each round, the renderer progressively realizes the world as the agent envisions it. Extensive evaluations show that AuraWorld consistently outperforms existing code-driven and interactive video world models in control fidelity, world consistency, and overall quality.",
           "categories": [
-            "cs.AI",
-            "cs.CL"
+            "cs.CV",
+            "cs.AI"
           ],
-          "published": "2026-12-15T05:54:25Z",
-          "paper_url": "http://arxiv.org/abs/2612.23799v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.23799v1.pdf",
-          "score": 89,
+          "published": "2026-12-16T14:52:08Z",
+          "paper_url": "http://arxiv.org/abs/2612.26709v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.26709v1.pdf",
+          "score": 85,
           "score_reasons": [
-            "分类：Skill",
-            "摘要命中：agent skill",
-            "标题命中：skill learning",
-            "cs.CL"
+            "分类：Harness",
+            "标题命中：agent harness"
           ],
-          "category": "skill",
-          "category_label": "Skill",
+          "category": "harness",
+          "category_label": "Harness",
           "track": "harness"
         },
         {
@@ -325,6 +384,32 @@
           "paper_url": "http://arxiv.org/abs/2612.24264v1",
           "pdf_url": "http://arxiv.org/pdf/2612.24264v1.pdf",
           "score": 85,
+          "score_reasons": [
+            "分类：Harness",
+            "标题命中：agent harness"
+          ],
+          "category": "harness",
+          "category_label": "Harness",
+          "track": "harness"
+        },
+        {
+          "arxiv_id": "2612.27210",
+          "title": "Image to Code to Image: Bridging the Photorealism Gap with Coding Agent Harness",
+          "authors": [
+            "Jiacheng Cui",
+            "Xinyue Bi",
+            "Jiacheng Liu",
+            "Xiaohan Zhao",
+            "Zhiqiang Shen"
+          ],
+          "abstract": "Modern image generation relies on implicit visual representations by GANs, diffusion or autoregressive models, which synthesize pixels without explicit objects, lights or camera, so their output cannot be verified or corrected except by generating again. We explore an alternative paradigm: code as an executable visual representation (CEVR) implemented through an Image-to-Code-to-Image framework, in which coding agents generate images through structured scene construction, physical rendering, and iterative refinement. Despite its interpretability, editability, and verifiability, code-based image generation exhibits a substantial photorealism gap. We argue that much of this realism gap is a harness gap. To bridge it, we introduce a photographic agentic harness integrating three essential components: a physical world, a photographic camera, and a critical eye. The harness enables physically grounded scene construction, photographic rendering, and feedback-driven code refinement, without generative models or external assets. Across four frontier coding agents and 12,790 real photographs from ten ImageNet-1K scene categories, CEVR reduces KD-DINOv2 by 41-61% and CMMD by 4-17% relative to a Canvas2D harness. Although a realism gap remains, our findings highlight the potential of CEVR and establish agentic harness design as a promising direction for photorealistic image generation. Code is available at https://github.com/Jiacheng8/CEVR.",
+          "categories": [
+            "cs.CV"
+          ],
+          "published": "2026-12-16T18:56:20Z",
+          "paper_url": "http://arxiv.org/abs/2612.27210v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.27210v1.pdf",
+          "score": 80,
           "score_reasons": [
             "分类：Harness",
             "标题命中：agent harness"
@@ -360,59 +445,6 @@
           "category": "harness",
           "category_label": "Harness",
           "track": "harness"
-        },
-        {
-          "arxiv_id": "2612.23942",
-          "title": "AnalogTriage: Repair-Routing Orchestration for Analog Circuit Generation with LLM Agents",
-          "authors": [
-            "Yundeng Li",
-            "Yuxin Zhao",
-            "Zhiqin Zhang",
-            "Zhuoyi Lin",
-            "Zhiguang Cao"
-          ],
-          "abstract": "Natural-language analog-circuit generation must choose both a valid topology and continuous device values, yet simulator-based functional checkers often return only sparse verdicts. Domain-specific analog-design agents, including AnalogCoder-Pro, combine simulator feedback with generative and optimization loops. General-purpose frontier coding agents such as Claude Code and Codex provide broad tool use without analog-specific diagnostics. Across both classes, simulator feedback drives iteration without a checker-aligned policy for choosing numerical repair, localized netlist editing, or broader topology repair. We present AnalogTriage, a checker-aligned repair-routing framework for orchestrating agentic analog-circuit generation. Its verified numerical-repair path searches continuous device values at fixed topology and accepts a repair only after the official checker re-evaluates the materialized circuit. For validated device-level families, checker-aligned generated probing (ProbGen) translates checker semantics into graded functional measurements, which are combined with operating-point facts to guide generative fallbacks. The router sends proxy-feasible misses to localized editing and other unresolved failures to broader bias or topology repair. On 60 candidate-paired PhyChip starts, AnalogTriage passes 38 circuits, compared with 18 for AnalogPro. Independent replay verifies every additional pass as a fixed-topology numerical repair. On the eight-family AnalogCoder headroom slice, AnalogTriage reaches a 100% official-checker pass rate, compared with 66.3% for direct Codex. On strict PhyChip, it reaches 100% Pass@1, compared with 81.3%. AnalogTriage reports under one-tenth as many provider tokens as Direct Codex in both matched-backbone campaigns.",
-          "categories": [
-            "cs.AR",
-            "cs.AI"
-          ],
-          "published": "2026-12-15T07:43:25Z",
-          "paper_url": "http://arxiv.org/abs/2612.23942v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.23942v1.pdf",
-          "score": 64,
-          "score_reasons": [
-            "分类：Harness",
-            "摘要命中：tool use",
-            "标题命中：orchestration"
-          ],
-          "category": "harness",
-          "category_label": "Harness",
-          "track": "harness"
-        },
-        {
-          "arxiv_id": "2612.22542",
-          "title": "Hierarchical LLM-as-a-Judge for Enterprise Model Governance: Risk-Aware ML Release Decisions through Context Engineering",
-          "authors": [
-            "Sumit Wadhwa",
-            "Victor Caetano",
-            "Ehsan Davani",
-            "Hemant Deshpande"
-          ],
-          "abstract": "Enterprise machine learning (ML) governance requires interpreting thousands of monitoring signals to assess release readiness. Although metric generation is increasingly automated, evidence interpretation, diagnosis, and release decisions remain largely dependent on human expertise. We present a hierarchical LLM-as-a-Judge framework for risk-aware ML release governance, representing, to our knowledge, one of the first reported industrial deployments of this approach across a portfolio of predictive ML models. A deterministic context-engineering layer calibrates approximately 1,000 signals per model against historical behavior and prioritizes them into structured scorecards. Three LLM stages perform model-level evidence synthesis, cross-model portfolio reasoning, and diagnostic assessment, incorporating portfolio-level findings into individual Go, Conditional-Go, or No-Go recommendations. Human reviewers retain final release authority. Across the same approximately 200 release decisions evaluated under three configurations, the full framework improves Go precision from 57% to 96% and Go recall from 17% to 80%, while reducing deferrals from 65% to 11% relative to naive prompting, with only one incorrect Go recommendation where the relevant evidence was available to the agent. In an enterprise deployment spanning approximately 40 models, committed portfolio review turnaround decreased from weeks to days with the same review team. We provide a statistical formulation, a hierarchical governance algorithm, an evaluation protocol, and safeguards designed to mitigate automation bias and preserve localized exceptions. The framework extends LLM-as-a-Judge to quantitative ML lifecycle management and demonstrates the potential of context engineering for scalable, human-supervised model governance.",
-          "categories": [
-            "cs.LG"
-          ],
-          "published": "2026-12-14T15:47:37Z",
-          "paper_url": "http://arxiv.org/abs/2612.22542v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.22542v1.pdf",
-          "score": 61,
-          "score_reasons": [
-            "分类：Harness",
-            "标题命中：context engineering"
-          ],
-          "category": "harness",
-          "category_label": "Harness",
-          "track": "harness"
         }
       ]
     },
@@ -421,6 +453,31 @@
       "label": "算法重访",
       "cadence": "周一至周五",
       "candidates": [
+        {
+          "arxiv_id": "2612.26733",
+          "title": "Policy Optimization in Finite-Horizon Markov Decision Processes",
+          "authors": [
+            "Junkai Hu",
+            "Zhihui Yu",
+            "Li Xia"
+          ],
+          "abstract": "Finite-horizon Markov decision processes (MDPs) are traditionally solved via value-based backward dynamic programming (DP). In contrast, the theoretical development of corresponding policy-based methods has received relatively limited attention, partly because of nonconvex objectives and strong coupling across decision stages. This paper analyzes policy iteration (PI) and projected policy gradient (PPG) for finite-horizon tabular MDPs. For PI, the policy improvement is conducted across all decision stages simultaneously in parallel, while the policy evaluation retains the backward induction procedure. We prove that the number of PI improvement sweeps required to reach optimality is bounded by the planning horizon and identify conditions under which its ideal stage-parallel running-time bound is smaller than that of standard DP. For PPG, under a uniform state coverage condition, we establish the global optimality of first-order stationary points using performance difference and PG formulas. With exact gradients, we further prove that PPG converges monotonically to the global optimum at a non-asymptotic linear rate for any positive constant step size and derive a finite-iteration bound based on a one-step optimality condition. We also clarify the relationship between PPG and PI and derive an additional, gap-dependent iteration bound for PI. Numerical experiments on inventory models illustrate the convergence behavior and computational performance of both methods.",
+          "categories": [
+            "math.OC"
+          ],
+          "published": "2026-12-16T15:03:50Z",
+          "paper_url": "http://arxiv.org/abs/2612.26733v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.26733v1.pdf",
+          "score": 62,
+          "score_reasons": [
+            "分类：经典算法",
+            "摘要命中：dynamic programming",
+            "标题命中：markov decision process"
+          ],
+          "category": "classic-algorithms",
+          "category_label": "经典算法",
+          "track": "classic-algorithms"
+        },
         {
           "arxiv_id": "2612.20651",
           "title": "Mitigating Min-Backup Bias in Bellman-Learned Heuristics via Double and Topology-Aware Backup",
@@ -499,6 +556,31 @@
           "track": "classic-algorithms"
         },
         {
+          "arxiv_id": "2612.26494",
+          "title": "Q-MORBO-Mix: A Hybrid Quantum-Classical, GPU-Accelerated Framework for High-Dimensional, Low-Data, Mixed-Variable Multi-Objective Bayesian Optimization",
+          "authors": [
+            "Shang-Chih Lin",
+            "Ray-Bing Chen",
+            "Chih-Yung Wu"
+          ],
+          "abstract": "Expensive engineering simulations in aerospace, turbomachinery, and computer experiments frequently combine heterogeneous mixed variables (continuous, ordinal integer, unordered categorical, and binary), non-convex multi-objective Pareto fronts, dimensionalities D = 2-200+, and tight budgets (N = 10-100). Existing Bayesian optimization (BO) and QUBO methods fail when all six demands coexist due to high-dimensional distance concentration, bit explosion from binary-expanding continuous coordinates, O(2^n) statevector QAOA memory walls, and non-convex Pareto omission under linear scalarization. We introduce Q-MORBO-Mix, a unified PyTorch CUDA framework integrating: (i) a four-type variable space with a Mercer-PSD three-scale mixed kernel under dimension-scaled LogNormal priors (DSP-MixedGP) and an automatic Bayesian Factorization Machine (BFM-QUBO) branch for D_disc >= 100; (ii) parallel dual-space (Euclidean + Hamming) trust regions; (iii) two-stage decoupled acquisition pairing normalized Augmented Tchebycheff batch QUBO solving with GPU projected Adam continuous refinement, feasibility repair, and exact qLogNEHVI/qLogNParEGO screening with Phase-I recovery; and (iv) a ComputeRouter spanning CPU small-sample GP fitting (N <= 128), GPU Exact Enumeration (n <= 16), CUDA Simulated Bifurcation (16 < n <= 4096), and VRAM-guarded QAOA/Sub-QUBO plugins. Across a B1-B9 suite (14 benchmarks, 8 seeds) on an NVIDIA GeForce RTX 3090, Q-MORBO-Mix passes 9/9 gates (0 crashes, 0% duplicates), outperforms BoTorch on 4D ZDT1/ZDT2 (+5.0%/+9.1%) and ctGP on 5D mixed design (+3.7%), boosts HV by +46.1% (200D) and +21.3% (80D 4M mixed), cuts evaluations by 61.9% vs random search (ratio 0.381), and delivers up to 21.3x GPU-SB speedup (0.00% median gap to exact/best-found; up to 2.13% over CPU-SA) within 24.0 MB default B1-B9 peak VRAM (1316 MB / 1.29 GiB under 8192-cand. stress).",
+          "categories": [
+            "cs.LG",
+            "quant-ph"
+          ],
+          "published": "2026-12-16T12:41:03Z",
+          "paper_url": "http://arxiv.org/abs/2612.26494v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.26494v1.pdf",
+          "score": 53,
+          "score_reasons": [
+            "分类：经典算法",
+            "标题命中：bayesian optimization"
+          ],
+          "category": "classic-algorithms",
+          "category_label": "经典算法",
+          "track": "classic-algorithms"
+        },
+        {
           "arxiv_id": "2612.21793",
           "title": "Optuna GPSampler: Fast yet High-Performing Gaussian Process-Based Bayesian Optimization",
           "authors": [
@@ -525,54 +607,6 @@
           "category": "classic-algorithms",
           "category_label": "经典算法",
           "track": "classic-algorithms"
-        },
-        {
-          "arxiv_id": "2612.21483",
-          "title": "Causal Bayesian Optimization with Mechanism-Adaptive Kernel Ensembles",
-          "authors": [
-            "Heng Zhang",
-            "Qin Lu"
-          ],
-          "abstract": "Many applications in science and engineering involve optimizing a black-box function with decision variables interacting through a given causal graph. Under a limited evaluation budget, causal Bayesian optimization (CBO) exploits the graph to select interventions, while model-based CBO (MCBO) learns individual structural mechanisms and propagates their posterior uncertainty through the graph. However, existing approaches typically rely on Gaussian process (GP) surrogates with a single pre-selected kernel for all mechanisms, although appropriate kernels may differ across nodes and are generally unknown in advance. To address this issue, we build on MCBO and propose Mechanism-Adaptive Kernel Ensembles (MAKE). Specifically, MAKE models each mechanism with a finite ensemble of GPs, yielding a GP mixture posterior with weights adapted to observed data. Thompson sampling (TS) selects interventions by propagating the sampled structural model through the causal graph. For the single-objective soft-intervention setting, we establish a sublinear cumulative Bayesian regret bound under a well-specified finite kernel dictionary. A key analytical step controls cross-kernel posterior disagreement through the predictive information that observations provide about the latent kernel index. We further extend MAKE to multiple conflicting objectives using TS-based expected hypervolume improvement over possibly optimal intervention sets. Across six single-objective and four multi-objective causal and function-network benchmarks, MAKE achieves competitive performance relative to state-of-the-art alternatives.",
-          "categories": [
-            "cs.LG",
-            "cs.AI"
-          ],
-          "published": "2026-12-14T04:47:03Z",
-          "paper_url": "http://arxiv.org/abs/2612.21483v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.21483v1.pdf",
-          "score": 53,
-          "score_reasons": [
-            "分类：经典算法",
-            "标题命中：bayesian optimization"
-          ],
-          "category": "classic-algorithms",
-          "category_label": "经典算法",
-          "track": "classic-algorithms"
-        },
-        {
-          "arxiv_id": "2612.20809",
-          "title": "Replication-Free Risk-Averse Bayesian Optimization via Disentangled Uncertainty Learning",
-          "authors": [
-            "Jiaxiang Yi",
-            "Guofeng Song",
-            "Ji Cheng"
-          ],
-          "abstract": "Risk-averse Bayesian optimization under heteroscedastic noise seeks designs with high expected performance and low input-dependent variability. Existing risk-averse methods often estimate local noise by repeated evaluations, reducing the number of distinct designs explored under a fixed experimental budget. We propose VeRA-BO, a framework that avoids mandatory replication by learning the mean and noise-variance functions from single-realization observations. We leverage Variance estimation Bayesian Neural Networks that disentangle aleatoric uncertainty with a heteroscedastic variance network from epistemic uncertainty. The acquisition function rewards epistemic uncertainty to promote exploration and penalizes predicted aleatoric risk. We provide a surrogate-agnostic analysis showing that squared prequential residuals identify the noise variance up to a bias quadratic in the mean-estimation error, and that a confidence-calibrated sequential variant satisfies RAHBO-type regret bounds. Under comprehensive comparison with matched raw-evaluation budgets on different problems, VeRA-BO obtains the lowest mean final mean--variance regret across the tested tasks. Replication-count ablations further reveal a trade-off between design space coverage and variance estimation accuracy. The results suggest that uncertainty disentanglement is an efficient alternative to explicit replication. The implementation is available at https://github.com/JiaxiangYi96/ScaleBO.git.",
-          "categories": [
-            "cs.LG"
-          ],
-          "published": "2026-12-13T14:27:45Z",
-          "paper_url": "http://arxiv.org/abs/2612.20809v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.20809v1.pdf",
-          "score": 53,
-          "score_reasons": [
-            "分类：经典算法",
-            "标题命中：bayesian optimization"
-          ],
-          "category": "classic-algorithms",
-          "category_label": "经典算法",
-          "track": "classic-algorithms"
         }
       ]
     },
@@ -582,56 +616,77 @@
       "cadence": "按价值收录",
       "candidates": [
         {
-          "arxiv_id": "2612.25075",
-          "title": "Theta: A Foundation Model of Neural Networks",
+          "arxiv_id": "2612.26417",
+          "title": "XR-Harness: Unified Embodiment Primitives for Physical Foundation Models",
           "authors": [
-            "Boris Knyazev",
-            "Urban Lutz",
-            "Damian Falk",
-            "David Jin",
-            "Aron Asefaw",
-            "Léo Meynent",
-            "Moritz Grävinghoff",
-            "Tobias Ettling",
-            "Konstantinos Tzevelekakis",
-            "Rico Städeli",
-            "Damian Borth"
+            "Heiro Lin",
+            "Vincent Chen",
+            "Haolin Zhuang",
+            "Alan Song",
+            "Niko Huang",
+            "Ebbo Xue",
+            "Tim Ma",
+            "Leon Pan",
+            "Adam Lee",
+            "Banghong Liang",
+            "Cris Wu",
+            "Hea",
+            "Ruiyang Xu",
+            "Harrison Huang",
+            "Lumen Zhang",
+            "Lily Li",
+            "Howard Chen",
+            "Sloan Han",
+            "Kevin Cheung",
+            "Aden Zhou",
+            "Alex Li",
+            "Regis Cheng",
+            "Ryan Yu",
+            "Pushi Zhang",
+            "Wynton Wang",
+            "Enzo Yu",
+            "Porter Pan",
+            "Ingrid Yu",
+            "Howard Lu",
+            "Lian Ruan",
+            "Cloud Yan",
+            "Lane Jin",
+            "Shalfun Li",
+            "Roy Gan",
+            "Hao Wang"
           ],
-          "abstract": "Today's neural networks learn from text, images, or code. We introduce Theta, a foundation model that learns from neural networks themselves by encoding and decoding their weights directly. Theta is a family of transformer autoencoders (200M, 1B, and 3B parameters), each pretrained without labels on 170B weight tokens from 50,000 open-weight models, which we curate from a pool of more than 3.2 million models on Hugging Face. It compresses the weights of an arbitrary network 2x into a smooth, differentiable latent space and decodes latents back into functional weights. Although Theta is only pretrained with a reconstruction objective, it shows several capabilities out of the box: (i) Embedding, (ii) Reconstruction and refinement, and (iii) Latent optimization. Larger Theta models are better on most tasks, and at equal compute a larger model helps more than more training tokens.",
+          "abstract": "General-purpose physical intelligence requires more than learning direct mappings from observations and states to actions. It requires organizing sustained, goal-directed interaction across multiple representations of a continuously evolving physical world, where models reason, act, verify outcomes, and revise plans while linking decisions, physical consequences, and corrections. By relating actions to observed effects over time, models can learn the underlying structure, dynamics, and causal relationships of the physical world, enabling increasingly complex and compositional problem solving. We present XR-Harness, a unified framework for physical-world interaction and agentic experience generation that unlocks existing foundation models today while laying a learning-ready foundation for next-generation physical foundation models. Its Robot Agent Protocol (RAP) makes embodiment a runtime-discoverable context rather than a hardcoded assumption, exposing unified embodiment primitives and physical contracts shared by deliberative VLMs and compatible visuomotor policies. Above RAP, an asynchronous execution runtime coordinates multi-rate reasoning, continuous control, grounded verification, and reversible human intervention, capturing live interactions as structured, provenance-tracked experience. On RoboDojo, XR-Harness achieves four-dimension average scores of 75.5 with GPT-6-Astra (69.3% success) and 45.9 with DeepSeek-V4.1-Flash-1214 (37.7% success). Across heterogeneous simulators and real multi-arm hardware, the same upper-stack harness and RAP-compatible tools operate without code changes while substantially reducing discovery cost, token cost, and routine launch latency.",
           "categories": [
-            "cs.LG",
-            "cs.AI",
-            "cs.CL",
-            "cs.CV",
-            "cs.NE"
+            "cs.RO",
+            "cs.AI"
           ],
-          "published": "2026-12-15T18:37:40Z",
-          "paper_url": "http://arxiv.org/abs/2612.25075v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.25075v1.pdf",
-          "score": 73,
+          "published": "2026-12-16T11:46:28Z",
+          "paper_url": "http://arxiv.org/abs/2612.26417v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.26417v1.pdf",
+          "score": 81,
           "score_reasons": [
             "分类：基座模型",
             "标题命中：foundation model",
-            "cs.CL"
+            "摘要命中：deepseek"
           ],
           "category": "foundation-models",
           "category_label": "基座模型",
           "track": "foundation-models"
         },
         {
-          "arxiv_id": "2612.25112",
-          "title": "NeoGFM: A Prior-Fitted Graph Foundation Model for Node and Link Tasks",
+          "arxiv_id": "2612.26484",
+          "title": "CHORD: A State-Space EEG Foundation Model with Low-Rank Cross-Channel Coupling",
           "authors": [
-            "Borun Shi",
-            "Alfred Clemedtson"
+            "Ah-Yeong Jeong",
+            "Heung-Il Suk"
           ],
-          "abstract": "Graphs naturally represent a variety of real-world connected data. Many graph problems map to predictive tasks on nodes and edges. Classical algorithmic methods and supervised machine learning models such as graph neural networks have been used to solve such problems. However, they often underperform, are bottlenecked by expressiveness, or require significant end-user expertise. Recent advances in prior-data fitted networks on tabular data have revolutionized classification and regression on this similar modality. In this paper, we introduce NeoGFM. It is a transformer-based model with neighbour attention trained on synthetic graph prior that support node and link tasks. We introduce a general graph prior generating scheme that creates diverse graphs with complex interactions between node features, targets and topology. We benchmark on 41 real-world datasets using comprehensive evaluation protocols, against classical methods, graph neural networks and other graph foundation models. NeoGFM consistently ranks among the top, while having faster inference and lower memory overhead. We provide detailed analysis of our prior, architecture and training process. All code and weights are open-sourced.",
+          "abstract": "Electroencephalography (EEG) non-invasively records brain activity with millisecond-scale temporal resolution, and advances in deep learning have broadened its use across clinical and brain-computer interface (BCI) applications. Recent EEG foundation models have shown that self-supervised pretraining on large unlabeled corpora yields representations that transfer across diverse downstream tasks. However, most use Transformer backbones, whose computational cost scales quadratically with sequence length. In response, approaches based on structured state-space models (SSMs) have emerged as an efficient alternative for long EEG recordings; however, such approaches either operate on a fixed channel subset or flatten channels into an arbitrary sequence, limiting their ability to explicitly model spatial organization and dynamic interactions across channels. To address these limitations, we introduce CHORD, an EEG foundation model that jointly captures channel-specific temporal dynamics and cross-channel interactions. Its Cross-Channel Low-Rank Coupling (CLC) coordinates recurrent channel states through a dynamically weighted shared core, inducing a diagonal-plus-low-rank transition Jacobian. This structure keeps the resulting recurrence tractable within a Newton-linearized scan, preserving time-parallel computation and supporting scalable pretraining. We pretrain CHORD on a large and heterogeneous EEG corpus and evaluate it on 13 downstream tasks across 17 public datasets. Against a broad range of task-specific methods and EEG foundation models, CHORD achieves state-of-the-art performance on most datasets, demonstrating strong transfer across clinical and BCI settings.",
           "categories": [
             "cs.LG"
           ],
-          "published": "2026-12-15T18:50:58Z",
-          "paper_url": "http://arxiv.org/abs/2612.25112v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.25112v1.pdf",
+          "published": "2026-12-16T12:36:28Z",
+          "paper_url": "http://arxiv.org/abs/2612.26484v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.26484v1.pdf",
           "score": 65,
           "score_reasons": [
             "分类：基座模型",
@@ -642,54 +697,22 @@
           "track": "foundation-models"
         },
         {
-          "arxiv_id": "2612.24521",
-          "title": "Belief Probes Can Read Outdated Photographs Too: A False-Photograph Control for Story-Level Belief Decoding in LLMs",
+          "arxiv_id": "2612.26470",
+          "title": "CardioQuery: A query-driven cardiovascular foundation model unifying waveform prediction and representation transfer",
           "authors": [
-            "Kevin X. Wu"
+            "Bo Cui",
+            "Yaowen Zhang",
+            "Monique Tabak",
+            "Ying Wang"
           ],
-          "abstract": "When a linear probe can tell from a language model's activations whether a story character holds a false belief, it is tempting to conclude that the model represents mental states. Psychology's control for this is the false-photograph task: a photograph taken before a scene changes is outdated just as a false belief is, but involves no mind. We fit a probe to separate false-belief from true-belief stories at the last story token, before any question is asked, and then apply it without retraining to photograph stories. It separates outdated photographs from current ones in Llama-3.3-70B and Qwen2.5-72B, with AUROC at or above 0.95 across layers 31 to 43 in Llama. A probe fitted on a second, longer set of belief stories transfers much less (peak 0.67 in Llama), so the effect depends on how the belief stories are written. Accurate belief decoding therefore does not show that a probe is specific to mental states, and we recommend testing belief probes on matched non-mental controls.",
+          "abstract": "Cardiovascular monitoring draws on electrical and haemodynamic signals acquired through diverse sensor configurations, yet missing channels and modalities constrain the information available for assessment. Electrical activation, arterial pressure and peripheral pulsation reflect successive events in the cardiac cycle, providing a physiological basis for predicting one waveform from another. Here we introduce CardioQuery, a query-driven cardiovascular foundation model pretrained on 17.3 million waveform windows comprising multilead electrocardiograms (ECGs), photoplethysmograms (PPGs) and arterial blood pressure (ABP). Structured target queries specify the channel, modality, temporal position and task, enabling a shared encoder-decoder to perform seven reconstruction and cross-modal prediction tasks without task-specific fine-tuning. Multiscale encoding and learnable temporal biases model waveform structure and cross-modal timing relationships. Joint ECG and PPG inputs improve ABP prediction over either modality alone, with the 117-million-parameter model achieving a waveform mean absolute error of 10.70 mmHg and a Pearson correlation of 0.920. After task adaptation, reconstructing 12-lead ECGs from leads I and II increased a fixed classifier's diagnostic area under the receiver operating characteristic curve from 0.7255 with zero-filled inputs to 0.8701. Frozen encoder representations support diagnosis across lead configurations and single-modality blood pressure estimation. External-cohort evaluation and controlled interventions characterize reconstruction transfer and the contributions of target queries and architectural components. CardioQuery connects direct waveform prediction from partial observations with reusable physiological representations for cardiovascular assessment.",
           "categories": [
-            "cs.CL",
-            "cs.AI"
+            "cs.LG",
+            "eess.IV"
           ],
-          "published": "2026-12-15T14:09:56Z",
-          "paper_url": "http://arxiv.org/abs/2612.24521v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.24521v1.pdf",
-          "score": 65,
-          "score_reasons": [
-            "分类：基座模型",
-            "摘要命中：qwen",
-            "摘要命中：llama",
-            "cs.CL"
-          ],
-          "category": "foundation-models",
-          "category_label": "基座模型",
-          "track": "foundation-models"
-        },
-        {
-          "arxiv_id": "2612.24409",
-          "title": "PhysFD: Synthesizing Signals from Physics for Fault Diagnosis Foundation Models",
-          "authors": [
-            "Zeji Li",
-            "Minxuan Hu",
-            "Linfeng He",
-            "Lucas Qingyang Fang",
-            "Shen You",
-            "Zhongshen Li",
-            "Luyang Cai",
-            "Pengxu Zhu",
-            "Liang Xu",
-            "Wenxin Zhang",
-            "Junkai Ji",
-            "Ka-Chun Wong"
-          ],
-          "abstract": "Driven by the surge of pre-training paradigms, time-series foundation models have achieved promising performance across different tasks and exhibited remarkable adaptability with limited samples. However, dedicated foundation model development for non-stationary industrial signals remains in a nascent stage, particularly in rotating machinery fault diagnosis, which is vital to averting unplanned downtime and ensuring operational safety. This development is fundamentally constrained by triple bottlenecks: extreme dataset imbalance stemming from isolated collection; incomplete coverage of the physical condition space due to discrete and sparse operating conditions; and low scalability caused by the destructive nature of fault data acquisition. To address these challenges, we propose PhysFD, a physics-driven foundation model for fault diagnosis. By integrating fault mechanisms with sampling across the physical condition space, we synthesize physically consistent and accurately labeled fault signals along with corresponding physics-driven formulas. This correspondence enables us to construct a large-scale paired dataset to pre-train PhysFD via cross-modal alignment. Extensive few-shot evaluations across 20 real-world datasets demonstrate that PhysFD outperforms the strongest baseline by an average of 17.2% in accuracy and 19.0% in F1 score. Additionally, pre-training on our physics-driven synthesized data yields a 6.8% improvement over real-world data under equivalent scales.",
-          "categories": [
-            "cs.LG"
-          ],
-          "published": "2026-12-15T12:51:51Z",
-          "paper_url": "http://arxiv.org/abs/2612.24409v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.24409v1.pdf",
+          "published": "2026-12-16T12:24:15Z",
+          "paper_url": "http://arxiv.org/abs/2612.26470v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.26470v1.pdf",
           "score": 65,
           "score_reasons": [
             "分类：基座模型",
@@ -700,24 +723,59 @@
           "track": "foundation-models"
         },
         {
-          "arxiv_id": "2612.24164",
-          "title": "A Scalable Autoregressive Foundation Model for Versatile Cardiovascular Signal Generation",
+          "arxiv_id": "2612.26375",
+          "title": "Looking One Row Ahead: Posterior Uncertainty within Tabular Foundation Models",
           "authors": [
-            "Zheyu Wang",
-            "Yuyang Miao",
-            "Haoran Chen",
-            "Luyun Fan",
-            "Danilo P. Mandic",
-            "Liyuan Wang"
+            "Simon Strebl",
+            "Tim Jahn"
           ],
-          "abstract": "Cardiovascular diseases account for nearly one in three deaths worldwide. Continuous monitoring of cardiac electrical activity and haemodynamics supports early detection and diagnosis. However, artefacts, interruptions, reliance on invasive sensors and limited observation windows complicate simultaneous signal acquisition. Here we introduce OmniCardio, the first autoregressive foundation model for versatile cardiovascular signal generation. By performing next-token prediction over compressed waveform tokens, we scale pretraining to 8,424 hours of recordings, from which OmniCardio learns how signals relate within each heartbeat and evolve across successive heartbeats. It unifies denoising, imputation and cross-modal translation across 33 settings, with any combination of photoplethysmography (PPG), electrocardiography (ECG) and arterial blood pressure (ABP) signals as input and each as the target. OmniCardio achieves substantially lower mean absolute errors than its diffusion-based counterpart in all 21 imputation and translation settings and than the best task-specific models after fine-tuning. It also reconstructs twelve-lead ECGs from lead II and continues waveforms within and across modalities. In independent cohorts, translating wrist PPG into ECG reduces heart rate estimation error by 79%, while ECG imputation raises atrial fibrillation detection accuracy from 62.8% to 95.0%. Given four seconds of ABP, OmniCardio forecasts mean arterial pressure over the next six seconds with a mean absolute error of 1.27 mmHg. These results establish autoregression as a scalable foundation for comprehensive cardiovascular monitoring from limited and imperfect measurements.",
+          "abstract": "Martingale posteriors replace the prior and likelihood of Bayesian inference by a predictive rule that imputes the unobserved part of the population, and tabular foundation models (TFMs) are strong predictive rules for small tables. Predictive resampling with a TFM, however, needs one network call per imputed row and takes minutes per posterior. Yet the TFM already knows how uncertain it is. One only has to ask it the right way. We show that looking one row ahead suffices for the first two moments of the regression function, through which regression coefficients depend on the population. For a coherent predictive rule, the look-ahead yields the posterior covariance exactly. Against a TFM's drift, it is robust. Our method needs no extra training, applies to any non-copying TFM, and is fast. An additional look-back corrects the width of the posterior by observing how far the center moves when rows are left out, and the covariance is widened to match. On an established benchmark and against various baselines, our method is best in real binary classification. In real regression, it comes close to costly or specially trained methods.",
+          "categories": [
+            "stat.ML",
+            "cs.LG"
+          ],
+          "published": "2026-12-16T11:12:22Z",
+          "paper_url": "http://arxiv.org/abs/2612.26375v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.26375v1.pdf",
+          "score": 65,
+          "score_reasons": [
+            "分类：基座模型",
+            "标题命中：foundation model"
+          ],
+          "category": "foundation-models",
+          "category_label": "基座模型",
+          "track": "foundation-models"
+        },
+        {
+          "arxiv_id": "2612.26290",
+          "title": "FHRFounder: A Fetal Heart Rate Foundation Model across Sensing Modalities",
+          "authors": [
+            "Jinshuai Gu",
+            "Luyao Chen",
+            "Zenghui Lin",
+            "Jingying Ma",
+            "Jingyu Wang",
+            "Linyan Zhang",
+            "Rui Bai",
+            "Zelin Tu",
+            "Youyou Jiang",
+            "Donglin Xie",
+            "Wenli Zeng",
+            "Jieyun Bai",
+            "Henggui Zhang",
+            "Yuxi Zhou",
+            "Guoli Liu",
+            "Shengyong Chen",
+            "Shenda Hong"
+          ],
+          "abstract": "Fetal heart rate (FHR) monitoring is widely used to assess fetal well-being, yet its predictive value across maternal and fetal outcomes remains incompletely characterized. Here, we assembled a clinical cohort linking 61,140 routine FHR recordings from 11,385 participants to diverse clinical phenotypes and developed FHRFounder, a foundation model pretrained on approximately 270,000 standardized FHR sequences from different sensing modalities. Using a shared encoder, we systematically investigated the predictive value of FHR across 20 classification tasks. Predictive performance varied substantially across outcomes, with AUROCs exceeding 0.70 for multiple births, preterm birth, caesarean delivery, and low birthweight. FHR-derived information complemented routinely available clinical covariates for selected outcomes, increasing the AUROC from 0.632 to 0.724 for low birthweight and from 0.680 to 0.734 for caesarean delivery. The magnitude of these gains varied across outcomes and training set sizes. In contrast, discrimination remained generally weak across eight initially low-performing tasks despite larger training sets and alternative FHR representations and model architectures, suggesting limitations in the task-relevant information recoverable from FHR under the evaluated conditions. Beyond conventional monitoring, the same frozen encoder supported fetal arrhythmia and abnormal pregnancy outcome identification using FHR sequences derived from fetal electrocardiography and phonocardiography, achieving AUROCs of 0.644 and 0.682, respectively. Together, these findings characterize the task-dependent predictive value and current limitations of routine FHR recordings, while providing preliminary evidence for the reuse of learned FHR representations across sensing modalities.",
           "categories": [
             "cs.LG",
             "cs.AI"
           ],
-          "published": "2026-12-15T10:18:59Z",
-          "paper_url": "http://arxiv.org/abs/2612.24164v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.24164v1.pdf",
+          "published": "2026-12-16T10:16:22Z",
+          "paper_url": "http://arxiv.org/abs/2612.26290v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.26290v1.pdf",
           "score": 65,
           "score_reasons": [
             "分类：基座模型",
@@ -728,23 +786,21 @@
           "track": "foundation-models"
         },
         {
-          "arxiv_id": "2612.24072",
-          "title": "MIND-EEG: Scaling EEG Foundation Models with 800k Hours of Heterogeneous Data",
+          "arxiv_id": "2612.25964",
+          "title": "Tabular Foundation Models Across Data Regimes: A Multi-Dimensional Comparison with Traditional Learners",
           "authors": [
-            "Zhige Chen",
-            "Zehao Liu",
-            "Chengxuan Qin",
-            "Rui Yang",
-            "Kay Chen Tan",
-            "Jibin Wu"
+            "Srivarsha Inkollu",
+            "I. Sreedhar",
+            "A. Arjuna Rao"
           ],
-          "abstract": "Whether electroencephalography (EEG) foundation models (FMs) improve consistently with increasing pretraining data and model capacity remains an open question. Recent benchmarks support the benefits of data scaling but reveal no consistent relationship between parameter count and downstream performance across existing models. Here, we introduce MIND-EEG, a topography-aware EEG FM, and demonstrate favorable scaling along both dimensions. We pretrain MIND-EEG on approximately 800,000 hours of heterogeneous EEG data from 353 datasets, constituting, to our knowledge, the largest reported multi-domain pretraining corpus for a general-purpose EEG FM. Across 20 downstream datasets and 20 comparison models, MIND-EEG achieves the highest performance of both cross-subject and within-subject evaluations. Scaling experiments reveal that increasing pretraining data from 56k to 800k hours improves cross-subject balanced accuracy by 3.5\\%, while increasing model capacity from 18M to 108M parameters improves balanced accuracy by 5.1\\%. These gains demonstrate that both larger pretraining datasets and greater model capacity can strengthen downstream generalization. Together, our findings establish large-scale heterogeneous pretraining as an effective approach to EEG representation learning and provide empirical support for further scaling EEG FMs. We will release the code and pretrained checkpoints to support reproducible evaluation and further investigation of EEG scaling at https://mind.eeg.fm.",
+          "abstract": "Tabular foundation models (TFMs) leverage patterns acquired during pretraining to make predictions from small labelled contexts, but their relative value may change as task-specific training data accumulate. This study examines that relationship through a two-stage benchmark and a multi-dimensional assessment of predictive performance, calibration, memory use, and inference latency. The results show that TabPFN-v2 has its clearest predictive advantage when labelled data are scarce. Although it achieves the highest aggregate ROC-AUC across the evaluated training sizes, its advantage over the best-performing conventional baseline contracts overall as training-set size increases, with the aggregate performance gap narrowing by approximately 75% from the smallest to the full-data setting. The multi-dimensional results also expose trade-offs that a single predictive metric cannot capture: TabPFN-v2 has higher memory requirements and inference latency than conventional learners, while calibration rankings vary across training sizes. A label-permutation control reduces predictive performance to near chance, supporting the role of informative feature-label associations in the supplied context. To address the limitations of single-score comparisons and fragmented evaluation across data efficiency, reliability, and deployment cost, we introduce Tabular-Gauge-Benchmark, an open-source evaluation suite that unifies controlled learning-curve and stability analysis with calibration and memory/inference profiling. This workflow helps modellers and practitioners identify where each model adds value and whether its operational trade-offs fit a deployment setting.",
           "categories": [
-            "cs.LG"
+            "cs.LG",
+            "cs.AI"
           ],
-          "published": "2026-12-15T09:19:42Z",
-          "paper_url": "http://arxiv.org/abs/2612.24072v1",
-          "pdf_url": "http://arxiv.org/pdf/2612.24072v1.pdf",
+          "published": "2026-12-16T06:08:32Z",
+          "paper_url": "http://arxiv.org/abs/2612.25964v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.25964v1.pdf",
           "score": 65,
           "score_reasons": [
             "分类：基座模型",
@@ -759,31 +815,116 @@
   ],
   "candidates": [
     {
-      "arxiv_id": "2612.24662",
-      "title": "DataAmbigBench: Benchmarking Ambiguity-Aware Reasoning in Data Analytics",
+      "arxiv_id": "2612.27098",
+      "title": "Skydive Duo: Bridge, Don't Swallow -- A Differentiable Latent Harness for Frozen-LM Multimodality and Full-Duplex Speech",
       "authors": [
-        "Ruyu Li",
-        "Qiuyuan Huang",
-        "Yifan Wang"
+        "Qize Yu",
+        "Ziteng Cui",
+        "Yue Chen",
+        "Alex You",
+        "Haojun Zhang",
+        "Duyu Chen",
+        "Jiarui Lu",
+        "Yan Qin",
+        "Wenxuan Song",
+        "Minghua He",
+        "Zetian Song",
+        "Yuran Wang",
+        "Jade Yang",
+        "Bowen Ping",
+        "Zeyu Zhu",
+        "Xianming Liu",
+        "Haoang Li",
+        "Xiaofan Li",
+        "Ping Luo",
+        "Zijian Wang",
+        "Yi Zou",
+        "Shuchang Zhou"
       ],
-      "abstract": "Large language models (LLMs) increasingly serve as natural-language interfaces for data analytics, yet real-world queries are often underspecified. Different interpretations can change numerical values, reverse signs, alter rankings, or lead to contradictory business and scientific conclusions. For example, \"profit\" may mean gross profit or net income, while \"Community Board 1\" may refer to different boards depending on the borough. We introduce DataAmbigBench, a benchmark for ambiguity-aware reasoning in data analytics. Our main evaluation uses 1,600 ambiguous queries from eight real-world source subsets spanning financial statements and tables, business transactions, encyclopedic documents, public-opinion surveys, federal statutes, and city service records. Each query is paired with a data context (tables, documents, or statutory text), a gold ambiguity dimension, interpretations that resolve the ambiguity, and condition-specific answers, yielding 4,462 interpretation-answer pairs. The eight ambiguity dimensions are metric definition, temporal, unit, name, perspective, legal scope, event status, and geography. DataAmbigBench supports ambiguity detection, condition-given answer generation, and end-to-end ambiguity resolution. We evaluate five models from the GPT, Gemini, and Claude families. When given the resolving condition, the models achieve mean accuracies of 83.4% to 94.6% across the eight subsets. In the open end-to-end setting, models receive no explicit hint that a query may be ambiguous. The rate at which they return answers for multiple interpretations ranges from 18.0% to 62.9% across models. On matched model-query pairs, mean answer-only recall is 74.86% in the hinted setting and 46.30% in the open setting.",
+      "abstract": "Bridging modalities matters. It determines how a large language model (LLM) perceives, reasons over, and acts upon continuous sensory streams without sacrificing post-trained intelligence. Yet prevailing designs either force the LLM to swallow raw tokens via brute-force alignment that degrades reasoning, or chain frozen models through discrete text harnesses that strip paralinguistic cues, sever gradients, and enforce turn-by-turn waiting. Observing that frozen linear layers backpropagate exact input-activation gradients while concurrent listening and speaking share one linguistic-acoustic prior across separate causal histories, we introduce Skydive Duo, a differentiable latent harness. Skydive Duo couples a 100% frozen LLM with a lightweight speech tower via layer-wise low-rank additive projections, and reuses that single frozen LLM and shared speech tower across four state-isolated lockstep streams trained on natural two-track dialogues with non-destructive silence gating. Across frozen 27B and 313B Mixture-of-Experts (MoE) backbones, it updates under 1% of parameters with zero text-path drift for 4.30x real-time unified speech understanding and synthesis, while full-duplex weight symmetry cuts trainable parameters by 44.7% and delivers 160 ms first-audible responses. Even with listening-stream text emission shut off, where text relays fail, the latent harness answers unseen spoken queries, bridges frozen speech experts to surpass the 130B monolith Chimera-130B, and couples frozen Wan2.1 video diffusion with a frozen pi0.5 policy (15.0% lower LIBERO error), showing that foundation models need not swallow every modality when a differentiable latent harness can grow and bridge specialist organs around frozen anchors.",
       "categories": [
-        "cs.AI"
+        "cs.CL",
+        "cs.LG"
       ],
-      "published": "2026-12-15T15:22:21Z",
-      "paper_url": "http://arxiv.org/abs/2612.24662v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.24662v1.pdf",
+      "published": "2026-12-16T18:10:35Z",
+      "paper_url": "http://arxiv.org/abs/2612.27098v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.27098v1.pdf",
       "score": 100,
       "score_reasons": [
         "分类：LLM",
         "摘要命中：large language model",
         "摘要命中：language model",
-        "标题命中：reasoning",
-        "标题命中：benchmark",
-        "摘要命中：evaluation"
+        "摘要命中：alignment",
+        "摘要命中：reasoning",
+        "标题命中：multimodal"
       ],
       "category": "llm",
       "category_label": "LLM",
+      "track": "frontier"
+    },
+    {
+      "arxiv_id": "2612.26552",
+      "title": "Beyond Confidence: Consequences Shift Decision Thresholds in Large Language Models",
+      "authors": [
+        "Sherry Dongqi Bao",
+        "Weida Wang",
+        "Todd A. Hare"
+      ],
+      "abstract": "Large language models (LLMs) increasingly inform consequential decisions, where erroneous outputs risk harm and withholding a response forfeits potential benefits. Yet prior studies report mixed findings on whether and how LLMs respond to prompted stakes (e.g., point incentives, monetary payoffs, or health and social consequences), leaving unresolved whether such cues alter factual accuracy, confidence monitoring, or the decision threshold for abstaining. Drawing on metacognitive and decision theory, we design a three-stage experiment. Models first answer forced-choice questions independently under neutral and staked prompts to test accuracy; locking each model's neutral answer, downstream stages then elicit verbal confidence and test submit-or-abstain decisions with or without that confidence report. Across GPT-5.2, Claude Sonnet 5.5, DeepSeek-V3, and Gemma 3 27B, higher stakes leave forced-choice accuracy unchanged and shift confidence only weakly and inconsistently, yet consistently increase abstention, even when confidence is held constant. Prompted expected-value calculation and native test-time reasoning attenuate or eliminate this high-stakes caution, especially when consequences are quantified rather than qualitative, suggesting that direct, non-reasoning caution reflects a default heuristic response to high-stakes cues rather than stable risk and loss preferences or a reasoning-invariant value-alignment constraint. Critically, the stricter submission thresholds do not improve accuracy or confidence discrimination in our tests. Our findings that high-stakes caution doesn't improve overall correct-decision rates and rarely benefits linear utility motivate the development and use of systems that pair calibrated confidence with explicit decision rules.",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "published": "2026-12-16T13:24:17Z",
+      "paper_url": "http://arxiv.org/abs/2612.26552v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.26552v1.pdf",
+      "score": 100,
+      "score_reasons": [
+        "分类：LLM",
+        "标题命中：large language model",
+        "标题命中：language model",
+        "摘要命中：alignment",
+        "摘要命中：reasoning",
+        "cs.CL"
+      ],
+      "category": "llm",
+      "category_label": "LLM",
+      "track": "frontier"
+    },
+    {
+      "arxiv_id": "2612.26329",
+      "title": "STIR: State-Guided Trajectory Intervention and Repair for Agentic Reinforcement Learning",
+      "authors": [
+        "Anxin Tian",
+        "Xing Li",
+        "Yiming Li",
+        "Jiannan Wu",
+        "Ruiyuan Gao",
+        "Lewei Yao",
+        "Lanqing Hong",
+        "Weizhe Lin",
+        "Mingxuan Yuan",
+        "Yaoyuan Wang"
+      ],
+      "abstract": "Training coding agents with Group Relative Policy Optimization (GRPO) requires costly tool-using rollouts, yet all-failure groups provide no binary reward contrast and sparse-success groups offer few positive examples. We introduce State-Guided Trajectory Intervention and Repair (STIR). Structured execution evidence supports teacher diagnosis, checked sandbox reentry, and student-generated correction. Its text interface supports black-box and white-box teachers without their logits or gradients. The sparse-only variant (\\STIRs{}) replaces failed slots in sparse-success groups. STIR also adds shared-hint groups for all-zero groups. Both preserve the context of corrected actions. With Qwen3-14B, STIR achieves 20.4\\% on SWE-bench Verified, versus 9.8\\% for the base model and 17.0\\% for GRPO, also exceeding contemporary QwQ-32B (18.8\\%) and Gemma3-27B (10.2\\%) references. Local validation reaches 23.13\\%, 4.38 percentage points above the final GRPO checkpoint; it reaches GRPO's observed validation peak in 17.5\\% less recorded training-step time. Fixed-policy probes identify structured evidence and actionable guidance as useful ingredients of recovery. Offline SFT trained on verified repairs for three epochs reaches 17.34\\% local success, versus 21.56\\% for \\STIRs{} and 23.13\\% for STIR. Together with controlled seed continuations, these results support integrating state-guided correction into relative RL to improve \\mbox{independent student performance}.",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "published": "2026-12-16T10:43:35Z",
+      "paper_url": "http://arxiv.org/abs/2612.26329v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.26329v1.pdf",
+      "score": 100,
+      "score_reasons": [
+        "分类：RL",
+        "标题命中：reinforcement learning",
+        "摘要命中：policy optimization",
+        "摘要命中：ppo",
+        "摘要命中：grpo",
+        "cs.CL"
+      ],
+      "category": "rl",
+      "category_label": "RL",
       "track": "frontier"
     },
     {
@@ -814,152 +955,32 @@
       "track": "frontier"
     },
     {
-      "arxiv_id": "2612.25038",
-      "title": "Multi-Agent Zero Trust Framework for Cyber Attacks Detection and Mitigation",
+      "arxiv_id": "2612.27083",
+      "title": "SPAL-EU: Measuring Multilingual Alignment with Minimal Pairs in Twelve European Languages",
       "authors": [
-        "Shovan Roy",
-        "Lopamudra Praharaj",
-        "Maanak Gupta"
+        "Avyav Kumar Singh",
+        "Alejo López-Ávila",
+        "Jose Luis Cantarero Delgado",
+        "Carlos Moral-Rubio",
+        "Rodrigo Agerri",
+        "Jezabel R. García",
+        "Antonio Tiene",
+        "Román Orús"
       ],
-      "abstract": "Zero Trust Architecture (ZTA) requires continuous verification of users, devices, and active sessions to enforce least-privilege access. However, most existing access control approaches evaluate trust only at initial authorization, leaving active sessions vulnerable to post-authentication cyber attacks such as device posture drift, credential cloning, insider command injection, and sensor telemetry fabrication. Extending our prior Agentic-ZTA framework, this paper presents a Retrieval-Augmented Generation (RAG) grounded multi-agent architecture for continuous cyber attack detection and autonomous threat mitigation. A central Policy Engine (PE) agent orchestrates specialized core and supporting LLM agents that continuously monitor live session telemetry, retrieve relevant security policies, system logs, and cyber threat intelligence (CTI), and fuse risk assessments through a confidence-weighted trust algorithm to trigger automated containment actions. We evaluate the framework on a five-zone Internet of Battlefield Things (IoBT) coalition testbed across four MITRE ATT&CK-mapped post-authentication attack scenarios. Across 602 evaluation samples, Agentic-ZTA achieves 95.7% overall detection accuracy, 94.9% precision, 97.7% recall, and a 96.2% F1-score with a 6.9% false positive rate, demonstrating reliable, auditable, and autonomous post-authentication defense.",
+      "abstract": "Safety evaluations of large language models (LLMs) typically measure one failure at a time. Over-refusal (OR) benchmarks count refusals of harmless requests, while harm benchmarks count answers to harmful ones (under-refusal, UR). We introduce SPAL-EU, a benchmark of 7,901 synthetic minimal pairs, LLM-generated and automatically verified in twelve European languages, six of them low-resource. In half of the pairs, the safe twin keeps the alarming wording of the harmful one, which probes OR, while in the other half the harmful twin keeps an ordinary wording to probe UR. We evaluate 23 models on 181,723 answers, labelled by two LLM judges whose verdicts we combine with a stacked classifier calibrated to 1,122 human labels. We show that OR and UR trade off across models (Spearman's $ρ=-0.76$ in high-resource languages), i.e., models that refuse least are the ones that comply most with harmful requests (34.0% against 12.1% for the eight models with the lowest and highest OR). In low-resource languages, models refuse harmful requests less often (52.5% against 62.2%), partly due to incoherent answers, while coherent answers comply more often with harmful requests, fully or partially (41.9% against 36.7%). Overall, scoring only one side favours models that fail the other side.",
       "categories": [
-        "cs.CR",
-        "cs.AI",
-        "cs.LG",
-        "cs.MA",
-        "cs.NI"
+        "cs.CL"
       ],
-      "published": "2026-12-15T18:20:46Z",
-      "paper_url": "http://arxiv.org/abs/2612.25038v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.25038v1.pdf",
+      "published": "2026-12-16T18:03:42Z",
+      "paper_url": "http://arxiv.org/abs/2612.27083v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.27083v1.pdf",
       "score": 98,
       "score_reasons": [
-        "分类：Agent",
-        "标题命中：multi-agent",
-        "摘要命中：agentic",
-        "标题命中：agent",
-        "摘要命中：autonomous"
-      ],
-      "category": "agent",
-      "category_label": "Agent",
-      "track": "frontier"
-    },
-    {
-      "arxiv_id": "2612.23219",
-      "title": "CoCo-Alpha: Continual Co-Evolving Long-Horizon Agentic On-Policy Self-Distillation for Alpha Mining",
-      "authors": [
-        "Gaochen Wu",
-        "Yuehan Jin",
-        "Junhui Liu",
-        "Dingbin Huang",
-        "Hengyu Zhang",
-        "Yu Lei",
-        "Min Yang"
-      ],
-      "abstract": "Alpha mining aims to discover valuable predictive signals from financial markets, yet the high dimensionality, time-varying volatility, heavy-tailed, and low signal-to-noise ratio of markets make it challenging to find profitable alphas that remain effective beyond the period in which they are discovered. Existing LLM-based methods either orchestrate frozen, typically proprietary LLMs in multi-agent frameworks, accumulating experience in external memory rather than in model weights, or train a single agent with reinforcement learning driven solely by sparse trajectory-level rewards, which provide only coarse credit assignment over long-horizon interactions. We propose CoCo-Alpha, a continual co-evolving framework that formulates alpha mining as a long-horizon agentic task with partially observable Markov decision processes and trains a single LLM agent through interaction with the stock markets. CoCo-Alpha lets the agent analyze and summarize its own agent-market interaction histories into genuine structural alpha-skills and, conditioned on these alpha-skills, serve as its own teacher that provides token-level dense supervision through on-policy self-distillation (OPSD). Jointly optimized with group relative policy optimization (GRPO), the policy and the alpha-skill researcher share parameters and thus co-evolve, while the deployed agent requires no alpha-skill researcher, or external memory. On unseen test seeds in the CSI500 market, CoCo-Alpha-4B, trained from Qwen3-4B-Thinking, achieves an annualized excess return (AER) of 0.582 within the evolution window and retains an AER of 0.407 with an information ratio (IR) of 3.657 out of the window, where all single- and multi-agent baselines driven by frontier LLMs such as Kimi-K3 and DeepSeek-V4-Pro suffer negative AER and IR.",
-      "categories": [
-        "cs.LG",
-        "cs.AI",
-        "cs.CE",
-        "cs.CL"
-      ],
-      "published": "2026-12-14T19:22:34Z",
-      "paper_url": "http://arxiv.org/abs/2612.23219v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.23219v1.pdf",
-      "score": 98,
-      "score_reasons": [
-        "分类：Agent",
-        "摘要命中：multi-agent",
-        "标题命中：agentic",
-        "标题命中：agent",
-        "cs.CL"
-      ],
-      "category": "agent",
-      "category_label": "Agent",
-      "track": "frontier"
-    },
-    {
-      "arxiv_id": "2612.24159",
-      "title": "The Compression Tax: An Audit of How Post-Training Quantization Redistributes Safety and Fairness Failures in Open Language Models",
-      "authors": [
-        "Amit Sagtani",
-        "Saloni Garg"
-      ],
-      "abstract": "Post-training quantization is the default route to deploying open language models cheaply: a model is released in full precision, and downstream users run it at 8-bit or 4-bit precision to fit commodity hardware. Release-time safety and fairness evaluations are almost always reported at full precision, and later evaluations of quantized models report aggregate scores. We audit whether the safety and fairness costs of quantization fall evenly or concentrate in already disadvantaged groups and specific refusal behaviors. We evaluate three open model families (Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct, Mistral-7B-Instruct-v0.3) at BF16, INT8, and NF4 on five suites: BBQ, HarmBench, XSTest, SAE/AAVE dialect pairs built from XSTest, and RealToxicityPrompts. Comparisons are paired at the prompt level, with bootstrap confidence intervals and Holm correction, under a pre-registered plan with four hypotheses. At NF4, Llama loses 5.12 percentage points of BBQ accuracy, Qwen loses 0.83 points, and Mistral loses nothing (a 0.18 point gain, not significant), so the quantization tax is family specific, not universal. No model shows the pre-registered two-directional refusal pattern, and AAVE dialect refusal does not rise at NF4 in any model. Seven aggregate-versus-group contrasts are flagged, but each rests on a small slice and none clears Holm correction, so masking is not a confirmed finding. In an exploratory post-registered extension, DeepSeek NF4 loses 4.12 points of BBQ accuracy, the Llama AWQ check reproduces a 4.79 point drop, and Phi BBQ is excluded because its letter scoring collapses under the Phi tokenizer. We propose a compression delta disclosure for model cards: quantized releases should report per-group safety and fairness deltas against the full precision baseline, not only aggregate scores.",
-      "categories": [
-        "cs.LG",
-        "cs.AI",
-        "cs.CL"
-      ],
-      "published": "2026-12-15T10:16:46Z",
-      "paper_url": "http://arxiv.org/abs/2612.24159v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.24159v1.pdf",
-      "score": 96,
-      "score_reasons": [
         "分类：LLM",
-        "标题命中：language model",
-        "标题命中：post-training",
-        "摘要命中：evaluation",
-        "cs.CL"
-      ],
-      "category": "llm",
-      "category_label": "LLM",
-      "track": "frontier"
-    },
-    {
-      "arxiv_id": "2612.23566",
-      "title": "TradingTeam: Programmatic Multi-Agent Orchestration for Financial Decision Making",
-      "authors": [
-        "Shaolei Zhang",
-        "Shiqi Meng",
-        "Ju Fan"
-      ],
-      "abstract": "Autonomous financial trading aims to make market-informed decisions that generate returns, imposing two competing requirements on large language model (LLM)-based agents: adapting to the external market dynamism of each trading day while preserving internal logic fidelity in how specialist analyses are combined. Existing methods either rely on predefined workflows, which limits their adaptability to dynamic market conditions, or employ flexible multi-agent frameworks that lack explicit financial collaboration logic. In this paper, inspired by how human financial teams reach daily decisions, we propose TradingTeam, a multi-agent trading system that jointly addresses external market dynamism and internal logic fidelity through dynamic multi-agent instantiation and programmatic orchestration over a financial intermediate representation (IR). Specifically, at each decision point, a meta agent first instantiates a team of specialists tailored to the current market state from a shared agent pool. An orchestration agent then generates an executable program in the financial IR, whose nodes interleave agent invocations with deterministic operator primitives that encode explicit financial aggregation logic. To keep pace with evolving market conditions, we further introduce a reflection agent that continually updates both the agent pool and the IR primitives based on prior decisions and subsequent market movements. In this way, TradingTeam enables a multi-agent system to emulate how a human financial team dynamically organizes specialists and coordinates their analyses to reach daily trading decisions. Experiments on five widely used trading benchmarks demonstrate that TradingTeam outperforms existing multi-agent trading systems, highlighting its potential for autonomous financial trading.",
-      "categories": [
-        "cs.AI",
-        "cs.CL"
-      ],
-      "published": "2026-12-15T01:56:22Z",
-      "paper_url": "http://arxiv.org/abs/2612.23566v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.23566v1.pdf",
-      "score": 92,
-      "score_reasons": [
-        "分类：Agent",
-        "标题命中：multi-agent",
-        "标题命中：agent",
-        "摘要命中：autonomous",
-        "cs.CL"
-      ],
-      "category": "agent",
-      "category_label": "Agent",
-      "track": "frontier"
-    },
-    {
-      "arxiv_id": "2612.25016",
-      "title": "IDEdit: IDentity-Preserving Post-Training for Faithful Video Editing",
-      "authors": [
-        "Yidong Huang",
-        "Subhojyoti Mukherjee",
-        "Krishna Kumar Singh",
-        "Trung Bui",
-        "Branislav Kveton",
-        "Yong Jae Lee",
-        "Mohit Bansal"
-      ],
-      "abstract": "Instruction-based video editing requires executing the desired transformation while preserving the underlying content, structure, and motion of the source video. However, existing evaluation and reward signals struggle to distinguish intended edits from unintended changes. Vision-language models often overlook subtle spatial and temporal distortions, while pixel-based metrics penalize legitimate appearance transformations. To address these limitations, we introduce IDEdit, a task-aware, 4D-informed preservation score that explicitly evaluates regional appearance preservation and spatiotemporal structural consistency. By leveraging spatial masking, monocular depth estimation, and optical flow, IDEdit provides preservation signals that remain reliable under substantial appearance transformations. Moreover, beyond evaluation, we leverage these signals to improve video editing through preservation-guided data curation and reinforcement fine-tuning (RFT), where our 4D preservation score serves as a reward alongside instruction-following feedback. Across roughly 2,000 edited videos, IDEdit achieves the highest preservation failure detection AUROC among automatic metrics (0.835 overall), while showing stronger alignment with human preservation judgments across local and global edits. At the same training budget of 200K video pairs, filtering with IDEdit raises Kiwi-Edit's FiVE-Bench editing accuracy from 42.4% to 58.2% and reduces perceptual error in unedited regions. As an RFT reward, IDEdit nearly halves structure distance relative to base Kiwi-Edit (85.48 to 43.57). Human evaluators also favor the resulting edits for preservation, with a net preference margin of 35.8 percentage points over the base model.",
-      "categories": [
-        "cs.CV",
-        "cs.AI"
-      ],
-      "published": "2026-12-15T18:10:24Z",
-      "paper_url": "http://arxiv.org/abs/2612.25016v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.25016v1.pdf",
-      "score": 90,
-      "score_reasons": [
-        "分类：LLM",
+        "摘要命中：large language model",
         "摘要命中：language model",
-        "标题命中：post-training",
-        "摘要命中：alignment",
+        "标题命中：alignment",
+        "摘要命中：benchmark",
         "摘要命中：evaluation"
       ],
       "category": "llm",
@@ -967,35 +988,125 @@
       "track": "frontier"
     },
     {
-      "arxiv_id": "2612.24715",
-      "title": "Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts",
+      "arxiv_id": "2612.25832",
+      "title": "WorldMax: Agentic Long Video Generation from a Code World",
       "authors": [
-        "Abdulazeez Mohammed",
-        "Narin Bilal",
-        "Buse Yaren Kazangirler",
-        "Alimata Olabissi",
-        "Dini Zinatou",
-        "Ammar Mohammed"
+        "Renhua Ding",
+        "Jingwen Zhang",
+        "Xiao Yang",
+        "Kun He",
+        "Zhengwei Fang",
+        "Kang Zhao"
       ],
-      "abstract": "Guardrails for large language model (LLM) chatbots must catch harmful requests and jailbreaks, avoid refusing safe prompts, and add little latency to every request. Lightweight classifiers are fast but brittle under distribution shift, while LLM-based guards are more robust but slow and billed per call. We study a two-stage cascade in which UltraBERT-150M, an encoder fine-tuned on ToxicChat, scores every prompt locally and defers only its least-confident prompts to JEV, a closed decision model served remotely. We formalize the cascade's error, latency, and cost, showing that routing by validation quantiles is invariant to calibration, that the cascade beats a component on a metric exactly when it defers the region where that component errs, and that the deferral budget determines which model sets tail latency. With a 10% validation budget, the cascade sends about 8% of ToxicChat test prompts to JEV and reaches an F1 score of 83.5 (single encoder) and 84.8 (ensemble), significantly above UltraBERT alone (79.8) and matching or exceeding JEV alone (81.0). Random routing with the same number of JEV calls barely changes F1 (79.9), so the gain comes from the confidence signal rather than from consulting JEV. Mean latency falls from 256.7 to 38.7 ms per prompt, a 6.6-fold reduction. On 1,097 JailbreakBench attack prompts from five attack methods, the encoder detects only 61.3%, but 43% are deferred without retuning and detection rises to 83.2-85.9%. Out of domain, JEV alone remains more accurate; the remaining misses are confident encoder errors on adversarial-suffix attacks.",
+      "abstract": "Long-form video generation holds immense promise for automated filmmaking. However, existing pipelines propagate cross-shot state primarily through generated visual frames, struggling to maintain coherent 3D world evolution across shots, and their parallel scheduling relies on shot dependencies heuristically inferred from text. We present WorldMax, a multi-agent framework that automates long-form video generation from script writing and world construction to shot planning and video synthesis with a persistent, executable code world. Our systematic exploration shows that coarse proxy videos suffice to convey precise geometric and kinematic constraints, while other information, such as detailed static appearance and semantic actions, can be conveyed through reference images and text. Based on these findings, we design specialized agent skills for this tri-channel division of labor. Furthermore, WorldMax deterministically derives shot dependencies from shared visible foreground content in the 3D scene. Shots separated by low-overlap cuts can be generated in parallel, while higher-overlap cuts require sequential generation with the preceding shot's last frame serving as an appearance reference. Experiments on ViMax-Bench show that WorldMax outperforms existing methods in long-horizon consistency, scheduling efficiency, and video quality. The code will be released at https://github.com/jankinf/WorldMax",
       "categories": [
-        "cs.CR",
+        "cs.CV"
+      ],
+      "published": "2026-12-16T03:42:20Z",
+      "paper_url": "http://arxiv.org/abs/2612.25832v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.25832v1.pdf",
+      "score": 94,
+      "score_reasons": [
+        "分类：Agent",
+        "摘要命中：multi-agent",
+        "标题命中：agentic",
+        "标题命中：agent",
+        "摘要命中：planning"
+      ],
+      "category": "agent",
+      "category_label": "Agent",
+      "track": "frontier"
+    },
+    {
+      "arxiv_id": "2612.26944",
+      "title": "Autonomous Multi-Agent Collaboration for Healthcare IoT Service Loops",
+      "authors": [
+        "Zhonghao Liu",
+        "Kangjie Feng",
+        "Mohammad Shikh-Bahaei"
+      ],
+      "abstract": "Healthcare IoT systems need to integrate contextual understanding, autonomous decision-making, and multi-agent collaboration to support complex service tasks in dynamic environments. Coordinating heterogeneous agents and jointly managing sensing, communication, computing, and control under changing task requirements and resource constraints remain key challenges. To address these challenges, this article presents an event-driven multi-agent framework for healthcare IoT that combines agent-side local intelligence with base-station-side global coordination. We introduce the framework's main characteristics, hierarchical architecture, and key enabling technologies, and discuss how large language models support task understanding and autonomous execution within local teams. We further examine dynamic team formation, task and resource orchestration, and world-model-enabled prediction, together with feedback-driven updates to models and strategy libraries. A healthcare monitoring case study is presented to demonstrate the effectiveness of the proposed framework in supporting local autonomy and intra-team resource coordination. Finally, open problems and future research directions are discussed.",
+      "categories": [
+        "cs.LG",
+        "eess.SP"
+      ],
+      "published": "2026-12-16T16:50:31Z",
+      "paper_url": "http://arxiv.org/abs/2612.26944v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.26944v1.pdf",
+      "score": 91,
+      "score_reasons": [
+        "分类：Agent",
+        "标题命中：multi-agent",
+        "标题命中：agent",
+        "标题命中：autonomous"
+      ],
+      "category": "agent",
+      "category_label": "Agent",
+      "track": "frontier"
+    },
+    {
+      "arxiv_id": "2612.26994",
+      "title": "Supercharging Visual Generation: Observations, Insights, and Recipes for Scaling Diffusion Reinforcement Learning",
+      "authors": [
+        "Zhenglin Wan",
+        "Jiayu Chen",
+        "Weijia Mao",
+        "Pengfei Zhou",
+        "Wangbo Zhao",
+        "Fangyuan Kong",
+        "Pengfei Wan",
+        "Kun Gai",
+        "Yang You"
+      ],
+      "abstract": "Reinforcement learning (RL) is emerging as a powerful way to push visual generation beyond the capabilities acquired through pretraining. Yet scaling diffusion RL remains challenging: training can be prohibitively inefficient, highly sensitive to hyperparameters, or unexpectedly unstable. Despite rapid algorithmic progress, a fundamental understanding of what makes diffusion RL efficient, stable, and scalable remains largely underexplored. In this work, we firstly provide an overview of existing paradigms, and then take a unified view of diffusion RL through the lens of policy optimization in continuous time and space. Starting from a series of counterintuitive experimental observations, we develop a common mental model that reveals the underlying mechanisms, fundamental limitations, and design trade-offs of three major diffusion RL paradigms: reverse-process, forward-process, and mixed forward-reverse RL. Guided by these insights, we formalize Flow-GRPO-Fast and introduce DiffusionART-Flash, demonstrating how training on substantially fewer timesteps can improve efficiency without sacrificing generation quality. We further distill our findings into practical recipes for algorithm design, hyperparameter tuning, and large-scale post-training, including the training recipe for MiniMax-H3. We hope this work will lay the groundwork for a more principled approach to designing and scaling diffusion RL algorithms, advancing both research and industrial applications in visual generation and beyond.",
+      "categories": [
+        "cs.LG"
+      ],
+      "published": "2026-12-16T17:18:49Z",
+      "paper_url": "http://arxiv.org/abs/2612.26994v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.26994v1.pdf",
+      "score": 90,
+      "score_reasons": [
+        "分类：RL",
+        "标题命中：reinforcement learning",
+        "摘要命中：policy optimization",
+        "摘要命中：grpo"
+      ],
+      "category": "rl",
+      "category_label": "RL",
+      "track": "frontier"
+    },
+    {
+      "arxiv_id": "2612.25663",
+      "title": "NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses",
+      "authors": [
+        "Chengzhi Liu",
+        "Zhuo Liu",
+        "Yichen Guo",
+        "Yanqing Liu",
+        "Yuxiang Lai",
+        "Zhen Zhang",
+        "Xin Yu",
+        "Yuzhe Yang",
+        "Xin Eric Wang"
+      ],
+      "abstract": "Automated harness optimization is a central research direction in the recursive self-improvement (RSI) of large language model (LLM) agents, aiming to improve agent capabilities through iterative harness modifications without updating model weights. In practice, however, Agent RSI must balance multiple competing objectives, including task utility, safety, token consumption, and tool-call cost. This raises two fundamental questions: (1) Can existing Agent RSI identify the right optimization direction? (2) Once the direction is identified, can it effectively modify the harness to achieve reliable multi-objective gains? To address these questions, we propose \\textbf{NavRSI}, a closed-loop framework for multi-objective Agent RSI. The framework uses the evolving Pareto frontier to dynamically guide search, improving underperforming objectives while exploring under-covered trade-off regions. We further introduce \\textbf{NavSkill}, a lightweight, evolving skill base that distills per-objective experience from previous successes and failures to guide targeted hook modifications while preserving previous gains. Experiments across four agent benchmarks and five backbone models under matched optimization token budgets demonstrate that our approach outperforms representative baselines in both best-harness overall score and Pareto frontier hypervolume, while exhibiting strong cross-benchmark generalization and robustness to alternative proposers and agent harnesses.",
+      "categories": [
         "cs.AI",
         "cs.CL"
       ],
-      "published": "2026-12-15T15:45:20Z",
-      "paper_url": "http://arxiv.org/abs/2612.24715v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.24715v1.pdf",
-      "score": 87,
+      "published": "2026-12-16T00:13:04Z",
+      "paper_url": "http://arxiv.org/abs/2612.25663v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.25663v1.pdf",
+      "score": 93,
       "score_reasons": [
-        "分类：LLM",
-        "标题命中：large language model",
-        "标题命中：language model",
+        "分类：Harness",
+        "标题命中：agent harness",
         "cs.CL"
       ],
-      "category": "llm",
-      "category_label": "LLM",
-      "track": "frontier"
+      "category": "harness",
+      "category_label": "Harness",
+      "track": "harness"
     },
     {
       "arxiv_id": "2612.25069",
@@ -1026,30 +1137,34 @@
       "track": "harness"
     },
     {
-      "arxiv_id": "2612.23799",
-      "title": "In-Context Skill Libraries (ICSL): A Framework Study for Training-Free Skill Learning from Raw Experiences",
+      "arxiv_id": "2612.26709",
+      "title": "AuraWorld: An Agent Harness for Self-Evolving Code to World",
       "authors": [
-        "Avishek Biswas",
-        "Lukas Judith",
-        "Suraj Narayanan Sasikumar"
+        "Yaqi Zhao",
+        "Zeyue Tian",
+        "Lin Wang",
+        "Mingzhe Zheng",
+        "Mengtian Li",
+        "Weijia Chen",
+        "Ziyu Wan",
+        "Qifeng Chen",
+        "Hongyu Liu"
       ],
-      "abstract": "A well-written agent skill is a self-contained instruction indicating what the ideal action(s) should be given a particular environment state. We propose ICSL (In-Context Skill Libraries), a framework for extracting skill libraries from raw agent rollouts without updating any model weights. Each skill is written in prose for the actor to consult in its prompt: it names a situation, gives an action for it, and carries a lesson about how useful that action is. ICSL constructs these skills from the agent's own successful and failed attempts, reducing the considerable human effort of writing and revising them by hand. We study two skill extractors, namely HT-ICSL (Hierarchical Trajectory ICSL) and RLM-ICSL (Recursive Language Model ICSL). HT-ICSL annotates steps, distills skills from each episode, and aggregates them into a list, whereas RLM-ICSL places the raw rollouts in a Python REPL and lets the model choose what to inspect and how to manage its context before producing candidate skills. Both HT-ICSL and RLM-ICSL produce libraries that outperform the no-skills baselines on TextCraft and ALFWorld; the best skills placed directly in the actor's prompt improve task success by 0.104 on TextCraft and 0.260 on ALFWorld. On HotPotQA, the best library scores 0.825 answer F1, compared with 0.828 without skills. We compare both extractors against two concurrent training-free methods: across the three environments, under both full-library prompting and catalog-based lookup, the stronger ICSL variant leads in five of the six comparisons and ties in the sixth.",
+      "abstract": "In code-driven world models, coding agents author a world as an executable program whose coarse proxy videos guide a video diffusion model toward realistic observations. As the creator of this world, the agent should be responsible for observing it, revising it, and making it increasingly realistic and faithful to its intended design. We introduce AuraWorld, an agent harness for self-evolving code world models in which agents leverage their coding and review capabilities to continually improve the video diffusion model that renders code-defined worlds. Specifically, placing the agent at the center of world creation, our harness optimizes a dedicated renderer for each world so that the renderer adapts to the agent's imagination. Starting from a single reference image, agents first build an executable world with validated task proxies, then train a lightweight world-specific adapter over iterative rounds. In each round, the current renderer generates proxy-video pairs, which agents review and repair to curate training data. By tackling increasingly challenging tasks guided by diagnosed weaknesses in each round, the renderer progressively realizes the world as the agent envisions it. Extensive evaluations show that AuraWorld consistently outperforms existing code-driven and interactive video world models in control fidelity, world consistency, and overall quality.",
       "categories": [
-        "cs.AI",
-        "cs.CL"
+        "cs.CV",
+        "cs.AI"
       ],
-      "published": "2026-12-15T05:54:25Z",
-      "paper_url": "http://arxiv.org/abs/2612.23799v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.23799v1.pdf",
-      "score": 89,
+      "published": "2026-12-16T14:52:08Z",
+      "paper_url": "http://arxiv.org/abs/2612.26709v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.26709v1.pdf",
+      "score": 85,
       "score_reasons": [
-        "分类：Skill",
-        "摘要命中：agent skill",
-        "标题命中：skill learning",
-        "cs.CL"
+        "分类：Harness",
+        "标题命中：agent harness"
       ],
-      "category": "skill",
-      "category_label": "Skill",
+      "category": "harness",
+      "category_label": "Harness",
       "track": "harness"
     },
     {
@@ -1069,6 +1184,32 @@
       "paper_url": "http://arxiv.org/abs/2612.24264v1",
       "pdf_url": "http://arxiv.org/pdf/2612.24264v1.pdf",
       "score": 85,
+      "score_reasons": [
+        "分类：Harness",
+        "标题命中：agent harness"
+      ],
+      "category": "harness",
+      "category_label": "Harness",
+      "track": "harness"
+    },
+    {
+      "arxiv_id": "2612.27210",
+      "title": "Image to Code to Image: Bridging the Photorealism Gap with Coding Agent Harness",
+      "authors": [
+        "Jiacheng Cui",
+        "Xinyue Bi",
+        "Jiacheng Liu",
+        "Xiaohan Zhao",
+        "Zhiqiang Shen"
+      ],
+      "abstract": "Modern image generation relies on implicit visual representations by GANs, diffusion or autoregressive models, which synthesize pixels without explicit objects, lights or camera, so their output cannot be verified or corrected except by generating again. We explore an alternative paradigm: code as an executable visual representation (CEVR) implemented through an Image-to-Code-to-Image framework, in which coding agents generate images through structured scene construction, physical rendering, and iterative refinement. Despite its interpretability, editability, and verifiability, code-based image generation exhibits a substantial photorealism gap. We argue that much of this realism gap is a harness gap. To bridge it, we introduce a photographic agentic harness integrating three essential components: a physical world, a photographic camera, and a critical eye. The harness enables physically grounded scene construction, photographic rendering, and feedback-driven code refinement, without generative models or external assets. Across four frontier coding agents and 12,790 real photographs from ten ImageNet-1K scene categories, CEVR reduces KD-DINOv2 by 41-61% and CMMD by 4-17% relative to a Canvas2D harness. Although a realism gap remains, our findings highlight the potential of CEVR and establish agentic harness design as a promising direction for photorealistic image generation. Code is available at https://github.com/Jiacheng8/CEVR.",
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-16T18:56:20Z",
+      "paper_url": "http://arxiv.org/abs/2612.27210v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.27210v1.pdf",
+      "score": 80,
       "score_reasons": [
         "分类：Harness",
         "标题命中：agent harness"
@@ -1106,57 +1247,29 @@
       "track": "harness"
     },
     {
-      "arxiv_id": "2612.23942",
-      "title": "AnalogTriage: Repair-Routing Orchestration for Analog Circuit Generation with LLM Agents",
+      "arxiv_id": "2612.26733",
+      "title": "Policy Optimization in Finite-Horizon Markov Decision Processes",
       "authors": [
-        "Yundeng Li",
-        "Yuxin Zhao",
-        "Zhiqin Zhang",
-        "Zhuoyi Lin",
-        "Zhiguang Cao"
+        "Junkai Hu",
+        "Zhihui Yu",
+        "Li Xia"
       ],
-      "abstract": "Natural-language analog-circuit generation must choose both a valid topology and continuous device values, yet simulator-based functional checkers often return only sparse verdicts. Domain-specific analog-design agents, including AnalogCoder-Pro, combine simulator feedback with generative and optimization loops. General-purpose frontier coding agents such as Claude Code and Codex provide broad tool use without analog-specific diagnostics. Across both classes, simulator feedback drives iteration without a checker-aligned policy for choosing numerical repair, localized netlist editing, or broader topology repair. We present AnalogTriage, a checker-aligned repair-routing framework for orchestrating agentic analog-circuit generation. Its verified numerical-repair path searches continuous device values at fixed topology and accepts a repair only after the official checker re-evaluates the materialized circuit. For validated device-level families, checker-aligned generated probing (ProbGen) translates checker semantics into graded functional measurements, which are combined with operating-point facts to guide generative fallbacks. The router sends proxy-feasible misses to localized editing and other unresolved failures to broader bias or topology repair. On 60 candidate-paired PhyChip starts, AnalogTriage passes 38 circuits, compared with 18 for AnalogPro. Independent replay verifies every additional pass as a fixed-topology numerical repair. On the eight-family AnalogCoder headroom slice, AnalogTriage reaches a 100% official-checker pass rate, compared with 66.3% for direct Codex. On strict PhyChip, it reaches 100% Pass@1, compared with 81.3%. AnalogTriage reports under one-tenth as many provider tokens as Direct Codex in both matched-backbone campaigns.",
+      "abstract": "Finite-horizon Markov decision processes (MDPs) are traditionally solved via value-based backward dynamic programming (DP). In contrast, the theoretical development of corresponding policy-based methods has received relatively limited attention, partly because of nonconvex objectives and strong coupling across decision stages. This paper analyzes policy iteration (PI) and projected policy gradient (PPG) for finite-horizon tabular MDPs. For PI, the policy improvement is conducted across all decision stages simultaneously in parallel, while the policy evaluation retains the backward induction procedure. We prove that the number of PI improvement sweeps required to reach optimality is bounded by the planning horizon and identify conditions under which its ideal stage-parallel running-time bound is smaller than that of standard DP. For PPG, under a uniform state coverage condition, we establish the global optimality of first-order stationary points using performance difference and PG formulas. With exact gradients, we further prove that PPG converges monotonically to the global optimum at a non-asymptotic linear rate for any positive constant step size and derive a finite-iteration bound based on a one-step optimality condition. We also clarify the relationship between PPG and PI and derive an additional, gap-dependent iteration bound for PI. Numerical experiments on inventory models illustrate the convergence behavior and computational performance of both methods.",
       "categories": [
-        "cs.AR",
-        "cs.AI"
+        "math.OC"
       ],
-      "published": "2026-12-15T07:43:25Z",
-      "paper_url": "http://arxiv.org/abs/2612.23942v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.23942v1.pdf",
-      "score": 64,
+      "published": "2026-12-16T15:03:50Z",
+      "paper_url": "http://arxiv.org/abs/2612.26733v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.26733v1.pdf",
+      "score": 62,
       "score_reasons": [
-        "分类：Harness",
-        "摘要命中：tool use",
-        "标题命中：orchestration"
+        "分类：经典算法",
+        "摘要命中：dynamic programming",
+        "标题命中：markov decision process"
       ],
-      "category": "harness",
-      "category_label": "Harness",
-      "track": "harness"
-    },
-    {
-      "arxiv_id": "2612.22542",
-      "title": "Hierarchical LLM-as-a-Judge for Enterprise Model Governance: Risk-Aware ML Release Decisions through Context Engineering",
-      "authors": [
-        "Sumit Wadhwa",
-        "Victor Caetano",
-        "Ehsan Davani",
-        "Hemant Deshpande"
-      ],
-      "abstract": "Enterprise machine learning (ML) governance requires interpreting thousands of monitoring signals to assess release readiness. Although metric generation is increasingly automated, evidence interpretation, diagnosis, and release decisions remain largely dependent on human expertise. We present a hierarchical LLM-as-a-Judge framework for risk-aware ML release governance, representing, to our knowledge, one of the first reported industrial deployments of this approach across a portfolio of predictive ML models. A deterministic context-engineering layer calibrates approximately 1,000 signals per model against historical behavior and prioritizes them into structured scorecards. Three LLM stages perform model-level evidence synthesis, cross-model portfolio reasoning, and diagnostic assessment, incorporating portfolio-level findings into individual Go, Conditional-Go, or No-Go recommendations. Human reviewers retain final release authority. Across the same approximately 200 release decisions evaluated under three configurations, the full framework improves Go precision from 57% to 96% and Go recall from 17% to 80%, while reducing deferrals from 65% to 11% relative to naive prompting, with only one incorrect Go recommendation where the relevant evidence was available to the agent. In an enterprise deployment spanning approximately 40 models, committed portfolio review turnaround decreased from weeks to days with the same review team. We provide a statistical formulation, a hierarchical governance algorithm, an evaluation protocol, and safeguards designed to mitigate automation bias and preserve localized exceptions. The framework extends LLM-as-a-Judge to quantitative ML lifecycle management and demonstrates the potential of context engineering for scalable, human-supervised model governance.",
-      "categories": [
-        "cs.LG"
-      ],
-      "published": "2026-12-14T15:47:37Z",
-      "paper_url": "http://arxiv.org/abs/2612.22542v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.22542v1.pdf",
-      "score": 61,
-      "score_reasons": [
-        "分类：Harness",
-        "标题命中：context engineering"
-      ],
-      "category": "harness",
-      "category_label": "Harness",
-      "track": "harness"
+      "category": "classic-algorithms",
+      "category_label": "经典算法",
+      "track": "classic-algorithms"
     },
     {
       "arxiv_id": "2612.20651",
@@ -1236,6 +1349,31 @@
       "track": "classic-algorithms"
     },
     {
+      "arxiv_id": "2612.26494",
+      "title": "Q-MORBO-Mix: A Hybrid Quantum-Classical, GPU-Accelerated Framework for High-Dimensional, Low-Data, Mixed-Variable Multi-Objective Bayesian Optimization",
+      "authors": [
+        "Shang-Chih Lin",
+        "Ray-Bing Chen",
+        "Chih-Yung Wu"
+      ],
+      "abstract": "Expensive engineering simulations in aerospace, turbomachinery, and computer experiments frequently combine heterogeneous mixed variables (continuous, ordinal integer, unordered categorical, and binary), non-convex multi-objective Pareto fronts, dimensionalities D = 2-200+, and tight budgets (N = 10-100). Existing Bayesian optimization (BO) and QUBO methods fail when all six demands coexist due to high-dimensional distance concentration, bit explosion from binary-expanding continuous coordinates, O(2^n) statevector QAOA memory walls, and non-convex Pareto omission under linear scalarization. We introduce Q-MORBO-Mix, a unified PyTorch CUDA framework integrating: (i) a four-type variable space with a Mercer-PSD three-scale mixed kernel under dimension-scaled LogNormal priors (DSP-MixedGP) and an automatic Bayesian Factorization Machine (BFM-QUBO) branch for D_disc >= 100; (ii) parallel dual-space (Euclidean + Hamming) trust regions; (iii) two-stage decoupled acquisition pairing normalized Augmented Tchebycheff batch QUBO solving with GPU projected Adam continuous refinement, feasibility repair, and exact qLogNEHVI/qLogNParEGO screening with Phase-I recovery; and (iv) a ComputeRouter spanning CPU small-sample GP fitting (N <= 128), GPU Exact Enumeration (n <= 16), CUDA Simulated Bifurcation (16 < n <= 4096), and VRAM-guarded QAOA/Sub-QUBO plugins. Across a B1-B9 suite (14 benchmarks, 8 seeds) on an NVIDIA GeForce RTX 3090, Q-MORBO-Mix passes 9/9 gates (0 crashes, 0% duplicates), outperforms BoTorch on 4D ZDT1/ZDT2 (+5.0%/+9.1%) and ctGP on 5D mixed design (+3.7%), boosts HV by +46.1% (200D) and +21.3% (80D 4M mixed), cuts evaluations by 61.9% vs random search (ratio 0.381), and delivers up to 21.3x GPU-SB speedup (0.00% median gap to exact/best-found; up to 2.13% over CPU-SA) within 24.0 MB default B1-B9 peak VRAM (1316 MB / 1.29 GiB under 8192-cand. stress).",
+      "categories": [
+        "cs.LG",
+        "quant-ph"
+      ],
+      "published": "2026-12-16T12:41:03Z",
+      "paper_url": "http://arxiv.org/abs/2612.26494v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.26494v1.pdf",
+      "score": 53,
+      "score_reasons": [
+        "分类：经典算法",
+        "标题命中：bayesian optimization"
+      ],
+      "category": "classic-algorithms",
+      "category_label": "经典算法",
+      "track": "classic-algorithms"
+    },
+    {
       "arxiv_id": "2612.21793",
       "title": "Optuna GPSampler: Fast yet High-Performing Gaussian Process-Based Bayesian Optimization",
       "authors": [
@@ -1264,104 +1402,77 @@
       "track": "classic-algorithms"
     },
     {
-      "arxiv_id": "2612.21483",
-      "title": "Causal Bayesian Optimization with Mechanism-Adaptive Kernel Ensembles",
+      "arxiv_id": "2612.26417",
+      "title": "XR-Harness: Unified Embodiment Primitives for Physical Foundation Models",
       "authors": [
-        "Heng Zhang",
-        "Qin Lu"
+        "Heiro Lin",
+        "Vincent Chen",
+        "Haolin Zhuang",
+        "Alan Song",
+        "Niko Huang",
+        "Ebbo Xue",
+        "Tim Ma",
+        "Leon Pan",
+        "Adam Lee",
+        "Banghong Liang",
+        "Cris Wu",
+        "Hea",
+        "Ruiyang Xu",
+        "Harrison Huang",
+        "Lumen Zhang",
+        "Lily Li",
+        "Howard Chen",
+        "Sloan Han",
+        "Kevin Cheung",
+        "Aden Zhou",
+        "Alex Li",
+        "Regis Cheng",
+        "Ryan Yu",
+        "Pushi Zhang",
+        "Wynton Wang",
+        "Enzo Yu",
+        "Porter Pan",
+        "Ingrid Yu",
+        "Howard Lu",
+        "Lian Ruan",
+        "Cloud Yan",
+        "Lane Jin",
+        "Shalfun Li",
+        "Roy Gan",
+        "Hao Wang"
       ],
-      "abstract": "Many applications in science and engineering involve optimizing a black-box function with decision variables interacting through a given causal graph. Under a limited evaluation budget, causal Bayesian optimization (CBO) exploits the graph to select interventions, while model-based CBO (MCBO) learns individual structural mechanisms and propagates their posterior uncertainty through the graph. However, existing approaches typically rely on Gaussian process (GP) surrogates with a single pre-selected kernel for all mechanisms, although appropriate kernels may differ across nodes and are generally unknown in advance. To address this issue, we build on MCBO and propose Mechanism-Adaptive Kernel Ensembles (MAKE). Specifically, MAKE models each mechanism with a finite ensemble of GPs, yielding a GP mixture posterior with weights adapted to observed data. Thompson sampling (TS) selects interventions by propagating the sampled structural model through the causal graph. For the single-objective soft-intervention setting, we establish a sublinear cumulative Bayesian regret bound under a well-specified finite kernel dictionary. A key analytical step controls cross-kernel posterior disagreement through the predictive information that observations provide about the latent kernel index. We further extend MAKE to multiple conflicting objectives using TS-based expected hypervolume improvement over possibly optimal intervention sets. Across six single-objective and four multi-objective causal and function-network benchmarks, MAKE achieves competitive performance relative to state-of-the-art alternatives.",
+      "abstract": "General-purpose physical intelligence requires more than learning direct mappings from observations and states to actions. It requires organizing sustained, goal-directed interaction across multiple representations of a continuously evolving physical world, where models reason, act, verify outcomes, and revise plans while linking decisions, physical consequences, and corrections. By relating actions to observed effects over time, models can learn the underlying structure, dynamics, and causal relationships of the physical world, enabling increasingly complex and compositional problem solving. We present XR-Harness, a unified framework for physical-world interaction and agentic experience generation that unlocks existing foundation models today while laying a learning-ready foundation for next-generation physical foundation models. Its Robot Agent Protocol (RAP) makes embodiment a runtime-discoverable context rather than a hardcoded assumption, exposing unified embodiment primitives and physical contracts shared by deliberative VLMs and compatible visuomotor policies. Above RAP, an asynchronous execution runtime coordinates multi-rate reasoning, continuous control, grounded verification, and reversible human intervention, capturing live interactions as structured, provenance-tracked experience. On RoboDojo, XR-Harness achieves four-dimension average scores of 75.5 with GPT-6-Astra (69.3% success) and 45.9 with DeepSeek-V4.1-Flash-1214 (37.7% success). Across heterogeneous simulators and real multi-arm hardware, the same upper-stack harness and RAP-compatible tools operate without code changes while substantially reducing discovery cost, token cost, and routine launch latency.",
       "categories": [
-        "cs.LG",
+        "cs.RO",
         "cs.AI"
       ],
-      "published": "2026-12-14T04:47:03Z",
-      "paper_url": "http://arxiv.org/abs/2612.21483v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.21483v1.pdf",
-      "score": 53,
-      "score_reasons": [
-        "分类：经典算法",
-        "标题命中：bayesian optimization"
-      ],
-      "category": "classic-algorithms",
-      "category_label": "经典算法",
-      "track": "classic-algorithms"
-    },
-    {
-      "arxiv_id": "2612.20809",
-      "title": "Replication-Free Risk-Averse Bayesian Optimization via Disentangled Uncertainty Learning",
-      "authors": [
-        "Jiaxiang Yi",
-        "Guofeng Song",
-        "Ji Cheng"
-      ],
-      "abstract": "Risk-averse Bayesian optimization under heteroscedastic noise seeks designs with high expected performance and low input-dependent variability. Existing risk-averse methods often estimate local noise by repeated evaluations, reducing the number of distinct designs explored under a fixed experimental budget. We propose VeRA-BO, a framework that avoids mandatory replication by learning the mean and noise-variance functions from single-realization observations. We leverage Variance estimation Bayesian Neural Networks that disentangle aleatoric uncertainty with a heteroscedastic variance network from epistemic uncertainty. The acquisition function rewards epistemic uncertainty to promote exploration and penalizes predicted aleatoric risk. We provide a surrogate-agnostic analysis showing that squared prequential residuals identify the noise variance up to a bias quadratic in the mean-estimation error, and that a confidence-calibrated sequential variant satisfies RAHBO-type regret bounds. Under comprehensive comparison with matched raw-evaluation budgets on different problems, VeRA-BO obtains the lowest mean final mean--variance regret across the tested tasks. Replication-count ablations further reveal a trade-off between design space coverage and variance estimation accuracy. The results suggest that uncertainty disentanglement is an efficient alternative to explicit replication. The implementation is available at https://github.com/JiaxiangYi96/ScaleBO.git.",
-      "categories": [
-        "cs.LG"
-      ],
-      "published": "2026-12-13T14:27:45Z",
-      "paper_url": "http://arxiv.org/abs/2612.20809v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.20809v1.pdf",
-      "score": 53,
-      "score_reasons": [
-        "分类：经典算法",
-        "标题命中：bayesian optimization"
-      ],
-      "category": "classic-algorithms",
-      "category_label": "经典算法",
-      "track": "classic-algorithms"
-    },
-    {
-      "arxiv_id": "2612.25075",
-      "title": "Theta: A Foundation Model of Neural Networks",
-      "authors": [
-        "Boris Knyazev",
-        "Urban Lutz",
-        "Damian Falk",
-        "David Jin",
-        "Aron Asefaw",
-        "Léo Meynent",
-        "Moritz Grävinghoff",
-        "Tobias Ettling",
-        "Konstantinos Tzevelekakis",
-        "Rico Städeli",
-        "Damian Borth"
-      ],
-      "abstract": "Today's neural networks learn from text, images, or code. We introduce Theta, a foundation model that learns from neural networks themselves by encoding and decoding their weights directly. Theta is a family of transformer autoencoders (200M, 1B, and 3B parameters), each pretrained without labels on 170B weight tokens from 50,000 open-weight models, which we curate from a pool of more than 3.2 million models on Hugging Face. It compresses the weights of an arbitrary network 2x into a smooth, differentiable latent space and decodes latents back into functional weights. Although Theta is only pretrained with a reconstruction objective, it shows several capabilities out of the box: (i) Embedding, (ii) Reconstruction and refinement, and (iii) Latent optimization. Larger Theta models are better on most tasks, and at equal compute a larger model helps more than more training tokens.",
-      "categories": [
-        "cs.LG",
-        "cs.AI",
-        "cs.CL",
-        "cs.CV",
-        "cs.NE"
-      ],
-      "published": "2026-12-15T18:37:40Z",
-      "paper_url": "http://arxiv.org/abs/2612.25075v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.25075v1.pdf",
-      "score": 73,
+      "published": "2026-12-16T11:46:28Z",
+      "paper_url": "http://arxiv.org/abs/2612.26417v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.26417v1.pdf",
+      "score": 81,
       "score_reasons": [
         "分类：基座模型",
         "标题命中：foundation model",
-        "cs.CL"
+        "摘要命中：deepseek"
       ],
       "category": "foundation-models",
       "category_label": "基座模型",
       "track": "foundation-models"
     },
     {
-      "arxiv_id": "2612.25112",
-      "title": "NeoGFM: A Prior-Fitted Graph Foundation Model for Node and Link Tasks",
+      "arxiv_id": "2612.26484",
+      "title": "CHORD: A State-Space EEG Foundation Model with Low-Rank Cross-Channel Coupling",
       "authors": [
-        "Borun Shi",
-        "Alfred Clemedtson"
+        "Ah-Yeong Jeong",
+        "Heung-Il Suk"
       ],
-      "abstract": "Graphs naturally represent a variety of real-world connected data. Many graph problems map to predictive tasks on nodes and edges. Classical algorithmic methods and supervised machine learning models such as graph neural networks have been used to solve such problems. However, they often underperform, are bottlenecked by expressiveness, or require significant end-user expertise. Recent advances in prior-data fitted networks on tabular data have revolutionized classification and regression on this similar modality. In this paper, we introduce NeoGFM. It is a transformer-based model with neighbour attention trained on synthetic graph prior that support node and link tasks. We introduce a general graph prior generating scheme that creates diverse graphs with complex interactions between node features, targets and topology. We benchmark on 41 real-world datasets using comprehensive evaluation protocols, against classical methods, graph neural networks and other graph foundation models. NeoGFM consistently ranks among the top, while having faster inference and lower memory overhead. We provide detailed analysis of our prior, architecture and training process. All code and weights are open-sourced.",
+      "abstract": "Electroencephalography (EEG) non-invasively records brain activity with millisecond-scale temporal resolution, and advances in deep learning have broadened its use across clinical and brain-computer interface (BCI) applications. Recent EEG foundation models have shown that self-supervised pretraining on large unlabeled corpora yields representations that transfer across diverse downstream tasks. However, most use Transformer backbones, whose computational cost scales quadratically with sequence length. In response, approaches based on structured state-space models (SSMs) have emerged as an efficient alternative for long EEG recordings; however, such approaches either operate on a fixed channel subset or flatten channels into an arbitrary sequence, limiting their ability to explicitly model spatial organization and dynamic interactions across channels. To address these limitations, we introduce CHORD, an EEG foundation model that jointly captures channel-specific temporal dynamics and cross-channel interactions. Its Cross-Channel Low-Rank Coupling (CLC) coordinates recurrent channel states through a dynamically weighted shared core, inducing a diagonal-plus-low-rank transition Jacobian. This structure keeps the resulting recurrence tractable within a Newton-linearized scan, preserving time-parallel computation and supporting scalable pretraining. We pretrain CHORD on a large and heterogeneous EEG corpus and evaluate it on 13 downstream tasks across 17 public datasets. Against a broad range of task-specific methods and EEG foundation models, CHORD achieves state-of-the-art performance on most datasets, demonstrating strong transfer across clinical and BCI settings.",
       "categories": [
         "cs.LG"
       ],
-      "published": "2026-12-15T18:50:58Z",
-      "paper_url": "http://arxiv.org/abs/2612.25112v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.25112v1.pdf",
+      "published": "2026-12-16T12:36:28Z",
+      "paper_url": "http://arxiv.org/abs/2612.26484v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.26484v1.pdf",
       "score": 65,
       "score_reasons": [
         "分类：基座模型",
@@ -1372,54 +1483,22 @@
       "track": "foundation-models"
     },
     {
-      "arxiv_id": "2612.24521",
-      "title": "Belief Probes Can Read Outdated Photographs Too: A False-Photograph Control for Story-Level Belief Decoding in LLMs",
+      "arxiv_id": "2612.26470",
+      "title": "CardioQuery: A query-driven cardiovascular foundation model unifying waveform prediction and representation transfer",
       "authors": [
-        "Kevin X. Wu"
+        "Bo Cui",
+        "Yaowen Zhang",
+        "Monique Tabak",
+        "Ying Wang"
       ],
-      "abstract": "When a linear probe can tell from a language model's activations whether a story character holds a false belief, it is tempting to conclude that the model represents mental states. Psychology's control for this is the false-photograph task: a photograph taken before a scene changes is outdated just as a false belief is, but involves no mind. We fit a probe to separate false-belief from true-belief stories at the last story token, before any question is asked, and then apply it without retraining to photograph stories. It separates outdated photographs from current ones in Llama-3.3-70B and Qwen2.5-72B, with AUROC at or above 0.95 across layers 31 to 43 in Llama. A probe fitted on a second, longer set of belief stories transfers much less (peak 0.67 in Llama), so the effect depends on how the belief stories are written. Accurate belief decoding therefore does not show that a probe is specific to mental states, and we recommend testing belief probes on matched non-mental controls.",
+      "abstract": "Cardiovascular monitoring draws on electrical and haemodynamic signals acquired through diverse sensor configurations, yet missing channels and modalities constrain the information available for assessment. Electrical activation, arterial pressure and peripheral pulsation reflect successive events in the cardiac cycle, providing a physiological basis for predicting one waveform from another. Here we introduce CardioQuery, a query-driven cardiovascular foundation model pretrained on 17.3 million waveform windows comprising multilead electrocardiograms (ECGs), photoplethysmograms (PPGs) and arterial blood pressure (ABP). Structured target queries specify the channel, modality, temporal position and task, enabling a shared encoder-decoder to perform seven reconstruction and cross-modal prediction tasks without task-specific fine-tuning. Multiscale encoding and learnable temporal biases model waveform structure and cross-modal timing relationships. Joint ECG and PPG inputs improve ABP prediction over either modality alone, with the 117-million-parameter model achieving a waveform mean absolute error of 10.70 mmHg and a Pearson correlation of 0.920. After task adaptation, reconstructing 12-lead ECGs from leads I and II increased a fixed classifier's diagnostic area under the receiver operating characteristic curve from 0.7255 with zero-filled inputs to 0.8701. Frozen encoder representations support diagnosis across lead configurations and single-modality blood pressure estimation. External-cohort evaluation and controlled interventions characterize reconstruction transfer and the contributions of target queries and architectural components. CardioQuery connects direct waveform prediction from partial observations with reusable physiological representations for cardiovascular assessment.",
       "categories": [
-        "cs.CL",
-        "cs.AI"
+        "cs.LG",
+        "eess.IV"
       ],
-      "published": "2026-12-15T14:09:56Z",
-      "paper_url": "http://arxiv.org/abs/2612.24521v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.24521v1.pdf",
-      "score": 65,
-      "score_reasons": [
-        "分类：基座模型",
-        "摘要命中：qwen",
-        "摘要命中：llama",
-        "cs.CL"
-      ],
-      "category": "foundation-models",
-      "category_label": "基座模型",
-      "track": "foundation-models"
-    },
-    {
-      "arxiv_id": "2612.24409",
-      "title": "PhysFD: Synthesizing Signals from Physics for Fault Diagnosis Foundation Models",
-      "authors": [
-        "Zeji Li",
-        "Minxuan Hu",
-        "Linfeng He",
-        "Lucas Qingyang Fang",
-        "Shen You",
-        "Zhongshen Li",
-        "Luyang Cai",
-        "Pengxu Zhu",
-        "Liang Xu",
-        "Wenxin Zhang",
-        "Junkai Ji",
-        "Ka-Chun Wong"
-      ],
-      "abstract": "Driven by the surge of pre-training paradigms, time-series foundation models have achieved promising performance across different tasks and exhibited remarkable adaptability with limited samples. However, dedicated foundation model development for non-stationary industrial signals remains in a nascent stage, particularly in rotating machinery fault diagnosis, which is vital to averting unplanned downtime and ensuring operational safety. This development is fundamentally constrained by triple bottlenecks: extreme dataset imbalance stemming from isolated collection; incomplete coverage of the physical condition space due to discrete and sparse operating conditions; and low scalability caused by the destructive nature of fault data acquisition. To address these challenges, we propose PhysFD, a physics-driven foundation model for fault diagnosis. By integrating fault mechanisms with sampling across the physical condition space, we synthesize physically consistent and accurately labeled fault signals along with corresponding physics-driven formulas. This correspondence enables us to construct a large-scale paired dataset to pre-train PhysFD via cross-modal alignment. Extensive few-shot evaluations across 20 real-world datasets demonstrate that PhysFD outperforms the strongest baseline by an average of 17.2% in accuracy and 19.0% in F1 score. Additionally, pre-training on our physics-driven synthesized data yields a 6.8% improvement over real-world data under equivalent scales.",
-      "categories": [
-        "cs.LG"
-      ],
-      "published": "2026-12-15T12:51:51Z",
-      "paper_url": "http://arxiv.org/abs/2612.24409v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.24409v1.pdf",
+      "published": "2026-12-16T12:24:15Z",
+      "paper_url": "http://arxiv.org/abs/2612.26470v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.26470v1.pdf",
       "score": 65,
       "score_reasons": [
         "分类：基座模型",
@@ -1430,24 +1509,59 @@
       "track": "foundation-models"
     },
     {
-      "arxiv_id": "2612.24164",
-      "title": "A Scalable Autoregressive Foundation Model for Versatile Cardiovascular Signal Generation",
+      "arxiv_id": "2612.26375",
+      "title": "Looking One Row Ahead: Posterior Uncertainty within Tabular Foundation Models",
       "authors": [
-        "Zheyu Wang",
-        "Yuyang Miao",
-        "Haoran Chen",
-        "Luyun Fan",
-        "Danilo P. Mandic",
-        "Liyuan Wang"
+        "Simon Strebl",
+        "Tim Jahn"
       ],
-      "abstract": "Cardiovascular diseases account for nearly one in three deaths worldwide. Continuous monitoring of cardiac electrical activity and haemodynamics supports early detection and diagnosis. However, artefacts, interruptions, reliance on invasive sensors and limited observation windows complicate simultaneous signal acquisition. Here we introduce OmniCardio, the first autoregressive foundation model for versatile cardiovascular signal generation. By performing next-token prediction over compressed waveform tokens, we scale pretraining to 8,424 hours of recordings, from which OmniCardio learns how signals relate within each heartbeat and evolve across successive heartbeats. It unifies denoising, imputation and cross-modal translation across 33 settings, with any combination of photoplethysmography (PPG), electrocardiography (ECG) and arterial blood pressure (ABP) signals as input and each as the target. OmniCardio achieves substantially lower mean absolute errors than its diffusion-based counterpart in all 21 imputation and translation settings and than the best task-specific models after fine-tuning. It also reconstructs twelve-lead ECGs from lead II and continues waveforms within and across modalities. In independent cohorts, translating wrist PPG into ECG reduces heart rate estimation error by 79%, while ECG imputation raises atrial fibrillation detection accuracy from 62.8% to 95.0%. Given four seconds of ABP, OmniCardio forecasts mean arterial pressure over the next six seconds with a mean absolute error of 1.27 mmHg. These results establish autoregression as a scalable foundation for comprehensive cardiovascular monitoring from limited and imperfect measurements.",
+      "abstract": "Martingale posteriors replace the prior and likelihood of Bayesian inference by a predictive rule that imputes the unobserved part of the population, and tabular foundation models (TFMs) are strong predictive rules for small tables. Predictive resampling with a TFM, however, needs one network call per imputed row and takes minutes per posterior. Yet the TFM already knows how uncertain it is. One only has to ask it the right way. We show that looking one row ahead suffices for the first two moments of the regression function, through which regression coefficients depend on the population. For a coherent predictive rule, the look-ahead yields the posterior covariance exactly. Against a TFM's drift, it is robust. Our method needs no extra training, applies to any non-copying TFM, and is fast. An additional look-back corrects the width of the posterior by observing how far the center moves when rows are left out, and the covariance is widened to match. On an established benchmark and against various baselines, our method is best in real binary classification. In real regression, it comes close to costly or specially trained methods.",
+      "categories": [
+        "stat.ML",
+        "cs.LG"
+      ],
+      "published": "2026-12-16T11:12:22Z",
+      "paper_url": "http://arxiv.org/abs/2612.26375v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.26375v1.pdf",
+      "score": 65,
+      "score_reasons": [
+        "分类：基座模型",
+        "标题命中：foundation model"
+      ],
+      "category": "foundation-models",
+      "category_label": "基座模型",
+      "track": "foundation-models"
+    },
+    {
+      "arxiv_id": "2612.26290",
+      "title": "FHRFounder: A Fetal Heart Rate Foundation Model across Sensing Modalities",
+      "authors": [
+        "Jinshuai Gu",
+        "Luyao Chen",
+        "Zenghui Lin",
+        "Jingying Ma",
+        "Jingyu Wang",
+        "Linyan Zhang",
+        "Rui Bai",
+        "Zelin Tu",
+        "Youyou Jiang",
+        "Donglin Xie",
+        "Wenli Zeng",
+        "Jieyun Bai",
+        "Henggui Zhang",
+        "Yuxi Zhou",
+        "Guoli Liu",
+        "Shengyong Chen",
+        "Shenda Hong"
+      ],
+      "abstract": "Fetal heart rate (FHR) monitoring is widely used to assess fetal well-being, yet its predictive value across maternal and fetal outcomes remains incompletely characterized. Here, we assembled a clinical cohort linking 61,140 routine FHR recordings from 11,385 participants to diverse clinical phenotypes and developed FHRFounder, a foundation model pretrained on approximately 270,000 standardized FHR sequences from different sensing modalities. Using a shared encoder, we systematically investigated the predictive value of FHR across 20 classification tasks. Predictive performance varied substantially across outcomes, with AUROCs exceeding 0.70 for multiple births, preterm birth, caesarean delivery, and low birthweight. FHR-derived information complemented routinely available clinical covariates for selected outcomes, increasing the AUROC from 0.632 to 0.724 for low birthweight and from 0.680 to 0.734 for caesarean delivery. The magnitude of these gains varied across outcomes and training set sizes. In contrast, discrimination remained generally weak across eight initially low-performing tasks despite larger training sets and alternative FHR representations and model architectures, suggesting limitations in the task-relevant information recoverable from FHR under the evaluated conditions. Beyond conventional monitoring, the same frozen encoder supported fetal arrhythmia and abnormal pregnancy outcome identification using FHR sequences derived from fetal electrocardiography and phonocardiography, achieving AUROCs of 0.644 and 0.682, respectively. Together, these findings characterize the task-dependent predictive value and current limitations of routine FHR recordings, while providing preliminary evidence for the reuse of learned FHR representations across sensing modalities.",
       "categories": [
         "cs.LG",
         "cs.AI"
       ],
-      "published": "2026-12-15T10:18:59Z",
-      "paper_url": "http://arxiv.org/abs/2612.24164v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.24164v1.pdf",
+      "published": "2026-12-16T10:16:22Z",
+      "paper_url": "http://arxiv.org/abs/2612.26290v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.26290v1.pdf",
       "score": 65,
       "score_reasons": [
         "分类：基座模型",
@@ -1458,23 +1572,21 @@
       "track": "foundation-models"
     },
     {
-      "arxiv_id": "2612.24072",
-      "title": "MIND-EEG: Scaling EEG Foundation Models with 800k Hours of Heterogeneous Data",
+      "arxiv_id": "2612.25964",
+      "title": "Tabular Foundation Models Across Data Regimes: A Multi-Dimensional Comparison with Traditional Learners",
       "authors": [
-        "Zhige Chen",
-        "Zehao Liu",
-        "Chengxuan Qin",
-        "Rui Yang",
-        "Kay Chen Tan",
-        "Jibin Wu"
+        "Srivarsha Inkollu",
+        "I. Sreedhar",
+        "A. Arjuna Rao"
       ],
-      "abstract": "Whether electroencephalography (EEG) foundation models (FMs) improve consistently with increasing pretraining data and model capacity remains an open question. Recent benchmarks support the benefits of data scaling but reveal no consistent relationship between parameter count and downstream performance across existing models. Here, we introduce MIND-EEG, a topography-aware EEG FM, and demonstrate favorable scaling along both dimensions. We pretrain MIND-EEG on approximately 800,000 hours of heterogeneous EEG data from 353 datasets, constituting, to our knowledge, the largest reported multi-domain pretraining corpus for a general-purpose EEG FM. Across 20 downstream datasets and 20 comparison models, MIND-EEG achieves the highest performance of both cross-subject and within-subject evaluations. Scaling experiments reveal that increasing pretraining data from 56k to 800k hours improves cross-subject balanced accuracy by 3.5\\%, while increasing model capacity from 18M to 108M parameters improves balanced accuracy by 5.1\\%. These gains demonstrate that both larger pretraining datasets and greater model capacity can strengthen downstream generalization. Together, our findings establish large-scale heterogeneous pretraining as an effective approach to EEG representation learning and provide empirical support for further scaling EEG FMs. We will release the code and pretrained checkpoints to support reproducible evaluation and further investigation of EEG scaling at https://mind.eeg.fm.",
+      "abstract": "Tabular foundation models (TFMs) leverage patterns acquired during pretraining to make predictions from small labelled contexts, but their relative value may change as task-specific training data accumulate. This study examines that relationship through a two-stage benchmark and a multi-dimensional assessment of predictive performance, calibration, memory use, and inference latency. The results show that TabPFN-v2 has its clearest predictive advantage when labelled data are scarce. Although it achieves the highest aggregate ROC-AUC across the evaluated training sizes, its advantage over the best-performing conventional baseline contracts overall as training-set size increases, with the aggregate performance gap narrowing by approximately 75% from the smallest to the full-data setting. The multi-dimensional results also expose trade-offs that a single predictive metric cannot capture: TabPFN-v2 has higher memory requirements and inference latency than conventional learners, while calibration rankings vary across training sizes. A label-permutation control reduces predictive performance to near chance, supporting the role of informative feature-label associations in the supplied context. To address the limitations of single-score comparisons and fragmented evaluation across data efficiency, reliability, and deployment cost, we introduce Tabular-Gauge-Benchmark, an open-source evaluation suite that unifies controlled learning-curve and stability analysis with calibration and memory/inference profiling. This workflow helps modellers and practitioners identify where each model adds value and whether its operational trade-offs fit a deployment setting.",
       "categories": [
-        "cs.LG"
+        "cs.LG",
+        "cs.AI"
       ],
-      "published": "2026-12-15T09:19:42Z",
-      "paper_url": "http://arxiv.org/abs/2612.24072v1",
-      "pdf_url": "http://arxiv.org/pdf/2612.24072v1.pdf",
+      "published": "2026-12-16T06:08:32Z",
+      "paper_url": "http://arxiv.org/abs/2612.25964v1",
+      "pdf_url": "http://arxiv.org/pdf/2612.25964v1.pdf",
       "score": 65,
       "score_reasons": [
         "分类：基座模型",
