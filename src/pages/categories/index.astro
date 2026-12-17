@@ -25,6 +25,7 @@ const counts = Object.fromEntries(
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
+const evalGroup = CATEGORY_GROUPS.find(group => group.id === "model-eval");
 const weekdayGroups = CATEGORY_GROUPS.filter(group =>
   ["frontier", "harness", "classic-algorithms"].includes(group.id)
 );
@@ -42,6 +43,45 @@ const seriesGroups = CATEGORY_GROUPS.filter(group =>
 
   <Main pageTitle={t.pages.categoriesTitle} pageDesc={t.pages.categoriesDesc}>
     <div class="space-y-10">
+      {
+        evalGroup && (
+          <section class="border-accent/60 bg-muted/20 relative overflow-hidden rounded-2xl border p-6 sm:p-8">
+            <div
+              aria-hidden="true"
+              class="text-accent/5 pointer-events-none absolute -top-5 -right-2 text-7xl font-black tracking-tighter sm:text-8xl"
+            >
+              EVAL
+            </div>
+            <div class="relative max-w-3xl">
+              <p class="text-accent m-0 text-xs font-semibold tracking-[0.2em] uppercase">
+                Priority daily track
+              </p>
+              <div class="mt-2 mb-3 flex flex-wrap items-baseline gap-3">
+                <span class="text-accent/40 text-3xl font-black tracking-tighter">
+                  {evalGroup.number}
+                </span>
+                <h2 class="text-2xl font-semibold">{evalGroup.label}</h2>
+                <span class="border-border text-muted-foreground rounded-full border px-2.5 py-0.5 text-xs">
+                  {evalGroup.cadence}
+                </span>
+              </div>
+              <p class="text-muted-foreground mt-0 mb-5 text-sm leading-6 sm:text-base">
+                {evalGroup.description}
+              </p>
+              <div class="flex flex-wrap gap-3">
+                {evalGroup.categories.map(category => (
+                  <CategoryBadge
+                    category={category}
+                    count={counts[category] ?? 0}
+                    size="lg"
+                  />
+                ))}
+              </div>
+            </div>
+          </section>
+        )
+      }
+
       <section>
         <div class="border-accent mb-5 border-s-4 ps-4">
           <p

@@ -27,6 +27,45 @@ ARXIV_API = "https://export.arxiv.org/api/query"
 ATOM = {"atom": "http://www.w3.org/2005/Atom"}
 
 CATEGORY_RULES = {
+    "pretrain-eval": {
+        "label": "预训练评测",
+        "track": "model-eval",
+        "keywords": {
+            "base model evaluation": 28,
+            "pretraining evaluation": 28,
+            "pre-training evaluation": 28,
+            "data contamination": 26,
+            "benchmark contamination": 26,
+            "scaling law": 18,
+            "predictable scaling": 22,
+            "perplexity": 16,
+            "bits per byte": 20,
+            "downstream performance": 16,
+            "pretraining benchmark": 24,
+            "pretrained language model": 15,
+            "few-shot evaluation": 18,
+        },
+    },
+    "posttrain-eval": {
+        "label": "后训练评测",
+        "track": "model-eval",
+        "keywords": {
+            "llm-as-a-judge": 28,
+            "reward model evaluation": 28,
+            "rewardbench": 26,
+            "alignment evaluation": 26,
+            "instruction following benchmark": 26,
+            "reasoning evaluation": 22,
+            "post-training evaluation": 28,
+            "safety evaluation": 22,
+            "preference evaluation": 22,
+            "judge bias": 24,
+            "rubric evaluation": 22,
+            "chatbot arena": 20,
+            "sycophancy": 18,
+            "calibration": 16,
+        },
+    },
     "skill": {
         "label": "Skill",
         "track": "harness",
@@ -159,6 +198,12 @@ CATEGORY_RULES = {
 
 TRACKS = [
     {
+        "slug": "model-eval",
+        "label": "模型评测",
+        "cadence": "每日四篇（预训练 2 + 后训练 2）",
+        "limit": 12,
+    },
+    {
         "slug": "frontier",
         "label": "前沿雷达",
         "cadence": "周一至周五",
@@ -185,6 +230,11 @@ TRACKS = [
 ]
 
 SEARCH_QUERIES = [
+    {
+        "name": "model-eval",
+        "query": '(all:"benchmark" OR all:"evaluation" OR all:"llm-as-a-judge" OR all:"data contamination" OR all:"scaling law" OR all:"reward model" OR all:"perplexity") AND (cat:cs.CL OR cat:cs.LG OR cat:cs.AI)',
+        "limit": 80,
+    },
     {
         "name": "recent",
         "query": "(cat:cs.CL OR cat:cs.AI OR cat:cs.LG OR cat:cs.SE OR cat:cs.DC OR cat:cs.DS OR cat:stat.ML)",

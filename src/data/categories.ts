@@ -1,7 +1,16 @@
 export const CATEGORY_GROUPS = [
   {
-    id: "frontier",
+    id: "model-eval",
     number: "01",
+    label: "模型评测",
+    cadence: "每日四篇（预训练 2 + 后训练 2）",
+    description:
+      "优先追踪预训练基座与后训练对齐、推理、安全及指令遵循的最新评测基准、污染审计与判分方法。",
+    categories: ["pretrain-eval", "posttrain-eval"],
+  },
+  {
+    id: "frontier",
+    number: "02",
     label: "前沿雷达",
     cadence: "周一至周五",
     description: "捕捉训练、推理、智能体与系统工程里值得继续跟进的新信号。",
@@ -9,7 +18,7 @@ export const CATEGORY_GROUPS = [
   },
   {
     id: "harness",
-    number: "02",
+    number: "03",
     label: "Agent 工程",
     cadence: "周一至周五",
     description:
@@ -18,7 +27,7 @@ export const CATEGORY_GROUPS = [
   },
   {
     id: "classic-algorithms",
-    number: "03",
+    number: "04",
     label: "算法重访",
     cadence: "周一至周五",
     description: "借新研究与工程实践，重新理解那些经得起时间的基础方法。",
@@ -26,7 +35,7 @@ export const CATEGORY_GROUPS = [
   },
   {
     id: "foundation-models",
-    number: "04",
+    number: "05",
     label: "模型档案",
     cadence: "按价值收录",
     description:
@@ -35,7 +44,7 @@ export const CATEGORY_GROUPS = [
   },
   {
     id: "ml-classics",
-    number: "05",
+    number: "06",
     label: "机器学习经典",
     cadence: "专题连载",
     description:
@@ -44,7 +53,7 @@ export const CATEGORY_GROUPS = [
   },
   {
     id: "training-methods",
-    number: "06",
+    number: "07",
     label: "训练方法",
     cadence: "专题连载",
     description:
@@ -56,7 +65,7 @@ export const CATEGORY_GROUPS = [
 export const SERIES_ROADMAPS = [
   {
     id: "ml-classics",
-    number: "05",
+    number: "06",
     label: "机器学习经典",
     description: "先建立统计学习的共同语言，再进入树、核、集成与序列模型。",
     items: [
@@ -84,7 +93,7 @@ export const SERIES_ROADMAPS = [
   },
   {
     id: "training-methods",
-    number: "06",
+    number: "07",
     label: "训练方法",
     description: "从 PPO 起步，贯通强化学习、偏好优化、蒸馏与大模型训练工程。",
     items: [
@@ -119,6 +128,18 @@ export const SERIES_ROADMAPS = [
 ] as const;
 
 export const CATEGORIES = [
+  {
+    slug: "pretrain-eval",
+    label: "预训练评测",
+    description:
+      "基座模型评测、数据污染审计、Scaling Law 预测指标、困惑度与无提示/少样本基准研究。",
+  },
+  {
+    slug: "posttrain-eval",
+    label: "后训练评测",
+    description:
+      "对齐、推理、指令遵循、偏好裁判（LLM-as-a-Judge）、奖励模型与安全鲁棒性评测。",
+  },
   {
     slug: "rl",
     label: "RL",

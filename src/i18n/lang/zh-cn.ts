@@ -41,7 +41,7 @@ export default {
     categoryDesc: "该频道下的全部文章",
     categoriesTitle: "研究频道",
     categoriesDesc:
-      "按阅读目的组织内容：追踪新信号、拆解 Agent 工程、重访基础方法，并系统学习机器学习经典与现代训练方法。",
+      "按阅读目的组织内容：优先追踪模型评测（预训练与后训练），持续覆盖前沿信号、Agent 工程、算法重访、模型档案，并系统学习机器学习经典与现代训练方法。",
     postsTitle: "论文解读",
     postsDesc: "从摘要、方法、实验到结论，记录值得关注的研究工作。",
     archivesTitle: "归档",

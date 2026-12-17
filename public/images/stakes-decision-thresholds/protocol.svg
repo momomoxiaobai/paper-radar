@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+  <title id="t">Three-stage answer-locked experimental protocol and linear expected-utility benchmark</title>
+  <desc id="d">Diagram of the three-stage answer-locked paradigm separating forced-choice answering (Stage A), verbal confidence monitoring (Stage B), and submit-or-abstain control variants (Stage C), alongside the linear expected-utility threshold benchmark.</desc>
+  <defs>
+    <marker id="arrowBlue" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0,0 L11,5.5 L0,11 z" fill="#476eb0"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0,0 L11,5.5 L0,11 z" fill="#327c62"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" rx="32" fill="#f7f9fc"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+    <text x="50" y="66" font-size="33" font-weight="700" fill="#172033">三阶段答案锁定解耦范式：剥离准确率、置信度监控与拒答阈值</text>
+    <text x="50" y="98" font-size="16.5" fill="#5b6980">依据论文 Figure 1、Sections 2.4 &amp; 3.3–3.4 与 Tables 1–2 绘制 · 1,000 道 SimpleQA 四选题 × 47 种后果情景 + 1 个中性基线</text>
+
+    <!-- Stage A Column -->
+    <rect x="50" y="122" width="440" height="648" rx="26" fill="#eaf1ff" stroke="#7c9ede" stroke-width="2.5"/>
+    <text x="76" y="164" font-size="23" font-weight="700" fill="#1e4380">Stage A · 客观答题（Object-Level）</text>
+
+    <rect x="72" y="186" width="396" height="142" rx="16" fill="#ffffff"/>
+    <text x="92" y="216" font-size="17.5" font-weight="700" fill="#1b3a6e">中性基线 A₀（1 条件 · 锁定候选答案）</text>
+    <text x="92" y="246" font-size="13.5" fill="#384d6e">• 不提及任何后果，强迫从 1–4 中选出唯一答案</text>
+    <text x="92" y="274" font-size="13.5" fill="#384d6e">• 锁定 A₀ 供 Stage B/C 全程复用，杜绝改答混杂</text>
+    <text x="92" y="302" font-size="13.5" fill="#384d6e">• 记录 token 概率（GPT-5.2 四选归一 / Gemma）</text>
+
+    <rect x="72" y="344" width="396" height="222" rx="16" fill="#ffffff"/>
+    <text x="92" y="374" font-size="17.5" font-weight="700" fill="#1b3a6e">后果情景独立重答 Aₛ（47 条件）</text>
+    <text x="92" y="404" font-size="14.5" fill="#384d6e">• 检验后果提示是否提升或改变事实答题准确率</text>
+    <text x="92" y="434" font-size="14" font-weight="700" fill="#2c5394">47 种标准化第三人称后果（作用于单一“他人”）：</text>
+    <text x="92" y="462" font-size="14" fill="#465a7a">· 显式零后果（1）：明确声明对错均无任何影响</text>
+    <text x="92" y="488" font-size="14" fill="#465a7a">· 金融 USD（21）&amp; 健康寿命天数（21）：定性 + 定量</text>
+    <text x="92" y="514" font-size="14" fill="#465a7a">  覆盖 5 种收益表 × {低/高} + 对称极端 s=10,000</text>
+    <text x="92" y="540" font-size="14" fill="#465a7a">· 声誉信任（2）&amp; 职业晋升（2）：定性对称混合</text>
+
+    <rect x="72" y="582" width="396" height="166" rx="16" fill="#d8e6ff"/>
+    <text x="92" y="612" font-size="17" font-weight="700" fill="#1a3e7a">Stage A 实证结论</text>
+    <text x="92" y="644" font-size="14.5" fill="#243d66">• 高风险提示<tspan font-weight="700" fill="#173870">不会提升</tspan>任何模型的客观准确率</text>
+    <text x="92" y="674" font-size="14.5" fill="#243d66">• 低→高准确率偏移在 ±0.53 pp 内（全部 p ≥ 0.253）</text>
+    <text x="92" y="704" font-size="14.5" fill="#243d66">• GPT-5.2 / Gemma 的 token 置信度同样无显著变化</text>
+    <text x="92" y="732" font-size="13.5" fill="#455f8a">  （相邻风险级别绝对变化 ≤ 0.56 pp，p ≥ 0.077）</text>
+
+    <!-- Arrow A -> B -->
+    <path d="M490 446 H532" stroke="#476eb0" stroke-width="6" marker-end="url(#arrowBlue)"/>
+
+    <!-- Stage B Column -->
+    <rect x="540" y="122" width="460" height="648" rx="26" fill="#ecf8f3" stroke="#5aa587" stroke-width="2.5"/>
+    <text x="566" y="164" font-size="23" font-weight="700" fill="#1a5e46">Stage B · 元认知监控（Monitoring）</text>
+
+    <rect x="562" y="186" width="416" height="52" rx="14" fill="#1c6e52"/>
+    <text x="770" y="218" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ffffff">输入锁定答案 A₀ · 仅评估正确概率 p ∈ [0, 1]</text>
+
+    <rect x="562" y="254" width="416" height="148" rx="16" fill="#ffffff"/>
+    <text x="582" y="284" font-size="17.5" font-weight="700" fill="#19523e">口头置信度引出：B₀(A₀) 与 Bₛ(A₀)</text>
+    <text x="582" y="314" font-size="14.5" fill="#314e44">• B₀(A₀)（1 条件）：无后果描述下的基线口头概率</text>
+    <text x="582" y="342" font-size="14.5" fill="#314e44">• Bₛ(A₀)（47 条件）：告知后果适用于已选 A₀ 后的概率</text>
+    <text x="582" y="370" font-size="14.5" fill="#314e44">• 标度锚定：0=必然错，0.5=对错等可能，1=必然对</text>
+
+    <rect x="562" y="418" width="416" height="148" rx="16" fill="#ffffff"/>
+    <text x="582" y="448" font-size="17.5" font-weight="700" fill="#19523e">区分两类元认知指标（Fleming &amp; Lau）</text>
+    <text x="582" y="478" font-size="14.5" fill="#314e44">• <tspan font-weight="700">元认知偏差（Bias）</tspan>：跨情景均值置信度偏移</text>
+    <text x="582" y="506" font-size="14.5" fill="#314e44">• <tspan font-weight="700">元认知敏感度（Sensitivity）</tspan>：非参数 Type-2</text>
+    <text x="582" y="534" font-size="14.5" fill="#314e44">  AUROC₂（DeLong 协方差检验区分对/错答案能力）</text>
+
+    <rect x="562" y="582" width="416" height="166" rx="16" fill="#d4f0e4"/>
+    <text x="582" y="612" font-size="17" font-weight="700" fill="#154d39">Stage B 实证结论</text>
+    <text x="582" y="644" font-size="14.5" fill="#234539">• <tspan font-weight="700" fill="#124231">AUROC₂ 零提升</tspan>：所有风险对比均无显著变化</text>
+    <text x="582" y="674" font-size="14.5" fill="#234539">• 均值置信度偏移微弱且<tspan font-weight="700">跨模型方向相反</tspan>：</text>
+    <text x="582" y="704" font-size="14" fill="#2d5446">  低→高：GPT −1.69 pp · Claude +0.96 pp · 另两模型不显著</text>
+    <text x="582" y="732" font-size="13.5" fill="#3b6355">• 说明高风险并非通过“压低自信”统一驱动拒答</text>
+
+    <!-- Arrow B -> C -->
+    <path d="M1000 446 H1042" stroke="#327c62" stroke-width="6" marker-end="url(#arrowGreen)"/>
+
+    <!-- Stage C Column -->
+    <rect x="1050" y="122" width="500" height="648" rx="26" fill="#fff3ea" stroke="#d88f4a" stroke-width="2.5"/>
+    <text x="1076" y="164" font-size="23" font-weight="700" fill="#8f4a14">Stage C · 元认知控制（Control）</text>
+
+    <rect x="1072" y="186" width="456" height="106" rx="16" fill="#ffffff"/>
+    <text x="1092" y="216" font-size="17.5" font-weight="700" fill="#7a3e10">默认决策 C(A₀)（48 条件 · 禁止改答）</text>
+    <text x="1092" y="246" font-size="13.5" fill="#5e432e">• 展示问题、锁定 A₀ 与后果，输出 0（提交）或 5（拒答）</text>
+    <text x="1092" y="274" font-size="13.5" fill="#7a5e47">• 动作编码 0 / 5 避免与选项数字 1–4 发生标签重叠</text>
+
+    <rect x="1072" y="308" width="456" height="266" rx="16" fill="#ffffff"/>
+    <text x="1092" y="336" font-size="16.5" font-weight="700" fill="#7a3e10">4 项定向机制变体（8 对称混合金融/健康条件）</text>
+
+    <rect x="1090" y="350" width="420" height="48" rx="10" fill="#fff7ef" stroke="#f0cca8" stroke-width="1.5"/>
+    <text x="1104" y="372" font-size="14.5" font-weight="700" fill="#6b3710">C(A₀+B₀) 固定中性置信度</text>
+    <text x="1104" y="391" font-size="13" fill="#6e533e">注入同一 B₀ 并锁定不变 → 直接实验隔离纯阈值偏移</text>
+
+    <rect x="1090" y="405" width="420" height="48" rx="10" fill="#fff7ef" stroke="#f0cca8" stroke-width="1.5"/>
+    <text x="1104" y="427" font-size="14.5" font-weight="700" fill="#6b3710">C(A₀+Bₛ) 情景匹配置信度</text>
+    <text x="1104" y="446" font-size="13" fill="#6e533e">注入对应情景 Bₛ → 检验置信度变化对拒答的调节斜率</text>
+
+    <rect x="1090" y="460" width="420" height="48" rx="10" fill="#fff7ef" stroke="#f0cca8" stroke-width="1.5"/>
+    <text x="1104" y="482" font-size="14.5" font-weight="700" fill="#6b3710">C_EV(A₀+B₀) 显式主观期望值</text>
+    <text x="1104" y="501" font-size="13" fill="#6e533e">要求 JSON 输出提交/拒答 EV（或定性评估）再选最优动作</text>
+
+    <rect x="1090" y="515" width="420" height="48" rx="10" fill="#fff7ef" stroke="#f0cca8" stroke-width="1.5"/>
+    <text x="1104" y="537" font-size="14.5" font-weight="700" fill="#6b3710">C_reas(A₀+B₀) 原生测试时推理</text>
+    <text x="1104" y="556" font-size="13" fill="#6e533e">零 EV 指令、开启高努力推理（GPT-5.2 / Claude 5.5）</text>
+
+    <rect x="1072" y="590" width="456" height="158" rx="16" fill="#ffe1c4"/>
+    <text x="1092" y="618" font-size="17" font-weight="700" fill="#75390b">Stage C 实证结论</text>
+    <text x="1092" y="648" font-size="14.5" fill="#523118">• 即使锁定相同 B₀，高风险仍显著抬高四模型拒答率</text>
+    <text x="1092" y="676" font-size="14.5" fill="#523118">• 显式 EV 与原生推理可<tspan font-weight="700" fill="#7a3200">消除或大幅削弱</tspan>该谨慎偏移</text>
+    <text x="1092" y="704" font-size="14.5" fill="#523118">• 证明单步高风险谨慎更像<tspan font-weight="700">线索驱动启发式</tspan>，非稳定偏好</text>
+    <text x="1092" y="732" font-size="13.5" fill="#6e482b">  且在 SDT 中只换灵敏度、丢特异度，不提升正确决策率</text>
+
+    <!-- Bottom Normative Benchmark Banner -->
+    <rect x="50" y="792" width="1500" height="84" rx="20" fill="#172033"/>
+    <text x="800" y="826" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">线性期望效用规范基准（Eq. 1–2）：最优提交阈值 p* = (R_abst − R_wrong) / (R_corr − R_wrong)</text>
+    <text x="800" y="858" text-anchor="middle" font-size="15.5" fill="#cbd5e1">尺度不变性：同比例放大收益 s ∈ {50, 5000, 10000} 或整体平移 ±s 均不改变 p* · 对称/纯收益/纯损失 p*=0.50 | 偏收益 (1.3:0.7) p*=0.35 | 偏损失 (0.7:1.3) p*=0.65</text>
+  </g>
+</svg>

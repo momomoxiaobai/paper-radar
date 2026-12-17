@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+  <title id="t">Causal prefix isolation diagnostic protocol and CW-KDN plus FK2R disentanglement framework</title>
+  <desc id="d">Left panel shows the 2x2 causal prefix isolation protocol distinguishing softmax free-riding in Qwen3.5-4B from coupled path dependence in Granite-4.0-H-Micro. Middle panel shows CW-KDN with U-shaped Cholesky-Woodbury preconditioning and AKL step size. Right panel shows FK2R disentangled distillation with 80/20 branching and decoupled dual-horizon anchoring.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#3a63b8"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#237a5b"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#b8621b"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" rx="32" fill="#f7f9fc"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <!-- Header -->
+    <text x="45" y="66" font-size="33" font-weight="700" fill="#172033">混合架构基座的因果前缀隔离诊断与「CW-KDN + FK2R」解耦机制</text>
+    <text x="45" y="98" font-size="16.5" fill="#5b6980">依据论文 Figures 1–2、Sections 2.3–3.2 与 Tables 7, 20, 22, 24–25 绘制 · 拆解 Softmax 搭便车、耦合路径依赖与相关键串扰</text>
+
+    <!-- ================= LEFT PANEL: 2x2 CAUSAL ISOLATION ================= -->
+    <rect x="45" y="118" width="485" height="692" rx="24" fill="#eaf1ff" stroke="#7c9ede" stroke-width="2"/>
+    <text x="72" y="158" font-size="22" font-weight="700" fill="#1f468a">1. 因果前缀隔离评测（诊断评测盲区）</text>
+
+    <!-- Subcard 1a: 2x2 Matrix -->
+    <rect x="68" y="176" width="439" height="236" rx="16" fill="#ffffff"/>
+    <text x="86" y="204" font-size="16.5" font-weight="700" fill="#1d3b70">2×2 干预矩阵（配对反事实前缀验证零泄漏）</text>
+    <text x="86" y="226" font-size="13" fill="#5a6c87">前缀 C (M 条 KV 事实) → 编码缓存 [Softmax KV_C, 循环态 S_C] → 解码查询 Q</text>
+
+    <!-- 2x2 Grid Boxes -->
+    <rect x="86" y="240" width="196" height="72" rx="10" fill="#edf4ff" stroke="#9db9ea" stroke-width="1.5"/>
+    <text x="98" y="262" font-size="14" font-weight="700" fill="#1d4487">Retained（常规评测）</text>
+    <text x="98" y="282" font-size="12.5" fill="#3a5278">FA KV ✓ · 循环态 ✓</text>
+    <text x="98" y="301" font-size="12" fill="#5d7291">高分掩盖记忆归因</text>
+
+    <rect x="294" y="240" width="196" height="72" rx="10" fill="#fff3e0" stroke="#e0a96d" stroke-width="1.5"/>
+    <text x="306" y="262" font-size="14" font-weight="700" fill="#9a5012">Softmax-Only</text>
+    <text x="306" y="282" font-size="12.5" fill="#7c4e24">FA KV ✓ · 循环态清零</text>
+    <text x="306" y="301" font-size="12" fill="#8f6239">检验少数 FA 能否独撑</text>
+
+    <rect x="86" y="324" width="196" height="72" rx="10" fill="#e6f7ef" stroke="#5db08d" stroke-width="1.8"/>
+    <text x="98" y="346" font-size="14" font-weight="700" fill="#166347">Query-Local（核心探针）</text>
+    <text x="98" y="366" font-size="12.5" fill="#235c47">清 FA 前缀 · 留 RoPE/S_C</text>
+    <text x="98" y="385" font-size="12" fill="#2b6e55">迫使检索仅走线性层 R</text>
+
+    <rect x="294" y="324" width="196" height="72" rx="10" fill="#f3f5f8" stroke="#bcc7d6" stroke-width="1.5"/>
+    <text x="306" y="346" font-size="14" font-weight="700" fill="#475569">Recurrent-Erased</text>
+    <text x="306" y="366" font-size="12.5" fill="#5b697c">FA 前缀 ✗ · 循环态清零</text>
+    <text x="306" y="385" font-size="12" fill="#64748b">反事实 0 分歧 = 零泄漏</text>
+
+    <!-- Subcard 1b: Two Failure Regimes -->
+    <rect x="68" y="426" width="439" height="230" rx="16" fill="#ffffff"/>
+    <text x="86" y="454" font-size="16.5" font-weight="700" fill="#1d3b70">两类开源预训练混合基座的真实失效机制（Table 24）</text>
+
+    <!-- Qwen3.5-4B -->
+    <rect x="86" y="468" width="403" height="84" rx="12" fill="#fef2f2" stroke="#e59898" stroke-width="1.4"/>
+    <text x="100" y="491" font-size="13.8" font-weight="700" fill="#991b1b">Qwen3.5-4B（75% GDN + 8 FA）→ Softmax 搭便车</text>
+    <text x="100" y="514" font-size="13" fill="#472a2a">Retained <tspan font-weight="700">100.0%</tspan> · Softmax-Only <tspan font-weight="700" fill="#b91c1c">92.2%</tspan> · Query-Local <tspan font-weight="700" fill="#b91c1c">0.0%</tspan></text>
+    <text x="100" y="537" font-size="12" fill="#6e4444">8 层 FA 独立包办检索；清零 24 层 GDN 几乎无损，清 FA 前缀即归零</text>
+
+    <!-- Granite-4.0-H-Micro -->
+    <rect x="86" y="562" width="403" height="82" rx="12" fill="#fff7ed" stroke="#e8b07a" stroke-width="1.4"/>
+    <text x="100" y="585" font-size="13.8" font-weight="700" fill="#9a3412">Granite-4.0-H-Micro（90% Mamba2 + 4 FA）→ 耦合依赖</text>
+    <text x="100" y="608" font-size="13" fill="#4d3221">Retained <tspan font-weight="700">80.5%</tspan> · Softmax-Only <tspan font-weight="700" fill="#c2410c">7.8%</tspan> · Query-Local <tspan font-weight="700" fill="#c2410c">0.0%</tspan></text>
+    <text x="100" y="631" font-size="12" fill="#734d35">极稀疏 4 层 FA 与 36 层 Mamba2 强耦合，任意单路都无法独立检索</text>
+
+    <!-- Subcard 1c: Gradient starvation -->
+    <rect x="68" y="670" width="439" height="122" rx="16" fill="#dce8ff"/>
+    <text x="86" y="698" font-size="15.5" font-weight="700" fill="#1e407d">为什么会搭便车？梯度饥饿 + 注意力直读（Tables 22, 25）</text>
+    <text x="86" y="724" font-size="13.5" fill="#263f6b">• L29 Softmax 将 <tspan font-weight="700">95.55%</tspan> 注意力质量投向前缀，峰值头 <tspan font-weight="700">74.83%</tspan> 锁目标</text>
+    <text x="86" y="749" font-size="13.5" fill="#263f6b">• 完整 KV 已将答复 CE 压至 0.15–0.21，线性层梯度仅 14.0–15.0</text>
+    <text x="86" y="774" font-size="13.5" fill="#155740" font-weight="700">• 遮蔽 FA 前缀后：CW-KDN 27 层线性梯度范数骤增 6.32×–6.58×</text>
+
+    <!-- Connector 1 -> 2 -->
+    <path d="M530 464 H548" stroke="#3a63b8" stroke-width="5" marker-end="url(#arrow-blue)"/>
+
+    <!-- ================= MIDDLE PANEL: CW-KDN ================= -->
+    <rect x="555" y="118" width="495" height="692" rx="24" fill="#ecf8f3" stroke="#5aa587" stroke-width="2"/>
+    <text x="582" y="158" font-size="22" font-weight="700" fill="#1b6349">2. CW-KDN：深度选择性协方差白化增量网络</text>
+
+    <!-- Subcard 2a: Key cross-talk -->
+    <rect x="578" y="176" width="449" height="132" rx="16" fill="#ffffff"/>
+    <text x="596" y="204" font-size="16.5" font-weight="700" fill="#17523d">消除相关键串扰（Eq. 3 &amp; Table 7）</text>
+    <text x="596" y="229" font-size="12.6" fill="#2f4d42">原始写扰动：Δ(S k_i) = β_{t+1}(v_{t+1} − S_t D k_{t+1})(k_{t+1}^⊤ k_i)</text>
+    <text x="596" y="253" font-size="12.8" fill="#2f4d42">预训练键高度共线 → 不断覆写旧记忆；改沿白化方向 u_t = P_{t−1} k_t 更新</text>
+    <rect x="596" y="266" width="413" height="28" rx="8" fill="#dcf4ea"/>
+    <text x="802" y="285" text-anchor="middle" font-size="13.5" font-weight="700" fill="#145940">ρ=0.7 检索 MSE 降 52.7×（1.010 → 0.019），余弦 0.377 → 0.998</text>
+
+    <!-- Subcard 2b: U-Shaped Depth Routing + Cholesky-Woodbury -->
+    <rect x="578" y="322" width="449" height="262" rx="16" fill="#ffffff"/>
+    <text x="596" y="350" font-size="16.5" font-weight="700" fill="#17523d">4:1 GQA 共享 + U 型深度路由（27 线性层，4.28B）</text>
+
+    <!-- U-shaped bar mini-illustration -->
+    <rect x="596" y="366" width="413" height="92" rx="12" fill="#f2faf6" stroke="#8dcab0" stroke-width="1.3"/>
+    <text x="610" y="388" font-size="13.5" font-weight="700" fill="#1a5c44">动态写权重 ω_t = β̄_t ρ_t 呈 26× U 型深度分布：</text>
+    <!-- Mini depth blocks -->
+    <rect x="612" y="400" width="76" height="44" rx="8" fill="#1d7a59"/>
+    <text x="650" y="419" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">L1–L3 入口</text>
+    <text x="650" y="436" text-anchor="middle" font-size="11.5" fill="#d9f5ea">满秩 P_t</text>
+
+    <rect x="700" y="400" width="150" height="44" rx="8" fill="#d9e5e0" stroke="#7d9c90" stroke-width="1.2"/>
+    <text x="775" y="419" text-anchor="middle" font-size="12.5" font-weight="700" fill="#355248">11 层安静主干 (ρ=0)</text>
+    <text x="775" y="436" text-anchor="middle" font-size="11.5" fill="#4f6b61">融合零精度 KDA 核</text>
+
+    <rect x="862" y="400" width="134" height="44" rx="8" fill="#1d7a59"/>
+    <text x="929" y="419" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">深层枢纽 (13 层)</text>
+    <text x="929" y="436" text-anchor="middle" font-size="11.5" fill="#d9f5ea">L13–34 满秩 P_t</text>
+
+    <!-- Cholesky-Woodbury equations -->
+    <text x="596" y="482" font-size="14" font-weight="700" fill="#17523d">片上 SRAM 块并行 Cholesky–Woodbury 求解（C=64）</text>
+    <text x="596" y="505" font-size="13.2" fill="#2c493e">• 块 Gram 矩阵：M_c = I_C + (W_c K_c)(W_c U_0)^⊤ = L L^⊤</text>
+    <text x="596" y="527" font-size="13.2" fill="#2c493e">• 并行解出白化键 u_{c,i} 与杠杆 ℓ_{c,i}；块末 P_end = P_start − W̃^⊤W̃</text>
+    <text x="596" y="549" font-size="13.2" fill="#2c493e">• 块边界收缩 P_t ← γ P_t + (1−γ)I_d（防秩塌陷 NaN）</text>
+    <text x="596" y="571" font-size="13.2" fill="#166347" font-weight="700">• 跨块精确逆向伴随梯度：免对 Cholesky 求导，与 BPTT 机器精度一致</text>
+
+    <!-- Subcard 2c: AKL & DPLR -->
+    <rect x="578" y="598" width="449" height="194" rx="16" fill="#d8f2e7"/>
+    <text x="596" y="626" font-size="16" font-weight="700" fill="#14543c">AKL 自适应卡尔曼杠杆与 DPLR 状态更新（Eqs. 11–14）</text>
+    <rect x="596" y="640" width="413" height="44" rx="10" fill="#ffffff"/>
+    <text x="802" y="667" text-anchor="middle" font-size="15.5" font-weight="700" fill="#134e38">η_t = β_t · (1 + ω_t) / (1 + ω_t ℓ_t)   ⇒   0 &lt; η_t ℓ_t ≤ β_t &lt; 1</text>
+    <text x="596" y="707" font-size="13.2" fill="#1f4c3b">• 严格收缩当前键残差：v_t − S_t k_t = (1 − η_t ℓ_t)(v_t − S̄_t k_t)</text>
+    <text x="596" y="731" font-size="13.2" fill="#1f4c3b">• DPLR 更新：S_t = S_{t−1} D_t + η_t (v_t − S_{t−1} D_t k_t) u_t^⊤</text>
+    <text x="596" y="755" font-size="13.2" fill="#1f4c3b">• 打包状态 [S_t | I_d − P_t]：4:1 GQA 共享，K=16 仅多占 <tspan font-weight="700">8.4 MB</tspan></text>
+    <text x="596" y="778" font-size="12.5" fill="#3a6354">去 AKL 在 MQAR 掉 15.6 pp；去 P_t 反传在 4B RULER-8K 掉 6.8 pp</text>
+
+    <!-- Connector 2 -> 3 -->
+    <path d="M1050 464 H1068" stroke="#237a5b" stroke-width="5" marker-end="url(#arrow-green)"/>
+
+    <!-- ================= RIGHT PANEL: FK2R ================= -->
+    <rect x="1075" y="118" width="480" height="692" rx="24" fill="#fff4e8" stroke="#d99455" stroke-width="2"/>
+    <text x="1102" y="158" font-size="22" font-weight="700" fill="#8f4512">3. FK2R：解耦循环记忆蒸馏（1,800 步）</text>
+
+    <!-- Subcard 3a: Dual-Branch -->
+    <rect x="1098" y="176" width="434" height="196" rx="16" fill="#ffffff"/>
+    <text x="1116" y="204" font-size="16.5" font-weight="700" fill="#7d3c0f">80% 隔离 + 20% 保留双分支（Algorithm 2）</text>
+    <text x="1116" y="226" font-size="12.8" fill="#6e533e">冻结全注意力教师 T 缓存答案 logits p_T 与末层隐状态 h_T</text>
+
+    <rect x="1116" y="240" width="196" height="116" rx="12" fill="#fff0de" stroke="#e09d5e" stroke-width="1.6"/>
+    <text x="1128" y="263" font-size="14" font-weight="700" fill="#9a450e">主隔离分支（80%）</text>
+    <text x="1128" y="284" font-size="12.5" fill="#613d22">• 清空 9 层 FA 前缀 KV</text>
+    <text x="1128" y="304" font-size="12.5" fill="#613d22">• 保持精确 RoPE 偏移</text>
+    <text x="1128" y="324" font-size="12.5" fill="#613d22">• 教师强制数字随机损坏</text>
+    <text x="1128" y="344" font-size="12" fill="#9a450e" font-weight="700">迫使梯度灌入线性状态</text>
+
+    <rect x="1322" y="240" width="192" height="116" rx="12" fill="#f3f7ff" stroke="#8ea9db" stroke-width="1.4"/>
+    <text x="1334" y="263" font-size="14" font-weight="700" fill="#234b8c">保留分支（20%）</text>
+    <text x="1334" y="284" font-size="12.5" fill="#3a4e6e">• 保留全部 FA KV 缓存</text>
+    <text x="1334" y="304" font-size="12.5" fill="#3a4e6e">• 维持双通路协同检索</text>
+    <text x="1334" y="324" font-size="12.5" fill="#3a4e6e">• 缺此分支则完整 KV</text>
+    <text x="1334" y="344" font-size="12" fill="#b91c1c" font-weight="700">32:16 召回崩至 22.7%</text>
+
+    <!-- Subcard 3b: Curriculum + Loss -->
+    <rect x="1098" y="386" width="434" height="176" rx="16" fill="#ffffff"/>
+    <text x="1116" y="414" font-size="16.5" font-weight="700" fill="#7d3c0f">五阶段密度课程与混合长度监督</text>
+    <!-- 5 curriculum pills -->
+    <g font-size="12" font-weight="700" text-anchor="middle">
+      <rect x="1116" y="428" width="74" height="42" rx="8" fill="#fef3e6" stroke="#df9c5b"/>
+      <text x="1153" y="446" fill="#8f4512">S0</text><text x="1153" y="462" fill="#6b4b32" font-weight="400">256/2F</text>
+
+      <rect x="1197" y="428" width="74" height="42" rx="8" fill="#fde9d2" stroke="#df9c5b"/>
+      <text x="1234" y="446" fill="#8f4512">S1</text><text x="1234" y="462" fill="#6b4b32" font-weight="400">384/4F</text>
+
+      <rect x="1278" y="428" width="74" height="42" rx="8" fill="#fcdcb8" stroke="#df9c5b"/>
+      <text x="1315" y="446" fill="#8f4512">S2</text><text x="1315" y="462" fill="#6b4b32" font-weight="400">640/8F</text>
+
+      <rect x="1359" y="428" width="74" height="42" rx="8" fill="#f9cd9c" stroke="#d1843b"/>
+      <text x="1396" y="446" fill="#7c380b">S3</text><text x="1396" y="462" fill="#5c3a1f" font-weight="400">1K/16F</text>
+
+      <rect x="1440" y="428" width="74" height="42" rx="8" fill="#e08334"/>
+      <text x="1477" y="446" fill="#ffffff">S4</text><text x="1477" y="462" fill="#fff2e6" font-weight="400">2K/32F</text>
+    </g>
+    <text x="1116" y="494" font-size="13.2" fill="#593c26">• 混合长度：65% 6 位 + 35% 4–8 位数字（防解码器过拟合定长）</text>
+    <text x="1116" y="518" font-size="13.2" fill="#593c26">• 答案损失：L_ans = L_CE^(w) + 0.5 L_KL^(w) + 0.5 L_feat（末层对齐）</text>
+    <text x="1116" y="542" font-size="13.2" fill="#593c26">• 首位递减权重 [2.5, 2.0, 1.6, 1.3, 1.1] + 15% 回放 + 20% 预瞻</text>
+
+    <!-- Subcard 3c: Dual-Horizon Anchoring + Selective Plasticity -->
+    <rect x="1098" y="576" width="434" height="216" rx="16" fill="#ffe6cc"/>
+    <text x="1116" y="604" font-size="16" font-weight="700" fill="#7a370a">防塌陷双保险：解耦双视野锚定 + 选择性可塑性</text>
+    <text x="1116" y="632" font-size="13.3" fill="#593218">• <tspan font-weight="700">独立梯度裁剪</tspan>：‖∇L_ans‖₂ ≤ 1.0；每 2 步算 1.5K–10K KL 锚定</text>
+    <text x="1116" y="654" font-size="13.3" fill="#593218">  （自然/长文/检索/对话），单独裁剪 ‖∇L_anc‖₂ ≤ 0.62 后相加</text>
+    <text x="1116" y="678" font-size="13.3" fill="#593218">• <tspan font-weight="700">耦合裁剪反例</tspan>：锚定梯度挤压共享预算，32:16 召回跌至 4.3%</text>
+    <text x="1116" y="704" font-size="13.3" fill="#593218">• <tspan font-weight="700">选择性可塑性</tspan>：零精度主干 LR×15%；衰减门 D_t LR×4% +</text>
+    <text x="1116" y="726" font-size="13.3" fill="#593218">  Stage 2 ℓ₂ 拴系（λ=6.0）→ 消除 GSM8K 漂移并解锁 8K 干扰门控</text>
+    <rect x="1116" y="742" width="398" height="34" rx="8" fill="#ffffff"/>
+    <text x="1315" y="764" text-anchor="middle" font-size="13.2" font-weight="700" fill="#8c3b08">无锚定 GSM8K 崩至 1.3% → 完整 FK2R 反向升至 55.7%</text>
+
+    <!-- Footer takeaway -->
+    <rect x="45" y="828" width="1510" height="50" rx="18" fill="#172033"/>
+    <text x="800" y="859" text-anchor="middle" font-size="18.5" font-weight="700" fill="#ffffff">核心洞见：常规全 KV 评测无法区分「线性层真记忆」与「Softmax 搭便车」；前缀因果隔离 + 早期键去相关白化 + 解耦蒸馏缺一不可</text>
+  </g>
+</svg>

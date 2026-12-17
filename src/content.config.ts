@@ -19,6 +19,8 @@ const posts = defineCollection({
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),
       category: z.enum([
+        "pretrain-eval",
+        "posttrain-eval",
         "rl",
         "agent",
         "llm",

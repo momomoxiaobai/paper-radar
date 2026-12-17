@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+  <title id="t">Hypothesis misalignment and guarantee transfer in ML data-use auditing</title>
+  <desc id="d">Three jointly necessary requirements for evidentiary data-use claims, quantitative hypothesis alignment and guarantee transfer theorem, and alignment taxonomy across three classes of auditing methods.</desc>
+  <defs>
+    <marker id="arr-slate" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto">
+      <path d="M0 1l14 7-14 7z" fill="#4b6385"/>
+    </marker>
+    <marker id="arr-red" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto">
+      <path d="M0 1l12 6-12 6z" fill="#c0394d"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" rx="32" fill="#f6f8fc"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+    <!-- Header -->
+    <text x="50" y="68" font-size="33" font-weight="700" fill="#172033">假设错位与保证传递：为什么统计学显著（p / e 值）不等于低诬告率</text>
+    <text x="50" y="100" font-size="16.5" fill="#5b6980">依据论文 Figure 1、Section 3–4、Definition 3.1 / 4.1、Proposition 4.1 与 Table 6 重绘 · 从证据三要件到三类审计方法的对齐谱系</text>
+
+    <!-- Column 1: Three Necessary Requirements -->
+    <rect x="45" y="124" width="445" height="668" rx="26" fill="#eaf1ff" stroke="#7598dc" stroke-width="2.5"/>
+    <text x="72" y="168" font-size="22" font-weight="700" fill="#1f468a">1. 证据型数据使用声明三要件</text>
+    <text x="72" y="194" font-size="14" fill="#4f668c">Verifier 接受检测结果作法律/合规证据前必须同时核验</text>
+
+    <!-- Authenticity group -->
+    <rect x="68" y="212" width="399" height="252" rx="16" fill="#ffffff" stroke="#b9cdf5" stroke-width="1.5"/>
+    <rect x="86" y="226" width="180" height="28" rx="8" fill="#dbe8ff"/>
+    <text x="176" y="245" text-anchor="middle" font-size="13.5" font-weight="700" fill="#21488f">证据真实性（Authenticity）</text>
+
+    <text x="86" y="282" font-size="17" font-weight="700" fill="#17294d">① 协议完整性（Protocol Integrity）</text>
+    <text x="86" y="307" font-size="14" fill="#495b78">• 忠实执行规定的 Mark 与 Detect 算法</text>
+    <text x="86" y="329" font-size="14" fill="#495b78">• 标记/检测随机性按协议采样，禁止择优挑拣</text>
+    <text x="86" y="351" font-size="14" fill="#495b78">• 不包含不可验证的“i.i.d. 同分布”假设</text>
+
+    <line x1="86" y1="368" x2="449" y2="368" stroke="#e2ebf8" stroke-width="1.5"/>
+
+    <text x="86" y="396" font-size="17" font-weight="700" fill="#17294d">② 时间先在性（Temporal Precedence）</text>
+    <text x="86" y="421" font-size="14" fill="#495b78">• 在目标模型训练部署前承诺并公开 X 与 X*</text>
+    <text x="86" y="443" font-size="14" fill="#495b78">• 借助密码学承诺 + 可信时间戳阻断事后伪造</text>
+
+    <!-- Connector AND -->
+    <rect x="228" y="472" width="80" height="28" rx="14" fill="#2c56a0"/>
+    <text x="268" y="491" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">AND</text>
+
+    <!-- Reliability group -->
+    <rect x="68" y="508" width="399" height="190" rx="16" fill="#ffffff" stroke="#d96b7a" stroke-width="2"/>
+    <rect x="86" y="522" width="185" height="28" rx="8" fill="#fde4e8"/>
+    <text x="178" y="541" text-anchor="middle" font-size="13.5" font-weight="700" fill="#a8273c">证据可靠性（Reliability）</text>
+
+    <text x="86" y="578" font-size="17" font-weight="700" fill="#8f1e31">③ 小且可证的误报上界（本文焦点）</text>
+    <text x="86" y="605" font-size="14" fill="#59353c">对所有协议允许的声明者输入 (X, K) ∈ Λ：</text>
+    <rect x="86" y="618" width="363" height="36" rx="9" fill="#fff3f5"/>
+    <text x="267" y="641" text-anchor="middle" font-size="14.5" font-weight="700" fill="#9c2235">P(b = 1 | f 未使用 X* 训练) ≤ 极小可证上界</text>
+    <text x="86" y="680" font-size="13.5" fill="#704a51">有限样本上的低经验误报率 ≠ 对抗选择下的一致上界</text>
+
+    <rect x="68" y="714" width="399" height="58" rx="14" fill="#1f3459"/>
+    <text x="267" y="739" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">核心警示：满足 ①② 且给出极低 p/e 值，</text>
+    <text x="267" y="760" text-anchor="middle" font-size="14" fill="#cbd9f5">若不满足 ③，依然不能作为指控数据使用的可靠证据</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <path d="M490 458H520" stroke="#4b6385" stroke-width="4.5" marker-end="url(#arr-slate)"/>
+
+    <!-- Column 2: Hypothesis Misalignment & Guarantee Transfer -->
+    <rect x="524" y="124" width="510" height="668" rx="26" fill="#f4efff" stroke="#8e77cf" stroke-width="2.5"/>
+    <text x="550" y="168" font-size="22" font-weight="700" fill="#462d8c">2. 假设错位与保证传递定理</text>
+    <text x="550" y="194" font-size="14" fill="#635191">Definition 4.1 &amp; Proposition 4.1：何时统计保证能传递为误报保证</text>
+
+    <!-- Visual gap box -->
+    <rect x="546" y="212" width="466" height="284" rx="16" fill="#ffffff" stroke="#d5c9f5" stroke-width="1.5"/>
+    <text x="566" y="241" font-size="16.5" font-weight="700" fill="#3a2378">两套零假设与审计统计量 Δ 的分布错位</text>
+
+    <!-- Surrogate Null box -->
+    <rect x="566" y="256" width="426" height="82" rx="12" fill="#edf4ff" stroke="#5c8ad6" stroke-width="1.8"/>
+    <text x="582" y="281" font-size="15" font-weight="700" fill="#1e498f">代理零假设 H'₀（方法实际检验）→ 分布类 P'₀(X, K)</text>
+    <text x="582" y="304" font-size="13.5" fill="#38537d">例如“X* 与 Z 分数无差异”或“对信号 K 无强响应”</text>
+    <text x="582" y="326" font-size="13.5" font-weight="700" fill="#2357ad">统计保证：sup_{P'₀ ∈ P'₀(X,K)} P(Δ ∈ R) ≤ α</text>
+
+    <!-- Gap pill + arrow -->
+    <path d="M779 338V386" stroke="#c0394d" stroke-width="3" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+    <rect x="566" y="347" width="426" height="28" rx="8" fill="#fde6ea"/>
+    <text x="779" y="366" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a8253a">错位余量 1 − β = sup [ sup_{P₀} P(Δ∈R) − sup_{P'₀} P(Δ∈R) ]₊</text>
+
+    <!-- Data-Use Null box -->
+    <rect x="566" y="392" width="426" height="88" rx="12" fill="#fff2f4" stroke="#d65a6d" stroke-width="1.8"/>
+    <text x="582" y="417" font-size="15" font-weight="700" fill="#9c1f33">数据使用零假设 H₀（真实关切）→ 分布类 P₀(X, K)</text>
+    <text x="582" y="441" font-size="13.5" fill="#6b3841">仅声明“无辜模型 f 未使用 X* 训练”，不约束 X* 天然难易度</text>
+    <text x="582" y="465" font-size="13.5" fill="#8f1e31">若存在协议允许的 (X, K) 使 P₀ 溢出 P'₀，误报率可远超 α</text>
+
+    <!-- Theorem card -->
+    <rect x="546" y="510" width="466" height="262" rx="16" fill="#22193d"/>
+    <text x="568" y="542" font-size="17" font-weight="700" fill="#e6dcff">Proposition 4.1（Guarantee Transfer 充要刻画）</text>
+    <text x="568" y="568" font-size="13.2" fill="#c7bce8">满足 γ-假设对齐（β ≥ γ）当且仅当对所有 (X, K) ∈ Λ：</text>
+
+    <rect x="568" y="582" width="422" height="44" rx="10" fill="#322559" stroke="#7660bd" stroke-width="1.5"/>
+    <text x="779" y="610" text-anchor="middle" font-size="15.2" font-weight="700" fill="#ffffff">sup_{P₀ ∈ P₀(X,K)} P(Δ ∈ R)  ≤  min{ 1,  α + 1 − γ }</text>
+
+    <!-- Two boundary pills -->
+    <rect x="568" y="642" width="202" height="78" rx="12" fill="#174a38" stroke="#39a87d" stroke-width="1.5"/>
+    <text x="669" y="667" text-anchor="middle" font-size="15" font-weight="700" fill="#9cf2cf">完美对齐：γ = 1</text>
+    <text x="669" y="689" text-anchor="middle" font-size="13" fill="#dcfaf0">充分条件 P₀ ⊆ P'₀</text>
+    <text x="669" y="708" text-anchor="middle" font-size="13.2" font-weight="700" fill="#ffffff">误报上界 = α（无损传递）</text>
+
+    <rect x="788" y="642" width="202" height="78" rx="12" fill="#591d29" stroke="#e05a6f" stroke-width="1.5"/>
+    <text x="889" y="667" text-anchor="middle" font-size="15" font-weight="700" fill="#ffb8c3">无正对齐下界：γ = 0</text>
+    <text x="889" y="689" text-anchor="middle" font-size="13" fill="#ffe0e5">仅靠统计保证无法约束</text>
+    <text x="889" y="708" text-anchor="middle" font-size="13.2" font-weight="700" fill="#ffffff">误报上界退化为 1（平凡）</text>
+
+    <text x="779" y="751" text-anchor="middle" font-size="13" fill="#d9cef7">非平凡误报保证 ⇔ γ &gt; α；要达目标上界 ε ≥ α 须证 γ ≥ 1 + α − ε</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <path d="M1034 458H1064" stroke="#4b6385" stroke-width="4.5" marker-end="url(#arr-slate)"/>
+
+    <!-- Column 3: Three Classes Taxonomy -->
+    <rect x="1068" y="124" width="487" height="668" rx="26" fill="#ecf8f3" stroke="#529e80" stroke-width="2.5"/>
+    <text x="1094" y="168" font-size="22" font-weight="700" fill="#1b6148">3. 三类审计方法的对齐谱系</text>
+    <text x="1094" y="194" font-size="14" fill="#3f6e5c">依据代理零假设的统计来源划分（Section 6 &amp; Table 6）</text>
+
+    <!-- Class 1: Score-Comparison -->
+    <rect x="1090" y="212" width="443" height="172" rx="16" fill="#ffffff" stroke="#e07b88" stroke-width="2"/>
+    <text x="1110" y="242" font-size="16.5" font-weight="700" fill="#9c1f33">分差比较类（Score-Comparison）</text>
+    <rect x="1408" y="222" width="108" height="28" rx="8" fill="#fde3e7"/>
+    <text x="1462" y="241" text-anchor="middle" font-size="12.8" font-weight="700" fill="#a82036">无正 γ 界 ✗</text>
+    <text x="1110" y="270" font-size="13.5" fill="#4f3b40">代理假设：X* 相对非成员参考集 Z 无系统性得分优势</text>
+    <text x="1110" y="294" font-size="12.8" fill="#6b5459">代表：Dataset Inference, LLM DI, Post-hoc DI, LexiMark,</text>
+    <text x="1110" y="314" font-size="12.8" fill="#6b5459">InfoTracer, BADI, Anonymity Unveiled, STAMP</text>
+    <rect x="1110" y="328" width="403" height="42" rx="9" fill="#fff3f5"/>
+    <text x="1122" y="354" font-size="13.2" font-weight="600" fill="#962336">错位根源：低困惑文本/高原型图像跨模型天然得分更高</text>
+
+    <!-- Class 2: External-Signal -->
+    <rect x="1090" y="400" width="443" height="172" rx="16" fill="#ffffff" stroke="#e09a52" stroke-width="2"/>
+    <text x="1110" y="430" font-size="16.5" font-weight="700" fill="#944b11">外部信号类（External-Signal）</text>
+    <rect x="1408" y="410" width="108" height="28" rx="8" fill="#ffebd6"/>
+    <text x="1462" y="429" text-anchor="middle" font-size="12.8" font-weight="700" fill="#9e4d0e">无正 γ 界 ✗</text>
+    <text x="1110" y="458" font-size="13.5" fill="#594433">代理假设：模型不对声明者自选嵌入信号 K 产生强响应</text>
+    <text x="1110" y="482" font-size="12.8" fill="#735b49">代表：UBW-P, UBW-C, Domain Watermark, Data Isotope,</text>
+    <text x="1110" y="502" font-size="12.8" fill="#735b49">ZeroMark, TRACE（检测秘密 S = K 由声明者自选）</text>
+    <rect x="1110" y="516" width="403" height="42" rx="9" fill="#fff6eb"/>
+    <text x="1122" y="542" font-size="13.2" font-weight="600" fill="#944b11">错位根源：通用对抗噪声/语义类原型无需训练即触发响应</text>
+
+    <!-- Class 3: Randomness-Violation -->
+    <rect x="1090" y="588" width="443" height="184" rx="16" fill="#ffffff" stroke="#2c8f68" stroke-width="2.5"/>
+    <text x="1110" y="618" font-size="15.5" font-weight="700" fill="#155c42">随机性违背类（Randomness-Violation）</text>
+    <rect x="1426" y="598" width="90" height="28" rx="8" fill="#d7f5e8"/>
+    <text x="1471" y="617" text-anchor="middle" font-size="13" font-weight="700" fill="#146346">γ = 1 ✔</text>
+    <text x="1110" y="646" font-size="13.5" fill="#2e5245">代理假设：模型输出独立于标记阶段协议秘密随机性 R_Mark</text>
+    <text x="1110" y="670" font-size="12.8" fill="#46695c">代表：Radioactive Data, Canary, LLM Watermark,</text>
+    <text x="1110" y="690" font-size="12.8" fill="#46695c">General Framework, Instance-Level Auditing, RepoMark</text>
+    <rect x="1110" y="706" width="403" height="50" rx="9" fill="#e4f7ef"/>
+    <text x="1122" y="728" font-size="13.2" font-weight="700" fill="#145c42">条件于协议完整性：无辜模型独立于 R_Mark ⇒ P₀ ⊆ P'₀</text>
+    <text x="1122" y="748" font-size="12.8" fill="#296952">误报上界直接继承 α；一旦声明者偷改 R_Mark 则立即失效</text>
+
+    <!-- Bottom Summary Bar -->
+    <rect x="45" y="814" width="1510" height="56" rx="16" fill="#172033"/>
+    <text x="800" y="848" text-anchor="middle" font-size="18" fill="#ffffff">核心结论：统计保证只约束代理零假设 H'₀；唯有以协议随机性锁定 P₀(X, K) ⊆ P'₀(X, K)，p / e 值才真正等价于防诬告保证</text>
+  </g>
+</svg>

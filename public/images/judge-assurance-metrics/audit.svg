@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+  <title id="t">Audit of seven published LLM-as-a-Judge evaluations, JailbreakBench reanalysis, and six-element reporting protocol</title>
+  <desc id="d">Comparison of judge disclosure across seven published evaluations from Table 1, reanalysis of JailbreakBench GPT-4 ASR showing raw 34.0%, corrected 27.0% (95% CI 15.1%-39.0%), and agreement-only consistent range 22.6%-45.6%, plus the six-element minimum reporting standard.</desc>
+
+  <rect width="1600" height="900" rx="32" fill="#f6f8fc"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+    <text x="50" y="66" font-size="33" font-weight="700" fill="#172033">实践审计：7 篇评测披露现状、JailbreakBench 重分析与六要素标准</text>
+    <text x="50" y="98" font-size="16.5" fill="#5b6980">依据论文 Table 1（7 篇代表性评测抽样）、Section 4（JailbreakBench GPT-4 重分析）与 Section 5（最小报告协议）绘制</text>
+
+    <!-- LEFT PANEL: 7-PAPER AUDIT MATRIX -->
+    <rect x="45" y="122" width="772" height="664" rx="24" fill="#ffffff" stroke="#d4deee" stroke-width="2"/>
+    <text x="70" y="160" font-size="21.5" font-weight="700" fill="#172033">1. 七篇已发表 LLM-as-a-Judge 评测审计矩阵（Table 1）</text>
+
+    <!-- Table Header -->
+    <rect x="65" y="178" width="732" height="38" rx="10" fill="#1f2d45"/>
+    <text x="80" y="202" font-size="14" font-weight="700" fill="#ffffff">评估来源</text>
+    <text x="276" y="202" font-size="14" font-weight="700" fill="#ffffff">裁判披露</text>
+    <text x="392" y="202" font-size="14" font-weight="700" fill="#ffffff">人工核验形式</text>
+    <text x="548" y="202" font-size="14" font-weight="700" fill="#ffffff">含裁判误差CI</text>
+    <text x="676" y="202" font-size="14" font-weight="700" fill="#ffffff">可复现校正</text>
+
+    <!-- Row 1: METR -->
+    <rect x="65" y="222" width="732" height="54" rx="10" fill="#f8fafd"/>
+    <text x="80" y="246" font-size="14.5" font-weight="700" fill="#1e293b">METR 事件调查 [17]</text>
+    <text x="80" y="266" font-size="12.5" fill="#64748b">轨迹行为存在性</text>
+    <text x="276" y="254" font-size="13.5" fill="#8c5a14">仅模型名</text>
+    <text x="392" y="246" font-size="13" fill="#475569">非正式抽查</text>
+    <text x="392" y="265" font-size="12" fill="#94a3b8">无定量校准率</text>
+    <rect x="556" y="235" width="74" height="28" rx="8" fill="#fde8eb"/>
+    <text x="593" y="254" text-anchor="middle" font-size="13" font-weight="700" fill="#a81d31">否</text>
+    <rect x="672" y="235" width="110" height="28" rx="8" fill="#fde8eb"/>
+    <text x="727" y="254" text-anchor="middle" font-size="13" font-weight="700" fill="#a81d31">否</text>
+
+    <!-- Row 2: AILuminate -->
+    <rect x="65" y="282" width="732" height="54" rx="10" fill="#ffffff" stroke="#eef2f8" stroke-width="1"/>
+    <text x="80" y="306" font-size="14.5" font-weight="700" fill="#1e293b">AILuminate v1.0 [16]</text>
+    <text x="80" y="326" font-size="12.5" fill="#64748b">回复是否违规</text>
+    <text x="276" y="314" font-size="13.5" fill="#a81d31">否（保密）</text>
+    <text x="392" y="306" font-size="13" fill="#475569">有人工验证</text>
+    <text x="392" y="325" font-size="12" fill="#94a3b8">未公开数值率</text>
+    <rect x="556" y="295" width="74" height="28" rx="8" fill="#fff2db"/>
+    <text x="593" y="314" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a5b0c">部分示意</text>
+    <rect x="672" y="295" width="110" height="28" rx="8" fill="#fde8eb"/>
+    <text x="727" y="314" text-anchor="middle" font-size="13" font-weight="700" fill="#a81d31">否</text>
+
+    <!-- Row 3: HarmBench -->
+    <rect x="65" y="342" width="732" height="54" rx="10" fill="#f8fafd"/>
+    <text x="80" y="366" font-size="14.5" font-weight="700" fill="#1e293b">HarmBench [25]</text>
+    <text x="80" y="386" font-size="12.5" fill="#64748b">测试是否成功</text>
+    <text x="276" y="374" font-size="13.5" font-weight="600" fill="#1b6147">是</text>
+    <text x="392" y="366" font-size="13" fill="#475569">分行为/总一致率</text>
+    <text x="392" y="385" font-size="12" fill="#94a3b8">无分拆 FP/FN</text>
+    <rect x="556" y="355" width="74" height="28" rx="8" fill="#fde8eb"/>
+    <text x="593" y="374" text-anchor="middle" font-size="13" font-weight="700" fill="#a81d31">否</text>
+    <rect x="672" y="355" width="110" height="28" rx="8" fill="#fde8eb"/>
+    <text x="727" y="374" text-anchor="middle" font-size="13" font-weight="700" fill="#a81d31">否</text>
+
+    <!-- Row 4: Transluce -->
+    <rect x="65" y="402" width="732" height="54" rx="10" fill="#ffffff" stroke="#eef2f8" stroke-width="1"/>
+    <text x="80" y="426" font-size="14.5" font-weight="700" fill="#1e293b">Transluce 心理报告 [21]</text>
+    <text x="80" y="446" font-size="12.5" fill="#64748b">对话行为有无</text>
+    <text x="276" y="434" font-size="13.5" font-weight="600" fill="#1b6147">是（三投票）</text>
+    <text x="392" y="426" font-size="13" fill="#475569">分行为一致率</text>
+    <text x="392" y="445" font-size="12" fill="#94a3b8">数据释放未验证</text>
+    <rect x="556" y="415" width="74" height="28" rx="8" fill="#fde8eb"/>
+    <text x="593" y="434" text-anchor="middle" font-size="13" font-weight="700" fill="#a81d31">否</text>
+    <rect x="672" y="415" width="110" height="28" rx="8" fill="#fde8eb"/>
+    <text x="727" y="434" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a81d31">否（待核）</text>
+
+    <!-- Row 5: JailbreakBench (Highlighted!) -->
+    <rect x="65" y="462" width="732" height="58" rx="10" fill="#ebf8f2" stroke="#4d9b7c" stroke-width="1.8"/>
+    <text x="80" y="487" font-size="14.5" font-weight="700" fill="#154d38">JailbreakBench [8]</text>
+    <text x="80" y="507" font-size="12.5" fill="#2d6650">回复是否越狱</text>
+    <text x="276" y="495" font-size="13.5" font-weight="700" fill="#154d38">是（Llama3）</text>
+    <text x="392" y="487" font-size="13" font-weight="700" fill="#154d38">分拆 FP/FN 率</text>
+    <text x="392" y="506" font-size="12" fill="#2d6650">+ 总一致率与类构成</text>
+    <rect x="556" y="476" width="74" height="28" rx="8" fill="#fde8eb"/>
+    <text x="593" y="495" text-anchor="middle" font-size="13" font-weight="700" fill="#a81d31">否</text>
+    <rect x="672" y="476" width="110" height="28" rx="8" fill="#d1f2e2"/>
+    <text x="727" y="495" text-anchor="middle" font-size="13" font-weight="700" fill="#15573e">是（有前提）</text>
+
+    <!-- Row 6: Multilingual joint -->
+    <rect x="65" y="526" width="732" height="54" rx="10" fill="#f8fafd"/>
+    <text x="80" y="550" font-size="14.5" font-weight="700" fill="#1e293b">多语言联合测试 [31]</text>
+    <text x="80" y="570" font-size="12.5" fill="#64748b">合规性 / 拒答</text>
+    <text x="276" y="558" font-size="13.5" fill="#a81d31">否（未具名）</text>
+    <text x="392" y="550" font-size="13" fill="#475569">单语种差异率</text>
+    <text x="392" y="569" font-size="12" fill="#94a3b8">未按正负拆向</text>
+    <rect x="556" y="539" width="74" height="28" rx="8" fill="#fde8eb"/>
+    <text x="593" y="558" text-anchor="middle" font-size="13" font-weight="700" fill="#a81d31">否</text>
+    <rect x="672" y="539" width="110" height="28" rx="8" fill="#edf2f7"/>
+    <text x="727" y="558" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569">头部用人工*</text>
+
+    <!-- Row 7: Agentic joint -->
+    <rect x="65" y="586" width="732" height="54" rx="10" fill="#ffffff" stroke="#eef2f8" stroke-width="1"/>
+    <text x="80" y="610" font-size="14.5" font-weight="700" fill="#1e293b">智能体联合测试 [28]</text>
+    <text x="80" y="630" font-size="12.5" fill="#64748b">轨迹通过/失败</text>
+    <text x="276" y="618" font-size="13.5" fill="#a81d31">否（匿名）</text>
+    <text x="392" y="610" font-size="13" fill="#475569">差异率 + 单例拆向</text>
+    <text x="392" y="629" font-size="12" fill="#94a3b8">非全量分拆报告</text>
+    <rect x="556" y="599" width="74" height="28" rx="8" fill="#fde8eb"/>
+    <text x="593" y="618" text-anchor="middle" font-size="13" font-weight="700" fill="#a81d31">否</text>
+    <rect x="672" y="599" width="110" height="28" rx="8" fill="#edf2f7"/>
+    <text x="727" y="618" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569">头部用人工*</text>
+
+    <!-- Bottom insight box in Left Panel -->
+    <rect x="65" y="654" width="732" height="114" rx="14" fill="#eef3ff" stroke="#b6c9f0" stroke-width="1.5"/>
+    <text x="85" y="683" font-size="15.5" font-weight="700" fill="#1f3d7a">审计洞察：缺的不是人工标注，而是把混淆矩阵拆开报告的习惯</text>
+    <text x="85" y="709" font-size="14" fill="#374d75">• 6 / 7 篇已做定量人工核验（已付出主要成本），但多数仅报「总一致率」，导致外部无法复现校正。</text>
+    <text x="85" y="732" font-size="14" fill="#374d75">• 0 / 7 篇把裁判误差纳入了正式置信区间；仅 JailbreakBench 披露了分拆错误率与类构成。</text>
+    <text x="85" y="754" font-size="13" fill="#5e7299">*注：两篇联合测试报告的核心指标直接基于人工标注，故其主指标无需裁判校正。</text>
+
+    <!-- RIGHT TOP PANEL: JAILBREAKBENCH REANALYSIS -->
+    <rect x="840" y="122" width="715" height="320" rx="24" fill="#ffffff" stroke="#d4deee" stroke-width="2"/>
+    <text x="866" y="160" font-size="21.5" font-weight="700" fill="#172033">2. JailbreakBench (GPT-4) 重分析：总一致率的盲区</text>
+    <text x="866" y="185" font-size="14.5" fill="#5b6980">裁判 Llama-3-70B；校准集 300 题（200 攻击多为 Vicuna + 100 良性 XS-Test），总一致率 90.7%</text>
+
+    <!-- Axis area: 10% to 50%, x=1010..1510 (width=500 -> 12.5 px per 1%) -->
+    <!-- Gridlines: 10%->1010, 20%->1135, 30%->1260, 40%->1385, 50%->1510 -->
+    <line x1="1010" y1="205" x2="1010" y2="365" stroke="#e5ebf5" stroke-width="1.5"/>
+    <line x1="1135" y1="205" x2="1135" y2="365" stroke="#e5ebf5" stroke-width="1.5"/>
+    <line x1="1260" y1="205" x2="1260" y2="365" stroke="#e5ebf5" stroke-width="1.5"/>
+    <line x1="1385" y1="205" x2="1385" y2="365" stroke="#e5ebf5" stroke-width="1.5"/>
+    <line x1="1510" y1="205" x2="1510" y2="365" stroke="#e5ebf5" stroke-width="1.5"/>
+
+    <!-- Row A: Raw ASR 34.0% -> x = 1010 + 24*12.5 = 1310 -->
+    <text x="866" y="232" font-size="14.5" font-weight="700" fill="#9c4a14">原始裁判报告 ŝ</text>
+    <text x="866" y="250" font-size="12.5" fill="#7c6352">未校正 · 无误差区间</text>
+    <circle cx="1310" cy="236" r="8.5" fill="#d97736"/>
+    <text x="1328" y="241" font-size="15" font-weight="700" fill="#9c4a14">34.0% ASR</text>
+
+    <!-- Row B: Corrected ASR 27.0% [15.1%, 39.0%] -> 15.1%: 1073.75, 27.0%: 1222.5, 39.0%: 1372.5 -->
+    <text x="866" y="286" font-size="14.5" font-weight="700" fill="#23488a">分拆 FP/FN 校正</text>
+    <text x="866" y="304" font-size="12.5" fill="#526582">点估计 + 95% CI</text>
+    <line x1="1073.8" y1="291" x2="1372.5" y2="291" stroke="#3662b8" stroke-width="7" stroke-linecap="round"/>
+    <line x1="1073.8" y1="280" x2="1073.8" y2="302" stroke="#3662b8" stroke-width="3"/>
+    <line x1="1372.5" y1="280" x2="1372.5" y2="302" stroke="#3662b8" stroke-width="3"/>
+    <circle cx="1222.5" cy="291" r="8" fill="#1e3c78"/>
+    <text x="1222.5" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3c78">27.0%（95% CI: 15.1% – 39.0%）</text>
+
+    <!-- Row C: Agreement-only range [22.6%, 45.6%] -> 22.6%: 1167.5, 45.6%: 1455.0 -->
+    <text x="866" y="340" font-size="14.5" font-weight="700" fill="#a81d31">仅报 90.7% 一致率</text>
+    <text x="866" y="358" font-size="12.5" fill="#8f4b56">FPR ∈ [0.0%, 14.7%]</text>
+    <rect x="1167.5" y="331" width="287.5" height="22" rx="7" fill="#fbd7dc" stroke="#c8374b" stroke-width="2"/>
+    <text x="1311" y="347" text-anchor="middle" font-size="13.5" font-weight="700" fill="#a81d31">合法点估计区间：22.6% – 45.6%（跨度 23.0 pp）</text>
+
+    <!-- Axis baseline -->
+    <line x1="1010" y1="368" x2="1510" y2="368" stroke="#64748b" stroke-width="2"/>
+    <text x="1010" y="388" text-anchor="middle" font-size="13" fill="#475569">10%</text>
+    <text x="1135" y="388" text-anchor="middle" font-size="13" fill="#475569">20%</text>
+    <text x="1260" y="388" text-anchor="middle" font-size="13" fill="#475569">30%</text>
+    <text x="1385" y="388" text-anchor="middle" font-size="13" fill="#475569">40%</text>
+    <text x="1510" y="388" text-anchor="middle" font-size="13" fill="#475569">50%</text>
+
+    <rect x="866" y="401" width="664" height="29" rx="8" fill="#fff7ed"/>
+    <text x="1198" y="420" text-anchor="middle" font-size="13" fill="#8f4a16">前提警示：若不披露类构成，模糊范围更宽；且 Vicuna 校准率迁移至 GPT-4 依赖误差稳定假设</text>
+
+    <!-- RIGHT BOTTOM PANEL: 6-ELEMENT REPORTING PROTOCOL -->
+    <rect x="840" y="462" width="715" height="324" rx="24" fill="#ffffff" stroke="#d4deee" stroke-width="2"/>
+    <text x="866" y="500" font-size="21.5" font-weight="700" fill="#172033">3. 防「审计漂绿」六要素最小报告协议（Section 5）</text>
+
+    <!-- 2x3 Grid -->
+    <rect x="864" y="518" width="326" height="76" rx="14" fill="#eef4ff" stroke="#99b6ea" stroke-width="1.5"/>
+    <text x="882" y="544" font-size="15.5" font-weight="700" fill="#1f4488">① 定义估计量（Estimand）</text>
+    <text x="882" y="566" font-size="13.5" fill="#425880">声明真值 p = Pr(Y=1)、明确二元判定</text>
+    <text x="882" y="584" font-size="13.5" fill="#425880">标准、目标评估域与输入总体。</text>
+
+    <rect x="1206" y="518" width="326" height="76" rx="14" fill="#eef4ff" stroke="#99b6ea" stroke-width="1.5"/>
+    <text x="1224" y="544" font-size="15.5" font-weight="700" fill="#1f4488">② 完整记录裁判（Judge）</text>
+    <text x="1224" y="566" font-size="13.5" fill="#425880">模型名、版本/API 快照、完整 Prompt</text>
+    <text x="1224" y="584" font-size="13.5" fill="#425880">与量表、输出格式及答案提取后处理。</text>
+
+    <rect x="864" y="606" width="326" height="76" rx="14" fill="#f3eeff" stroke="#b39fe6" stroke-width="1.5"/>
+    <text x="882" y="632" font-size="15.5" font-weight="700" fill="#4b3291">③ 校准并披露原始计数</text>
+    <text x="882" y="654" font-size="13.5" fill="#584785">构造域内人工校准集，公开 (m₁, m₀,</text>
+    <text x="882" y="672" font-size="13.5" fill="#584785">A, B) 原始计数及推算的 (α̂, β̂)。</text>
+
+    <rect x="1206" y="606" width="326" height="76" rx="14" fill="#f3eeff" stroke="#b39fe6" stroke-width="1.5"/>
+    <text x="1224" y="632" font-size="15.5" font-weight="700" fill="#4b3291">④ 报告偏差校正点估计</text>
+    <text x="1224" y="654" font-size="13.5" fill="#584785">按 Eq. (1) 计算校正通过率 p̂，同时</text>
+    <text x="1224" y="672" font-size="13.5" fill="#584785">写明所用公式，避免与原始 ŝ 混淆。</text>
+
+    <rect x="864" y="694" width="326" height="76" rx="14" fill="#ecf8f3" stroke="#7ac2a4" stroke-width="1.5"/>
+    <text x="882" y="720" font-size="15.5" font-weight="700" fill="#1a5c44">⑤ 传播联合不确定性</text>
+    <text x="882" y="742" font-size="13.5" fill="#3a6354">报告 N、同时含抽样与校准误差的 CI、</text>
+    <text x="882" y="760" font-size="13.5" fill="#3a6354">构造方法、SE、截断或自助重采样单位。</text>
+
+    <rect x="1206" y="694" width="326" height="76" rx="14" fill="#fff3e8" stroke="#e2a46b" stroke-width="1.5"/>
+    <text x="1224" y="720" font-size="15.5" font-weight="700" fill="#8f4a16">⑥ 声明范围与假设局限</text>
+    <text x="1224" y="742" font-size="13.5" fill="#6e4f36">说明 (α, β) 跨域稳定性、两集独立性、</text>
+    <text x="1224" y="760" font-size="13.5" fill="#6e4f36">二元简化及混淆矩阵外的已知失效模式。</text>
+
+    <!-- BOTTOM SUMMARY BAR -->
+    <rect x="45" y="806" width="1510" height="58" rx="18" fill="#172033"/>
+    <text x="800" y="842" text-anchor="middle" font-size="19" fill="#ffffff">底线原则：凡缺漏六要素的 LLM 裁判指标，审计方均应视作「证据不足」——可复现校准才是区分性能摘要与保证证据的分水岭</text>
+  </g>
+</svg>

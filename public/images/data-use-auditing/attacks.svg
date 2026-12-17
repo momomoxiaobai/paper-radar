@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+  <title id="t">False-claim attack workflow and empirical evaluation across 17 data-use auditing methods</title>
+  <desc id="d">Comparison of false-claim attacks versus forge attacks, empirical attack success rates across score-comparison, external-signal, and randomness-violation auditing methods at alpha=0.01, sensitivity to tightening alpha down to 1e-6, and extreme median p-values of false detections.</desc>
+  <defs>
+    <marker id="arr-dark" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0 1l9 4.5-9 4.5z" fill="#3a598f"/>
+    </marker>
+    <marker id="arr-gray" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0 1l9 4.5-9 4.5z" fill="#7a8699"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" rx="32" fill="#f7f9fc"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+    <!-- Header -->
+    <text x="50" y="68" font-size="33" font-weight="700" fill="#172033">合法诬告攻击（False-Claim Attacks）机制与 17 种审计方法实证评测</text>
+    <text x="50" y="100" font-size="16.5" fill="#5b6980">依据论文 Figures 2–4、Tables 1–5 &amp; 7–8 绘制 · α = 0.01，每配置 100 次独立重复，全程零接触受害模型</text>
+
+    <!-- Panel 1: Attack Mechanism & Comparison -->
+    <rect x="45" y="124" width="445" height="670" rx="26" fill="#eaf1ff" stroke="#7598dc" stroke-width="2.2"/>
+    <text x="70" y="166" font-size="21.5" font-weight="700" fill="#1f468a">1. 攻击范式对比与构造策略</text>
+
+    <!-- False-claim attack card -->
+    <rect x="67" y="186" width="401" height="218" rx="16" fill="#ffffff" stroke="#5b88cf" stroke-width="1.8"/>
+    <text x="85" y="216" font-size="16.5" font-weight="700" fill="#1b468f">本文：False-Claim Attack（合法诬告）</text>
+
+    <!-- 3 mini boxes -->
+    <rect x="85" y="232" width="108" height="82" rx="10" fill="#edf4ff"/>
+    <text x="139" y="255" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f468a">① 离线筛选</text>
+    <text x="139" y="276" text-anchor="middle" font-size="12" fill="#465d85">独立辅助池 +</text>
+    <text x="139" y="294" text-anchor="middle" font-size="12" fill="#465d85">CLIP / GPT-2</text>
+
+    <path d="M195 273H212" stroke="#3a598f" stroke-width="2.5" marker-end="url(#arr-dark)"/>
+
+    <rect x="214" y="232" width="108" height="82" rx="10" fill="#edf4ff"/>
+    <text x="268" y="255" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f468a">② 事前承诺</text>
+    <text x="268" y="276" text-anchor="middle" font-size="12" fill="#465d85">模型训练前</text>
+    <text x="268" y="294" text-anchor="middle" font-size="12" fill="#465d85">锁定并公开 X*</text>
+
+    <path d="M324 273H341" stroke="#3a598f" stroke-width="2.5" marker-end="url(#arr-dark)"/>
+
+    <rect x="343" y="232" width="108" height="82" rx="10" fill="#fde9ec"/>
+    <text x="397" y="255" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9c1f33">③ 忠实审计</text>
+    <text x="397" y="276" text-anchor="middle" font-size="12" fill="#70353f">按规跑 Detect</text>
+    <text x="397" y="294" text-anchor="middle" font-size="12" fill="#70353f">对无辜模型报 1</text>
+
+    <rect x="85" y="328" width="176" height="30" rx="8" fill="#ddf5ea"/>
+    <text x="173" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="#156345">✓ 满足协议完整性</text>
+    <rect x="273" y="328" width="178" height="30" rx="8" fill="#ddf5ea"/>
+    <text x="362" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="#156345">✓ 满足时间先在性</text>
+    <text x="85" y="388" font-size="13" fill="#4f607d">不查询受害模型，Verifier 无法靠流程核查拦截</text>
+
+    <!-- Forge attack card -->
+    <rect x="67" y="418" width="401" height="148" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="85" y="446" font-size="16" font-weight="700" fill="#475569">对比：Forge Attack [51]（事后伪造）</text>
+
+    <rect x="85" y="460" width="108" height="44" rx="8" fill="#f1f5f9"/>
+    <text x="139" y="487" text-anchor="middle" font-size="12.5" fill="#475569">模型已部署</text>
+    <path d="M195 482H212" stroke="#7a8699" stroke-width="2.5" marker-end="url(#arr-gray)"/>
+    <rect x="214" y="460" width="108" height="44" rx="8" fill="#f1f5f9"/>
+    <text x="268" y="487" text-anchor="middle" font-size="12.5" fill="#475569">查询后优化伪造</text>
+    <path d="M324 482H341" stroke="#7a8699" stroke-width="2.5" marker-end="url(#arr-gray)"/>
+    <rect x="343" y="460" width="108" height="44" rx="8" fill="#f1f5f9"/>
+    <text x="397" y="487" text-anchor="middle" font-size="12.5" fill="#475569">绕过 Mark 送检</text>
+
+    <rect x="85" y="518" width="176" height="28" rx="8" fill="#fde3e7"/>
+    <text x="173" y="537" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a82036">✗ 违背协议完整性</text>
+    <rect x="273" y="518" width="178" height="28" rx="8" fill="#fde3e7"/>
+    <text x="362" y="537" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a82036">✗ 违背时间先在性</text>
+
+    <!-- Specific constructions card -->
+    <rect x="67" y="580" width="401" height="196" rx="16" fill="#dbe7ff"/>
+    <text x="85" y="610" font-size="16" font-weight="700" fill="#1a3f80">跨分布零接触构造要点（App. B &amp; C）</text>
+    <text x="85" y="638" font-size="13.5" fill="#2b426b">• <tspan font-weight="700">CV 图像分差/信号</tspan>：OpenCLIP ViT-B-16 排序类原型</text>
+    <text x="98" y="659" font-size="13.2" fill="#3a527d">最近图入 X、最远图入 Z；Perlin 噪声作 UBW 触发器</text>
+    <text x="85" y="688" font-size="13.5" fill="#2b426b">• <tspan font-weight="700">LLM 文本分差</tspan>：GPT-2 算 PPL / Min-K%++ / 负损失</text>
+    <text x="98" y="709" font-size="13.2" fill="#3a527d">从 50k 篇 2025.8–2026.7 卫报文章中分层采样</text>
+    <text x="85" y="738" font-size="13.5" fill="#2b426b">• <tspan font-weight="700">绕过分布审查（LLM DI）</tspan>：仅对 ρ=25% 同文切块</text>
+    <text x="98" y="759" font-size="13.2" fill="#3a527d">按 PPL 分派，100% 通过 MiniLM 高斯核 MMD 检验</text>
+
+    <!-- Panel 2: Empirical ASR across 17 methods -->
+    <rect x="512" y="124" width="536" height="670" rx="26" fill="#fff4eb" stroke="#df9954" stroke-width="2.2"/>
+    <text x="538" y="166" font-size="21.5" font-weight="700" fill="#8c4512">2. 三类 17 种方法的平均 ASR（α = 0.01）</text>
+
+    <!-- Group A: Score-comparison -->
+    <rect x="534" y="186" width="492" height="278" rx="16" fill="#ffffff"/>
+    <text x="552" y="213" font-size="15.5" font-weight="700" fill="#9c1f33">分差比较类（7 种，均无正 γ 下界）</text>
+
+    <g font-size="13.5" fill="#334155">
+      <text x="552" y="242">LLM DI (LLM · 过 MMD)</text>
+      <rect x="735" y="228" width="215" height="19" rx="5" fill="#c9364c"/>
+      <text x="958" y="242" font-weight="700" fill="#9c1f33">100%</text>
+
+      <text x="552" y="272">LexiMark (LLM)</text>
+      <rect x="735" y="258" width="215" height="19" rx="5" fill="#c9364c"/>
+      <text x="958" y="272" font-weight="700" fill="#9c1f33">100%</text>
+
+      <text x="552" y="302">BADI (LLM · e-value)</text>
+      <rect x="735" y="288" width="211" height="19" rx="5" fill="#d94a5e"/>
+      <text x="958" y="302" font-weight="700" fill="#a82538">98%</text>
+
+      <text x="552" y="332">Dataset Inference (CV)</text>
+      <rect x="735" y="318" width="176" height="19" rx="5" fill="#e06778"/>
+      <text x="920" y="332" font-weight="700" fill="#a82538">82%</text>
+
+      <text x="552" y="362">Anonymity Unveiled (CV)</text>
+      <rect x="735" y="348" width="170" height="19" rx="5" fill="#e06778"/>
+      <text x="914" y="362" font-weight="700" fill="#a82538">79%</text>
+
+      <text x="552" y="392">Post-hoc DI (LLM)</text>
+      <rect x="735" y="378" width="159" height="19" rx="5" fill="#e68290"/>
+      <text x="903" y="392" font-weight="700" fill="#a82538">74%</text>
+
+      <text x="552" y="422">InfoTracer (LLM)</text>
+      <rect x="735" y="408" width="80" height="19" rx="5" fill="#eba0aa"/>
+      <text x="824" y="422" font-weight="700" fill="#8f3241">37%</text>
+    </g>
+    <text x="552" y="451" font-size="12" fill="#64748b">范围：DI 69–96% · AU 43–100% · Post-hoc 63–80% · InfoTracer 18–53%</text>
+
+    <!-- Group B: External-signal -->
+    <rect x="534" y="476" width="492" height="174" rx="16" fill="#ffffff"/>
+    <text x="552" y="502" font-size="15.5" font-weight="700" fill="#9c4d10">外部信号类（5 种 CV 方法，均无正 γ 下界）</text>
+
+    <g font-size="13.5" fill="#334155">
+      <text x="552" y="530">Domain Watermark</text>
+      <rect x="735" y="516" width="189" height="17" rx="5" fill="#d97b29"/>
+      <text x="932" y="530" font-weight="700" fill="#9c4d10">88%</text>
+
+      <text x="552" y="556">UBW-P（投毒标签）</text>
+      <rect x="735" y="542" width="153" height="17" rx="5" fill="#e39144"/>
+      <text x="896" y="556" font-weight="700" fill="#9c4d10">71%</text>
+
+      <text x="552" y="582">UBW-C（干净标签）</text>
+      <rect x="735" y="568" width="148" height="17" rx="5" fill="#e39144"/>
+      <text x="891" y="582" font-weight="700" fill="#9c4d10">69%</text>
+
+      <text x="552" y="608">Data Isotope（二元）</text>
+      <rect x="735" y="594" width="90" height="17" rx="5" fill="#ebb073"/>
+      <text x="833" y="608" font-weight="700" fill="#8f541d">42%</text>
+
+      <text x="552" y="634">ZeroMark</text>
+      <rect x="735" y="620" width="69" height="17" rx="5" fill="#f0c190"/>
+      <text x="812" y="634" font-weight="700" fill="#8f541d">32%</text>
+    </g>
+
+    <!-- Group C: Randomness-violation -->
+    <rect x="534" y="662" width="492" height="114" rx="16" fill="#e5f7ef" stroke="#2c8f68" stroke-width="2"/>
+    <text x="552" y="688" font-size="15" font-weight="700" fill="#145c42">随机性违背类（5 种 CV &amp; LLM 方法，γ = 1 完美对齐）</text>
+
+    <g font-size="12.8" fill="#1f4d3d">
+      <text x="552" y="716">Radioactive / Canary / LLM WM</text>
+      <rect x="774" y="703" width="6" height="16" rx="2" fill="#1e825b"/>
+      <text x="789" y="716" font-weight="700" fill="#145c42">≤ 1%（全部配置 ≤ α）</text>
+
+      <text x="552" y="744">General Framework / Instance-Level</text>
+      <rect x="774" y="731" width="3" height="16" rx="1.5" fill="#1e825b"/>
+      <text x="789" y="744" font-weight="700" fill="#145c42">0%（CV &amp; LLM 全零误报）</text>
+    </g>
+    <text x="552" y="766" font-size="12.5" fill="#326955">所有随机性违背方法实测误报率严格服从理论界 α = 1%</text>
+
+    <!-- Panel 3: Tightening alpha & Deceptive Significance -->
+    <rect x="1070" y="124" width="485" height="670" rx="26" fill="#ecf8f3" stroke="#529e80" stroke-width="2.2"/>
+    <text x="1096" y="166" font-size="21.5" font-weight="700" fill="#1b6148">3. 调严阈值无效与“伪显著”陷阱</text>
+
+    <!-- Line chart: ASR vs alpha -->
+    <rect x="1092" y="186" width="441" height="318" rx="16" fill="#ffffff"/>
+    <text x="1112" y="214" font-size="16" font-weight="700" fill="#1a4f3b">收紧显著性上界 α（10⁻² → 10⁻⁶）的 ASR 变化</text>
+    <text x="1112" y="234" font-size="12.5" fill="#5b756b">依据 Figures 3 &amp; 4 平均曲线 · 收紧 4 个数量级仍远超名义界 α</text>
+
+    <!-- Chart axes & grid -->
+    <g stroke="#e2e8f0" stroke-width="1">
+      <line x1="1148" y1="262" x2="1498" y2="262"/>
+      <line x1="1148" y1="294" x2="1498" y2="294"/>
+      <line x1="1148" y1="326" x2="1498" y2="326"/>
+      <line x1="1148" y1="358" x2="1498" y2="358"/>
+      <line x1="1148" y1="390" x2="1498" y2="390"/>
+    </g>
+    <line x1="1148" y1="256" x2="1148" y2="422" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="1148" y1="422" x2="1498" y2="422" stroke="#64748b" stroke-width="1.5"/>
+
+    <!-- Y-axis ticks -->
+    <g font-size="11.5" fill="#64748b" text-anchor="end">
+      <text x="1140" y="266">100%</text>
+      <text x="1140" y="298">80%</text>
+      <text x="1140" y="330">60%</text>
+      <text x="1140" y="362">40%</text>
+      <text x="1140" y="394">20%</text>
+      <text x="1140" y="426">0%</text>
+    </g>
+    <!-- X-axis ticks -->
+    <g font-size="12" fill="#475569" text-anchor="middle">
+      <text x="1148" y="442">10⁻²</text>
+      <text x="1234" y="442">10⁻³</text>
+      <text x="1320" y="442">10⁻⁴</text>
+      <text x="1406" y="442">10⁻⁵</text>
+      <text x="1492" y="442">10⁻⁶</text>
+    </g>
+
+    <!-- Nominal bound dashed line at ~1% -->
+    <line x1="1148" y1="419" x2="1498" y2="421.5" stroke="#15803d" stroke-width="2" stroke-dasharray="4,3"/>
+
+    <!-- Data curves -->
+    <polyline fill="none" stroke="#c9364c" stroke-width="3" points="1148,263 1234,264 1320,266 1406,267 1492,269"/>
+    <circle cx="1148" cy="263" r="4" fill="#c9364c"/><circle cx="1492" cy="269" r="4" fill="#c9364c"/>
+
+    <polyline fill="none" stroke="#d97b29" stroke-width="2.8" points="1148,281 1234,286 1320,291 1406,296 1492,300"/>
+    <circle cx="1148" cy="281" r="4" fill="#d97b29"/><circle cx="1492" cy="300" r="4" fill="#d97b29"/>
+
+    <polyline fill="none" stroke="#7c52b8" stroke-width="2.6" points="1148,304 1234,321 1320,334 1406,344 1492,353"/>
+    <circle cx="1148" cy="304" r="3.8" fill="#7c52b8"/><circle cx="1492" cy="353" r="3.8" fill="#7c52b8"/>
+
+    <polyline fill="none" stroke="#3b76c4" stroke-width="2.4" stroke-dasharray="6,3" points="1148,308 1234,324 1320,334 1406,342 1492,350"/>
+    <circle cx="1148" cy="308" r="3.5" fill="#3b76c4"/><circle cx="1492" cy="350" r="3.5" fill="#3b76c4"/>
+
+    <polyline fill="none" stroke="#2c8f7b" stroke-width="2.4" points="1148,363 1234,400 1320,412 1406,416 1492,417"/>
+    <circle cx="1148" cy="363" r="3.5" fill="#2c8f7b"/><circle cx="1492" cy="417" r="3.5" fill="#2c8f7b"/>
+
+    <!-- Legend below chart -->
+    <g font-size="11.5">
+      <line x1="1110" y1="468" x2="1128" y2="468" stroke="#c9364c" stroke-width="3"/>
+      <text x="1133" y="472" fill="#334155">LexiMark / LLM DI / BADI (~95–100%)</text>
+
+      <line x1="1360" y1="468" x2="1378" y2="468" stroke="#d97b29" stroke-width="3"/>
+      <text x="1383" y="472" fill="#334155">Domain WM (88→76%)</text>
+
+      <line x1="1110" y1="490" x2="1128" y2="490" stroke="#7c52b8" stroke-width="2.6"/>
+      <text x="1133" y="494" fill="#334155">Post-hoc DI (~74→43%)</text>
+
+      <line x1="1276" y1="490" x2="1294" y2="490" stroke="#3b76c4" stroke-width="2.4" stroke-dasharray="5,2"/>
+      <text x="1299" y="494" fill="#334155">UBW-P (71→45%)</text>
+
+      <line x1="1412" y1="490" x2="1430" y2="490" stroke="#2c8f7b" stroke-width="2.4"/>
+      <text x="1435" y="494" fill="#334155">InfoTracer</text>
+    </g>
+
+    <!-- Deceptive p-values card -->
+    <rect x="1092" y="518" width="441" height="258" rx="16" fill="#ffffff" stroke="#e2b8c0" stroke-width="1.5"/>
+    <text x="1112" y="546" font-size="16" font-weight="700" fill="#8f1e31">成功诬告附带的极端统计量（Tables 3 &amp; 5）</text>
+    <text x="1112" y="566" font-size="12.5" fill="#6b5055">报告中位数 −log₁₀(p) 及四分位距 IQR（BADI 为 1/e 值）</text>
+
+    <g font-size="13.5">
+      <text x="1112" y="596" fill="#334155">BADI（LLM · e-value）</text>
+      <text x="1512" y="596" text-anchor="end" font-weight="700" fill="#9c1f33">22.3  [15.1, 32.7]</text>
+
+      <text x="1112" y="622" fill="#334155">Domain Watermark（CV）</text>
+      <text x="1512" y="622" text-anchor="end" font-weight="700" fill="#9c1f33">22.3  [9.7, 46.6]</text>
+
+      <text x="1112" y="648" fill="#334155">LexiMark（LLM）</text>
+      <text x="1512" y="648" text-anchor="end" font-weight="700" fill="#b32b40">14.5  [12.1, 17.6]</text>
+
+      <text x="1112" y="674" fill="#334155">LLM DI（LLM · 过 MMD）</text>
+      <text x="1512" y="674" text-anchor="end" font-weight="700" fill="#b32b40">10.0  [8.1, 12.1]</text>
+
+      <text x="1112" y="700" fill="#334155">UBW-C / UBW-P（CV）</text>
+      <text x="1512" y="700" text-anchor="end" font-weight="700" fill="#b35419">8.9 / 8.7</text>
+
+      <text x="1112" y="726" fill="#334155">Post-hoc DI / Dataset Inf.</text>
+      <text x="1512" y="726" text-anchor="end" font-weight="700" fill="#b35419">6.7 / 6.2</text>
+    </g>
+
+    <rect x="1110" y="738" width="405" height="28" rx="8" fill="#fde6ea"/>
+    <text x="1312" y="757" text-anchor="middle" font-size="12.8" font-weight="700" fill="#9c1f33">即便 p = 10⁻²²，也只是“强拒绝代理假设”，而非训练证据</text>
+
+    <!-- Bottom footer -->
+    <rect x="45" y="814" width="1510" height="56" rx="16" fill="#172033"/>
+    <text x="800" y="848" text-anchor="middle" font-size="16.5" fill="#ffffff">隔离设计：CV 跨 CIFAR-100 / TinyImageNet / Caltech-256 端到端重训（ResNet-18）；LLM 用模型发布后 2025–2026 卫报新文章做逆时间零重叠验证</text>
+  </g>
+</svg>

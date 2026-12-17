@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+  <title id="t">LLM-as-a-Judge bias correction, variance decomposition, and threshold reversal</title>
+  <desc id="d">Rogan-Gladen bias correction and delta-method variance propagation applied to the medical QA worked example (N=5000, m1=100, m0=100, threshold 0.85), illustrating threshold crossing from 0.870 to 0.839, 5.74x wider confidence interval, and 92.1% variance dominance by calibration terms.</desc>
+  <defs>
+    <marker id="arr-b" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0 0l11 5.5-11 5.5z" fill="#4b6ea8"/>
+    </marker>
+    <marker id="arr-p" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0 0l11 5.5-11 5.5z" fill="#735ab3"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" rx="32" fill="#f6f8fc"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+    <text x="50" y="66" font-size="33" font-weight="700" fill="#172033">从 LLM 裁判分数到可信证据：偏差校正、方差分解与阈值翻转</text>
+    <text x="50" y="98" font-size="16.5" fill="#5b6980">依据论文 Section 2–3（Eq. 1–4）与医疗问答 Worked Example（N = 5000，m₁ = 100，m₀ = 100，部署阈值 τ = 0.85）绘制</text>
+
+    <!-- TOP ROW: 3-STAGE PIPELINE -->
+    <!-- Stage 1 -->
+    <rect x="45" y="122" width="465" height="236" rx="22" fill="#e8efff" stroke="#6c8dd5" stroke-width="2.5"/>
+    <text x="68" y="158" font-size="21" font-weight="700" fill="#23488a">1. 双数据集输入（评测集 + 人工校准集）</text>
+
+    <rect x="65" y="176" width="425" height="72" rx="14" fill="#ffffff"/>
+    <text x="82" y="204" font-size="16.5" font-weight="700" fill="#1f355c">大规模评测集（无人工真值）</text>
+    <text x="82" y="232" font-size="15.5" fill="#455570">N = 5000，裁判判通过 S = 4350  ⇒  原始通过率 ŝ = 0.870</text>
+
+    <rect x="65" y="260" width="425" height="82" rx="14" fill="#ffffff"/>
+    <text x="82" y="287" font-size="16.5" font-weight="700" fill="#1f355c">人工验证校准集（拆分正负真值类）</text>
+    <text x="82" y="311" font-size="14.8" fill="#455570">真通过 m₁ = 100，裁判判过 A = 97  ⇒  TPR α̂ = 0.97</text>
+    <text x="82" y="333" font-size="14.8" fill="#455570">真失败 m₀ = 100，裁判误过 B = 35  ⇒  FPR β̂ = 0.35</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <path d="M510 240H542" stroke="#4b6ea8" stroke-width="6" marker-end="url(#arr-b)"/>
+
+    <!-- Stage 2 -->
+    <rect x="550" y="122" width="475" height="236" rx="22" fill="#f3eeff" stroke="#8b74cc" stroke-width="2.5"/>
+    <text x="573" y="158" font-size="21" font-weight="700" fill="#4b3291">2. Rogan–Gladen 偏差校正（Eq. 1）</text>
+
+    <rect x="570" y="176" width="435" height="84" rx="14" fill="#ffffff"/>
+    <text x="787" y="206" text-anchor="middle" font-size="17.5" font-weight="700" fill="#3c2678">p̂ = (ŝ − β̂) / (α̂ − β̂)</text>
+    <text x="787" y="238" text-anchor="middle" font-size="15.5" fill="#52437a">代入例题：(0.87 − 0.35) / (0.97 − 0.35) = 0.839</text>
+
+    <rect x="570" y="272" width="435" height="70" rx="14" fill="#ece4ff"/>
+    <text x="588" y="300" font-size="15" font-weight="700" fill="#4b3291">偏差方向临界点：p* = β / (1 − α + β) = 0.921</text>
+    <text x="588" y="325" font-size="14.5" fill="#52437a">p &lt; p* 时 ŝ 高估真值；p &gt; p* 时 ŝ 低估，不校准连方向都未知</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <path d="M1025 240H1057" stroke="#735ab3" stroke-width="6" marker-end="url(#arr-p)"/>
+
+    <!-- Stage 3 -->
+    <rect x="1065" y="122" width="490" height="236" rx="22" fill="#ecf8f3" stroke="#4d9b7c" stroke-width="2.5"/>
+    <text x="1088" y="158" font-size="21" font-weight="700" fill="#1e664d">3. Delta 法联合方差与准入判定（Eq. 2–4）</text>
+
+    <rect x="1085" y="176" width="450" height="90" rx="14" fill="#ffffff"/>
+    <text x="1102" y="202" font-size="15" font-weight="700" fill="#1a5440">Var(p̂) ≈ [ ŝ(1−ŝ)/N + p̂²·α̂(1−α̂)/m₁ + (1−p̂)²·β̂(1−β̂)/m₀ ]</text>
+    <text x="1102" y="227" font-size="15" font-weight="700" fill="#1a5440">             ÷ (α̂ − β̂)²</text>
+    <text x="1102" y="253" font-size="14.5" fill="#446156">95% CI = p̂ ± 1.96 · √Var(p̂)，端点截断至 [0, 1]</text>
+
+    <rect x="1085" y="278" width="450" height="64" rx="14" fill="#d7f1e5"/>
+    <text x="1102" y="305" font-size="15.5" font-weight="700" fill="#16523c">保证判定规则（Eq. 4）：下界 L &gt; τ 方可宣称 p ≥ τ</text>
+    <text x="1102" y="329" font-size="14.5" fill="#2d634f">例题校正后 CI 含 τ = 0.85 → 从「误判通过」翻转为「结论未决」</text>
+
+    <!-- BOTTOM LEFT: THRESHOLD & CI COMPARISON -->
+    <rect x="45" y="380" width="810" height="404" rx="24" fill="#ffffff" stroke="#d4deee" stroke-width="2"/>
+    <text x="72" y="420" font-size="22" font-weight="700" fill="#172033">后果 A：点估计跨过部署阈值，95% 置信区间放大 5.74 倍</text>
+    <text x="72" y="446" font-size="15" fill="#5b6980">纵虚线为医疗问答部署阈值 τ = 0.85（按 Eq. 4 要求 95% CI 整个位于虚线右侧）</text>
+
+    <!-- Grid lines for axis [0.75, 0.95], x0=185, scale=2500 (width=500 -> 185..685) -->
+    <line x1="185" y1="472" x2="185" y2="712" stroke="#e5ebf5" stroke-width="1.5"/>
+    <line x1="310" y1="472" x2="310" y2="712" stroke="#e5ebf5" stroke-width="1.5"/>
+    <line x1="560" y1="472" x2="560" y2="712" stroke="#e5ebf5" stroke-width="1.5"/>
+    <line x1="685" y1="472" x2="685" y2="712" stroke="#e5ebf5" stroke-width="1.5"/>
+
+    <!-- Threshold vertical line at 0.85 -> x=435 -->
+    <line x1="435" y1="466" x2="435" y2="718" stroke="#c8374b" stroke-width="3" stroke-dasharray="8 6"/>
+    <rect x="383" y="458" width="104" height="24" rx="7" fill="#fde8eb"/>
+    <text x="435" y="475" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b32438">τ = 0.850</text>
+
+    <!-- Row 1: Naive Estimate -->
+    <text x="72" y="520" font-size="16" font-weight="700" fill="#23488a">朴素估计 ŝ</text>
+    <text x="72" y="542" font-size="13.5" fill="#64748b">忽略裁判误差</text>
+    <!-- CI [0.861, 0.879] -> x=462.5..507.5, point 0.870 -> 485 -->
+    <line x1="462.5" y1="528" x2="507.5" y2="528" stroke="#3662b8" stroke-width="7" stroke-linecap="round"/>
+    <line x1="462.5" y1="517" x2="462.5" y2="539" stroke="#3662b8" stroke-width="3"/>
+    <line x1="507.5" y1="517" x2="507.5" y2="539" stroke="#3662b8" stroke-width="3"/>
+    <circle cx="485" cy="528" r="7.5" fill="#23488a"/>
+    <text x="485" y="509" text-anchor="middle" font-size="14" font-weight="700" fill="#23488a">0.870 [0.861, 0.879]</text>
+    <text x="485" y="556" text-anchor="middle" font-size="13" fill="#526582">宽 1.86 pp（虚假精确）</text>
+    <rect x="702" y="505" width="134" height="44" rx="10" fill="#e6f6ef" stroke="#4d9b7c" stroke-width="1.5"/>
+    <text x="769" y="524" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b6147">看似达标</text>
+    <text x="769" y="541" text-anchor="middle" font-size="12" fill="#2f6e57">L = 0.861 &gt; 0.85</text>
+
+    <!-- Row 2: Corrected Estimate -->
+    <text x="72" y="602" font-size="16" font-weight="700" fill="#b32438">校正估计 p̂</text>
+    <text x="72" y="624" font-size="13.5" fill="#64748b">含校准不确定性</text>
+    <!-- CI [0.785, 0.892] -> x=272.5..540, point 0.839 -> 407.5 -->
+    <line x1="272.5" y1="610" x2="540" y2="610" stroke="#c8374b" stroke-width="7" stroke-linecap="round"/>
+    <line x1="272.5" y1="599" x2="272.5" y2="621" stroke="#c8374b" stroke-width="3"/>
+    <line x1="540" y1="599" x2="540" y2="621" stroke="#c8374b" stroke-width="3"/>
+    <circle cx="407.5" cy="610" r="8" fill="#a81d31"/>
+    <text x="368" y="591" text-anchor="middle" font-size="14" font-weight="700" fill="#a81d31">0.839 [0.785, 0.892]</text>
+    <text x="406" y="638" text-anchor="middle" font-size="13.5" font-weight="700" fill="#a81d31">宽 10.70 pp（放大 5.74×，点估计跌破 τ）</text>
+    <rect x="702" y="587" width="134" height="44" rx="10" fill="#fde8eb" stroke="#d46374" stroke-width="1.5"/>
+    <text x="769" y="606" text-anchor="middle" font-size="13.5" font-weight="700" fill="#a81d31">结论未决</text>
+    <text x="769" y="623" text-anchor="middle" font-size="12" fill="#a81d31">区间跨过 τ = 0.85</text>
+
+    <!-- Row 3: N -> infinity limit -->
+    <text x="72" y="676" font-size="15.5" font-weight="700" fill="#5b4396">若 N → ∞ 极限</text>
+    <text x="72" y="698" font-size="13.5" fill="#64748b">仅剩校准集方差</text>
+    <!-- CI [0.787, 0.890] -> x=277.5..535, point 0.839 -> 407.5 -->
+    <line x1="277.5" y1="684" x2="535" y2="684" stroke="#7d64bd" stroke-width="6" stroke-dasharray="10 5" stroke-linecap="round"/>
+    <line x1="277.5" y1="674" x2="277.5" y2="694" stroke="#7d64bd" stroke-width="2.5"/>
+    <line x1="535" y1="674" x2="535" y2="694" stroke="#7d64bd" stroke-width="2.5"/>
+    <circle cx="407.5" cy="684" r="6.5" fill="#5b4396"/>
+    <text x="598" y="689" font-size="13.5" fill="#5b4396">[0.787, 0.890]</text>
+    <rect x="702" y="662" width="134" height="44" rx="10" fill="#f3eeff" stroke="#9982d6" stroke-width="1.5"/>
+    <text x="769" y="681" text-anchor="middle" font-size="13" font-weight="700" fill="#4b3291">仍无法收窄</text>
+    <text x="769" y="698" text-anchor="middle" font-size="12" fill="#5b4396">宽 10.27 pp (5.51×)</text>
+
+    <!-- Axis baseline & ticks -->
+    <line x1="185" y1="718" x2="685" y2="718" stroke="#64748b" stroke-width="2"/>
+    <text x="185" y="741" text-anchor="middle" font-size="13.5" fill="#475569">0.75</text>
+    <text x="310" y="741" text-anchor="middle" font-size="13.5" fill="#475569">0.80</text>
+    <text x="435" y="741" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b32438">0.85</text>
+    <text x="560" y="741" text-anchor="middle" font-size="13.5" fill="#475569">0.90</text>
+    <text x="685" y="741" text-anchor="middle" font-size="13.5" fill="#475569">0.95</text>
+    <text x="435" y="766" text-anchor="middle" font-size="14" fill="#64748b">系统真实通过率 p（及其 95% 置信区间）</text>
+
+    <!-- BOTTOM RIGHT: VARIANCE DECOMPOSITION -->
+    <rect x="880" y="380" width="675" height="404" rx="24" fill="#ffffff" stroke="#d4deee" stroke-width="2"/>
+    <text x="908" y="420" font-size="22" font-weight="700" fill="#172033">后果 B：总方差拆解（校准集主导 92.1% 误差）</text>
+    <text x="908" y="446" font-size="15" fill="#5b6980">按 Eq. (2) 对 Var(p̂) = 7.453 × 10⁻⁴（SE = 0.0273）逐项核算</text>
+
+    <!-- Stacked bar (width 615: x=910..1525) -->
+    <rect x="910" y="468" width="439" height="46" rx="8" fill="#5e43a8"/>
+    <text x="1129" y="497" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">校准 TPR 项：71.45%</text>
+    <rect x="1352" y="468" width="126" height="46" rx="8" fill="#d97736"/>
+    <text x="1415" y="497" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">FPR 20.7%</text>
+    <rect x="1481" y="468" width="44" height="46" rx="8" fill="#3a8668"/>
+    <text x="1503" y="496" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">7.9%</text>
+
+    <!-- 3 Breakdown Cards -->
+    <rect x="910" y="534" width="615" height="52" rx="12" fill="#f4f0ff"/>
+    <circle cx="932" cy="560" r="7" fill="#5e43a8"/>
+    <text x="950" y="557" font-size="15.5" font-weight="700" fill="#3d267a">校准集 TPR 不确定性：p̂²·α̂(1−α̂) / [m₁(α̂−β̂)²]</text>
+    <text x="950" y="577" font-size="13.5" fill="#5b4b8a">贡献 5.325×10⁻⁴（占比 71.45%）· 因 p̂ ≈ 0.839 较大，放大了 α̂ 误差权重</text>
+
+    <rect x="910" y="596" width="615" height="52" rx="12" fill="#fff3e8"/>
+    <circle cx="932" cy="622" r="7" fill="#d97736"/>
+    <text x="950" y="619" font-size="15.5" font-weight="700" fill="#8c4414">校准集 FPR 不确定性：(1−p̂)²·β̂(1−β̂) / [m₀(α̂−β̂)²]</text>
+    <text x="950" y="639" font-size="13.5" fill="#7d5336">贡献 1.540×10⁻⁴（占比 20.66%）· 若系统通过率较低，此项会接管主导权</text>
+
+    <rect x="910" y="658" width="615" height="52" rx="12" fill="#ebf8f2"/>
+    <circle cx="932" cy="684" r="7" fill="#3a8668"/>
+    <text x="950" y="681" font-size="15.5" font-weight="700" fill="#1a5942">评测集抽样不确定性：ŝ(1−ŝ) / [N(α̂−β̂)²]</text>
+    <text x="950" y="701" font-size="13.5" fill="#3b6355">贡献 0.588×10⁻⁴（仅占 7.90%）· N = 5000 已非常充裕，再增 N 边际收益极低</text>
+
+    <!-- Engineering takeaway pill -->
+    <rect x="910" y="722" width="615" height="44" rx="12" fill="#fff0f2" stroke="#e08995" stroke-width="1.5"/>
+    <text x="1217" y="749" text-anchor="middle" font-size="14.5" font-weight="700" fill="#a81d31">压缩置信区间的唯二有效杠杆：① 扩充人工校准集 (m₁, m₀)；② 提升裁判区分度 (α̂ − β̂)</text>
+
+    <!-- BOTTOM SUMMARY BAR -->
+    <rect x="45" y="806" width="1510" height="58" rx="18" fill="#172033"/>
+    <text x="800" y="842" text-anchor="middle" font-size="19" fill="#ffffff">核心结论：未校准的 LLM 裁判分数把「系统表现」与「裁判误差」混为一谈；在大数据评测 + 小样本校准常态下，校准误差主导了置信区间</text>
+  </g>
+</svg>
