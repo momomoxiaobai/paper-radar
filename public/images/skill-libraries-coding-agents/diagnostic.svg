@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+  <title id="t">三条件 Skill 诊断框架与改造决策流</title>
+  <desc id="d">展示从轨迹采集到 Routing、Adherence、Scope 三条件诊断漏斗、pydata__xarray-6938 案例剖析及实践决策优先级。</desc>
+  <defs>
+    <marker id="arr-slate" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0 0L11 5.5L0 11Z" fill="#5b6e8a"/>
+    </marker>
+    <marker id="arr-purple" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0 0L11 5.5L0 11Z" fill="#6d5bb8"/>
+    </marker>
+    <marker id="arr-teal" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0 0L11 5.5L0 11Z" fill="#36876a"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" rx="32" fill="#f6f8fc"/>
+
+  <g font-family="system-ui,-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Header -->
+    <text x="55" y="66" font-size="34" font-weight="700" fill="#172033">三条件 Skill 诊断框架：从轨迹漏斗到定向改造决策</text>
+    <text x="55" y="99" font-size="18" fill="#5a6880">依据论文 Sections II–IV 与 Fig. 1 / Fig. 2 / Fig. 4 重绘｜54 组实验设定，探索性弱条件阈值为 30%</text>
+
+    <!-- Stage 0: Inputs & Trace -->
+    <rect x="55" y="130" width="250" height="385" rx="24" fill="#edf2fa" stroke="#8aa1c7" stroke-width="2.5"/>
+    <text x="80" y="172" font-size="23" font-weight="700" fill="#233b66">输入与轨迹采集</text>
+    <rect x="75" y="194" width="210" height="62" rx="14" fill="#ffffff"/>
+    <text x="91" y="220" font-size="16" font-weight="700" fill="#1f2d45">Skill 定义文本</text>
+    <text x="91" y="244" font-size="14" fill="#5d6c84">SP / MT / AD 归档版本</text>
+
+    <rect x="75" y="268" width="210" height="62" rx="14" fill="#ffffff"/>
+    <text x="91" y="294" font-size="16" font-weight="700" fill="#1f2d45">代表性任务 &amp; 验收</text>
+    <text x="91" y="318" font-size="14" fill="#5d6c84">Verified / Pro / Terminal</text>
+
+    <rect x="75" y="342" width="210" height="68" rx="14" fill="#ffffff"/>
+    <text x="91" y="368" font-size="16" font-weight="700" fill="#1f2d45">Agent 执行轨迹</text>
+    <text x="91" y="392" font-size="14" fill="#5d6c84">Tool calls 与命令输出</text>
+
+    <rect x="75" y="424" width="210" height="70" rx="14" fill="#dbe6f8"/>
+    <text x="180" y="454" text-anchor="middle" font-size="16" font-weight="700" fill="#203b6b">起始评测池：54 组</text>
+    <text x="180" y="479" text-anchor="middle" font-size="14" fill="#3a527a">3 库 × 3 模型 × 2 Harness × 3 基准</text>
+
+    <!-- Arrow 0 -> 1 -->
+    <line x1="305" y1="322" x2="348" y2="322" stroke="#5b6e8a" stroke-width="5" marker-end="url(#arr-slate)"/>
+
+    <!-- Stage 1: C1 Routing -->
+    <rect x="355" y="130" width="340" height="385" rx="24" fill="#f3effe" stroke="#7d6bc7" stroke-width="2.5"/>
+    <rect x="377" y="150" width="60" height="32" rx="10" fill="#6c58bd"/>
+    <text x="407" y="172" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">C1</text>
+    <text x="450" y="174" font-size="24" font-weight="700" fill="#3c2b80">Routing · 技能路由</text>
+
+    <rect x="377" y="196" width="296" height="84" rx="14" fill="#ffffff"/>
+    <text x="394" y="222" font-size="16" font-weight="700" fill="#2b2154">核心问题：Agent 是否调用目标技能？</text>
+    <text x="394" y="246" font-size="14.5" fill="#584f7d">操作指标：会话中相关 Skill 触发占比</text>
+    <text x="394" y="268" font-size="14.5" fill="#584f7d">筛出结果：54 → 46 组（淘汰 8 组）</text>
+
+    <rect x="377" y="294" width="296" height="96" rx="14" fill="#ffffff"/>
+    <text x="394" y="320" font-size="15.5" font-weight="700" fill="#3c2b80">典型失灵机制</text>
+    <text x="394" y="345" font-size="14.5" fill="#4f466e">AD 调试技能仅在测试命令中提过 1 次</text>
+    <text x="394" y="368" font-size="14.5" fill="#4f466e">测试先行技能仅触发 11%–22%（SP 80%）</text>
+
+    <rect x="377" y="404" width="296" height="90" rx="14" fill="#e5ddfb"/>
+    <text x="394" y="430" font-size="15.5" font-weight="700" fill="#3c2b80">诊断后定向改造方向</text>
+    <text x="394" y="455" font-size="14.5" fill="#3f336b">清晰化 Skill 描述，在关键步骤节点加入</text>
+    <text x="394" y="478" font-size="14.5" fill="#3f336b">显式跨 Skill 跳转引用（注意非唯一瓶颈）</text>
+
+    <!-- Arrow 1 -> 2 with funnel badge -->
+    <line x1="695" y1="322" x2="758" y2="322" stroke="#6d5bb8" stroke-width="5" marker-end="url(#arr-purple)"/>
+    <rect x="703" y="274" width="52" height="30" rx="10" fill="#6c58bd"/>
+    <text x="729" y="295" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">46</text>
+    <text x="729" y="352" text-anchor="middle" font-size="14" font-weight="700" fill="#b43e3e">−8 弱</text>
+
+    <!-- Stage 2: C2 Adherence -->
+    <rect x="765" y="130" width="340" height="385" rx="24" fill="#eaf8f3" stroke="#459678" stroke-width="2.5"/>
+    <rect x="787" y="150" width="60" height="32" rx="10" fill="#2e7f62"/>
+    <text x="817" y="172" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">C2</text>
+    <text x="860" y="174" font-size="24" font-weight="700" fill="#1c5c45">Adherence · 流程遵循</text>
+
+    <rect x="787" y="196" width="296" height="84" rx="14" fill="#ffffff"/>
+    <text x="804" y="222" font-size="16" font-weight="700" fill="#174534">核心问题：是否先复现失败再改码？</text>
+    <text x="804" y="246" font-size="14.5" fill="#46685c">操作指标：首次改源码前跑失败测试占比</text>
+    <text x="804" y="268" font-size="14.5" fill="#46685c">筛出结果：46 → 24 组（淘汰 22 组）</text>
+
+    <rect x="787" y="294" width="296" height="96" rx="14" fill="#ffffff"/>
+    <text x="804" y="320" font-size="15.5" font-weight="700" fill="#1c5c45">典型失灵机制</text>
+    <text x="804" y="345" font-size="14.5" fill="#3a5a4e">MT 允许临时脚本（66%）替代正式测试</text>
+    <text x="804" y="368" font-size="14.5" fill="#3a5a4e">Qwen 仅 13%–29%；Terminal 全线 &lt;10%</text>
+
+    <rect x="787" y="404" width="296" height="90" rx="14" fill="#d4efe4"/>
+    <text x="804" y="430" font-size="15.5" font-weight="700" fill="#1c5c45">诊断后定向改造方向</text>
+    <text x="804" y="455" font-size="14.5" fill="#235442">区分必选与可选检查；同步排查模型执行</text>
+    <text x="804" y="478" font-size="14.5" fill="#235442">能力是否足以承载流程，避免错配任务类型</text>
+
+    <!-- Arrow 2 -> 3 with funnel badge -->
+    <line x1="1105" y1="322" x2="1168" y2="322" stroke="#36876a" stroke-width="5" marker-end="url(#arr-teal)"/>
+    <rect x="1113" y="274" width="52" height="30" rx="10" fill="#2e7f62"/>
+    <text x="1139" y="295" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">24</text>
+    <text x="1139" y="352" text-anchor="middle" font-size="14" font-weight="700" fill="#b43e3e">−22 弱</text>
+
+    <!-- Stage 3: C3 Scope -->
+    <rect x="1175" y="130" width="370" height="385" rx="24" fill="#fff3e8" stroke="#d5863f" stroke-width="2.5"/>
+    <rect x="1197" y="150" width="60" height="32" rx="10" fill="#c76e20"/>
+    <text x="1227" y="172" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">C3</text>
+    <text x="1270" y="174" font-size="24" font-weight="700" fill="#85430d">Scope · 验证覆盖</text>
+
+    <rect x="1197" y="196" width="326" height="84" rx="14" fill="#ffffff"/>
+    <text x="1214" y="222" font-size="16" font-weight="700" fill="#63320a">核心问题：验证是否覆盖全部任务需求？</text>
+    <text x="1214" y="246" font-size="14.5" fill="#7c5738">代理指标：单评分目标占比（实践查验收项）</text>
+    <text x="1214" y="268" font-size="14.5" fill="#7c5738">筛出结果：24 → 11 组全通过（8 组显著提升）</text>
+
+    <rect x="1197" y="294" width="326" height="96" rx="14" fill="#ffffff"/>
+    <text x="1214" y="320" font-size="15.5" font-weight="700" fill="#85430d">典型失灵机制</text>
+    <text x="1214" y="345" font-size="14.5" fill="#6d4b30">SWE-bench Pro 多目标任务占 71.1%</text>
+    <text x="1214" y="368" font-size="14.5" fill="#6d4b30">单点复现通过后即收尾，遗漏其余需求目标</text>
+
+    <rect x="1197" y="404" width="326" height="90" rx="14" fill="#ffe0c2"/>
+    <text x="1214" y="430" font-size="15.5" font-weight="700" fill="#85430d">诊断后定向改造方向（SP-Fix）</text>
+    <text x="1214" y="455" font-size="14.5" fill="#6c3c13">修改源码前先完整列出需求清单，并将其</text>
+    <text x="1214" y="478" font-size="14.5" fill="#6c3c13">持续追踪到测试与最终核验（Pro +11.3 pp）</text>
+
+    <!-- Bottom Left: Case Study pydata__xarray-6938 -->
+    <rect x="55" y="545" width="730" height="310" rx="24" fill="#ffffff" stroke="#cbd6e6" stroke-width="2"/>
+    <text x="82" y="584" font-size="21" font-weight="700" fill="#172033">典型轨迹拆解：pydata__xarray-6938（四路同诊断，唯 SP 解决）</text>
+
+    <!-- Timeline rows -->
+    <rect x="82" y="606" width="676" height="44" rx="10" fill="#f4f6fa"/>
+    <text x="98" y="634" font-size="15" font-weight="700" fill="#475569">No skills</text>
+    <text x="200" y="634" font-size="14.5" fill="#334155">快速定位问题中提及的调用方 → 直接修补该调用方 → 未触达评分函数</text>
+    <rect x="676" y="615" width="68" height="26" rx="8" fill="#fee2e2"/>
+    <text x="710" y="633" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b91c1c">失败</text>
+
+    <rect x="82" y="660" width="676" height="44" rx="10" fill="#f4f6fa"/>
+    <text x="98" y="688" font-size="15" font-weight="700" fill="#475569">MT / AD</text>
+    <text x="200" y="688" font-size="14.5" fill="#334155">同一定位 → 编写检查测试并直接通过 → 修补同一调用方 → 漏测真路径</text>
+    <rect x="676" y="669" width="68" height="26" rx="8" fill="#fee2e2"/>
+    <text x="710" y="687" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b91c1c">失败</text>
+
+    <rect x="82" y="714" width="676" height="58" rx="10" fill="#ecf8f3" stroke="#78bfa4" stroke-width="1.5"/>
+    <text x="98" y="749" font-size="15" font-weight="700" fill="#1b5e46">SP</text>
+    <text x="200" y="738" font-size="14.5" fill="#1e4637">初始测试通过，但规则强制“必须先观测失败” → 持续重写测试直至失败</text>
+    <text x="200" y="761" font-size="14.5" fill="#1e4637">→ 顺藤摸瓜定位到隐藏评分测试真正调用的函数并完成修复</text>
+    <rect x="676" y="730" width="68" height="26" rx="8" fill="#1f7a58"/>
+    <text x="710" y="748" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">解决</text>
+
+    <rect x="82" y="786" width="676" height="48" rx="12" fill="#eef3fb"/>
+    <text x="98" y="815" font-size="14" fill="#243b61"><tspan font-weight="700">35 题仅 SP 解决的字面量覆盖中位数：</tspan>SP <tspan font-weight="700" fill="#1f7a58">82%</tspan> vs MT 21% vs AD 18%（MT 60% 先跑失败测试仍败）</text>
+
+    <!-- Bottom Right: Decision Rules & Guardrails -->
+    <rect x="815" y="545" width="730" height="310" rx="24" fill="#172033"/>
+    <text x="845" y="586" font-size="21" font-weight="700" fill="#ffffff">工程诊断原则：先定位短板，再做配对验证</text>
+
+    <circle cx="857" cy="624" r="11" fill="#8b7be0"/>
+    <text x="857" y="629" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text>
+    <text x="880" y="629" font-size="15.5" fill="#e6edf8"><tspan font-weight="700" fill="#ffffff">遵循度高 ≠ 解决率高：</tspan>单一设定可达 92% 遵循度却仅增 +0.6 pp，需三条件联查。</text>
+
+    <circle cx="857" cy="676" r="11" fill="#46a382"/>
+    <text x="857" y="681" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text>
+    <text x="880" y="681" font-size="15.5" fill="#e6edf8"><tspan font-weight="700" fill="#ffffff">别只改已达标环节：</tspan>强化已有高遵循（MT）或非瓶颈路由（AD）往往只改行为不涨分。</text>
+
+    <circle cx="857" cy="728" r="11" fill="#e28d40"/>
+    <text x="857" y="733" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text>
+    <text x="880" y="733" font-size="15.5" fill="#e6edf8"><tspan font-weight="700" fill="#ffffff">同步监控执行完成度（Completion）：</tspan>弱模型常中途放弃，完成率关联 −32.1 pp 破坏率。</text>
+
+    <circle cx="857" cy="780" r="11" fill="#5b93e6"/>
+    <text x="857" y="785" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4</text>
+    <text x="880" y="785" font-size="15.5" fill="#e6edf8"><tspan font-weight="700" fill="#ffffff">必须做同任务配对与成本复核：</tspan>Skill 带来 1.1×–2.9× 输入量及 20% 中位任务翻转。</text>
+
+    <rect x="845" y="806" width="670" height="32" rx="10" fill="#25334f"/>
+    <text x="1180" y="827" text-anchor="middle" font-size="14" fill="#b9cae6">定位性质：三条件框架是「全面评测前的低成本筛选与排障工具」，而非最终通过/拒绝判据</text>
+  </g>
+</svg>

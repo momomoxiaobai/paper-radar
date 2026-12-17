@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+  <title id="t">STIR state-guided trajectory intervention and repair workflow</title>
+  <desc id="d">Flow from native rollouts and structured execution-state packets through teacher diagnosis, checked sandbox reentry, student repair, and masked group-relative policy optimization.</desc>
+  <defs>
+    <marker id="arr-b" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0 0l11 5.5-11 5.5z" fill="#4b6ea8"/>
+    </marker>
+    <marker id="arr-p" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0 0l11 5.5-11 5.5z" fill="#735ab3"/>
+    </marker>
+    <marker id="arr-g" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0 0l11 5.5-11 5.5z" fill="#3a8668"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" rx="32" fill="#f6f8fc"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+    <text x="50" y="72" font-size="34" font-weight="700" fill="#172033">STIR 闭环：结构化状态诊断、受检沙盒重入与掩码 GRPO 更新</text>
+    <text x="50" y="104" font-size="17" fill="#5b6980">依据论文 Figure 3、Section 3 与 Appendix A / B / G 绘制 · 纯文本教师接口，学生自主生成修正，评测阶段零教师零提示</text>
+
+    <!-- Column 1: Native Rollouts & State Packet -->
+    <rect x="45" y="130" width="340" height="640" rx="26" fill="#e8efff" stroke="#6c8dd5" stroke-width="2.5"/>
+    <text x="70" y="176" font-size="23" font-weight="700" fill="#23488a">1. 原始采样与状态包</text>
+
+    <rect x="65" y="200" width="300" height="175" rx="16" fill="#ffffff"/>
+    <text x="84" y="232" font-size="19" font-weight="700" fill="#1f355c">原生组采样（G = 8）</text>
+    <text x="84" y="262" font-size="15.5" fill="#455570">先评测并冻结初始成功数 k_x</text>
+    <rect x="84" y="280" width="262" height="34" rx="8" fill="#edf4ff"/>
+    <text x="96" y="302" font-size="15" font-weight="600" fill="#24509a">k_x ∈ {1, 2} → STIRs 稀疏通道</text>
+    <rect x="84" y="324" width="262" height="34" rx="8" fill="#f4eeff"/>
+    <text x="96" y="346" font-size="15" font-weight="600" fill="#5e3ea1">k_x = 0 → STIR-Z 共享提示组</text>
+
+    <rect x="65" y="395" width="300" height="275" rx="16" fill="#ffffff"/>
+    <text x="84" y="428" font-size="19" font-weight="700" fill="#1f355c">结构化状态包 S_f（8 元组）</text>
+    <text x="84" y="458" font-size="15" fill="#455570">I_f 意图：Issue 与目标约束</text>
+    <text x="84" y="485" font-size="15" fill="#455570">C_f 控制：步数、预算与终止态</text>
+    <text x="84" y="512" font-size="15" fill="#455570">E_f 证据：报错、源码与测试日志</text>
+    <text x="84" y="539" font-size="15" fill="#455570">D_f 决策：关键动作与重复探测</text>
+    <text x="84" y="566" font-size="15" fill="#455570">A_f / X_f：当前文件产物与副作用</text>
+    <text x="84" y="593" font-size="15" fill="#455570">L_f / P_f：谱系与公开/参考标签</text>
+    <rect x="84" y="614" width="262" height="38" rx="9" fill="#d8e6ff"/>
+    <text x="215" y="638" text-anchor="middle" font-size="15" font-weight="700" fill="#1f468a">固定策略修复率：0.39% → 4.69%</text>
+
+    <text x="215" y="715" text-anchor="middle" font-size="15" fill="#455e87">把冗长工具历史压成</text>
+    <text x="215" y="738" text-anchor="middle" font-size="15" fill="#455e87">可定位、可核验的证据视图</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <path d="M385 450H412" stroke="#4b6ea8" stroke-width="6" marker-end="url(#arr-b)"/>
+
+    <!-- Column 2: Teacher Diagnosis & Checked Reentry -->
+    <rect x="420" y="130" width="350" height="640" rx="26" fill="#f3eeff" stroke="#8b74cc" stroke-width="2.5"/>
+    <text x="445" y="176" font-size="23" font-weight="700" fill="#4b3291">2. 教师诊断与受检重入</text>
+
+    <rect x="440" y="200" width="310" height="260" rx="16" fill="#ffffff"/>
+    <text x="459" y="232" font-size="19" font-weight="700" fill="#3c2678">纯文本外部教师（T1, T=0）</text>
+    <text x="459" y="260" font-size="15" fill="#5d4d82">仅输出文本，无需 logits 或梯度</text>
+    <line x1="459" y1="276" x2="731" y2="276" stroke="#e4dcf7" stroke-width="1.5"/>
+    <text x="459" y="302" font-size="15.5" font-weight="700" fill="#24509a">稀疏通道（k_x ∈ {1, 2}）</text>
+    <text x="459" y="326" font-size="14.5" fill="#4f4668">• 定位最早违规关键分叉 f</text>
+    <text x="459" y="349" font-size="14.5" fill="#4f4668">• 输出保守约束（禁重蹈失败）</text>
+    <line x1="459" y1="366" x2="731" y2="366" stroke="#e4dcf7" stroke-width="1.5"/>
+    <text x="459" y="392" font-size="15.5" font-weight="700" fill="#5e3ea1">全零通道（k_x = 0）</text>
+    <text x="459" y="416" font-size="14.5" fill="#4f4668">• 选只读干净前缀（不重做定位）</text>
+    <text x="459" y="439" font-size="14.5" fill="#4f4668">• 仅基于公开证据生共享提示≤768 tok</text>
+
+    <rect x="440" y="480" width="310" height="205" rx="16" fill="#ffffff"/>
+    <text x="459" y="512" font-size="17" font-weight="700" fill="#3c2678">受检沙盒重入（Checked Reentry）</text>
+    <text x="459" y="544" font-size="15" fill="#4f4668">1. 重置仓库并严格回放 f 前动作</text>
+    <text x="459" y="572" font-size="15" fill="#4f4668">2. 核验文件指纹、工具输出与边界</text>
+    <text x="459" y="600" font-size="15" fill="#4f4668">3. 移除被拒助手动作，注入真实观测</text>
+    <rect x="459" y="622" width="272" height="42" rx="9" fill="#f7e5e8"/>
+    <text x="595" y="648" text-anchor="middle" font-size="14.5" font-weight="700" fill="#9c2c44">重入不一致则直接放弃，保留原槽位</text>
+
+    <text x="595" y="722" text-anchor="middle" font-size="15" fill="#584682">训练期定位可查训练参考，</text>
+    <text x="595" y="745" text-anchor="middle" font-size="15" fill="#584682">绝不泄露补丁文本，也不触及验证集</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <path d="M770 450H797" stroke="#735ab3" stroke-width="6" marker-end="url(#arr-p)"/>
+
+    <!-- Column 3: Student Repair & Verification Gate -->
+    <rect x="805" y="130" width="350" height="640" rx="26" fill="#ecf8f3" stroke="#4d9b7c" stroke-width="2.5"/>
+    <text x="830" y="176" font-size="23" font-weight="700" fill="#1e664d">3. 学生修复与执行门控</text>
+
+    <rect x="825" y="200" width="310" height="230" rx="16" fill="#ffffff"/>
+    <text x="844" y="232" font-size="19" font-weight="700" fill="#1a5440">学生自主续写（Qwen3-14B）</text>
+    <text x="844" y="262" font-size="15" fill="#446156">在受检状态 + 提示下自主调用工具</text>
+    <rect x="844" y="280" width="272" height="58" rx="10" fill="#e6f6ef"/>
+    <text x="858" y="304" font-size="15" font-weight="700" fill="#1d5f47">STIRs 稀疏补全</text>
+    <text x="858" y="326" font-size="14.5" fill="#3a5e51">k_x=1 抽 2 次 / k_x=2 抽 1 次</text>
+    <rect x="844" y="350" width="272" height="62" rx="10" fill="#e6f6ef"/>
+    <text x="858" y="374" font-size="15" font-weight="700" fill="#1d5f47">STIR-Z 共享提示组（最多 2 组/步）</text>
+    <text x="858" y="397" font-size="14.5" fill="#3a5e51">同一提示下采样完整 8 条续写（G8）</text>
+
+    <rect x="825" y="450" width="310" height="235" rx="16" fill="#ffffff"/>
+    <text x="844" y="482" font-size="19" font-weight="700" fill="#1a5440">执行级准入门控 C(x, τ)</text>
+    <text x="844" y="514" font-size="15" fill="#446156">• 单次续写限 8,192 新动作 tokens</text>
+    <text x="844" y="542" font-size="14.5" fill="#446156">• 可执行测试赋二元奖励 r ∈ {0, 1}</text>
+    <text x="844" y="570" font-size="15" fill="#446156">• 受保护测试路径校验拦截越界改动</text>
+    <text x="844" y="598" font-size="15" fill="#446156">• 完整记录真实历史 H_it 与 π_beh</text>
+    <rect x="844" y="620" width="272" height="44" rx="9" fill="#d7f1e5"/>
+    <text x="980" y="647" text-anchor="middle" font-size="14.5" font-weight="700" fill="#17543e">教师既不判分，也不替代学生动作</text>
+
+    <text x="980" y="722" text-anchor="middle" font-size="15" fill="#3f6658">保留真实生成上下文，</text>
+    <text x="980" y="745" text-anchor="middle" font-size="15" fill="#3f6658">绝不伪装为无提示的原生采样</text>
+
+    <!-- Arrow 3 -> 4 -->
+    <path d="M1155 450H1182" stroke="#3a8668" stroke-width="6" marker-end="url(#arr-g)"/>
+
+    <!-- Column 4: Group Assembly & Masked GRPO -->
+    <rect x="1190" y="130" width="365" height="640" rx="26" fill="#fff2e7" stroke="#d58a42" stroke-width="2.5"/>
+    <text x="1215" y="176" font-size="23" font-weight="700" fill="#8f4a16">4. 组装配与掩码 GRPO</text>
+
+    <rect x="1210" y="200" width="325" height="260" rx="16" fill="#ffffff"/>
+    <text x="1229" y="232" font-size="18" font-weight="700" fill="#7a3e12">双通道组内对比（组大小 G=8）</text>
+
+    <text x="1229" y="264" font-size="15" font-weight="700" fill="#24509a">STIRs：仅替换失败槽位</text>
+    <text x="1229" y="288" font-size="14" fill="#5e4a3b">原组：(1,0,0,0,0,0,0,0)</text>
+    <text x="1229" y="311" font-size="14" fill="#1f6b4f">换后：(1,1*,0,0,0,0,0,0)  *已验证</text>
+    <line x1="1229" y1="328" x2="1515" y2="328" stroke="#f0d9c2" stroke-width="1.5"/>
+
+    <text x="1229" y="354" font-size="15" font-weight="700" fill="#5e3ea1">STIR-Z：完整共享提示辅组（λ_Z=0.1）</text>
+    <text x="1229" y="378" font-size="14" fill="#5e4a3b">原组：(0,0,0,0,0,0,0,0) → 优势全 0</text>
+    <text x="1229" y="401" font-size="14" fill="#1f6b4f">辅组：(0,1,0,0,0,1,0,0) → 正负对比</text>
+    <text x="1229" y="425" font-size="14" fill="#7a6250">注：全败辅组(0/8)照常保留且优势为 0，</text>
+    <text x="1229" y="445" font-size="14" fill="#7a6250">不做仅正向过滤，保证同条件下相对比较。</text>
+
+    <rect x="1210" y="480" width="325" height="225" rx="16" fill="#ffffff"/>
+    <text x="1229" y="512" font-size="18" font-weight="700" fill="#7a3e12">掩码策略更新（保留条件 H_it）</text>
+    <text x="1229" y="540" font-size="14.5" fill="#5e4a3b">修复续写的 Token 类别与损失掩码 m：</text>
+
+    <!-- Token mask pills -->
+    <rect x="1226" y="556" width="52" height="44" rx="8" fill="#e2e8f0"/>
+    <text x="1252" y="575" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">前缀</text>
+    <text x="1252" y="593" text-anchor="middle" font-size="12" fill="#64748b">m = 0</text>
+
+    <rect x="1284" y="556" width="52" height="44" rx="8" fill="#ede4ff"/>
+    <text x="1310" y="575" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b3fa0">提示</text>
+    <text x="1310" y="593" text-anchor="middle" font-size="12" fill="#6b52a8">m = 0</text>
+
+    <rect x="1342" y="556" width="60" height="44" rx="8" fill="#2c8a68"/>
+    <text x="1372" y="575" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">新动作</text>
+    <text x="1372" y="593" text-anchor="middle" font-size="12" fill="#d9f7ea">m = 1</text>
+
+    <rect x="1408" y="556" width="52" height="44" rx="8" fill="#e2e8f0"/>
+    <text x="1434" y="575" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">观测</text>
+    <text x="1434" y="593" text-anchor="middle" font-size="12" fill="#64748b">m = 0</text>
+
+    <rect x="1466" y="556" width="60" height="44" rx="8" fill="#2c8a68"/>
+    <text x="1496" y="575" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">新动作</text>
+    <text x="1496" y="593" text-anchor="middle" font-size="12" fill="#d9f7ea">m = 1</text>
+
+    <text x="1229" y="630" font-size="14" fill="#5e4a3b">• 比率 ρ_it = π_θ(a_it|H_it)/π_beh</text>
+    <text x="1229" y="655" font-size="14" fill="#5e4a3b">• 裁剪 [0.8, 1.28]，负优势双裁剪 3.0</text>
+    <text x="1229" y="680" font-size="14" fill="#5e4a3b">• 总目标 L_STIR = L_STIRs + 0.1·L_Z</text>
+
+    <text x="1372" y="738" text-anchor="middle" font-size="15" font-weight="600" fill="#8c4e1c">掩码消除教师模仿损失，保留条件因果链</text>
+
+    <!-- Bottom summary bar -->
+    <rect x="45" y="800" width="1510" height="60" rx="18" fill="#172033"/>
+    <text x="800" y="837" text-anchor="middle" font-size="19.5" fill="#ffffff">操作契约：来源标签透明 · 重入状态可核验 · 历史条件不篡改 · 稀疏替换与共享提示组共同服务于无提示独立泛化</text>
+  </g>
+</svg>

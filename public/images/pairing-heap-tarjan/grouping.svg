@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+  <title id="t">Standard Pairing Heap Node Grouping and Potential Isolation</title>
+  <desc id="d">Diagram illustrating the standard two-pass pairing heap delete-min (pairing pass and assembly pass), right assembly paths, analytical node grouping rules, inner versus outer pairing links, and the dual-track rank and shifted-link-rank amortized closure.</desc>
+  <defs>
+    <marker id="arr-b" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0 0 L11 5.5 L0 11 Z" fill="#4669ad"/>
+    </marker>
+    <marker id="arr-g" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0 0 L11 5.5 L0 11 Z" fill="#3a8066"/>
+    </marker>
+    <marker id="arr-p" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#c7436e"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" rx="32" fill="#f6f8fc"/>
+
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <text x="68" y="64" font-size="35" font-weight="700" fill="#172033">标准两趟配对堆：节点分组与双轨势能隔离架构</text>
+    <text x="68" y="98" font-size="19" fill="#54637a">依据 Section 2.1、Fig. 1–2、Section 3–5 重绘：在组内还原多趟（multipass）结构，将右装配破坏隔离至跨组边界单独计费</text>
+
+    <!-- COLUMN 1: Two-Pass Delete-Min & Right Assembly Path -->
+    <rect x="60" y="124" width="450" height="652" rx="26" fill="#e8efff" stroke="#6c8dd5" stroke-width="2.5"/>
+    <text x="88" y="168" font-size="25" font-weight="700" fill="#23488d">1. 两趟 delete-min 与结构破坏</text>
+
+    <!-- Card 1A: Pairing Pass -->
+    <rect x="84" y="190" width="402" height="236" rx="18" fill="#ffffff"/>
+    <text x="106" y="224" font-size="20" font-weight="700" fill="#1f3b73">第一趟：Pairing Pass（左 → 右）</text>
+    <text x="106" y="252" font-size="16" fill="#56667f">相邻根两两配对，胜者留在根表原位，败者挂作最左子女</text>
+
+    <!-- Mini diagram for pairing pass -->
+    <g transform="translate(106, 272)">
+      <rect x="0" y="0" width="110" height="58" rx="12" fill="#eef4ff" stroke="#85a4e0" stroke-width="1.8"/>
+      <circle cx="32" cy="29" r="15" fill="#3a6bc7"/>
+      <text x="32" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">w1</text>
+      <circle cx="78" cy="29" r="15" fill="#9fb6e3"/>
+      <text x="78" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#1d3563">l1</text>
+      <line x1="47" y1="29" x2="63" y2="29" stroke="#3a6bc7" stroke-width="2.2"/>
+
+      <rect x="124" y="0" width="110" height="58" rx="12" fill="#eef4ff" stroke="#85a4e0" stroke-width="1.8"/>
+      <circle cx="156" cy="29" r="15" fill="#9fb6e3"/>
+      <text x="156" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#1d3563">l2</text>
+      <circle cx="202" cy="29" r="15" fill="#3a6bc7"/>
+      <text x="202" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">w2</text>
+      <line x1="171" y1="29" x2="187" y2="29" stroke="#3a6bc7" stroke-width="2.2"/>
+
+      <rect x="248" y="0" width="110" height="58" rx="12" fill="#eef4ff" stroke="#85a4e0" stroke-width="1.8"/>
+      <circle cx="280" cy="29" r="15" fill="#3a6bc7"/>
+      <text x="280" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">w3</text>
+      <circle cx="326" cy="29" r="15" fill="#9fb6e3"/>
+      <text x="326" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#1d3563">l3</text>
+      <line x1="295" y1="29" x2="311" y2="29" stroke="#3a6bc7" stroke-width="2.2"/>
+    </g>
+
+    <rect x="106" y="346" width="358" height="62" rx="12" fill="#edf3ff"/>
+    <text x="122" y="372" font-size="16" font-weight="700" fill="#23488d">关键归约（Section 2.2）</text>
+    <text x="122" y="396" font-size="15" fill="#415578">k 个根共做 k−1 条边，配对边 ⌊k/2⌋ ≥ (k−1)/2</text>
+
+    <!-- Card 1B: Assembly Pass -->
+    <rect x="84" y="444" width="402" height="310" rx="18" fill="#ffffff"/>
+    <text x="106" y="478" font-size="20" font-weight="700" fill="#1f3b73">第二趟：Assembly Pass（右 → 左）</text>
+    <text x="106" y="505" font-size="16" fill="#56667f">反复合并最右两根；左/右装配边决定顺序是否被破坏</text>
+
+    <!-- Mini diagram echoing Fig. 2 -->
+    <g transform="translate(106, 524)">
+      <!-- Yellow preserved blocks -->
+      <rect x="6" y="10" width="84" height="38" rx="10" fill="#fff3c9" stroke="#d8a22b" stroke-width="1.8"/>
+      <text x="48" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#7c5608">保序块 A</text>
+
+      <rect x="148" y="10" width="84" height="38" rx="10" fill="#fff3c9" stroke="#d8a22b" stroke-width="1.8"/>
+      <text x="190" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#7c5608">保序块 B</text>
+
+      <!-- Pink right assembly path nodes -->
+      <circle cx="118" cy="29" r="18" fill="#f7c8d8" stroke="#c7436e" stroke-width="2.2"/>
+      <text x="118" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#8f1e46">v3</text>
+
+      <circle cx="260" cy="29" r="18" fill="#f7c8d8" stroke="#c7436e" stroke-width="2.2"/>
+      <text x="260" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#8f1e46">v2</text>
+
+      <circle cx="332" cy="29" r="18" fill="#f7c8d8" stroke="#c7436e" stroke-width="2.2"/>
+      <text x="332" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#8f1e46">v1</text>
+
+      <!-- Curved right-assembly links -->
+      <path d="M136 22 Q198 -8 242 20" fill="none" stroke="#c7436e" stroke-width="2.5" marker-end="url(#arr-p)"/>
+      <path d="M278 22 Q305 2 316 18" fill="none" stroke="#c7436e" stroke-width="2.5" marker-end="url(#arr-p)"/>
+    </g>
+
+    <rect x="106" y="592" width="358" height="66" rx="12" fill="#fff8e3" stroke="#e5c165" stroke-width="1.5"/>
+    <text x="122" y="618" font-size="16" font-weight="700" fill="#7c5608">左装配边（败者在左）：完全保序</text>
+    <text x="122" y="643" font-size="15" fill="#6b5623">败者按右→左依次成为最左子女，重现“懒惰多趟”</text>
+
+    <rect x="106" y="670" width="358" height="68" rx="12" fill="#fdeef3" stroke="#e28ca9" stroke-width="1.5"/>
+    <text x="122" y="696" font-size="16" font-weight="700" fill="#8f1e46">右装配边（败者在右）：形成右装配路径</text>
+    <text x="122" y="721" font-size="15" fill="#7c3851">v_k → … → v_2 → v_1 割裂根表，必须在边界切分新组</text>
+
+    <!-- COLUMN 2: Node Grouping & Inner/Outer Partition -->
+    <rect x="546" y="124" width="492" height="652" rx="26" fill="#ecf8f3" stroke="#4d9b7c" stroke-width="2.5"/>
+    <text x="574" y="168" font-size="25" font-weight="700" fill="#1e654b">2. 节点分组与内外边切分（Section 3）</text>
+
+    <!-- Card 2A: Grouping Rules -->
+    <rect x="570" y="190" width="444" height="278" rx="18" fill="#ffffff"/>
+    <text x="592" y="224" font-size="20" font-weight="700" fill="#1b5943">分析用分组规则（仅用于事后分析，不改代码）</text>
+    <text x="592" y="254" font-size="16" fill="#3a5249">删根 u 后、配对趟前，对根表节点 v 从右向左分配：</text>
+
+    <g font-size="15.5" fill="#2d473d">
+      <text x="592" y="286" font-weight="700" fill="#1e654b">Rule 1（装配继承）：</text>
+      <text x="742" y="286">若 uv 为装配边，保持 v 原组不变</text>
+
+      <text x="592" y="316" font-weight="700" fill="#1e654b">Rule 2a/2b（边界）：</text>
+      <text x="742" y="316">v 为最右根，或右邻 v̄ 命中 Rule 1 → 新组</text>
+
+      <text x="592" y="346" font-weight="700" fill="#8f1e46">Rule 2c/2d（隔离）：</text>
+      <text x="742" y="346">v 或 v̄ 未来先入右装配路径 → 独立新组</text>
+
+      <text x="592" y="376" font-weight="700" fill="#1e654b">Rule 3（保序合并）：</text>
+      <text x="742" y="376">其余非装配子女并入右邻 v̄ 所在组</text>
+    </g>
+
+    <rect x="592" y="394" width="400" height="58" rx="12" fill="#dff3ea" stroke="#5fa98b" stroke-width="1.5"/>
+    <text x="608" y="419" font-size="16" font-weight="700" fill="#18523d">核心不变式（Lemma 3.1 &amp; 3.2）</text>
+    <text x="608" y="441" font-size="15" fill="#295947">同组节点每次出现必：全员在根表、左右保序、紧密连续</text>
+
+    <!-- Card 2B: Inner vs Outer Links -->
+    <rect x="570" y="486" width="444" height="268" rx="18" fill="#ffffff"/>
+    <text x="592" y="520" font-size="20" font-weight="700" fill="#1b5943">组内边（Inner）vs. 跨界边（Outer）</text>
+
+    <!-- Visual row of group nodes -->
+    <g transform="translate(592, 540)">
+      <rect x="0" y="0" width="400" height="74" rx="14" fill="#f3faf6" stroke="#7fb9a0" stroke-width="1.8"/>
+      <!-- Outer left -->
+      <rect x="12" y="14" width="54" height="46" rx="10" fill="#ffe1c2" stroke="#d47f2a" stroke-width="2"/>
+      <text x="39" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#8a4710">L</text>
+      <!-- Inner nodes -->
+      <rect x="80" y="14" width="52" height="46" rx="10" fill="#2d8a68"/>
+      <text x="106" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">m1</text>
+      <rect x="142" y="14" width="52" height="46" rx="10" fill="#2d8a68"/>
+      <text x="168" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">m2</text>
+      <rect x="204" y="14" width="52" height="46" rx="10" fill="#2d8a68"/>
+      <text x="230" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">m3</text>
+      <rect x="266" y="14" width="52" height="46" rx="10" fill="#2d8a68"/>
+      <text x="292" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">m4</text>
+      <!-- Outer right -->
+      <rect x="334" y="14" width="54" height="46" rx="10" fill="#ffe1c2" stroke="#d47f2a" stroke-width="2"/>
+      <text x="361" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#8a4710">R</text>
+    </g>
+
+    <text x="592" y="642" font-size="15.5" fill="#2d473d">• <tspan font-weight="700" fill="#1e654b">Inner 边</tspan>：两端均非组最左/最右，每趟按 2⁻¹ 折半（Lemma 5.1）</text>
+    <text x="592" y="670" font-size="15.5" fill="#2d473d">• <tspan font-weight="700" fill="#9a4e12">Outer 边</tspan>：涉及组端 L/R 或未分组点，每组每趟至多 2 条</text>
+
+    <rect x="592" y="688" width="400" height="50" rx="12" fill="#e9f6f0"/>
+    <text x="792" y="719" text-anchor="middle" font-size="16" font-weight="700" fill="#18523d">Lemma 3.3: Outer ≤ Inner + 6/组 + 1/ins + 1/DK</text>
+
+    <!-- COLUMN 3: Dual-Track Potential & Algebraic Closure -->
+    <rect x="1074" y="124" width="466" height="652" rx="26" fill="#fff2e7" stroke="#d58a42" stroke-width="2.5"/>
+    <text x="1102" y="168" font-size="25" font-weight="700" fill="#8c4714">3. 双轨势能与自指闭环（Sec 4–5）</text>
+
+    <!-- Card 3A: Track A -->
+    <rect x="1098" y="190" width="418" height="172" rx="18" fill="#ffffff"/>
+    <text x="1120" y="222" font-size="19" font-weight="700" fill="#8c4714">轨道 A：右装配路径 → 组总数（Section 4）</text>
+    <text x="1120" y="252" font-size="15.5" fill="#5e4635">• 节点秩 v.r = lg lg(v.m / v.s)，装配趟内冻结秩</text>
+    <text x="1120" y="279" font-size="15.5" fill="#5e4635">• 实子路径分大/小节点：多数点秩降 ≥ 1（Lemma 4.7–11）</text>
+    <rect x="1120" y="296" width="374" height="52" rx="10" fill="#fff3e6"/>
+    <text x="1134" y="319" font-size="15" font-weight="700" fill="#8c4714">Theorem 4.12 &amp; Corollary 4.13：</text>
+    <text x="1134" y="340" font-size="14.5" fill="#6f441f">组数 ≤ (12 lg lg n + 9)/DK + (39 lg n + 37)/DM</text>
+
+    <!-- Card 3B: Track B -->
+    <rect x="1098" y="378" width="418" height="206" rx="18" fill="#ffffff"/>
+    <text x="1120" y="410" font-size="19" font-weight="700" fill="#8c4714">轨道 B：组内移位边秩（Section 5.1）</text>
+    <text x="1120" y="438" font-size="15.5" fill="#5e4635">同组共享初始父 u，拆解 v.r_uv − u.r'_uv 为三项：</text>
+    <text x="1120" y="468" font-size="15.5" fill="#2d473d">• <tspan font-weight="700">v/u-shift</tspan>：b-约化秩（App. D）</text>
+    <text x="1134" y="492" font-size="14.5" fill="#5e4635">→ (3/32)·Inner + O(lg lg n·lg lg lg n)/DK + O(lg n)/DM</text>
+    <text x="1120" y="522" font-size="15.5" fill="#8f1e46">• <tspan font-weight="700">w-shift（外边负移位）</tspan>：f(G.r) 复合秩（Lemma 5.7–11）</text>
+    <text x="1134" y="546" font-size="14.5" fill="#7c3851">→ (1/32)·Inner + O((lg lg n)² lg lg lg n)/DK + O(lg n)/DM</text>
+    <text x="1120" y="572" font-size="14" fill="#886448">注：额外 lg lg n 因子来自用 r·f(r) 吸收右装配路径 f(v.r')</text>
+
+    <!-- Card 3C: Closure -->
+    <rect x="1098" y="600" width="418" height="154" rx="18" fill="#ffe1c4" stroke="#d58a42" stroke-width="1.8"/>
+    <text x="1120" y="632" font-size="19" font-weight="700" fill="#7b3b0c">代数闭环（Theorem 5.13 – 5.16）</text>
+    <text x="1120" y="662" font-size="15.5" fill="#593518">1. 实内 pass-2 边 P2 ≤ (1/8)·Inner + O((lg lg n)² lg³ n)/DK</text>
+    <text x="1120" y="690" font-size="15.5" fill="#593518">2. 代入 Lemma 5.2：Inner ≤ 4·P2 + 4·组 + 5·ins + 8·DK</text>
+    <text x="1120" y="720" font-size="16" font-weight="700" fill="#7b3b0c">3. 移项 (1 − 4×1/8)·Inner = (1/2)·Inner → 闭环得证！</text>
+
+    <!-- Connectors between columns -->
+    <path d="M510 450 H538" stroke="#4669ad" stroke-width="6" marker-end="url(#arr-b)"/>
+    <path d="M1038 450 H1066" stroke="#3a8066" stroke-width="6" marker-end="url(#arr-g)"/>
+
+    <!-- Bottom Banner -->
+    <rect x="130" y="806" width="1340" height="58" rx="20" fill="#172033"/>
+    <text x="800" y="842" text-anchor="middle" font-size="20" fill="#ffffff">核心思想：不改动配对堆任何一行代码，仅借分析期“节点分组”把右装配路径锁进边界，使组内直接复用 multipass 势能论证</text>
+  </g>
+</svg>

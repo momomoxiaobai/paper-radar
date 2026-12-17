@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Nex N3-266B-Base 评测全景：低污染基座对比、统一 Tiny-SFT 通用与 Agentic 基准及困惑度边界</title>
+  <desc id="desc">呈现 N3-266B-Base 在 17 项低污染 Prompted 基准、18 项统一 Tiny-SFT 通用基准、6 项 Agentic 基准、3 项 Lean 形式化定理证明基准以及 UncheatableEval BPB 与 AgenticPPL 上的完整对比结果。</desc>
+
+  <!-- Canvas background -->
+  <rect width="1600" height="900" rx="28" fill="#f7f9fc"/>
+
+  <g font-family="system-ui, -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">
+    <!-- Header -->
+    <text x="56" y="62" font-size="33" font-weight="700" fill="#141e33">Nex N3-266B-Base 评测全景：Prompted vs Tiny-SFT 双协议与客观边界</text>
+    <text x="56" y="94" font-size="17" fill="#52607a">依据官方报告 Tables 7–13、23 与 Figure 17 绘制 · 统一 Tiny-SFT（1 epoch / ~10B tokens，无 RL）消除后训练差异</text>
+
+    <!-- ==================== COL 1: MACRO AVERAGES & CONTAMINATION ==================== -->
+    <rect x="52" y="118" width="468" height="694" rx="24" fill="#ebf1ff" stroke="#7596db" stroke-width="2.5"/>
+    <text x="78" y="158" font-size="23" font-weight="700" fill="#1e438a">1. 宏观均分与污染审计</text>
+
+    <!-- Subcard A: Prompted 17-bench AVG -->
+    <rect x="76" y="176" width="420" height="196" rx="16" fill="#ffffff" stroke="#c3d4f7" stroke-width="1.5"/>
+    <text x="94" y="204" font-size="16.5" font-weight="700" fill="#1c3566">Prompted 17 项低污染均值（Table 7）</text>
+    <text x="94" y="224" font-size="13" fill="#64748b">坐标范围 65%–85%（截断轴，同刻度便于与下方对照）</text>
+
+    <!-- Bars for Prompted (scale: x=242 at 65%, width=230 for 20pp => 11.5 px/pp) -->
+    <text x="94" y="256" font-size="14" font-weight="700" fill="#1e438a">N3-Base (13B)</text>
+    <rect x="242" y="240" width="180" height="22" rx="6" fill="#2558b8"/>
+    <text x="428" y="256" font-size="14" font-weight="700" fill="#1e438a">80.63</text>
+
+    <text x="94" y="288" font-size="14" fill="#334155">Hy4-Flash (12B)</text>
+    <rect x="242" y="272" width="178" height="22" rx="6" fill="#469e80"/>
+    <text x="426" y="288" font-size="14" fill="#334155">80.47</text>
+
+    <text x="94" y="320" font-size="14" fill="#334155">DSV4-Flash (13B)</text>
+    <rect x="242" y="304" width="173" height="22" rx="6" fill="#7c8ea8"/>
+    <text x="421" y="320" font-size="14" fill="#334155">80.05</text>
+
+    <text x="94" y="352" font-size="14" fill="#334155">MiMo-V2.5 (15B)</text>
+    <rect x="242" y="336" width="163" height="22" rx="6" fill="#9fb0c7"/>
+    <text x="411" y="352" font-size="14" fill="#334155">79.17</text>
+
+    <!-- Subcard B: Tiny-SFT 18-bench AVG -->
+    <rect x="76" y="386" width="420" height="228" rx="16" fill="#ffffff" stroke="#c3d4f7" stroke-width="1.5"/>
+    <text x="94" y="414" font-size="16.5" font-weight="700" fill="#1c3566">Tiny-SFT 18 项通用均值（Table 9）</text>
+    <text x="94" y="434" font-size="13" fill="#64748b">坐标范围 65%–85% · 12/18 项第一，拉开 +2.19~+7.82 分</text>
+
+    <!-- Bars for Tiny-SFT (scale: x=242 at 65%, 11.5 px/pp) -->
+    <text x="94" y="466" font-size="14" font-weight="700" fill="#1e438a">N3-Base (13B)</text>
+    <rect x="242" y="450" width="130" height="22" rx="6" fill="#2558b8"/>
+    <text x="378" y="466" font-size="14" font-weight="700" fill="#1e438a">76.30</text>
+
+    <text x="94" y="498" font-size="14" fill="#334155">Hy4-Flash (12B)</text>
+    <rect x="242" y="482" width="105" height="22" rx="6" fill="#469e80"/>
+    <text x="353" y="498" font-size="14" fill="#334155">74.11</text>
+
+    <text x="94" y="530" font-size="14" fill="#334155">Nemotron-3 (55B)</text>
+    <rect x="242" y="514" width="84" height="22" rx="6" fill="#d8843b"/>
+    <text x="332" y="530" font-size="14" fill="#334155">72.27</text>
+
+    <text x="94" y="562" font-size="14" fill="#334155">MiMo-V2.5 (15B)</text>
+    <rect x="242" y="546" width="62" height="22" rx="6" fill="#9fb0c7"/>
+    <text x="310" y="562" font-size="14" fill="#334155">70.43</text>
+
+    <text x="94" y="594" font-size="14" fill="#334155">DSV4-Flash (13B)</text>
+    <rect x="242" y="578" width="40" height="22" rx="6" fill="#7c8ea8"/>
+    <text x="288" y="594" font-size="14" fill="#334155">68.48</text>
+
+    <!-- Subcard C: Protocol & Recitation Audit -->
+    <rect x="76" y="628" width="420" height="164" rx="16" fill="#dce7ff"/>
+    <text x="94" y="656" font-size="16" font-weight="700" fill="#1a3b7d">评测可靠性审计（Tables 8 &amp; 23）</text>
+    <text x="94" y="683" font-size="14" fill="#2c416b">• Few-shot ↔ Zero-shot 切换：14/15 基准榜首易主</text>
+    <text x="94" y="707" font-size="14" fill="#2c416b">• Zero-shot 下 DSV4/Hy4 在多项选择题跌至 0.05%–1.69%</text>
+    <text x="94" y="731" font-size="14" font-weight="700" fill="#1a3b7d">• L3 逐字背诵率（19 项均值 / 超 5% 项数）：</text>
+    <text x="94" y="754" font-size="13.5" fill="#2c416b">  N3: 0.35% (0) · Hy4: 0.96% (1) · DSV4: 1.11% (2)</text>
+    <text x="94" y="776" font-size="13.5" fill="#2c416b">  MiMo: 6.27% (3) · Marin-Mochi: 13.79% (8, 已剔除)</text>
+
+    <!-- ==================== COL 2: TINY-SFT AGENTIC & FACTUAL/ICL ==================== -->
+    <rect x="546" y="118" width="536" height="694" rx="24" fill="#eaf8f2" stroke="#4da180" stroke-width="2.5"/>
+    <text x="574" y="158" font-size="23" font-weight="700" fill="#195e47">2. Tiny-SFT 代理能力与关键突破项</text>
+
+    <!-- Legend -->
+    <rect x="574" y="176" width="480" height="36" rx="10" fill="#ffffff" stroke="#b5e0ce" stroke-width="1.5"/>
+    <rect x="590" y="187" width="14" height="14" rx="3" fill="#2558b8"/>
+    <text x="610" y="199" font-size="13.5" font-weight="700" fill="#1e438a">N3-Base (13B)</text>
+    <rect x="726" y="187" width="14" height="14" rx="3" fill="#469e80"/>
+    <text x="746" y="199" font-size="13.5" fill="#225c49">Hy4-Flash (12B)</text>
+    <rect x="874" y="187" width="14" height="14" rx="3" fill="#d8843b"/>
+    <text x="894" y="199" font-size="13.5" fill="#8b4714">Nemotron-3 (55B)</text>
+
+    <!-- Full 0-100% scale chart container -->
+    <rect x="574" y="226" width="480" height="566" rx="16" fill="#ffffff" stroke="#b5e0ce" stroke-width="1.5"/>
+    <text x="594" y="252" font-size="14" font-weight="700" fill="#1d4d3c">6 项 Agentic（5 项第 1）+ 2 项事实/知识突破（0–100% 实尺）</text>
+
+    <!-- Grid lines at x=734 (0%), 809 (25%), 884 (50%), 959 (75%), 1034 (100%) => 3.0 px per 1% -->
+    <g stroke="#e2ece8" stroke-width="1">
+      <line x1="734" y1="266" x2="734" y2="758"/>
+      <line x1="809" y1="266" x2="809" y2="758"/>
+      <line x1="884" y1="266" x2="884" y2="758"/>
+      <line x1="959" y1="266" x2="959" y2="758"/>
+      <line x1="1034" y1="266" x2="1034" y2="758"/>
+    </g>
+    <g font-size="12" fill="#64748b" text-anchor="middle">
+      <text x="734" y="777">0%</text>
+      <text x="809" y="777">25%</text>
+      <text x="884" y="777">50%</text>
+      <text x="959" y="777">75%</text>
+      <text x="1034" y="777">100%</text>
+    </g>
+
+    <!-- 1. JobBench: 43.91 / 31.76 / 22.64 -->
+    <text x="594" y="294" font-size="14" font-weight="700" fill="#1f2937">JobBench</text>
+    <text x="594" y="311" font-size="11.5" fill="#64748b">办公自动化</text>
+    <rect x="734" y="274" width="132" height="12" rx="4" fill="#2558b8"/><text x="872" y="285" font-size="12.5" font-weight="700" fill="#1e438a">43.91</text>
+    <rect x="734" y="289" width="95" height="11" rx="4" fill="#469e80"/><text x="835" y="299" font-size="12" fill="#2e6f59">31.76</text>
+    <rect x="734" y="303" width="68" height="11" rx="4" fill="#d8843b"/><text x="808" y="313" font-size="12" fill="#9c551c">22.64</text>
+
+    <!-- 2. NL2Repo: 45.01 / 38.20 / 29.05 -->
+    <text x="594" y="354" font-size="14" font-weight="700" fill="#1f2937">NL2Repo</text>
+    <text x="594" y="371" font-size="11.5" fill="#64748b">整库生成</text>
+    <rect x="734" y="334" width="135" height="12" rx="4" fill="#2558b8"/><text x="875" y="345" font-size="12.5" font-weight="700" fill="#1e438a">45.01</text>
+    <rect x="734" y="349" width="115" height="11" rx="4" fill="#469e80"/><text x="855" y="359" font-size="12" fill="#2e6f59">38.20</text>
+    <rect x="734" y="363" width="87" height="11" rx="4" fill="#d8843b"/><text x="827" y="373" font-size="12" fill="#9c551c">29.05</text>
+
+    <!-- 3. SWE-Pro v2 (hard): 66.18 / 67.90 / 54.66 -->
+    <text x="594" y="414" font-size="14" font-weight="700" fill="#1f2937">SWE-Pro v2</text>
+    <text x="594" y="431" font-size="11.5" fill="#64748b">Hard 子集</text>
+    <rect x="734" y="394" width="199" height="12" rx="4" fill="#2558b8"/><text x="939" y="405" font-size="12.5" font-weight="700" fill="#1e438a">66.18</text>
+    <rect x="734" y="409" width="204" height="11" rx="4" fill="#469e80"/><text x="944" y="419" font-size="12" font-weight="700" fill="#2e6f59">67.90</text>
+    <rect x="734" y="423" width="164" height="11" rx="4" fill="#d8843b"/><text x="904" y="433" font-size="12" fill="#9c551c">54.66</text>
+
+    <!-- 4. CyberGym: 68.94 / 67.55 / 30.86 -->
+    <text x="594" y="474" font-size="14" font-weight="700" fill="#1f2937">CyberGym</text>
+    <text x="594" y="491" font-size="11.5" fill="#64748b">网络安全</text>
+    <rect x="734" y="454" width="207" height="12" rx="4" fill="#2558b8"/><text x="947" y="465" font-size="12.5" font-weight="700" fill="#1e438a">68.94</text>
+    <rect x="734" y="469" width="203" height="11" rx="4" fill="#469e80"/><text x="943" y="479" font-size="12" fill="#2e6f59">67.55</text>
+    <rect x="734" y="483" width="93" height="11" rx="4" fill="#d8843b"/><text x="833" y="493" font-size="12" fill="#9c551c">30.86</text>
+
+    <!-- 5. Automation Bench: 49.33 / 40.66 / 38.67 -->
+    <text x="594" y="534" font-size="14" font-weight="700" fill="#1f2937">Automation</text>
+    <text x="594" y="551" font-size="11.5" fill="#64748b">API 严格完成</text>
+    <rect x="734" y="514" width="148" height="12" rx="4" fill="#2558b8"/><text x="888" y="525" font-size="12.5" font-weight="700" fill="#1e438a">49.33</text>
+    <rect x="734" y="529" width="122" height="11" rx="4" fill="#469e80"/><text x="862" y="539" font-size="12" fill="#2e6f59">40.66</text>
+    <rect x="734" y="543" width="116" height="11" rx="4" fill="#d8843b"/><text x="856" y="553" font-size="12" fill="#9c551c">38.67</text>
+
+    <!-- 6. KernelBench Fast@1.2: 73.6 (2.60x) / 65.2 (1.66x) / 30.8 (1.16x) -->
+    <text x="594" y="594" font-size="14" font-weight="700" fill="#1f2937">KernelBench</text>
+    <text x="594" y="611" font-size="11.5" fill="#64748b">Fast@1.2 / 加速</text>
+    <rect x="734" y="574" width="221" height="12" rx="4" fill="#2558b8"/><text x="960" y="585" font-size="12" font-weight="700" fill="#1e438a">73.6 (2.60×)</text>
+    <rect x="734" y="589" width="196" height="11" rx="4" fill="#469e80"/><text x="935" y="599" font-size="11.5" fill="#2e6f59">65.2 (1.66×)</text>
+    <rect x="734" y="603" width="92" height="11" rx="4" fill="#d8843b"/><text x="832" y="613" font-size="11.5" fill="#9c551c">30.8 (1.16×)</text>
+
+    <!-- Divider -->
+    <line x1="594" y1="628" x2="1034" y2="628" stroke="#c8dfd6" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+    <!-- 7. SimpleQA-Verified: 61.80 / 41.20 / 23.10 -->
+    <text x="594" y="660" font-size="14" font-weight="700" fill="#1f2937">SimpleQA-Ver.</text>
+    <text x="594" y="677" font-size="11.5" fill="#64748b">事实召回 (+20.6)</text>
+    <rect x="734" y="640" width="185" height="12" rx="4" fill="#2558b8"/><text x="925" y="651" font-size="12.5" font-weight="700" fill="#1e438a">61.80</text>
+    <rect x="734" y="655" width="124" height="11" rx="4" fill="#469e80"/><text x="864" y="665" font-size="12" fill="#2e6f59">41.20</text>
+    <rect x="734" y="669" width="69" height="11" rx="4" fill="#d8843b"/><text x="809" y="679" font-size="12" fill="#9c551c">23.10</text>
+
+    <!-- 8. AA-OmniScience v1.1: 34.67 / 25.00 / 25.33 -->
+    <text x="594" y="720" font-size="14" font-weight="700" fill="#1f2937">AA-OmniSci</text>
+    <text x="594" y="737" font-size="11.5" fill="#64748b">跨学科知识</text>
+    <rect x="734" y="700" width="104" height="12" rx="4" fill="#2558b8"/><text x="844" y="711" font-size="12.5" font-weight="700" fill="#1e438a">34.67</text>
+    <rect x="734" y="715" width="75" height="11" rx="4" fill="#469e80"/><text x="815" y="725" font-size="12" fill="#2e6f59">25.00</text>
+    <rect x="734" y="729" width="76" height="11" rx="4" fill="#d8843b"/><text x="816" y="739" font-size="12" fill="#9c551c">25.33</text>
+
+    <!-- ==================== COL 3: FORMAL PROVING & PPL BOUNDARIES ==================== -->
+    <rect x="1106" y="118" width="442" height="694" rx="24" fill="#fff3e8" stroke="#d88d48" stroke-width="2.5"/>
+    <text x="1132" y="158" font-size="23" font-weight="700" fill="#8b4714">3. 形式化证明与短板边界</text>
+
+    <!-- Formal Theorem Proving Card -->
+    <rect x="1130" y="176" width="394" height="290" rx="16" fill="#ffffff" stroke="#f0c7a1" stroke-width="1.5"/>
+    <text x="1148" y="204" font-size="16" font-weight="700" fill="#7a3e10">Lean 形式化证明（Fig 17，DeepSeek Harness）</text>
+    <text x="1148" y="224" font-size="13" fill="#7c5d46">N3 仅做 Tiny-SFT，对照均为厂商完整后训练发布版</text>
+
+    <!-- Table header -->
+    <rect x="1148" y="238" width="358" height="28" rx="6" fill="#fff1e4"/>
+    <text x="1158" y="257" font-size="13" font-weight="700" fill="#7a3e10">模型（总参-激活）</text>
+    <text x="1358" y="257" text-anchor="end" font-size="13" font-weight="700" fill="#7a3e10">FATE-H</text>
+    <text x="1428" y="257" text-anchor="end" font-size="13" font-weight="700" fill="#7a3e10">FATE-X</text>
+    <text x="1498" y="257" text-anchor="end" font-size="13" font-weight="700" fill="#7a3e10">Putnam</text>
+
+    <!-- Rows -->
+    <rect x="1148" y="270" width="358" height="30" rx="6" fill="#e8f0ff"/>
+    <text x="1158" y="290" font-size="13.5" font-weight="700" fill="#1e438a">N3+Tiny-SFT (266B-A13)</text>
+    <text x="1358" y="290" text-anchor="end" font-size="13.5" font-weight="700" fill="#1e438a">93%</text>
+    <text x="1428" y="290" text-anchor="end" font-size="13.5" font-weight="700" fill="#1e438a">47%</text>
+    <text x="1498" y="290" text-anchor="end" font-size="13.5" font-weight="700" fill="#1e438a">93.6%</text>
+
+    <text x="1158" y="320" font-size="13" fill="#334155">Hy4-Flash (220B-A12)</text>
+    <text x="1358" y="320" text-anchor="end" font-size="13" fill="#334155">84%</text>
+    <text x="1428" y="320" text-anchor="end" font-size="13" fill="#334155">37%</text>
+    <text x="1498" y="320" text-anchor="end" font-size="13" fill="#334155">79.5%</text>
+
+    <text x="1158" y="348" font-size="13" fill="#334155">DSV4-Flash (284B-A13)</text>
+    <text x="1358" y="348" text-anchor="end" font-size="13" fill="#334155">88%</text>
+    <text x="1428" y="348" text-anchor="end" font-size="13" fill="#334155">38%</text>
+    <text x="1498" y="348" text-anchor="end" font-size="13" fill="#334155">81.9%</text>
+
+    <text x="1158" y="376" font-size="13" fill="#334155">GLM-5.3-Flash (320B)</text>
+    <text x="1358" y="376" text-anchor="end" font-size="13" fill="#334155">61%</text>
+    <text x="1428" y="376" text-anchor="end" font-size="13" fill="#334155">16%</text>
+    <text x="1498" y="376" text-anchor="end" font-size="13" fill="#334155">31.2%</text>
+
+    <line x1="1148" y1="390" x2="1506" y2="390" stroke="#eed5bd" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+    <text x="1158" y="413" font-size="13" fill="#64748b">Hy4 (774B-A49B)</text>
+    <text x="1358" y="413" text-anchor="end" font-size="13" fill="#64748b">95%</text>
+    <text x="1428" y="413" text-anchor="end" font-size="13" fill="#64748b">53%</text>
+    <text x="1498" y="413" text-anchor="end" font-size="13" fill="#64748b">93.9%</text>
+
+    <text x="1158" y="441" font-size="13" fill="#64748b">Kimi K3.1 Pro (2.8T)</text>
+    <text x="1358" y="441" text-anchor="end" font-size="13" fill="#64748b">97%</text>
+    <text x="1428" y="441" text-anchor="end" font-size="13" fill="#64748b">68%</text>
+    <text x="1498" y="441" text-anchor="end" font-size="13" fill="#64748b">98.5%</text>
+
+    <!-- Log-Perplexity & Shortcomings Card -->
+    <rect x="1130" y="482" width="394" height="310" rx="16" fill="#ffffff" stroke="#f0c7a1" stroke-width="1.5"/>
+    <text x="1148" y="510" font-size="16" font-weight="700" fill="#7a3e10">Log-Perplexity 与分布短板（Tables 11–12）</text>
+    <text x="1148" y="530" font-size="13" fill="#7c5d46">UncheatableEval-2026-10 BPB（↓越低越好）</text>
+
+    <rect x="1148" y="544" width="358" height="26" rx="6" fill="#fff1e4"/>
+    <text x="1158" y="562" font-size="12.5" font-weight="700" fill="#7a3e10">领域</text>
+    <text x="1324" y="562" text-anchor="end" font-size="12.5" font-weight="700" fill="#1e438a">N3-Base</text>
+    <text x="1414" y="562" text-anchor="end" font-size="12.5" font-weight="700" fill="#2e6f59">Hy4-Flash</text>
+    <text x="1498" y="562" text-anchor="end" font-size="12.5" font-weight="700" fill="#52607a">DSV4-Flash</text>
+
+    <text x="1158" y="590" font-size="13.5" fill="#334155">Code</text>
+    <text x="1324" y="590" text-anchor="end" font-size="13.5" font-weight="700" fill="#1e438a">0.271</text>
+    <text x="1414" y="590" text-anchor="end" font-size="13.5" fill="#2e6f59">0.249</text>
+    <text x="1498" y="590" text-anchor="end" font-size="13.5" fill="#52607a">0.296</text>
+
+    <text x="1158" y="616" font-size="13.5" fill="#334155">Scientific Papers</text>
+    <text x="1324" y="616" text-anchor="end" font-size="13.5" font-weight="700" fill="#1e438a">0.463</text>
+    <text x="1414" y="616" text-anchor="end" font-size="13.5" fill="#2e6f59">0.450</text>
+    <text x="1498" y="616" text-anchor="end" font-size="13.5" fill="#52607a">0.479</text>
+
+    <rect x="1148" y="627" width="358" height="52" rx="6" fill="#fff0ed"/>
+    <text x="1158" y="647" font-size="13.5" font-weight="700" fill="#a63322">News（短板）</text>
+    <text x="1324" y="647" text-anchor="end" font-size="13.5" font-weight="700" fill="#a63322">0.635</text>
+    <text x="1414" y="647" text-anchor="end" font-size="13.5" fill="#2e6f59">0.604</text>
+    <text x="1498" y="647" text-anchor="end" font-size="13.5" fill="#52607a">0.596</text>
+
+    <text x="1158" y="671" font-size="13.5" font-weight="700" fill="#a63322">Fiction（短板）</text>
+    <text x="1324" y="671" text-anchor="end" font-size="13.5" font-weight="700" fill="#a63322">0.824</text>
+    <text x="1414" y="671" text-anchor="end" font-size="13.5" fill="#2e6f59">0.765</text>
+    <text x="1498" y="671" text-anchor="end" font-size="13.5" fill="#52607a">0.745</text>
+
+    <rect x="1148" y="692" width="358" height="86" rx="10" fill="#fbe8d8"/>
+    <text x="1162" y="715" font-size="13.5" font-weight="700" fill="#7a3a0b">AgenticPPL（↓）与下游解耦信号：</text>
+    <text x="1162" y="738" font-size="13" fill="#593a21">N3 Heldout 0.6653（9 模型第 5，弱于 Hy4 0.5979），</text>
+    <text x="1162" y="759" font-size="13" fill="#593a21">但在 Tiny-SFT Agentic 5/6 领先——低 PPL ≠ 强后训练潜力。</text>
+
+    <!-- Footer Banner -->
+    <rect x="52" y="832" width="1496" height="48" rx="16" fill="#172033"/>
+    <text x="800" y="863" text-anchor="middle" font-size="18.5" font-weight="600" fill="#ffffff">评测结论：基座 Prompt 对比极易受格式干扰；统一 Tiny-SFT 凸显 N3 在事实召回、代码与 Agentic 上的优势，但新闻/小说与算力成本未披露仍是硬边界</text>
+  </g>
+</svg>

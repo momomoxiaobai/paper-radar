@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+  <title id="t">STIR experimental evidence summary</title>
+  <desc id="d">Summary of SWE-bench Verified and local validation scores, time-to-target efficiency, fixed-policy repair probes, the STIR-T transfer paradox, sparse accounting, and seed sensitivity.</desc>
+  <rect width="1600" height="900" rx="32" fill="#f7f9fc"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+    <text x="50" y="70" font-size="34" font-weight="700" fill="#172033">STIR 实证证据：独立评测、修复探针与关键消融</text>
+    <text x="50" y="101" font-size="17" fill="#5b6980">依据论文 Figures 1, 2, 4, 6–10, 15 与 Tables 6, 7, 9, 11, 12 绘制 · 全部独立评测均无教师提示与修复</text>
+
+    <!-- Panel 1: Main Benchmarks & Efficiency -->
+    <rect x="50" y="122" width="480" height="688" rx="26" fill="#eaf1ff" stroke="#7c9ede" stroke-width="2"/>
+    <text x="80" y="166" font-size="23" font-weight="700" fill="#234b8c">主实验：独立成功率与耗时效率</text>
+
+    <!-- Sub-card 1a: SWE-bench Verified -->
+    <rect x="74" y="186" width="432" height="208" rx="16" fill="#ffffff"/>
+    <text x="94" y="216" font-size="17.5" font-weight="700" fill="#1e3a6d">SWE-bench Verified（500 题，贪心单次）</text>
+
+    <g font-size="14.5" fill="#334563">
+      <text x="94" y="248">Base</text>
+      <rect x="172" y="232" width="115" height="22" rx="6" fill="#9eb4d6"/>
+      <text x="296" y="248" font-weight="700" fill="#4d607d">9.8%</text>
+
+      <text x="94" y="280">GRPO</text>
+      <rect x="172" y="264" width="200" height="22" rx="6" fill="#5b88cf"/>
+      <text x="381" y="280" font-weight="700" fill="#2e5696">17.0%</text>
+
+      <text x="94" y="312">STIRs</text>
+      <rect x="172" y="296" width="228" height="22" rx="6" fill="#349474"/>
+      <text x="409" y="312" font-weight="700" fill="#1f6e53">19.4%</text>
+
+      <text x="94" y="344" font-weight="700" fill="#154032">STIR</text>
+      <rect x="172" y="328" width="240" height="22" rx="6" fill="#1d6f52"/>
+      <text x="421" y="344" font-weight="700" fill="#155740">20.4%</text>
+    </g>
+    <text x="94" y="378" font-size="13" fill="#64748b">同期公开参考：Gemma3-27B 10.2% · QwQ-32B 18.8%</text>
+
+    <!-- Sub-card 1b: Local 640 & SFT -->
+    <rect x="74" y="408" width="432" height="232" rx="16" fill="#ffffff"/>
+    <text x="94" y="438" font-size="17.5" font-weight="700" fill="#1e3a6d">本地验证集（640 题）vs 离线修复 SFT</text>
+
+    <g font-size="14.5" fill="#334563">
+      <text x="94" y="470">Base</text>
+      <rect x="192" y="454" width="110" height="21" rx="6" fill="#a8b8d0"/>
+      <text x="310" y="470" font-weight="700" fill="#5a6a82">11.25%</text>
+
+      <text x="94" y="500">Repair-SFT</text>
+      <rect x="192" y="484" width="170" height="21" rx="6" fill="#d9944e"/>
+      <text x="370" y="500" font-weight="700" fill="#9c5b1b">17.34%</text>
+
+      <text x="94" y="530">GRPO</text>
+      <rect x="192" y="514" width="184" height="21" rx="6" fill="#5b88cf"/>
+      <text x="384" y="530" font-weight="700" fill="#2e5696">18.75%</text>
+
+      <text x="94" y="560">STIRs</text>
+      <rect x="192" y="544" width="211" height="21" rx="6" fill="#349474"/>
+      <text x="411" y="560" font-weight="700" fill="#1f6e53">21.56%</text>
+
+      <text x="94" y="590" font-weight="700" fill="#154032">STIR</text>
+      <rect x="192" y="574" width="227" height="21" rx="6" fill="#1d6f52"/>
+      <text x="427" y="590" font-weight="700" fill="#155740">23.13%</text>
+    </g>
+    <text x="94" y="624" font-size="13" fill="#475569">较末期 GRPO +4.38 pp (CI [1.41, 7.50])；SFT 峰值 17.66%</text>
+
+    <!-- Sub-card 1c: Time to target -->
+    <rect x="74" y="654" width="432" height="134" rx="16" fill="#dce8ff"/>
+    <text x="94" y="684" font-size="17" font-weight="700" fill="#1f4485">目标耗时效率（Table 7，非插值实测）</text>
+    <text x="94" y="714" font-size="13.5" fill="#263f6b">达 19.84%：<tspan font-weight="700" fill="#145940">STIR 76.18 h</tspan> vs GRPO 92.31 h (<tspan font-weight="700" fill="#145940">−17.5%</tspan>)</text>
+    <text x="94" y="741" font-size="13.5" fill="#384e73">105.25 h 同窗峰值：STIR 21.09% · GRPO 19.84%</text>
+    <text x="94" y="768" font-size="13.5" fill="#4b5f80">130 步总耗时：GRPO 105.3 / STIR 135.8 / STIRs 158.5 h</text>
+
+    <!-- Panel 2: Fixed-Policy Probes (RQ2) -->
+    <rect x="560" y="122" width="480" height="688" rx="26" fill="#ecf8f3" stroke="#5aa587" stroke-width="2"/>
+    <text x="590" y="166" font-size="23" font-weight="700" fill="#1e664d">固定策略探针：什么让修复奏效</text>
+
+    <!-- Sub-card 2a: Raw vs Structured State -->
+    <rect x="584" y="186" width="432" height="145" rx="16" fill="#ffffff"/>
+    <text x="604" y="216" font-size="17.5" font-weight="700" fill="#1a523e">状态表示对比（同策略 / 同分叉 / 256 次采样）</text>
+    <g font-size="14.5" fill="#314d43">
+      <text x="604" y="252">原始日志转储</text>
+      <rect x="720" y="236" width="24" height="22" rx="5" fill="#b4c4bc"/>
+      <text x="754" y="252" font-weight="700" fill="#63756c">0.39%（1/256）</text>
+
+      <text x="604" y="288" font-weight="700">结构化状态包</text>
+      <rect x="720" y="272" width="180" height="22" rx="6" fill="#238261"/>
+      <text x="909" y="288" font-weight="700" fill="#186047">4.69%</text>
+    </g>
+    <text x="604" y="318" font-size="13.5" fill="#49665c">信息结构化带来 12× 有效修复率提升（12/256 vs 1/256）</text>
+
+    <!-- Sub-card 2b: 7-Arm Intervention Probe -->
+    <rect x="584" y="346" width="432" height="328" rx="16" fill="#ffffff"/>
+    <text x="604" y="376" font-size="17.5" font-weight="700" fill="#1a523e">7 组干预消融（16 状态 × 2 次，严格通过率）</text>
+
+    <g font-size="14" fill="#314d43">
+      <text x="604" y="410">Root · 无提示</text>
+      <rect x="752" y="396" width="4" height="19" rx="2" fill="#cbd5e1"/>
+      <text x="765" y="410" fill="#64748b">0.0% (0/32)</text>
+
+      <text x="604" y="442">Fork · 无提示</text>
+      <rect x="752" y="428" width="4" height="19" rx="2" fill="#cbd5e1"/>
+      <text x="765" y="442" fill="#64748b">0.0% (0/32)</text>
+
+      <text x="604" y="474">Fork · 仅文件位置</text>
+      <rect x="752" y="460" width="4" height="19" rx="2" fill="#cbd5e1"/>
+      <text x="765" y="474" fill="#64748b">0.0% (0/32)</text>
+
+      <text x="604" y="506">Fork · 仅诊断</text>
+      <rect x="752" y="492" width="38" height="19" rx="5" fill="#77bfa3"/>
+      <text x="799" y="506" font-weight="700" fill="#2c6e56">9.4% (3/32)</text>
+
+      <text x="604" y="538">Root · 完整提示</text>
+      <rect x="752" y="524" width="100" height="19" rx="5" fill="#49a382"/>
+      <text x="861" y="538" font-weight="700" fill="#1f6b4f">25.0% (8/32)</text>
+
+      <text x="604" y="570" font-weight="700" fill="#144d39">Fork · 完整提示</text>
+      <rect x="752" y="556" width="188" height="19" rx="5" fill="#1c7355"/>
+      <text x="948" y="570" font-weight="700" fill="#145740">46.9%</text>
+
+      <text x="604" y="602">Fork+历史 · 完整</text>
+      <rect x="752" y="588" width="188" height="19" rx="5" fill="#2a8666"/>
+      <text x="948" y="602" font-weight="700" fill="#1d664c">46.9%</text>
+    </g>
+    <text x="604" y="636" font-size="13.5" fill="#49665c">• Fork+完整提示在 12/16 状态至少救回 1 次（Root 仅 6/16）</text>
+    <text x="604" y="658" font-size="13.5" fill="#49665c">• 完整提示 Fork / +历史 分别触发 1 / 2 例合规路径拦截</text>
+
+    <!-- Sub-card 2c: Key Takeaway + Python Pilot -->
+    <rect x="584" y="688" width="432" height="100" rx="16" fill="#d7f2e6"/>
+    <text x="604" y="716" font-size="16" font-weight="700" fill="#16543e">机制边界与跨接口探索（Appendix F.4）</text>
+    <text x="604" y="744" font-size="14" fill="#2b5949">• 仅回到分叉或指明文件不足以恢复；需状态 + 可执行提示配合</text>
+    <text x="604" y="769" font-size="13.5" fill="#2b5949">• Python 试探：APPS 分叉 39.3% vs 28.6%，MBPP 0/21</text>
+
+    <!-- Panel 3: Paradox, Accounting & Seed Stability -->
+    <rect x="1070" y="122" width="480" height="688" rx="26" fill="#fff2e7" stroke="#d99450" stroke-width="2"/>
+    <text x="1100" y="166" font-size="23" font-weight="700" fill="#8f4a16">核心悖论、稀疏账本与种子方差</text>
+
+    <!-- Sub-card 3a: Transfer Paradox -->
+    <rect x="1094" y="186" width="432" height="222" rx="16" fill="#ffffff"/>
+    <text x="1114" y="216" font-size="17.5" font-weight="700" fill="#824011">关键发现：辅助修复率 ≠ 独立迁移率</text>
+    <text x="1114" y="241" font-size="13" fill="#7c624d">公开证据 (STIR ≤768 tok) vs 参考增强 (STIR-T ≤3072 tok)</text>
+
+    <g font-size="14.5">
+      <text x="1114" y="274" fill="#5c4738">探针有效修复 (628 次)</text>
+      <text x="1352" y="274" text-anchor="end" font-weight="700" fill="#1f6f52">6.5%</text>
+      <text x="1504" y="274" text-anchor="end" font-weight="700" fill="#b85d19">21.5% (3.3×)</text>
+
+      <text x="1114" y="304" fill="#5c4738">挽救全零组 (36 组)</text>
+      <text x="1352" y="304" text-anchor="end" font-weight="700" fill="#1f6f52">41.7%</text>
+      <text x="1504" y="304" text-anchor="end" font-weight="700" fill="#b85d19">80.6% (1.9×)</text>
+
+      <text x="1114" y="334" fill="#5c4738">训练装配批次奖励</text>
+      <text x="1352" y="334" text-anchor="end" font-weight="700" fill="#1f6f52">19.76%</text>
+      <text x="1504" y="334" text-anchor="end" font-weight="700" fill="#b85d19">24.10%</text>
+
+      <rect x="1108" y="348" width="404" height="44" rx="9" fill="#fdf0e1"/>
+      <text x="1120" y="375" font-weight="700" fill="#75380d">第 100 步无提示本地得分</text>
+      <text x="1376" y="375" text-anchor="end" font-weight="700" fill="#16664a">143/640</text>
+      <text x="1502" y="375" text-anchor="end" font-weight="700" fill="#9c4221">137/640 (反低)</text>
+    </g>
+
+    <!-- Sub-card 3b: Sparse Signal Accounting -->
+    <rect x="1094" y="422" width="432" height="176" rx="16" fill="#ffffff"/>
+    <text x="1114" y="452" font-size="17.5" font-weight="700" fill="#824011">130 步极稀疏干预账本（STIR 主实验）</text>
+    <g font-size="14.5" fill="#544234">
+      <text x="1114" y="484">• 稀疏替换：<tspan font-weight="700" fill="#1e664d">198 / 66,560 槽位（仅 0.30%）</tspan></text>
+      <text x="1114" y="512">• Z 通道追加：568 采样（0.85%）→ 58 完整组</text>
+      <text x="1114" y="540">• 有效全零对比：<tspan font-weight="700" fill="#b85d19">13 组有正负优势</tspan>（45 组全败保留）</text>
+      <text x="1114" y="568">• 交互压缩：轮次 <tspan font-weight="700" fill="#1e664d">−32.9%</tspan>，动作 token <tspan font-weight="700" fill="#1e664d">−24.1%</tspan></text>
+    </g>
+
+    <!-- Sub-card 3c: 3-Seed Continuation -->
+    <rect x="1094" y="612" width="432" height="176" rx="16" fill="#ffe4cc"/>
+    <text x="1114" y="642" font-size="17" font-weight="700" fill="#7d3d10">三随机种子续训（同起点 19.84%，+20 步）</text>
+    <g font-size="14.5" fill="#4f3b2c">
+      <text x="1114" y="675">GRPO</text>
+      <text x="1504" y="675" text-anchor="end">18.75 / 21.09 / 18.75 → <tspan font-weight="700">19.53 ± 1.35%</tspan></text>
+
+      <text x="1114" y="706" font-weight="700" fill="#175942">STIRs</text>
+      <text x="1504" y="706" text-anchor="end">19.38 / 20.00 / 20.31 → <tspan font-weight="700" fill="#175942">19.90 ± 0.48%</tspan></text>
+
+      <text x="1114" y="737">STIR</text>
+      <text x="1504" y="737" text-anchor="end">20.31 / 20.94 / 17.66 → <tspan font-weight="700" fill="#9c4221">19.64 ± 1.74%</tspan></text>
+    </g>
+    <text x="1114" y="770" font-size="13" fill="#785337">STIRs 短期最稳（SD 较 GRPO 降 65%）；STIR 长期上限更高</text>
+
+    <!-- Bottom footer -->
+    <rect x="50" y="828" width="1500" height="48" rx="14" fill="#172033"/>
+    <text x="800" y="858" text-anchor="middle" font-size="17" fill="#ffffff">外部泛化口径：InterCode Python 51.05% (+0.67 pp, 1,052 题) · AIME 2025 50.00% (+3.33 pp, 30 题) · InterCode SWE 仅完成 565/2,294 题</text>
+  </g>
+</svg>

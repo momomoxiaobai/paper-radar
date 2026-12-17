@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+  <title id="t">54 组设定实证结果、任务级影响与定向改造对比</title>
+  <desc id="d">汇总 54 组实验设定的统计显著性分布、15006 条观测的挽救/破坏率差值以及 AD、MT、SP-Fix 三项定向改造效果。</desc>
+  <rect width="1600" height="900" rx="32" fill="#f7f9fc"/>
+
+  <g font-family="system-ui,-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Header -->
+    <text x="50" y="64" font-size="34" font-weight="700" fill="#172033">实证证据：54 组设定分布、任务级影响与定向改造验证</text>
+    <text x="50" y="96" font-size="18" fill="#5a6880">依据论文 Sections V–VII 与 Figs. 3–8 重绘｜配对检验：McNemar 精确检验 + BH FDR（q = 0.05，按基准分组）</text>
+
+    <!-- Panel 1: 54 Settings & Funnel Separation -->
+    <rect x="50" y="122" width="480" height="733" rx="26" fill="#eaf1ff" stroke="#9ab6e6" stroke-width="2"/>
+    <text x="78" y="166" font-size="24" font-weight="700" fill="#1f4685">一、54 组设定分布与漏斗分离</text>
+
+    <!-- Big KPI -->
+    <rect x="78" y="186" width="424" height="92" rx="16" fill="#ffffff"/>
+    <text x="102" y="246" font-size="52" font-weight="800" fill="#2456a6">9 / 54</text>
+    <text x="270" y="224" font-size="16" font-weight="700" fill="#1e2d47">仅 16.7% 显著提升</text>
+    <text x="270" y="249" font-size="14.5" fill="#52627a">全部集中在 SWE-bench Verified</text>
+    <text x="270" y="270" font-size="14.5" fill="#52627a">0 组出现统计显著下降</text>
+
+    <!-- By Benchmark Breakdown -->
+    <text x="78" y="314" font-size="17" font-weight="700" fill="#253b5e">按基准拆分（每基准 18 组设定）</text>
+
+    <!-- Verified -->
+    <text x="78" y="346" font-size="15" font-weight="700" fill="#23334c">SWE-bench Verified（500 题｜69% 单目标）</text>
+    <rect x="78" y="356" width="424" height="24" rx="8" fill="#d3e1f7"/>
+    <rect x="78" y="356" width="212" height="24" rx="8" fill="#2f66be"/>
+    <text x="184" y="373" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">9 / 18 显著（GLM×6, DS-CH×3）</text>
+    <text x="396" y="373" text-anchor="middle" font-size="13" fill="#3a4f70">9 组不显著</text>
+
+    <!-- Pro -->
+    <text x="78" y="410" font-size="15" font-weight="700" fill="#23334c">SWE-bench Pro（283 题｜28.9% 单目标）</text>
+    <rect x="78" y="420" width="424" height="24" rx="8" fill="#d3e1f7"/>
+    <text x="290" y="437" text-anchor="middle" font-size="13.5" font-weight="700" fill="#465b7d">0 / 18 显著（12 组过 C1+C2，13 组 C3 最弱）</text>
+
+    <!-- Terminal -->
+    <text x="78" y="474" font-size="15" font-weight="700" fill="#23334c">Terminal-bench 2.1（89 题｜23.0% 单目标）</text>
+    <rect x="78" y="484" width="424" height="24" rx="8" fill="#d3e1f7"/>
+    <text x="290" y="501" text-anchor="middle" font-size="13.5" font-weight="700" fill="#465b7d">0 / 18 显著（14 组三条件全弱，C2 全 &lt;10%）</text>
+
+    <!-- Funnel Separation Card -->
+    <rect x="78" y="530" width="424" height="196" rx="16" fill="#ffffff"/>
+    <text x="98" y="560" font-size="16.5" font-weight="700" fill="#1f4685">三条件联合筛选效果（30% 阈值）</text>
+
+    <text x="98" y="594" font-size="15" fill="#2a3952">三条件全 ≥ 30%（11 组）</text>
+    <rect x="98" y="604" width="380" height="24" rx="8" fill="#e2eaf8"/>
+    <rect x="98" y="604" width="276" height="24" rx="8" fill="#2b8764"/>
+    <text x="236" y="621" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">8 / 11 显著（72.7%）</text>
+
+    <text x="98" y="656" font-size="15" fill="#2a3952">至少一项 &lt; 30%（43 组）</text>
+    <rect x="98" y="666" width="380" height="24" rx="8" fill="#e2eaf8"/>
+    <rect x="98" y="666" width="14" height="24" rx="7" fill="#d97736"/>
+    <text x="122" y="683" font-size="13.5" font-weight="700" fill="#7c471b">1 / 43 显著（2.3%，仅 GLM-5.2 CH AD）</text>
+
+    <text x="98" y="714" font-size="13.5" fill="#52627a">阈值敏感性（弱条件显著数）：10%→0｜20%→0｜30%→1｜50%→3</text>
+
+    <!-- Bottom Correlation Box -->
+    <rect x="78" y="742" width="424" height="90" rx="14" fill="#dce7fb"/>
+    <text x="98" y="768" font-size="15" font-weight="700" fill="#1f4685">单看遵循度无法预测收益（Pearson r）</text>
+    <text x="98" y="794" font-size="14.5" fill="#2b4166">Verified：<tspan font-weight="700">+0.41</tspan> ｜ Pro：<tspan font-weight="700">+0.02</tspan> ｜ Terminal：<tspan font-weight="700">−0.28</tspan></text>
+    <text x="98" y="818" font-size="13.5" fill="#465c80">配置级（18 配置）：全达标 3/4 显著 vs 含弱项 0/14</text>
+
+    <!-- Panel 2: Task-Level Rescue / Break & Hidden Churn -->
+    <rect x="555" y="122" width="480" height="733" rx="26" fill="#ecf8f3" stroke="#7ec0a6" stroke-width="2"/>
+    <text x="583" y="166" font-size="24" font-weight="700" fill="#1d6149">二、任务级诊断效应与隐藏翻转</text>
+    <text x="583" y="196" font-size="15" fill="#46685c">基于 15,006 条任务-技能库配对观测（满足条件 vs 未满足）</text>
+
+    <!-- Legend -->
+    <rect x="583" y="212" width="16" height="16" rx="4" fill="#2b8a67"/>
+    <text x="606" y="225" font-size="14" fill="#2a473c">挽救率提升（Rescue Δ, pp）</text>
+    <rect x="795" y="212" width="16" height="16" rx="4" fill="#3b74c4"/>
+    <text x="818" y="225" font-size="14" fill="#2a473c">破坏率降幅（Break 减少, pp）</text>
+
+    <!-- Grouped Horizontal Bars (scale: 1 pp = 10 px, max 32.1 pp = 321 px) -->
+    <rect x="583" y="242" width="424" height="304" rx="16" fill="#ffffff"/>
+
+    <!-- C1 -->
+    <text x="602" y="274" font-size="15.5" font-weight="700" fill="#263b33">C1 Routing（路由命中）</text>
+    <rect x="602" y="284" width="55" height="16" rx="6" fill="#2b8a67"/>
+    <text x="665" y="297" font-size="13.5" font-weight="700" fill="#1f6b4e">+5.5 pp 挽救</text>
+    <rect x="602" y="305" width="40" height="16" rx="6" fill="#3b74c4"/>
+    <text x="650" y="318" font-size="13.5" font-weight="700" fill="#275596">−4.0 pp 破坏</text>
+
+    <!-- C2 -->
+    <text x="602" y="350" font-size="15.5" font-weight="700" fill="#263b33">C2 Adherence（遵循验证流）</text>
+    <rect x="602" y="360" width="108" height="16" rx="6" fill="#2b8a67"/>
+    <text x="718" y="373" font-size="13.5" font-weight="700" fill="#1f6b4e">+10.8 pp 挽救</text>
+    <rect x="602" y="381" width="84" height="16" rx="6" fill="#3b74c4"/>
+    <text x="694" y="394" font-size="13.5" font-weight="700" fill="#275596">−8.4 pp 破坏</text>
+
+    <!-- C3 -->
+    <text x="602" y="426" font-size="15.5" font-weight="700" fill="#263b33">C3 Scope（单目标覆盖代理）</text>
+    <rect x="602" y="436" width="128" height="16" rx="6" fill="#2b8a67"/>
+    <text x="738" y="449" font-size="13.5" font-weight="700" fill="#1f6b4e">+12.8 pp 挽救</text>
+    <rect x="602" y="457" width="64" height="16" rx="6" fill="#3b74c4"/>
+    <text x="674" y="470" font-size="13.5" font-weight="700" fill="#275596">−6.4 pp 破坏</text>
+
+    <!-- Completion -->
+    <text x="602" y="498" font-size="15.5" font-weight="700" fill="#263b33">Completion（执行前提，非库文本）</text>
+    <rect x="602" y="508" width="108" height="15" rx="6" fill="#2b8a67"/>
+    <text x="718" y="520" font-size="13.5" font-weight="700" fill="#1f6b4e">+12.6 pp 挽救</text>
+    <rect x="602" y="527" width="275" height="15" rx="6" fill="#3b74c4"/>
+    <text x="885" y="539" font-size="13.5" font-weight="700" fill="#275596">−32.1 pp 破坏</text>
+
+    <!-- Hidden Churn & Heterogeneity Cards -->
+    <rect x="583" y="564" width="424" height="80" rx="14" fill="#ffffff"/>
+    <text x="602" y="590" font-size="15.5" font-weight="700" fill="#1d6149">总分之下的剧烈翻转与成本</text>
+    <text x="602" y="614" font-size="14" fill="#3a594e">每组至少翻转 <tspan font-weight="700">5%</tspan> 任务，中位数达 <tspan font-weight="700">20%</tspan></text>
+    <text x="602" y="634" font-size="14" fill="#3a594e">SWE-bench 输入 token 估计量增加 <tspan font-weight="700">1.1× – 2.9×</tspan></text>
+
+    <rect x="583" y="656" width="424" height="82" rx="14" fill="#ffffff"/>
+    <text x="602" y="682" font-size="15.5" font-weight="700" fill="#1d6149">天花板效应（DS-Flash + OC, Verified）</text>
+    <text x="602" y="706" font-size="14" fill="#3a594e">基线已达 <tspan font-weight="700">90.4%</tspan>；库虽挽救 31%–42% 失败且仅破坏</text>
+    <text x="602" y="727" font-size="14" fill="#3a594e">2%–3% 成功，因可挽救空间极小，净增仍 &lt; 2 pp</text>
+
+    <rect x="583" y="750" width="424" height="82" rx="14" fill="#d7f0e5"/>
+    <text x="602" y="776" font-size="15.5" font-weight="700" fill="#1d6149">弱模型折损（Qwen3.6-35B-A3B, Verified）</text>
+    <text x="602" y="800" font-size="14" fill="#234d3e">破坏 <tspan font-weight="700" fill="#b43e3e">11%–21%</tspan> 基线成功，仅挽救 23%–30% 失败</text>
+    <text x="602" y="821" font-size="14" fill="#234d3e">同为 ~63–66% 基线，GLM 涨 8–10 pp，Qwen −4.1~+2.6</text>
+
+    <!-- Panel 3: RQ3 Targeted Interventions -->
+    <rect x="1060" y="122" width="490" height="733" rx="26" fill="#fff2e7" stroke="#df9e60" stroke-width="2"/>
+    <text x="1088" y="166" font-size="24" font-weight="700" fill="#8c450f">三、RQ3 定向改造：改行为 ≠ 提分数</text>
+    <text x="1088" y="196" font-size="15" fill="#7a5639">仅修改目标 Skill 文本，保持模型、Harness 与环境完全一致</text>
+
+    <!-- Repair 1: AD C1 -->
+    <rect x="1088" y="216" width="434" height="140" rx="16" fill="#ffffff"/>
+    <rect x="1106" y="232" width="118" height="26" rx="8" fill="#ede8fc"/>
+    <text x="1165" y="250" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4f3ba6">改 C1 · AD 路由</text>
+    <text x="1236" y="250" font-size="14" fill="#5e6878">GLM-5.2 CH · Verified</text>
+    <text x="1106" y="284" font-size="14.5" fill="#2f3a4d">调试步骤加入显式测试技能引用（454 题配对）</text>
+    <text x="1106" y="309" font-size="14.5" fill="#4f3ba6" font-weight="700">行为剧变：路由 22% → 80%｜遵循 32% → 86%</text>
+    <rect x="1106" y="320" width="398" height="26" rx="8" fill="#f1f5f9"/>
+    <text x="1305" y="338" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">解决率 vs 对照：+1.8 pp（不显著；原 AD 已有 +7.9）</text>
+
+    <!-- Repair 2: MT C2 -->
+    <rect x="1088" y="372" width="434" height="140" rx="16" fill="#ffffff"/>
+    <rect x="1106" y="388" width="118" height="26" rx="8" fill="#e1f5ed"/>
+    <text x="1165" y="406" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f6f52">改 C2 · MT 遵循</text>
+    <text x="1236" y="406" font-size="14" fill="#5e6878">DS-Flash CH · Verified</text>
+    <text x="1106" y="440" font-size="14.5" fill="#2f3a4d">禁止临时脚本替代，强制先跑失败测试（477 题配对）</text>
+    <text x="1106" y="465" font-size="14.5" fill="#1f6f52" font-weight="700">行为上升：遵循度 73% → 81.8%（原本已达标）</text>
+    <rect x="1106" y="476" width="398" height="26" rx="8" fill="#f1f5f9"/>
+    <text x="1305" y="494" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">解决率 vs 原 MT：−0.4 pp（不显著；达标处加码无益）</text>
+
+    <!-- Repair 3: SP-Fix C3 (Highlighted) -->
+    <rect x="1088" y="528" width="434" height="304" rx="18" fill="#ffffff" stroke="#d47b2c" stroke-width="2.5"/>
+    <rect x="1106" y="544" width="150" height="28" rx="8" fill="#c76e20"/>
+    <text x="1181" y="563" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">改 C3 · SP-Fix 扩覆盖</text>
+    <text x="1268" y="563" font-size="14" font-weight="700" fill="#85430d">实现前拆解需求并全程核验</text>
+
+    <!-- Pro Bar Comparison -->
+    <text x="1106" y="598" font-size="15" font-weight="700" fill="#292018">SWE-bench Pro（DS-Flash CH, 283 题）</text>
+    <text x="1106" y="624" font-size="13.5" fill="#635344">无库</text>
+    <rect x="1166" y="611" width="146" height="18" rx="6" fill="#94a3b8"/>
+    <text x="1322" y="625" font-size="13.5" font-weight="700" fill="#475569">56%（39 calls）</text>
+
+    <text x="1106" y="649" font-size="13.5" fill="#635344">原 SP</text>
+    <rect x="1166" y="636" width="140" height="18" rx="6" fill="#d9a066"/>
+    <text x="1316" y="650" font-size="13.5" font-weight="700" fill="#8a521f">54%（65 calls）</text>
+
+    <text x="1106" y="674" font-size="13.5" font-weight="700" fill="#9e470c">SP-Fix</text>
+    <rect x="1166" y="661" width="169" height="18" rx="6" fill="#c76e20"/>
+    <text x="1345" y="675" font-size="13.5" font-weight="700" fill="#9e470c">65%（+11.3 pp 显著）</text>
+
+    <!-- Dose-response & Controls -->
+    <line x1="1106" y1="696" x2="1504" y2="696" stroke="#f0d5ba" stroke-width="1.5"/>
+    <text x="1106" y="720" font-size="14" fill="#3d2c1e"><tspan font-weight="700">目标数梯度（Pro）：</tspan>+2.6 → +6.7 → +17.1 → +15.1 pp</text>
+    <text x="1106" y="741" font-size="13.5" fill="#7c5637">Jonckheere–Terpstra 趋势检验 p = 0.037（目标越多收益越大）</text>
+
+    <text x="1106" y="768" font-size="14" fill="#3d2c1e"><tspan font-weight="700">对照 Verified：</tspan>90% vs 90%（+0.2 pp n.s.，单目标无需扩覆）</text>
+    <text x="1106" y="791" font-size="14" fill="#3d2c1e"><tspan font-weight="700">泛化 Terminal：</tspan>31.5% → <tspan font-weight="700" fill="#9e470c">44.9%</tspan>（较基线 +13.4 pp 显著）</text>
+    <text x="1106" y="814" font-size="13" fill="#8a5a35">代价：Pro 中位调用 65 → 124；Terminal 有 4 例停等人工审批</text>
+  </g>
+</svg>

@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+  <title id="t">Forty-Year Evolution of Pairing Heap Decrease-Key Bounds and Heap Comparison</title>
+  <desc id="d">Chart showing the 1986 to 2026 progression of upper and lower bounds for decrease-key in standard pairing heaps, alongside an amortized complexity comparison table of classic and self-adjusting heaps.</desc>
+  <defs>
+    <marker id="arr-down" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1e7c59"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" rx="32" fill="#f7f9fc"/>
+
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <text x="68" y="64" font-size="35" font-weight="700" fill="#172033">配对堆四十年 decrease-key 界限演进与经典堆对照（1986–2026）</text>
+    <text x="68" y="98" font-size="19" fill="#54637a">依据 Section 1、Theorem 5.16、Section 6 及文献 [4–6, 9–12, 16, 18–21, 23] 绘制；清晰区分 v1 已证上界与完整版预告紧界</text>
+
+    <!-- LEFT PANEL: 40-Year Asymptotic Evolution -->
+    <rect x="60" y="124" width="906" height="652" rx="26" fill="#edf2fb" stroke="#7c9cd6" stroke-width="2.5"/>
+    <text x="90" y="168" font-size="24" font-weight="700" fill="#214689">标准两趟配对堆 decrease-key 摊还界演进（渐近层级示意）</text>
+
+    <!-- Inner white chart box -->
+    <rect x="86" y="188" width="854" height="492" rx="18" fill="#ffffff"/>
+
+    <!-- Horizontal asymptotic tier guidelines -->
+    <g stroke="#e3e9f4" stroke-width="1.5">
+      <line x1="258" y1="236" x2="914" y2="236"/>
+      <line x1="258" y1="336" x2="914" y2="336"/>
+      <line x1="258" y1="446" x2="914" y2="446"/>
+      <line x1="258" y1="538" x2="914" y2="538"/>
+      <line x1="258" y1="622" x2="914" y2="622"/>
+    </g>
+
+    <!-- Y-axis tier labels -->
+    <g font-size="14.5" font-weight="600" fill="#3a4c6b" text-anchor="end">
+      <text x="246" y="241">O(lg n)</text>
+      <text x="246" y="332">2^(Θ(√lg lg N))</text>
+      <text x="246" y="352" font-size="12.5" font-weight="400" fill="#6b7a94">超多双对数</text>
+      <text x="246" y="442">O((lg lg n)² lg³ n)</text>
+      <text x="246" y="461" font-size="12.5" font-weight="700" fill="#1e654b">v1 完整证明</text>
+      <text x="246" y="543" fill="#6c7b93">O(lg lg n · lg³ n)</text>
+      <text x="246" y="627" fill="#a8274d">Θ(lg lg n)</text>
+    </g>
+
+    <!-- Axes -->
+    <line x1="258" y1="208" x2="258" y2="648" stroke="#9eb0cf" stroke-width="2"/>
+    <line x1="258" y1="648" x2="916" y2="648" stroke="#9eb0cf" stroke-width="2"/>
+
+    <!-- X-axis year ticks -->
+    <g font-size="14" font-weight="600" fill="#4f607d" text-anchor="middle">
+      <text x="296" y="670">1986</text>
+      <text x="418" y="670">1999</text>
+      <text x="498" y="670">2000</text>
+      <text x="610" y="670">2005</text>
+      <text x="746" y="670">2022</text>
+      <text x="868" y="670">2026</text>
+    </g>
+
+    <!-- Shaded breakthrough zone between 2022 and 2026 -->
+    <rect x="746" y="352" width="122" height="94" rx="10" fill="#e6f7ef" opacity="0.85"/>
+    <text x="807" y="393" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b6b4e">打破 20 年壁垒</text>
+    <text x="807" y="414" text-anchor="middle" font-size="12.5" fill="#2c6e56">N → n 且 ins O(1)</text>
+
+    <!-- Multipass/Pure/Lazy reference line -->
+    <line x1="766" y1="538" x2="898" y2="538" stroke="#7d8fa8" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="756" y="534" text-anchor="end" font-size="13" fill="#5e6f87">Multipass/Pure/Lazy 变体参考 (2023–26)</text>
+
+    <!-- Lower Bound Line (Fredman 1999 & Iacono-Ozkan 2014) -->
+    <line x1="418" y1="622" x2="898" y2="622" stroke="#c8335e" stroke-width="3.2" stroke-dasharray="9 6"/>
+    <circle cx="418" cy="622" r="7" fill="#c8335e"/>
+    <text x="430" y="608" font-size="14.5" font-weight="700" fill="#a8274d">Fredman (1999) 下界：Ω(lg lg n)</text>
+    <text x="430" y="641" font-size="13" fill="#8b3b54">否证 O(1) 猜想；Iacono–Özkan (2014) 推广至纯堆模型</text>
+
+    <!-- Upper Bound Progression Polyline -->
+    <polyline points="296,236 498,236 610,322 746,352 868,446" fill="none" stroke="#2554a3" stroke-width="4"/>
+
+    <!-- Milestone dots & annotations -->
+    <!-- 1986 FSST -->
+    <circle cx="296" cy="236" r="7.5" fill="#2554a3"/>
+    <text x="304" y="219" font-size="14" font-weight="700" fill="#1e3f7c">FSST (1986)</text>
+    <text x="304" y="257" font-size="13" fill="#4f607d">全操作 O(lg n)</text>
+
+    <!-- 2000 Iacono -->
+    <circle cx="498" cy="236" r="7.5" fill="#2554a3"/>
+    <text x="506" y="219" font-size="14" font-weight="700" fill="#1e3f7c">Iacono (2000)</text>
+    <text x="506" y="257" font-size="13" fill="#4f607d">ins/meld 降至 O(1)</text>
+
+    <!-- 2005 Pettie -->
+    <circle cx="610" cy="322" r="7.5" fill="#2554a3"/>
+    <text x="618" y="302" font-size="14" font-weight="700" fill="#1e3f7c">Pettie (2005)</text>
+    <text x="618" y="319" font-size="13" fill="#4f607d">O(4^(√lg lg N)) [ins/DK]</text>
+
+    <!-- 2022 Sinnamon -->
+    <circle cx="746" cy="352" r="7.5" fill="#2554a3"/>
+    <text x="738" y="378" text-anchor="end" font-size="14" font-weight="700" fill="#1e3f7c">Sinnamon (2022)</text>
+    <text x="738" y="396" text-anchor="end" font-size="12.5" fill="#4f607d">O(√lg lg N · 2^(√2 lg lg N))</text>
+
+    <!-- 2026 Xu-Tarjan v1 -->
+    <circle cx="868" cy="446" r="9.5" fill="#1d8560" stroke="#ffffff" stroke-width="2.5"/>
+    <rect x="646" y="456" width="212" height="52" rx="10" fill="#e4f6ee" stroke="#2c8f6b" stroke-width="1.5"/>
+    <text x="752" y="478" text-anchor="middle" font-size="14" font-weight="700" fill="#145840">Xu &amp; Tarjan (2026 v1)</text>
+    <text x="752" y="498" text-anchor="middle" font-size="13" fill="#1d6d50">Theorem 5.16 严格证得</text>
+
+    <!-- Dashed drop to 2026 Full Version Tight Bound -->
+    <line x1="868" y1="458" x2="868" y2="606" stroke="#1e7c59" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#arr-down)"/>
+    <circle cx="868" cy="622" r="9" fill="#ffffff" stroke="#1e7c59" stroke-width="3.2"/>
+    <rect x="754" y="556" width="106" height="44" rx="8" fill="#fff4e5" stroke="#d58a42" stroke-width="1.3"/>
+    <text x="807" y="575" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8c4714">完整版预告</text>
+    <text x="807" y="592" text-anchor="middle" font-size="12" fill="#8c4714">O(lg lg n) 紧界</text>
+
+    <!-- Footnote inside Left Panel -->
+    <rect x="86" y="694" width="854" height="62" rx="14" fill="#dfe8f7"/>
+    <text x="106" y="720" font-size="15" font-weight="700" fill="#214689">规模参数与版本口径说明</text>
+    <text x="106" y="743" font-size="14.5" fill="#3a4e70">纵轴为渐近层级示意（非等距）；lg³ n 简记 lg lg lg n。Pettie/Sinnamon 依赖全序列最大堆规模 N，本文收紧至当前临时节点数 n。</text>
+
+    <!-- RIGHT PANEL: Comparison Table -->
+    <rect x="996" y="124" width="544" height="652" rx="26" fill="#ecf8f3" stroke="#4d9b7c" stroke-width="2.5"/>
+    <text x="1024" y="168" font-size="24" font-weight="700" fill="#1e654b">经典堆与自调整堆摊还复杂度对照</text>
+
+    <!-- Table Header -->
+    <rect x="1020" y="190" width="496" height="44" rx="12" fill="#216b51"/>
+    <g font-size="15.5" font-weight="700" fill="#ffffff">
+      <text x="1038" y="218">数据结构</text>
+      <text x="1238" y="218" text-anchor="middle">ins / meld</text>
+      <text x="1364" y="218" text-anchor="middle">dec-key</text>
+      <text x="1470" y="218" text-anchor="middle">del-min</text>
+    </g>
+
+    <!-- Row 1: Binary Heap -->
+    <rect x="1020" y="246" width="496" height="72" rx="14" fill="#ffffff"/>
+    <text x="1036" y="276" font-size="16" font-weight="700" fill="#1f2d42">Binary Heap (1964)</text>
+    <text x="1036" y="300" font-size="13.5" fill="#63738c">最坏复杂度，无 O(1) 合并</text>
+    <text x="1238" y="286" text-anchor="middle" font-size="15" fill="#3b4d66">O(lg n) / O(n)</text>
+    <text x="1364" y="286" text-anchor="middle" font-size="15" fill="#3b4d66">O(lg n)</text>
+    <text x="1470" y="286" text-anchor="middle" font-size="15" fill="#3b4d66">O(lg n)</text>
+
+    <!-- Row 2: Fibonacci Heap -->
+    <rect x="1020" y="328" width="496" height="72" rx="14" fill="#ffffff"/>
+    <text x="1036" y="358" font-size="16" font-weight="700" fill="#1f2d42">Fibonacci Heap (1987)</text>
+    <text x="1036" y="382" font-size="13.5" fill="#63738c">摊还最优，但需秩/标记与级联切</text>
+    <text x="1238" y="368" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1f7556">O(1)</text>
+    <text x="1364" y="368" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1f7556">O(1)</text>
+    <text x="1470" y="368" text-anchor="middle" font-size="15" fill="#3b4d66">O(lg n)</text>
+
+    <!-- Row 3: Slim / Smooth Heap -->
+    <rect x="1020" y="410" width="496" height="72" rx="14" fill="#ffffff"/>
+    <text x="1036" y="440" font-size="16" font-weight="700" fill="#1f2d42">Slim / Smooth (2018–25)</text>
+    <text x="1036" y="464" font-size="13.5" fill="#63738c">改写 delete-min，已证紧界 [20]</text>
+    <text x="1238" y="450" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1f7556">O(1)</text>
+    <text x="1364" y="450" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1f7556">O(lg lg n)</text>
+    <text x="1470" y="450" text-anchor="middle" font-size="15" fill="#3b4d66">O(lg n)</text>
+
+    <!-- Row 4: Multipass / Pure / Lazy -->
+    <rect x="1020" y="492" width="496" height="72" rx="14" fill="#ffffff"/>
+    <text x="1036" y="522" font-size="16" font-weight="700" fill="#1f2d42">Multipass / Pure / Lazy</text>
+    <text x="1036" y="546" font-size="13.5" fill="#63738c">Sinnamon–Tarjan [20] &amp; [23]</text>
+    <text x="1238" y="532" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1f7556">O(1)</text>
+    <text x="1364" y="532" text-anchor="middle" font-size="14.5" fill="#2d4d6e">O(lg lg n·lg³ n)</text>
+    <text x="1470" y="532" text-anchor="middle" font-size="15" fill="#3b4d66">O(lg n)</text>
+
+    <!-- Row 5: Standard Pairing v1 -->
+    <rect x="1020" y="574" width="496" height="78" rx="14" fill="#d7f2e6" stroke="#30946f" stroke-width="2"/>
+    <text x="1036" y="605" font-size="16.5" font-weight="700" fill="#14533c">Standard Pairing（本文 v1）</text>
+    <text x="1036" y="631" font-size="13.5" fill="#216149">Theorem 5.16 完整证明（无算法改动）</text>
+    <text x="1238" y="618" text-anchor="middle" font-size="15.5" font-weight="700" fill="#14533c">O(1)</text>
+    <text x="1364" y="618" text-anchor="middle" font-size="14.5" font-weight="700" fill="#14533c">O((lg lg n)² lg³ n)</text>
+    <text x="1470" y="618" text-anchor="middle" font-size="15" font-weight="700" fill="#14533c">O(lg n)</text>
+
+    <!-- Row 6: Standard Pairing Full Version -->
+    <rect x="1020" y="664" width="496" height="78" rx="14" fill="#fff3e6" stroke="#d58a42" stroke-width="2" stroke-dasharray="7 4"/>
+    <text x="1036" y="695" font-size="16.5" font-weight="700" fill="#8c4714">Standard Pairing（完整版预告）</text>
+    <text x="1036" y="721" font-size="13.5" fill="#7c5230">摘要宣告匹配 Ω(lg lg n)，证明待发布</text>
+    <text x="1238" y="708" text-anchor="middle" font-size="15.5" font-weight="700" fill="#8c4714">O(1)</text>
+    <text x="1364" y="708" text-anchor="middle" font-size="15.5" font-weight="700" fill="#8c4714">O(lg lg n)</text>
+    <text x="1470" y="708" text-anchor="middle" font-size="15" font-weight="700" fill="#8c4714">O(lg n)</text>
+
+    <!-- Bottom Banner -->
+    <rect x="115" y="806" width="1370" height="58" rx="20" fill="#172033"/>
+    <text x="800" y="842" text-anchor="middle" font-size="20" fill="#ffffff">核心定位：标准配对堆是唯一无需改写 1986 原始实现即突破超多双对数壁垒的自调整堆；v1 完整证得 Theorem 5.16，紧界细化留待完整版</text>
+  </g>
+</svg>

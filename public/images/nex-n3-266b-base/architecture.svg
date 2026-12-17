@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Nex N3-266B-Base 架构规格、L0-L7 Meta-Loop 数据闭环与 15.8T 训练流水线</title>
+  <desc id="desc">展示 Nex N3-266B-Base 的 265.4B 总参 / 13.8B 激活稀疏注意力 MoE 架构、面向 4000 余数据集的 L0 至 L7 人类监督 Meta-Loop 流水线，以及 15.8T 四阶段训练与双基座权重开源方案。</desc>
+
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#3a63b8"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2d7a60"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#c66f28"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1600" height="900" rx="28" fill="#f6f8fc"/>
+
+  <!-- Header -->
+  <g font-family="system-ui, -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">
+    <text x="56" y="62" font-size="33" font-weight="700" fill="#141e33">Nex N3-266B-Base：266B/13B 稀疏注意力 MoE 架构与 L0–L7 Meta-Loop 全链路</text>
+    <text x="56" y="94" font-size="17" fill="#52607a">依据官方报告 Sections 2–4、Table 2、Figures 7–8 与 Figure 13 重绘 · 15.8T Tokens · 1M 上下文 · 2 个月从零训练</text>
+
+    <!-- ==================== PANEL 1: ARCHITECTURE ==================== -->
+    <rect x="52" y="118" width="472" height="694" rx="24" fill="#ebf1ff" stroke="#7596db" stroke-width="2.5"/>
+    <text x="80" y="160" font-size="24" font-weight="700" fill="#1e438a">1. 模型架构（基于 DeepSeek-V4-Flash 改进）</text>
+    <rect x="80" y="176" width="416" height="36" rx="10" fill="#d7e4ff"/>
+    <text x="288" y="200" text-anchor="middle" font-size="16" font-weight="600" fill="#1e438a">总参 265.4B · 激活 13.8B · 43 层 · 1M 上下文 · 词表 129,280</text>
+
+    <!-- 3 Key Modifications Card -->
+    <rect x="80" y="226" width="416" height="114" rx="14" fill="#ffffff" stroke="#c3d4f7" stroke-width="1.5"/>
+    <text x="98" y="253" font-size="17" font-weight="700" fill="#1c3566">相对 DeepSeek-V4-Flash 的三项结构改造</text>
+    <text x="98" y="280" font-size="15" fill="#364766">• 前 3 层哈希路由 MoE → 3 层 Dense SwiGLU（中间维 14,336）</text>
+    <text x="98" y="304" font-size="15" fill="#364766">• Sinkhorn mHC → Identity HC（扩展率 4）+ RMSNorm</text>
+    <text x="98" y="328" font-size="15" fill="#364766">• 移除多 Token 预测（MTP）模块，专注主干预训练</text>
+
+    <!-- Layer Stack Card -->
+    <rect x="80" y="354" width="416" height="184" rx="14" fill="#ffffff" stroke="#c3d4f7" stroke-width="1.5"/>
+    <text x="98" y="382" font-size="17" font-weight="700" fill="#1c3566">43 层混合注意力 + 细粒度 MoE 堆叠（d = 4,096）</text>
+
+    <rect x="98" y="396" width="380" height="52" rx="10" fill="#f1f5ff"/>
+    <text x="112" y="418" font-size="15" font-weight="700" fill="#254b91">Layers 0–2（3 层 Dense）</text>
+    <text x="112" y="439" font-size="14" fill="#4d5d7a">2×SWA（窗口 128）+ 1×CSA · Dense SwiGLU (14,336)</text>
+
+    <rect x="98" y="458" width="380" height="68" rx="10" fill="#e2ecff"/>
+    <text x="112" y="480" font-size="15" font-weight="700" fill="#1e438a">Layers 3–42（40 层 MoE，CSA / HCA 交替）</text>
+    <text x="112" y="501" font-size="14" fill="#364766">21×CSA + 20×HCA · 64 头 (d_h=512) · Q LoRA 1024 · 输出 8 组</text>
+    <text x="112" y="520" font-size="14" fill="#364766">256 路由专家 + 1 共享专家 · 每 Token Top-6 + 1（d_exp=2,048）</text>
+
+    <!-- Sparse Indexer & Optimizer Card -->
+    <rect x="80" y="552" width="416" height="122" rx="14" fill="#ffffff" stroke="#c3d4f7" stroke-width="1.5"/>
+    <text x="98" y="579" font-size="17" font-weight="700" fill="#1c3566">可学习稀疏 Indexer 与解耦优化（Section 4.2）</text>
+    <text x="98" y="604" font-size="14.5" fill="#364766">• 64 头 × 128 维，选 Top-K = 512 位置；KL 目标双端 detach</text>
+    <text x="98" y="627" font-size="14.5" fill="#364766">• Indexer LR = 1e-5（主模型 1/50），主/索引梯度各自裁剪 1.0</text>
+    <text x="98" y="650" font-size="14.5" fill="#364766">• 从第 1 步直接 64K 稀疏训练（优于先 4K Dense 再切换）</text>
+
+    <!-- Muon/AdamW Split Badge -->
+    <rect x="80" y="688" width="416" height="104" rx="14" fill="#dce7ff"/>
+    <text x="98" y="715" font-size="16" font-weight="700" fill="#1a3b7d">分层优化器配置（266B 上省 &gt;30% 数据）</text>
+    <text x="98" y="741" font-size="14.5" fill="#2c416b">• Muon：FFN / 专家 / wq_a / wq_b(分头) / wkv / wo_a(分组)</text>
+    <text x="98" y="765" font-size="14.5" fill="#2c416b">• AdamW：wo_b / Indexer / Router / Embedding / Head / 1D 参数</text>
+
+    <!-- ==================== PANEL 2: META-LOOPS L0-L7 ==================== -->
+    <rect x="562" y="118" width="516" height="694" rx="24" fill="#eaf8f2" stroke="#4da180" stroke-width="2.5"/>
+    <text x="590" y="160" font-size="24" font-weight="700" fill="#195e47">2. 核心方法：L0–L7 流水线 Meta-Loop 监督</text>
+    <rect x="590" y="176" width="460" height="58" rx="12" fill="#d2f0e4"/>
+    <text x="820" y="200" text-anchor="middle" font-size="15.5" font-weight="700" fill="#154f3c">人类一次定义质量标准 → Agent 测试诊断并重建流水线</text>
+    <text x="820" y="223" text-anchor="middle" font-size="14.5" fill="#275e4b">按 Source × Pipeline 继承判定：264 次验证 + 2,675 次评测 → 4,000+ 数据集全覆盖</text>
+
+    <!-- L0-L1 -->
+    <rect x="590" y="248" width="460" height="82" rx="14" fill="#ffffff" stroke="#b5e0ce" stroke-width="1.5"/>
+    <rect x="604" y="262" width="74" height="54" rx="10" fill="#e0f4ec"/>
+    <text x="641" y="286" text-anchor="middle" font-size="16" font-weight="700" fill="#185c45">L0–L1</text>
+    <text x="641" y="305" text-anchor="middle" font-size="12.5" fill="#2c6f58">采集解析</text>
+    <text x="692" y="280" font-size="15.5" font-weight="700" fill="#1d3c31">原始采集（L0）与格式归一化（L1）</text>
+    <text x="692" y="302" font-size="13.5" fill="#466358">指标：站点索引覆盖率、OCR/HTML 公式表格完整度</text>
+    <text x="692" y="321" font-size="13.5" fill="#466358">迭代对象：爬虫链接发现脚本、解析模型与清洗脚本</text>
+
+    <!-- L2-L3 -->
+    <rect x="590" y="342" width="460" height="82" rx="14" fill="#ffffff" stroke="#b5e0ce" stroke-width="1.5"/>
+    <rect x="604" y="356" width="74" height="54" rx="10" fill="#d3efe3"/>
+    <text x="641" y="380" text-anchor="middle" font-size="16" font-weight="700" fill="#185c45">L2–L3</text>
+    <text x="641" y="399" text-anchor="middle" font-size="12.5" fill="#2c6f58">过滤分层</text>
+    <text x="692" y="374" font-size="15.5" font-weight="700" fill="#1d3c31">规则过滤（L2）与轻量模型过滤（L3）共用闭环</text>
+    <text x="692" y="396" font-size="13.5" fill="#466358">指标：专有基准分类 Precision &amp; Recall（教育/广告/主题）</text>
+    <text x="692" y="415" font-size="13.5" fill="#466358">迭代对象：规则脚本（L2）与轻量分类器模型（L3）</text>
+
+    <!-- L4-L5 -->
+    <rect x="590" y="436" width="460" height="122" rx="14" fill="#ffffff" stroke="#8fd0b5" stroke-width="2"/>
+    <rect x="604" y="452" width="74" height="90" rx="10" fill="#bce6d5"/>
+    <text x="641" y="492" text-anchor="middle" font-size="16" font-weight="700" fill="#114b37">L4–L5</text>
+    <text x="641" y="514" text-anchor="middle" font-size="12.5" fill="#1f634b">改写补全</text>
+    <text x="692" y="465" font-size="15.5" font-weight="700" fill="#144434">生成式改写（L4）与思维链补全（L5）</text>
+    <text x="692" y="488" font-size="13" fill="#35584c">• L4：开卷 QA 保真（闭卷/原文/改写）+ 嵌套问题重构</text>
+    <text x="692" y="509" font-size="13" fill="#35584c">• L5：推理-答案一致性检查 + 测试集过拟合自检</text>
+    <text x="692" y="530" font-size="12.5" fill="#196149" font-weight="600">实证：Nemotron-CC +3.12 MMLU-Pro；SimpleQA→84.0%</text>
+
+    <!-- L6-L7 -->
+    <rect x="590" y="570" width="460" height="122" rx="14" fill="#ffffff" stroke="#8fd0b5" stroke-width="2"/>
+    <rect x="604" y="586" width="74" height="90" rx="10" fill="#9fdcc3"/>
+    <text x="641" y="626" text-anchor="middle" font-size="16" font-weight="700" fill="#0d4230">L6–L7</text>
+    <text x="641" y="648" text-anchor="middle" font-size="12.5" fill="#195942">环境合成</text>
+    <text x="692" y="599" font-size="15.5" font-weight="700" fill="#144434">上下文补全（L6）与可执行环境合成（L7）</text>
+    <text x="692" y="622" font-size="13.5" fill="#35584c">• L6：10T 语料池 TF-IDF + 稠密混合检索精度优化</text>
+    <text x="692" y="643" font-size="13" fill="#35584c">• L7：Builder–Reviewer + 盲态对抗求解（88.8% 改题面）</text>
+    <text x="692" y="664" font-size="12.5" fill="#196149" font-weight="600">交付：97,273 仓库重建任务 / 3,535 万测试 → 1M 轨迹</text>
+
+    <!-- Training-based verification footer inside panel 2 -->
+    <rect x="590" y="706" width="460" height="86" rx="14" fill="#d5f2e6"/>
+    <text x="608" y="733" font-size="15.5" font-weight="700" fill="#124c38">二级防线：无训练快检 → 目标模型 SFT/CPT 训练验证</text>
+    <text x="608" y="756" font-size="13.5" fill="#285c4a">无训练指标高频排除大部分缺陷，最终在目标架构与配比下确认收益，</text>
+    <text x="608" y="776" font-size="13.5" fill="#285c4a">避免单代理模型误判（同一 CoT 改写在不同基座上可 −6.63 至 +6.55）。</text>
+
+    <!-- ==================== PANEL 3: 15.8T TRAINING & OPEN RELEASE ==================== -->
+    <rect x="1116" y="118" width="432" height="694" rx="24" fill="#fff3e8" stroke="#d88d48" stroke-width="2.5"/>
+    <text x="1144" y="160" font-size="24" font-weight="700" fill="#8b4714">3. 15.8T 四阶段预训练与开源</text>
+    <rect x="1144" y="176" width="376" height="36" rx="10" fill="#ffe1c7"/>
+    <text x="1332" y="200" text-anchor="middle" font-size="15.5" font-weight="600" fill="#8b4714">全局 Batch 恒定 2²⁶ (67.1M tok/step) · 文档间 Mask</text>
+
+    <!-- Phase 1 -->
+    <rect x="1144" y="226" width="376" height="92" rx="14" fill="#ffffff" stroke="#f0c7a1" stroke-width="1.5"/>
+    <text x="1162" y="253" font-size="16" font-weight="700" fill="#7a3e10">Phase 1：7.5T Tokens · 64K 上下文</text>
+    <text x="1162" y="277" font-size="14" fill="#5c4636">LR 常数 5e-4 · 1,024 序列/步 · LB 1e-4 / z-loss 1e-3</text>
+    <text x="1162" y="300" font-size="14" fill="#5c4636">书籍(23%)+论文(20%)+代码(20%)占 63% · 无 Agentic</text>
+
+    <!-- Phase 2 -->
+    <rect x="1144" y="330" width="376" height="92" rx="14" fill="#ffffff" stroke="#f0c7a1" stroke-width="1.5"/>
+    <text x="1162" y="357" font-size="16" font-weight="700" fill="#7a3e10">Phase 2：4.9T Tokens · 256K 上下文</text>
+    <text x="1162" y="381" font-size="14" fill="#5c4636">LR 常数 5e-4 · 256 序列/步 · 启用长度感知 Packing</text>
+    <text x="1162" y="404" font-size="14" fill="#5c4636">QA 升至 19%、Web 17%，首次引入 Agentic(5%) 与 Math</text>
+
+    <!-- Phase 3 -->
+    <rect x="1144" y="434" width="376" height="106" rx="14" fill="#ffffff" stroke="#e39f64" stroke-width="2"/>
+    <text x="1162" y="461" font-size="16" font-weight="700" fill="#7a3e10">Phase 3：3.0T Tokens · 1M 上下文</text>
+    <text x="1162" y="484" font-size="14" fill="#5c4636">LR 常数 5e-4 · 64 序列/步 · QA 20% / Agentic 7%</text>
+    <rect x="1160" y="497" width="344" height="30" rx="8" fill="#ffe8d4"/>
+    <text x="1332" y="517" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9c4a0d">开源 N3-266B-Phase3（15.4T 退火前 · Apache-2.0）</text>
+
+    <!-- Annealing -->
+    <rect x="1144" y="552" width="376" height="122" rx="14" fill="#fff9f3" stroke="#d4782d" stroke-width="2.2"/>
+    <text x="1162" y="579" font-size="16" font-weight="700" fill="#8b3f07">Annealing：400B Tokens · 1M 上下文</text>
+    <text x="1162" y="602" font-size="13" fill="#5c4636">Cosine 5e-4→5e-5 (Indexer→1e-6) · LB/z-loss = 0</text>
+    <text x="1162" y="624" font-size="13" font-weight="600" fill="#a84b08">Agentic 占 35%（最大类）· QA 14% · 书/论文/码各 10%</text>
+    <rect x="1160" y="636" width="344" height="30" rx="8" fill="#ffd9b8"/>
+    <text x="1332" y="656" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8b3f07">开源 N3-266B-Base（15.8T 最终基座 · Apache-2.0）</text>
+
+    <!-- Open Data Artifact Box -->
+    <rect x="1144" y="688" width="376" height="104" rx="14" fill="#fbe2cb"/>
+    <text x="1162" y="715" font-size="15.5" font-weight="700" fill="#7a3a0b">配套开源数据与复现资产（Section 8）</text>
+    <text x="1162" y="740" font-size="13" fill="#593a21">• 514B 验证预训练语料（12 子集 + L0–L5 溯源，CC BY-NC-SA）</text>
+    <text x="1162" y="764" font-size="13" fill="#593a21">• Tiny-SFT 对比子集（7 领域 + 助手 Loss Mask，需申请访问）</text>
+
+    <!-- Connecting Arrows between Panels -->
+    <path d="M526 465 H554" stroke="#3a63b8" stroke-width="5" marker-end="url(#arrowBlue)"/>
+    <path d="M1080 465 H1108" stroke="#2d7a60" stroke-width="5" marker-end="url(#arrowGreen)"/>
+
+    <!-- Footer Banner -->
+    <rect x="52" y="832" width="1496" height="48" rx="16" fill="#172033"/>
+    <text x="800" y="863" text-anchor="middle" font-size="18.5" font-weight="600" fill="#ffffff">核心工程范式：把人类判断写入数据流水线（Meta-Loop），配合直接稀疏训练、分层 Muon 与退火前/后双基座发布</text>
+  </g>
+</svg>
