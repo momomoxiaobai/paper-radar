@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">44 个临床动作型 Agent 基准的 MedAgentCheck 披露率全景与局部重跑动作漂移</title>
+  <desc id="desc">依据 arXiv:2612.27710 Figures 1C–D 与 Figure 7 绘制，展示核心 14 项与 Agent 11 项的报告比例和完全报告比例，以及三款基准 5 次同输入重跑中 54/60 任务组发生动作分歧。</desc>
+  <rect width="1600" height="900" rx="28" fill="#f6f8fc"/>
+  <g font-family="system-ui, -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">
+    <text x="56" y="62" font-size="33" font-weight="700" fill="#141e33">44 个临床 Agent 基准体检：多数「部分提及」，极少「可复现落地」</text>
+    <text x="56" y="94" font-size="17" fill="#52607a">依据论文 Figures 1C–D 与 Figure 7 绘制 · Resolved（严格）至 Union（宽松）区间与局部小模型 5 次重跑实测</text>
+
+    <!-- Panel 1: Overall Module Rates & Agent Items (Fig 1C & Fig 7 bottom) -->
+    <rect x="52" y="120" width="540" height="696" rx="24" fill="#ebf1ff" stroke="#7596db" stroke-width="2.5"/>
+    <text x="80" y="162" font-size="22" font-weight="700" fill="#1e438a">1. 模块总体与 Agent 专属 11 项（Fig. 1C, 7）</text>
+    <text x="80" y="188" font-size="14.5" fill="#46597a">部分报告（Level 1/2）vs 完全报告（Level 2，Resolved 规则）</text>
+
+    <rect x="80" y="210" width="484" height="128" rx="14" fill="#ffffff" stroke="#c3d4f7" stroke-width="1.5"/>
+    <text x="100" y="238" font-size="16" font-weight="700" fill="#1c3566">双规则总体区间（55 个百分点鸿沟：写了 ≠ 写全）</text>
+    <text x="100" y="266" font-size="14" fill="#364766">• **核心 14 项（596 格）**：报告 **53.7%–70.8%** | 完全 **8.7%–14.8%**</text>
+    <text x="100" y="290" font-size="14" fill="#364766">• **Agent A1–A10（425 格）**：报告 **60.2%–74.8%** | 完全 **5.2%–12.2%**</text>
+    <text x="100" y="314" font-size="14" fill="#52607a">• 替补 gpt-6.1-sol 复测 A1–A10：报告 64.3%–74.6% | 完全 6.1%–12.2%</text>
+
+    <!-- Agent items horizontal lollipop/bar summary (Fig 7 bottom sorted order) -->
+    <rect x="80" y="352" width="484" height="444" rx="14" fill="#ffffff" stroke="#c3d4f7" stroke-width="1.5"/>
+    <text x="100" y="382" font-size="16" font-weight="700" fill="#1c3566">Agent 模块逐项披露对比（从最低到最高）</text>
+    <!-- Scale 0..100% mapped to x=290..540 (width 250) -->
+    <line x1="290" y1="400" x2="290" y2="762" stroke="#cbd5e1"/>
+    <line x1="415" y1="400" x2="415" y2="762" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+    <line x1="540" y1="400" x2="540" y2="762" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+    <text x="290" y="782" text-anchor="middle" font-size="12" fill="#52607a">0%</text>
+    <text x="415" y="782" text-anchor="middle" font-size="12" fill="#52607a">50%</text>
+    <text x="540" y="782" text-anchor="middle" font-size="12" fill="#52607a">100%</text>
+
+    <!-- Rows (approx from Fig 7 + exact text counts: A3=10/44=22.7%, A2=18/44=40.9%, A4~45%, A1=21/44=47.7%, A6~55%, A9~60%, A5~65%, A11~82%, A10~88%, A8=41/44=93.2%, A7=30/31=96.8%) -->
+    <text x="100" y="422" font-size="13" font-weight="700" fill="#991b1b">A3 重复运行可靠性 (10/44)</text><rect x="290" y="410" width="57" height="12" rx="3" fill="#dc2626"/><circle cx="294" cy="416" r="4" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+    <text x="100" y="454" font-size="13" font-weight="700" fill="#991b1b">A2 不确定度与单位 (18/44)</text><rect x="290" y="442" width="102" height="12" rx="3" fill="#dc2626"/><circle cx="298" cy="448" r="4" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+    <text x="100" y="486" font-size="13" fill="#364766">A4 模型与 Harness 版本锁定</text><rect x="290" y="474" width="112" height="12" rx="3" fill="#f59e0b"/><circle cx="305" cy="480" r="4" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <text x="100" y="518" font-size="13" font-weight="700" fill="#9a4d11">A1 每指标运行次数 (21/44)</text><rect x="290" y="506" width="119" height="12" rx="3" fill="#f59e0b"/><circle cx="308" cy="512" r="4" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <text x="100" y="550" font-size="13" fill="#364766">A6 工具契约可执行性校验</text><rect x="290" y="538" width="138" height="12" rx="3" fill="#3b82f6"/><circle cx="302" cy="544" r="4" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="100" y="582" font-size="13" fill="#364766">A9 Agent 通道污染控制</text><rect x="290" y="570" width="150" height="12" rx="3" fill="#3b82f6"/><circle cx="305" cy="576" r="4" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="100" y="614" font-size="13" fill="#364766">A5 工具契约 Schema 声明</text><rect x="290" y="602" width="165" height="12" rx="3" fill="#3b82f6"/><circle cx="320" cy="608" r="4" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="100" y="646" font-size="13" fill="#52607a">A11 环境状态来源* (伪高)</text><rect x="290" y="634" width="205" height="12" rx="3" fill="#94a3b8"/><circle cx="315" cy="640" r="4" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+    <text x="100" y="678" font-size="13" fill="#364766">A10 分片/任务族拆分报告 †</text><rect x="290" y="666" width="218" height="12" rx="3" fill="#10b981"/><circle cx="310" cy="672" r="4" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+    <text x="100" y="710" font-size="13" font-weight="700" fill="#195e47">A8 裁判输入与校验 (41/44)</text><rect x="290" y="698" width="233" height="12" rx="3" fill="#10b981"/><circle cx="315" cy="704" r="4" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+    <text x="100" y="742" font-size="13" font-weight="700" fill="#195e47">A7 写操作安全披露 (30/31)†</text><rect x="290" y="730" width="242" height="12" rx="3" fill="#10b981"/><circle cx="300" cy="736" r="4" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+
+    <!-- Panel 2: Core 14 Items Highlights (Fig 7 top) -->
+    <rect x="612" y="120" width="465" height="696" rx="24" fill="#eaf8f2" stroke="#4da180" stroke-width="2.5"/>
+    <text x="640" y="162" font-size="22" font-weight="700" fill="#195e47">2. 核心 14 项关键短板（Fig. 7 top）</text>
+    <text x="640" y="188" font-size="14.5" fill="#2c5e4c">出处许可高分，但安全偏见、基线与非确定性严重缺失</text>
+
+    <rect x="640" y="210" width="409" height="172" rx="14" fill="#ffffff" stroke="#b5e0ce" stroke-width="1.5"/>
+    <text x="660" y="240" font-size="16" font-weight="700" fill="#195e47">高披露项（基本满足形式规范）</text>
+    <text x="660" y="268" font-size="14" fill="#364766">• **C2 数据出处与开源许可**：**40/44（90.9%）** 报告</text>
+    <text x="660" y="294" font-size="14" fill="#364766">• **C1 可追溯性**：接近 90%（临床基准普遍提供论文/仓库）</text>
+    <text x="660" y="320" font-size="14" fill="#364766">• **C12 评估器校验**：Resolved 完全报告最高项，但也仅</text>
+    <text x="660" y="342" font-size="14" font-weight="700" fill="#195e47">  **16/44（36.4%）** 达到 Level 2 完全校验标准</text>
+    <text x="660" y="366" font-size="13.5" fill="#52607a">注：A8 仅描述裁判输入即可得 Level 1，因此虚高至 41/44</text>
+
+    <rect x="640" y="398" width="409" height="224" rx="14" fill="#ffffff" stroke="#b5e0ce" stroke-width="1.5"/>
+    <text x="660" y="428" font-size="16" font-weight="700" fill="#991b1b">最致命空白区（工程审计几乎无人报告）</text>
+    <text x="660" y="456" font-size="14" fill="#364766">• **C11 零智能基线（Trivial-agent）**：**0/44**（Union 也仅 1）</text>
+    <text x="660" y="478" font-size="13.5" fill="#52607a">  几乎没人测「盲猜/固定规则 Agent」在环境里能混多少分</text>
+    <text x="660" y="506" font-size="14" fill="#364766">• **C9 越界副作用可检测性**：极低（动作改坏外部状态难察觉）</text>
+    <text x="660" y="532" font-size="14" fill="#364766">• **C4 安全性与偏见测试**：极低（医疗高风险场景却少测试）</text>
+    <text x="660" y="558" font-size="14" fill="#364766">• **C6 隔离金标准 &amp; C10 防平庸捷径**：半数以上缺失</text>
+    <text x="660" y="584" font-size="14" fill="#364766">• **7 项交叉 α &lt; 0.50**（如 A7 写操作披露在 1/2 级间完全</text>
+    <text x="660" y="606" font-size="13.5" fill="#9a4d11">  撕裂，Krippendorff α = 0.02！）</text>
+
+    <rect x="640" y="638" width="409" height="158" rx="14" fill="#d2f0e4"/>
+    <text x="660" y="666" font-size="16" font-weight="700" fill="#154f3c">如何正确阅读 MedAgentCheck 得分卡？</text>
+    <text x="660" y="694" font-size="14" fill="#275e4b">• 得分卡衡量的是**公开文档写了什么**，不是基准真实质量</text>
+    <text x="660" y="718" font-size="14" fill="#275e4b">• 0 分≠没做：可能是论文没写、150K token 截断或引文失效</text>
+    <text x="660" y="742" font-size="14" fill="#275e4b">• 卡片严格区分「双裁判确认为 0（262 格）」与「回落 0（190 格）」</text>
+    <text x="660" y="766" font-size="14" fill="#275e4b">• 绝不能直接用于合规认证或采购筛选</text>
+
+    <!-- Panel 3: Executed Reruns (Fig 1D & Sec V-D) -->
+    <rect x="1097" y="120" width="451" height="696" rx="24" fill="#fff6ed" stroke="#d98945" stroke-width="2.5"/>
+    <text x="1125" y="162" font-size="22" font-weight="700" fill="#8e4610">3. 实机重跑存在性验证（Fig. 1D, Sec. V-D）</text>
+    <text x="1125" y="188" font-size="14.5" fill="#6d4320">Qwen3-4B (Agent) + Llama-3.1-8B (Sim/Judge) · 300 幕</text>
+
+    <rect x="1125" y="210" width="395" height="190" rx="14" fill="#ffffff" stroke="#f0cba8" stroke-width="1.5"/>
+    <text x="1145" y="240" font-size="16" font-weight="700" fill="#6b370f">完全相同输入连跑 5 次：动作序列剧烈漂移</text>
+    <text x="1145" y="266" font-size="13.5" fill="#364766">跨 AgentClinic、RadABenchPlat、Synthetic Hospital 共 60 组：</text>
+    <!-- 6x10 grid representing 60 task groups: 54 divergent (orange), 6 identical (green) -->
+    <g transform="translate(1145, 282)">
+      <rect x="0" y="0" width="16" height="16" rx="3" fill="#ea580c"/><rect x="20" y="0" width="16" height="16" rx="3" fill="#ea580c"/><rect x="40" y="0" width="16" height="16" rx="3" fill="#ea580c"/><rect x="60" y="0" width="16" height="16" rx="3" fill="#ea580c"/><rect x="80" y="0" width="16" height="16" rx="3" fill="#ea580c"/><rect x="100" y="0" width="16" height="16" rx="3" fill="#ea580c"/><rect x="120" y="0" width="16" height="16" rx="3" fill="#ea580c"/><rect x="140" y="0" width="16" height="16" rx="3" fill="#ea580c"/><rect x="160" y="0" width="16" height="16" rx="3" fill="#ea580c"/><rect x="180" y="0" width="16" height="16" rx="3" fill="#ea580c"/>
+      <rect x="0" y="20" width="16" height="16" rx="3" fill="#ea580c"/><rect x="20" y="20" width="16" height="16" rx="3" fill="#ea580c"/><rect x="40" y="20" width="16" height="16" rx="3" fill="#ea580c"/><rect x="60" y="20" width="16" height="16" rx="3" fill="#ea580c"/><rect x="80" y="20" width="16" height="16" rx="3" fill="#ea580c"/><rect x="100" y="20" width="16" height="16" rx="3" fill="#ea580c"/><rect x="120" y="20" width="16" height="16" rx="3" fill="#ea580c"/><rect x="140" y="20" width="16" height="16" rx="3" fill="#ea580c"/><rect x="160" y="20" width="16" height="16" rx="3" fill="#ea580c"/><rect x="180" y="20" width="16" height="16" rx="3" fill="#ea580c"/>
+      <rect x="0" y="40" width="16" height="16" rx="3" fill="#ea580c"/><rect x="20" y="40" width="16" height="16" rx="3" fill="#ea580c"/><rect x="40" y="40" width="16" height="16" rx="3" fill="#ea580c"/><rect x="60" y="40" width="16" height="16" rx="3" fill="#ea580c"/><rect x="80" y="40" width="16" height="16" rx="3" fill="#ea580c"/><rect x="100" y="40" width="16" height="16" rx="3" fill="#ea580c"/><rect x="120" y="40" width="16" height="16" rx="3" fill="#ea580c"/><rect x="140" y="40" width="16" height="16" rx="3" fill="#ea580c"/><rect x="160" y="40" width="16" height="16" rx="3" fill="#ea580c"/><rect x="180" y="40" width="16" height="16" rx="3" fill="#ea580c"/>
+      <rect x="0" y="60" width="16" height="16" rx="3" fill="#ea580c"/><rect x="20" y="60" width="16" height="16" rx="3" fill="#ea580c"/><rect x="40" y="60" width="16" height="16" rx="3" fill="#ea580c"/><rect x="60" y="60" width="16" height="16" rx="3" fill="#ea580c"/><rect x="80" y="60" width="16" height="16" rx="3" fill="#ea580c"/><rect x="100" y="60" width="16" height="16" rx="3" fill="#ea580c"/><rect x="120" y="60" width="16" height="16" rx="3" fill="#ea580c"/><rect x="140" y="60" width="16" height="16" rx="3" fill="#ea580c"/><rect x="160" y="60" width="16" height="16" rx="3" fill="#ea580c"/><rect x="180" y="60" width="16" height="16" rx="3" fill="#ea580c"/>
+      <rect x="0" y="80" width="16" height="16" rx="3" fill="#ea580c"/><rect x="20" y="80" width="16" height="16" rx="3" fill="#ea580c"/><rect x="40" y="80" width="16" height="16" rx="3" fill="#ea580c"/><rect x="60" y="80" width="16" height="16" rx="3" fill="#ea580c"/><rect x="80" y="80" width="16" height="16" rx="3" fill="#ea580c"/><rect x="100" y="80" width="16" height="16" rx="3" fill="#ea580c"/><rect x="120" y="80" width="16" height="16" rx="3" fill="#ea580c"/><rect x="140" y="80" width="16" height="16" rx="3" fill="#ea580c"/><rect x="160" y="80" width="16" height="16" rx="3" fill="#ea580c"/><rect x="180" y="80" width="16" height="16" rx="3" fill="#ea580c"/>
+      <rect x="0" y="100" width="16" height="16" rx="3" fill="#ea580c"/><rect x="20" y="100" width="16" height="16" rx="3" fill="#ea580c"/><rect x="40" y="100" width="16" height="16" rx="3" fill="#ea580c"/><rect x="60" y="100" width="16" height="16" rx="3" fill="#ea580c"/><rect x="80" y="100" width="16" height="16" rx="3" fill="#10b981"/><rect x="100" y="100" width="16" height="16" rx="3" fill="#10b981"/><rect x="120" y="100" width="16" height="16" rx="3" fill="#10b981"/><rect x="140" y="100" width="16" height="16" rx="3" fill="#10b981"/><rect x="160" y="100" width="16" height="16" rx="3" fill="#10b981"/><rect x="180" y="100" width="16" height="16" rx="3" fill="#10b981"/>
+      <text x="212" y="34" font-size="22" font-weight="700" fill="#c2410c">54 / 60 组</text>
+      <text x="212" y="56" font-size="13.5" fill="#4f3724">出现不同动作序列</text>
+      <text x="212" y="82" font-size="13" fill="#52607a">（默认温度下 24/30；</text>
+      <text x="212" y="100" font-size="13" fill="#52607a">排除工具报错后 32/37）</text>
+    </g>
+
+    <rect x="1125" y="416" width="395" height="184" rx="14" fill="#ffffff" stroke="#f0cba8" stroke-width="1.5"/>
+    <text x="1145" y="446" font-size="16" font-weight="700" fill="#6b370f">重要限定：本地小模型存在性演示（非群体率）</text>
+    <text x="1145" y="474" font-size="14" fill="#364766">• 100 幕 RadABenchPlat 有 **62 幕工具入参无效**</text>
+    <text x="1145" y="498" font-size="14" fill="#364766">• 100 幕 Synthetic Hospital 有 **12 幕未调用工具**</text>
+    <text x="1145" y="522" font-size="14" fill="#364766">• 54 组动作分歧中有 35 组裁判最终判决一致，其中 30 组</text>
+    <text x="1145" y="544" font-size="14" fill="#364766">  为**全失败地板效应**——不能反推前沿模型也有同等行为</text>
+    <text x="1145" y="568" font-size="14" fill="#364766">• pass^k 随 k 单调不增是定义所致，不可用来证明罕见失败</text>
+
+    <rect x="1125" y="616" width="395" height="180" rx="14" fill="#ffe7d1"/>
+    <text x="1145" y="646" font-size="16" font-weight="700" fill="#8e4610">给所有 LLM-as-a-Judge 审计项目的六条铁律</text>
+    <text x="1145" y="674" font-size="13.5" fill="#5b3412">1. 必须汇报与**外部专家参考**（而不只是互认）的同格 κ</text>
+    <text x="1145" y="696" font-size="13.5" fill="#5b3412">2. 让裁判与专家看到完全一致的证据文本与条目措辞</text>
+    <text x="1145" y="718" font-size="13.5" fill="#5b3412">3. 连带汇报 PABAK / AC1 与留一集群范围（防少数集群偏差）</text>
+    <text x="1145" y="740" font-size="13.5" fill="#5b3412">4. 事前冻结组合规则、按逐条目用已知阴性测假阳性</text>
+    <text x="1145" y="762" font-size="13.5" fill="#5b3412">5. 人工审阅扰动失败案例，勿盲信自动化特异度数值</text>
+    <text x="1145" y="784" font-size="13.5" fill="#5b3412">6. 本研究由 Claude 家族起草文本并充当一方裁判，谨慎对待同源偏爱</text>
+
+    <text x="56" y="862" font-size="14.5" fill="#64748b">说明：左图条目百分比依据论文正文计数及 Figure 7 排列比例绘制；A1–A10 与核心 14 项的区间边界为论文 Section V-C 精确值。</text>
+  </g>
+</svg>

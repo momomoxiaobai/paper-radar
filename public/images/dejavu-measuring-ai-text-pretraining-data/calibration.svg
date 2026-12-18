@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">FineWeb 2022–2025 AI 文本占比趋势、剂量响应曲线与体裁控制实证</title>
+  <desc id="desc">依据 arXiv:2612.28223 Figures 2–3 与 Tables 5–9 绘制，展示 2025 网页剂量-响应凹曲线、Common Crawl 2022–2025 年 AI 占比估算对比，以及体裁重采样和代码边界测试。</desc>
+  <rect width="1600" height="900" rx="28" fill="#f6f8fc"/>
+  <g font-family="system-ui, -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">
+    <text x="56" y="62" font-size="33" font-weight="700" fill="#141e33">实证结果：Common Crawl 2022–2025 演化、剂量凹曲线与适用边界</text>
+    <text x="56" y="94" font-size="17" fill="#52607a">依据论文 Figures 2–3 与 Tables 5–9 绘制 · 全部比例均为论文实测值（3 种子均值与 80%/95% 区间）</text>
+
+    <!-- Left Panel: Dose-Response & Calibration Curve -->
+    <rect x="52" y="120" width="485" height="696" rx="24" fill="#ebf1ff" stroke="#7596db" stroke-width="2.5"/>
+    <text x="80" y="162" font-size="22" font-weight="700" fill="#1e438a">1. 剂量响应曲线（Figure 2 &amp; Table 6）</text>
+    <text x="80" y="188" font-size="14.5" fill="#46597a">向 2021 网页混入不同比例 2025 网页（410M, 20M tokens）</text>
+
+    <!-- Plot Box -->
+    <rect x="82" y="210" width="425" height="310" rx="14" fill="#ffffff" stroke="#c3d4f7" stroke-width="1.5"/>
+    <!-- Gridlines (y from 0 to 0.030 mapped to y=475..245, x from 0 to 100 mapped to x=135..475) -->
+    <line x1="135" y1="475" x2="475" y2="475" stroke="#cbd5e1" stroke-width="1.5"/>
+    <line x1="135" y1="398" x2="475" y2="398" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+    <line x1="135" y1="322" x2="475" y2="322" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+    <line x1="135" y1="245" x2="475" y2="245" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+    <line x1="135" y1="240" x2="135" y2="475" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- Y labels -->
+    <text x="126" y="480" text-anchor="end" font-size="12.5" fill="#52607a">0.000</text>
+    <text x="126" y="403" text-anchor="end" font-size="12.5" fill="#52607a">0.010</text>
+    <text x="126" y="327" text-anchor="end" font-size="12.5" fill="#52607a">0.020</text>
+    <text x="126" y="250" text-anchor="end" font-size="12.5" fill="#52607a">0.030</text>
+    <text x="96" y="360" transform="rotate(-90 96 360)" text-anchor="middle" font-size="13" font-weight="600" fill="#1e438a">Δgap (bits/byte)</text>
+
+    <!-- X labels: 0, 10, 25, 50, 100 -->
+    <text x="135" y="497" text-anchor="middle" font-size="12.5" fill="#52607a">0%</text>
+    <text x="169" y="497" text-anchor="middle" font-size="12.5" fill="#52607a">10%</text>
+    <text x="220" y="497" text-anchor="middle" font-size="12.5" fill="#52607a">25%</text>
+    <text x="305" y="497" text-anchor="middle" font-size="12.5" fill="#52607a">50%</text>
+    <text x="475" y="497" text-anchor="middle" font-size="12.5" fill="#52607a">100%</text>
+    <text x="305" y="514" text-anchor="middle" font-size="12.5" fill="#52607a">CC-MAIN-2025-26 混合比例</text>
+
+    <!-- HC3 curve: (0,0.0024->457), (10,0.0049->437), (25,0.0148->361), (50,0.0130->375), (100,0.0267->270) -->
+    <polyline points="135,457 169,437 220,361 305,375 475,270" fill="none" stroke="#2563eb" stroke-width="3"/>
+    <circle cx="135" cy="457" r="5" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+    <circle cx="169" cy="437" r="5.5" fill="#2563eb"/>
+    <circle cx="220" cy="361" r="5.5" fill="#2563eb"/>
+    <circle cx="305" cy="375" r="5.5" fill="#2563eb"/>
+    <circle cx="475" cy="270" r="6" fill="#2563eb"/>
+
+    <!-- M4 curve: (0,0.0014->464), (10,0.0063->427), (25,0.0117->385), (50,0.0148->361), (100,0.0213->312) -->
+    <polyline points="135,464 169,427 220,385 305,361 475,312" fill="none" stroke="#0d9488" stroke-width="3"/>
+    <circle cx="135" cy="464" r="5" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+    <circle cx="169" cy="427" r="5.5" fill="#0d9488"/>
+    <circle cx="220" cy="385" r="5.5" fill="#0d9488"/>
+    <circle cx="305" cy="361" r="5.5" fill="#0d9488"/>
+    <circle cx="475" cy="312" r="6" fill="#0d9488"/>
+
+    <!-- sqrt(p) reference dashed curve for HC3: k=0.0242 -->
+    <path d="M135,475 Q220,380 475,289" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="295" y="220" width="198" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <circle cx="310" cy="235" r="4.5" fill="#2563eb"/><text x="322" y="239" font-size="12.5" fill="#1e293b">HC3 (+0.027 @100%)</text>
+    <circle cx="310" cy="253" r="4.5" fill="#0d9488"/><text x="322" y="257" font-size="12.5" fill="#1e293b">M4 (+0.021 @100%)</text>
+
+    <!-- Key insight cards -->
+    <rect x="82" y="538" width="425" height="128" rx="14" fill="#ffffff" stroke="#c3d4f7" stroke-width="1.5"/>
+    <text x="100" y="566" font-size="16.5" font-weight="700" fill="#1c3566">为什么是 √p 凹增长而非线性？</text>
+    <text x="100" y="592" font-size="14" fill="#364766">• 无阈值效应：10% 的 2025 网页即已产生 18%–30% 全量效应</text>
+    <text x="100" y="616" font-size="14" fill="#364766">• 平方根拟合误差比过原点直线低 1.8×（HC3）至 40×（M4）</text>
+    <text x="100" y="640" font-size="14" fill="#364766">• 校准点 1% ChatGPT 即可触发 +0.0086，低占比检测最为锐利</text>
+
+    <rect x="82" y="680" width="425" height="116" rx="14" fill="#dce7ff"/>
+    <text x="100" y="708" font-size="16" font-weight="700" fill="#1a3b7d">1.4B 模型与多步骤稳定性（Tables 2, 4）</text>
+    <text x="100" y="734" font-size="14" fill="#2c416b">• 410M：10M tok 即现 +0.019，20M +0.027，40M +0.030</text>
+    <text x="100" y="758" font-size="14" fill="#2c416b">• 1.4B：两独立种子分获 +0.029 与 +0.034（噪声 ≤ 0.008）</text>
+    <text x="100" y="782" font-size="14" fill="#2c416b">• Log-Ratio（尺度无关）：410M +0.048，1.4B +0.057</text>
+
+    <!-- Middle Panel: Common Crawl 2022-2025 -->
+    <rect x="562" y="120" width="510" height="696" rx="24" fill="#eaf8f2" stroke="#4da180" stroke-width="2.5"/>
+    <text x="590" y="162" font-size="22" font-weight="700" fill="#195e47">2. FineWeb 2022–2025 趋势（Figure 3b &amp; Table 9）</text>
+    <text x="590" y="188" font-size="14.5" fill="#2c5e4c">跨独立方法交叉印证：AI-meter vs Binoculars vs Pangram</text>
+
+    <!-- Bar Chart Box -->
+    <rect x="590" y="210" width="454" height="340" rx="14" fill="#ffffff" stroke="#b5e0ce" stroke-width="1.5"/>
+    <!-- Y axis 0 to 18% mapped to y=500..240 -->
+    <line x1="642" y1="500" x2="1020" y2="500" stroke="#cbd5e1" stroke-width="1.5"/>
+    <line x1="642" y1="428" x2="1020" y2="428" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+    <line x1="642" y1="356" x2="1020" y2="356" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+    <line x1="642" y1="283" x2="1020" y2="283" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+    <text x="632" y="505" text-anchor="end" font-size="12.5" fill="#52607a">0%</text>
+    <text x="632" y="433" text-anchor="end" font-size="12.5" fill="#52607a">5%</text>
+    <text x="632" y="361" text-anchor="end" font-size="12.5" fill="#52607a">10%</text>
+    <text x="632" y="288" text-anchor="end" font-size="12.5" fill="#52607a">15%</text>
+
+    <!-- 2022-49: AI-meter 0.2%, Binoc 0% -->
+    <rect x="662" y="497" width="26" height="3" rx="2" fill="#195e47"/>
+    <text x="675" y="490" text-anchor="middle" font-size="12" font-weight="700" fill="#195e47">0.2%</text>
+    <rect x="692" y="500" width="26" height="0" fill="#3b82f6"/>
+    <text x="690" y="522" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">2022-49</text>
+
+    <!-- 2023-50: AI-meter 1.9%, Binoc 3.7% (1% FPR), Marker phrase 4.2% -->
+    <rect x="752" y="473" width="24" height="27" rx="3" fill="#195e47"/>
+    <text x="764" y="466" text-anchor="middle" font-size="12" font-weight="700" fill="#195e47">1.9%</text>
+    <rect x="779" y="447" width="24" height="53" rx="3" fill="#3b82f6"/>
+    <text x="791" y="440" text-anchor="middle" font-size="12" fill="#1e40af">3.7%</text>
+    <text x="778" y="522" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">2023-50</text>
+
+    <!-- 2024-51: AI-meter 9.0%, Binoc 7.3% (acc 9.1%), Pangram 10.1% -->
+    <rect x="842" y="370" width="22" height="130" rx="3" fill="#195e47"/>
+    <text x="853" y="362" text-anchor="middle" font-size="12" font-weight="700" fill="#195e47">9.0%</text>
+    <rect x="867" y="395" width="22" height="105" rx="3" fill="#3b82f6"/>
+    <text x="878" y="388" text-anchor="middle" font-size="12" fill="#1e40af">7.3%</text>
+    <rect x="892" y="354" width="22" height="146" rx="3" fill="#d97706"/>
+    <text x="903" y="346" text-anchor="middle" font-size="12" fill="#9a4d11">10.1</text>
+    <text x="878" y="522" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">2024-51</text>
+
+    <!-- 2025-26: AI-meter 12.4%, Binoc 8.6% (acc 11.3%), Pangram 16.1% -->
+    <rect x="936" y="321" width="22" height="179" rx="3" fill="#195e47"/>
+    <text x="947" y="313" text-anchor="middle" font-size="12" font-weight="700" fill="#195e47">12.4%</text>
+    <rect x="961" y="376" width="22" height="124" rx="3" fill="#3b82f6"/>
+    <text x="972" y="369" text-anchor="middle" font-size="12" fill="#1e40af">8.6%</text>
+    <rect x="986" y="267" width="22" height="233" rx="3" fill="#d97706"/>
+    <text x="997" y="259" text-anchor="middle" font-size="12" fill="#9a4d11">16.1</text>
+    <text x="972" y="522" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">2025-26</text>
+
+    <!-- Legend -->
+    <rect x="652" y="220" width="265" height="68" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="664" y="230" width="12" height="12" rx="2" fill="#195e47"/><text x="682" y="241" font-size="12.5" fill="#1e293b">AI-meter（3 种子，token 等效）</text>
+    <rect x="664" y="249" width="12" height="12" rx="2" fill="#3b82f6"/><text x="682" y="260" font-size="12.5" fill="#1e293b">Binoculars（纠偏后，1% FPR）</text>
+    <rect x="664" y="268" width="12" height="12" rx="2" fill="#d97706"/><text x="682" y="279" font-size="12.5" fill="#1e293b">Pangram（Russell et al. 6 月值）</text>
+
+    <!-- Seed Variance & Intervals -->
+    <rect x="590" y="566" width="454" height="230" rx="14" fill="#d2f0e4"/>
+    <text x="610" y="596" font-size="16.5" font-weight="700" fill="#154f3c">种子方差警示与检测器阈值漂移（Tables 7, J）</text>
+    <text x="610" y="624" font-size="14" fill="#275e4b">• 80% 置信区间：2022 [0.0, 0.6]、2023 [0.8, 3.7]、</text>
+    <text x="610" y="647" font-size="14" fill="#275e4b">  2024 [6.5, 12.0]、2025 [9.8, 15.6]（3 种子反演均值）</text>
+    <text x="610" y="673" font-size="14" fill="#275e4b">• 切忌单种子读数：2024 三种子分别给出 11.8% / 3.7% / 12.1%</text>
+    <text x="610" y="699" font-size="14" fill="#275e4b">• 检测器不可跨代复用阈值：2025 续训后，同 1% FPR 阈值</text>
+    <text x="610" y="722" font-size="14" fill="#275e4b">  对 ChatGPT 文本召回跳升 +9.4 pp（410M）/ +11.8 pp（1.4B）</text>
+    <text x="610" y="748" font-size="14" fill="#275e4b">• 双模型 BPB 对数比（2021 vs 2025）本身即可达成</text>
+    <text x="610" y="771" font-size="14" fill="#275e4b">  AUROC = 0.89（410M）/ 0.92（1.4B）的强分类区分度</text>
+
+    <!-- Right Panel: Controls & Boundary Conditions -->
+    <rect x="1096" y="120" width="452" height="696" rx="24" fill="#fff6ed" stroke="#d98945" stroke-width="2.5"/>
+    <text x="1124" y="162" font-size="22" font-weight="700" fill="#8e4610">3. 混杂控制与适用边界（Tables 5, H, J）</text>
+
+    <rect x="1124" y="186" width="396" height="196" rx="14" fill="#ffffff" stroke="#f0cba8" stroke-width="1.5"/>
+    <text x="1144" y="216" font-size="16.5" font-weight="700" fill="#6b370f">WebOrganizer 576 格体裁重采样控制</text>
+    <text x="1144" y="244" font-size="14" fill="#364766">2021→2025 网页体裁确有变化（如教程 5.9%→8.8%），</text>
+    <text x="1144" y="266" font-size="14" fill="#364766">作者在 24 主题 × 24 格式交叉格上双向重采样验证：</text>
+    <rect x="1144" y="282" width="356" height="40" rx="8" fill="#fef2f2"/>
+    <text x="1156" y="307" font-size="13.5" font-weight="700" fill="#991b1b">rw₂₁（2021 文本 + 2025 体裁）：R₂₁ = −0.19 / −0.09</text>
+    <rect x="1144" y="330" width="356" height="40" rx="8" fill="#ecfdf5"/>
+    <text x="1156" y="355" font-size="13.5" font-weight="700" fill="#065f46">rw₂₅（2025 文本 + 2021 体裁）：保留 70% / 78% 效应</text>
+
+    <rect x="1124" y="398" width="396" height="190" rx="14" fill="#ffffff" stroke="#f0cba8" stroke-width="1.5"/>
+    <text x="1144" y="428" font-size="16.5" font-weight="700" fill="#6b370f">反面边界：Agent 代码测试呈阴性（Appendix H）</text>
+    <text x="1144" y="456" font-size="14" fill="#364766">• 将 10% / 30% Agent 编写代码混入 2022 前代码续训</text>
+    <text x="1144" y="480" font-size="14" fill="#364766">• Δgap（30%）= −0.005 [−0.016, +0.005]（未通过）</text>
+    <text x="1144" y="504" font-size="14" fill="#364766">• 机制拆解：新代码同时把新人类代码与 Agent 代码的</text>
+    <text x="1144" y="526" font-size="14" fill="#364766">  BPB 各自压低 −0.051 与 −0.049（学习新库/新 API）</text>
+    <text x="1144" y="552" font-size="13.5" font-weight="600" fill="#8e4610">结论：Déjà Vu 依赖生成文本具备可辨识的散文统计风格</text>
+    <text x="1144" y="574" font-size="13.5" fill="#52607a">当人类与 Agent 代码高度趋同时，该配对信号会归零</text>
+
+    <rect x="1124" y="604" width="396" height="192" rx="14" fill="#ffe7d1"/>
+    <text x="1144" y="634" font-size="16.5" font-weight="700" fill="#8e4610">「近打平样本」上的隐藏偏好偏移（Appendix J）</text>
+    <text x="1144" y="662" font-size="14" fill="#5b3412">在 2021 模型认为人类与 ChatGPT 同样难预测的样本对</text>
+    <text x="1144" y="684" font-size="14" fill="#5b3412">（|BPB 差| &lt; 0.01）上，经过 2025 网页续训后：</text>
+    <text x="1144" y="712" font-size="15" font-weight="700" fill="#6b370f">• 410M：70%–77% 转向更偏爱 ChatGPT 文本</text>
+    <text x="1144" y="736" font-size="15" font-weight="700" fill="#6b370f">• 1.4B：77%–82% 转向更偏爱 ChatGPT 文本</text>
+    <text x="1144" y="760" font-size="14" fill="#5b3412">• 若续训于纯合成 Cosmopedia：飙升至 93%–96%</text>
+    <text x="1144" y="782" font-size="13.5" fill="#8e4610">（2021 对照基线仅 52% / 57%）</text>
+
+    <text x="56" y="862" font-size="14.5" fill="#64748b">说明：体裁控制与 Agent 代码负例均按预注册判定准则执行；当前标定仅基于英语 gpt-3.5 等效单位，跨多生成器联合标定仍待后续工作。</text>
+  </g>
+</svg>

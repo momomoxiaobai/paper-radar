@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 28px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #182230; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="68" class="title">前缀缓存下的“立即擦除成本反转”与 LazySweep 的 Rent-vs-Price 决策机制</text>
+  <text x="56" y="96" class="subtitle">依据 arXiv:2612.28038 Section 2–3 与 Table 8：为什么 M=10 立即擦除在 κ=1 省 76% 钱，到了真实缓存倍率 κ=10..50 却反亏 2.88x–4.89x？</text>
+
+  <!-- Left Panel: Cost Reversal Curve across kappa -->
+  <rect x="52" y="124" width="760" height="690" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="158" class="sec">一、Eager Masking (M=10) 相对全量保留的输入成本反转（Table 8）</text>
+  <text x="76" y="182" class="label">基于 500 条 SWE-bench Verified 轨迹重定价；κ = w/r（未命中写入价 / 缓存命中读价）</text>
+
+  <!-- Plot Area: x from 140 to 760, y from 230 to 600 -->
+  <!-- y scale: 0.0x at y=580, 1.0x at y=505 (dashed break-even), 5.0x at y=205 => 75px per 1.0x -->
+  <rect x="120" y="205" width="640" height="390" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Horizontal Gridlines -->
+  <line x1="120" y1="580" x2="760" y2="580" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="108" y="584" text-anchor="end" class="mono">0.0x</text>
+
+  <!-- Break-even 1.0x -->
+  <line x1="120" y1="505" x2="760" y2="505" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" />
+  <text x="108" y="509" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#dc2626">1.0x</text>
+  <text x="748" y="497" text-anchor="end" font-family="PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#dc2626">盈亏平衡线（全量保留=1.0x）</text>
+
+  <line x1="120" y1="430" x2="760" y2="430" stroke="#e2e8f0" stroke-width="1" />
+  <text x="108" y="434" text-anchor="end" class="mono">2.0x</text>
+
+  <line x1="120" y1="355" x2="760" y2="355" stroke="#e2e8f0" stroke-width="1" />
+  <text x="108" y="359" text-anchor="end" class="mono">3.0x</text>
+
+  <line x1="120" y1="280" x2="760" y2="280" stroke="#e2e8f0" stroke-width="1" />
+  <text x="108" y="284" text-anchor="end" class="mono">4.0x</text>
+
+  <line x1="120" y1="205" x2="760" y2="205" stroke="#e2e8f0" stroke-width="1" />
+  <text x="108" y="209" text-anchor="end" class="mono">5.0x</text>
+
+  <!-- X-axis ticks: kappa=1, 4, 10, 12.5, 25, 50 at x=165, 275, 395, 505, 615, 725 -->
+  <text x="165" y="618" text-anchor="middle" class="mono">κ=1</text>
+  <text x="165" y="635" text-anchor="middle" class="label">(无折扣)</text>
+  <text x="275" y="618" text-anchor="middle" class="mono">κ=4</text>
+  <text x="395" y="618" text-anchor="middle" class="mono">κ=10</text>
+  <text x="395" y="635" text-anchor="middle" class="label">(常见API)</text>
+  <text x="505" y="618" text-anchor="middle" class="mono">κ=12.5</text>
+  <text x="615" y="618" text-anchor="middle" class="mono">κ=25</text>
+  <text x="725" y="618" text-anchor="middle" class="mono">κ=50</text>
+
+  <!-- Shade Danger Zone > 1.0x -->
+  <rect x="380" y="205" width="380" height="300" fill="#fef2f2" fill-opacity="0.38" />
+  <text x="570" y="232" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#b91c1c">立即编辑反噬区（越擦除越贵）</text>
+
+  <!-- Qwen3-Coder curve: κ=1 -> 0.50x (542.5), κ=10 -> 2.00x (430), κ=50 -> 4.89x (213.25) -->
+  <!-- Wait: show verified points clearly! Only exact values verified: κ=1 (0.24x Gemini / 0.50x Qwen), κ=10 (1.00x Gemini / 2.00x Qwen), κ=50 (2.88x Gemini / 4.89x Qwen) -->
+  <!-- Let's plot exact verified points connected smoothly with explicit labels on the exact verified knots κ=1, κ=10, κ=50 -->
+  <polyline fill="none" stroke="#2563eb" stroke-width="3.5" points="165,542 395,430 725,213" />
+  <circle cx="165" cy="542" r="6" fill="#2563eb" />
+  <text x="165" y="530" text-anchor="middle" class="val" fill="#1d4ed8">0.50x</text>
+  <circle cx="395" cy="430" r="6" fill="#2563eb" />
+  <text x="395" y="416" text-anchor="middle" class="val" fill="#1d4ed8">2.00x</text>
+  <circle cx="725" cy="213" r="6" fill="#2563eb" />
+  <text x="700" y="220" text-anchor="end" class="val" fill="#1d4ed8">4.89x (Qwen3-Coder)</text>
+
+  <!-- Gemini curve: κ=1 -> 0.24x (562), κ=10 -> 1.00x (505), κ=50 -> 2.88x (364) -->
+  <polyline fill="none" stroke="#0d9488" stroke-width="3.5" points="165,562 395,505 725,364" />
+  <circle cx="165" cy="562" r="6" fill="#0d9488" />
+  <text x="180" y="566" class="val" fill="#0f766e">0.24x</text>
+  <circle cx="395" cy="505" r="6" fill="#0d9488" />
+  <text x="410" y="525" class="val" fill="#0f766e">1.00x (盈亏打平)</text>
+  <circle cx="725" cy="364" r="6" fill="#0d9488" />
+  <text x="710" y="352" text-anchor="end" class="val" fill="#0f766e">2.88x (Gemini)</text>
+
+  <!-- Hit rate callout -->
+  <rect x="76" y="658" width="712" height="134" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2" />
+  <text x="98" y="686" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#9a3412">根因机制：缓存命中率腰斩（Section 2）</text>
+  <text x="98" y="712" class="label">1. 全量保留模式下：Gemini 前缀缓存命中率达 98.2%，Qwen3-Coder 达 97.8%；几乎全走低价 r 计费。</text>
+  <text x="98" y="736" class="label">2. 启用 M=10 立即掩码后：命中率暴跌至 53.7% 与 48.0%；每修改 1 个历史字符，其后整段后缀全部失效。</text>
+  <text x="98" y="760" class="label">3. 在真实高折扣下（如 κ=10~50），为省少许死 Token“租金”而立即触发整条后缀“重写入”罚金，反而亏 2.88x~4.89x。</text>
+
+  <!-- Right Panel: Mark-Now Sweep-Later Ski-Rental Mechanism -->
+  <rect x="836" y="124" width="712" height="690" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="860" y="158" font-family="PingFang SC, sans-serif" font-size="18.5" font-weight="700" fill="#f8fafc">二、Mark Now, Sweep Later：Ski-Rental 精准代价拆分（Lemma 1 &amp; Alg 1）</text>
+  <text x="860" y="182" font-family="PingFang SC, sans-serif" font-size="13" fill="#94a3b8">“标记死亡”在逻辑上等价于不再使用，但物理文本先保留在前缀中不改，攒够“租金”再一次性清扫</text>
+
+  <!-- Step 1: Lemma 1 Exact Cost Decomposition -->
+  <rect x="860" y="204" width="664" height="148" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="880" y="232" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#38bdf8">1. 引理 1：总输入代价的严格正交分解</text>
+  <text x="880" y="260" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#fde047">Cost = Base  +  r * sum_t(G_t) [Rent]  +  (w - r) * sum_t(A_t(c_t)) [Price]</text>
+  <text x="880" y="288" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• Base：每个存活 Token 初次写入与每步按 r 读入的固有下界（任何调度都避不开）。</text>
+  <text x="880" y="310" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• Rent（滞留租金）：已标记死亡但尚未物理移除的字符数 G_t 每多留一轮付 r 读费。</text>
+  <text x="880" y="332" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• Price（擦除罚金）：在断点 c_t 清扫死内容时，其后所有存活前缀 A_t(c_t) 瞬间失活重算。</text>
+
+  <!-- Step 2: Visual Timeline Diagram of Prefix Mark & Sweep -->
+  <rect x="860" y="368" width="664" height="222" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="880" y="396" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#38bdf8">2. LazySweep 在线后缀门限判定（对比 CADOC 的漏洞）</text>
+
+  <!-- Prefix Blocks -->
+  <rect x="882" y="416" width="120" height="44" rx="6" fill="#0f766e" stroke="#5eead4" />
+  <text x="942" y="443" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="13" font-weight="700" fill="#ffffff">System + 早期</text>
+
+  <rect x="1008" y="416" width="110" height="44" rx="6" fill="#b91c1c" stroke="#fca5a5" stroke-dasharray="4 3" />
+  <text x="1063" y="436" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">死块 D1 (乱序)</text>
+  <text x="1063" y="452" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#fecaca">Marked Dead</text>
+
+  <rect x="1124" y="416" width="130" height="44" rx="6" fill="#1d4ed8" stroke="#93c5fd" />
+  <text x="1189" y="436" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">存活块 A_gap</text>
+  <text x="1189" y="452" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#bfdbfe">Still Live</text>
+
+  <rect x="1260" y="416" width="100" height="44" rx="6" fill="#b91c1c" stroke="#fca5a5" stroke-dasharray="4 3" />
+  <text x="1310" y="436" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">死块 D2</text>
+  <text x="1310" y="452" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#fecaca">Marked Dead</text>
+
+  <rect x="1366" y="416" width="136" height="44" rx="6" fill="#1d4ed8" stroke="#93c5fd" />
+  <text x="1434" y="436" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">后缀存活 A_tail</text>
+  <text x="1434" y="452" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#bfdbfe">Cut c 从此重算</text>
+
+  <!-- Bracket showing LazySweep cut at c=1008 -->
+  <path d="M 1008 468 L 1008 482 L 1502 482 L 1502 468" fill="none" stroke="#38bdf8" stroke-width="2" />
+  <text x="1255" y="502" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#38bdf8">LazySweep 累计全部后缀租金: R_t(c) = sum_{i>=c} (p_i + r*g_i) &gt;= K_t(c) = (w-r)*A_t(c)</text>
+  <text x="880" y="532" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• LazySweep：只有当切点 c 之后所有死块已交+当步租金累计追上重算罚金 K_t(c) 时，才取</text>
+  <text x="880" y="553" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">  最深触发点一次性“标记并清扫”，保证竞争比严格上界 2(1+η)（实测距离线最优中位 2.6%）。</text>
+  <text x="880" y="574" font-family="PingFang SC, sans-serif" font-size="13" fill="#fca5a5">• CADOC 缺陷：只看尾部单段价格，忽略死块间存活块 A_gap；一旦发生乱序死亡（如重复命令去重），</text>
+
+  <!-- Step 3: Hardware & Eviction Extensions -->
+  <rect x="860" y="606" width="664" height="186" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="880" y="634" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#4ade80">3. 面向真实推理引擎与显存驱逐的两项扩展（Sec 3.4 &amp; Sec 4）</text>
+  <text x="880" y="662" font-family="PingFang SC, sans-serif" font-size="13" fill="#e2e8f0">• LazySweep+（余命感知）：用平均剩余步数 m(t) 检查 ρ_t(c)·m(t) ≥ K_t(c) 并结合单步前瞻，</text>
+  <text x="880" y="684" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">  消除会话即将结束时白等清扫的尾部损耗，跨 6 种标记规则 378 组配置全落在最优 6.0% 以内。</text>
+  <text x="880" y="712" font-family="PingFang SC, sans-serif" font-size="13" fill="#e2e8f0">• LazySweep_q（KV 缓存驱逐压力自适应）：当显存吃紧、前缀命中率降为 (1-q) 时，等价租金升为</text>
+  <text x="880" y="734" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#fde047">  r_q = r + (w - r) · q    (当 q→1 缓存全失效时自动退化为“每步立即清扫”)</text>
+  <text x="880" y="762" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• 物理推理耗时映射（Lemma 2）：校准 vLLM v0.11 计时模型，无需 API 计费也能直接最小化墙钟时间。</text>
+
+  <text x="56" y="852" class="foot">图注：左图精确绘制 Jia et al. (2026) arXiv:2612.28038 Table 8 在 κ ∈ {1, 10, 50} 的实测成本倍率变化；右图总结 Lemma 1、Algorithm 1、Theorem 2 与 Section 3.4 公式机制。</text>
+</svg>

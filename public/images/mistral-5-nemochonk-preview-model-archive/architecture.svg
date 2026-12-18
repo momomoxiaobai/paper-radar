@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 28px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #182230; }
+      .card-title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 15.5px; font-weight: 700; fill: #182230; }
+      .body { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13px; fill: #334155; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.2px; fill: #1e293b; }
+      .badge { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="68" class="title">Mistral 5 NemoChonk Preview 混合架构解构：GDP + Sparse MQA + Shortcut MoE + Wide Residual</text>
+  <text x="56" y="96" class="subtitle">依据 Flash &amp; Nano 官方 params.json、模型卡及 Mistral5-NemoChonk-Preview 源码：1M 上下文多模态推理底座的硬件协同设计</text>
+
+  <!-- Left Panel: Spec Comparison Table & Sublayer Pattern -->
+  <rect x="52" y="124" width="540" height="690" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="158" class="sec">一、双型号参数与子层拓扑对比</text>
+
+  <!-- Flash Box -->
+  <rect x="76" y="178" width="492" height="226" rx="10" fill="#ebf1ff" stroke="#93c5fd" stroke-width="1.5" />
+  <rect x="94" y="194" width="196" height="24" rx="12" fill="#1d4ed8" />
+  <text x="192" y="210" text-anchor="middle" class="badge">NemoChonk-Flash-422B-A24B</text>
+  <text x="306" y="211" class="card-title">旗舰主力版 (422.1B / 24.1B 激活)</text>
+  <text x="94" y="238" class="mono">子层总数: 92 = 40 GDP (M) + 12 Sparse MQA (*)</text>
+  <text x="94" y="258" class="mono">             + 36 Shortcut MoE (E) + 4 Dense FFN (-)</text>
+  <text x="94" y="282" class="body">维度: dim=5632, hidden=22528, vocab=262,144 (n4-v6)</text>
+  <text x="94" y="304" class="body">MoE: 512 路由专家 (top-10 + 1 共享), latent=1536,</text>
+  <text x="94" y="324" class="mono">     expert_hidden=7168, router_bias_space="logit"</text>
+  <text x="94" y="346" class="body">GDP: 40 qk/v heads, softplus 下界=-20.0 | DSA: 8 heads</text>
+  <text x="94" y="368" class="body">部署: MXFP4+FP8 约 241 GiB (8xH100 / 4xH200 / 2xB200)</text>
+  <text x="94" y="388" class="mono">上下文: 1,048,576 (1M) | MTP: 1 层 3-token MoE 预测</text>
+
+  <!-- Nano Box -->
+  <rect x="76" y="420" width="492" height="226" rx="10" fill="#eaf8f2" stroke="#86efac" stroke-width="1.5" />
+  <rect x="94" y="436" width="196" height="24" rx="12" fill="#15803d" />
+  <text x="192" y="452" text-anchor="middle" class="badge">NemoChonk-Nano-95B-A7B</text>
+  <text x="306" y="453" class="card-title">单卡高性价比版 (95.2B / 6.7B 激活)</text>
+  <text x="94" y="480" class="mono">子层总数: 72 = 32 GDP (M) + 8 Sparse MQA (*)</text>
+  <text x="94" y="500" class="mono">             + 28 Shortcut MoE (E) + 4 Dense FFN (-)</text>
+  <text x="94" y="524" class="body">维度: dim=3072, hidden=12288, vocab=262,144 (n4-v6)</text>
+  <text x="94" y="546" class="body">MoE: 512 路由专家 (top-10 + 1 共享), latent=768,</text>
+  <text x="94" y="566" class="mono">     expert_hidden=4096, router_bias_space="score" (!)</text>
+  <text x="94" y="588" class="body">GDP: 24 qk/v heads, decay 下界=null | DSA: 4 heads</text>
+  <text x="94" y="610" class="body">部署: MXFP4+FP8 约 58 GiB (单卡 1xH100 / 1xH200!)</text>
+  <text x="94" y="630" class="mono">上下文: 1,048,576 (1M) | MTP: 1 层 3-token MoE 预测</text>
+
+  <!-- Shared Vision & Pretraining Box -->
+  <rect x="76" y="662" width="492" height="134" rx="10" fill="#fff6ed" stroke="#fdba74" stroke-width="1.5" />
+  <text x="94" y="690" class="card-title">共享多模态编码器与 Nemotron Coalition 预训练</text>
+  <text x="94" y="714" class="body">• 视觉塔：Pixtral 风格 patch_merge，30 层 16 头，dim=2048，</text>
+  <text x="94" y="734" class="body">  intermediate=6144，image_size=1540，patch=14，merge=2</text>
+  <text x="94" y="756" class="body">• 预训练：与 NVIDIA 从零联合训练，两阶段 70/30 课程，MXFP8 精度，</text>
+  <text x="94" y="778" class="body">  主体用 Muon 优化器（GDP 与 MoE 路由用 AdamW），跑在 NVIDIA DSX。</text>
+
+  <!-- Right Panel: Four Core Architectural Innovations -->
+  <rect x="614" y="124" width="934" height="690" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="640" y="158" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18.5" font-weight="700" fill="#f8fafc">二、四大核心架构创新模块（依据源码 ml5/*.py 与 params.json）</text>
+  <text x="640" y="182" font-family="PingFang SC, sans-serif" font-size="13" fill="#94a3b8">全部围绕“压低 1M 上下文 KV/状态访存”与“增强高稀疏 MoE 跨层信息流”协同设计</text>
+
+  <!-- Innovation 1: GDP -->
+  <rect x="640" y="204" width="430" height="278" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4" />
+  <text x="662" y="234" font-family="PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#38bdf8">1. GDP（广义 Delta-Product 线性混合器）</text>
+  <text x="662" y="260" font-family="PingFang SC, sans-serif" font-size="13" fill="#e2e8f0">承担约 43%–44% 子层（Flash 40 层 / Nano 32 层）</text>
+  <text x="662" y="288" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#fde047">num_householder = 3 | qk_dim=128, v_dim=64</text>
+  <text x="662" y="314" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• 每步用 3 次 Householder（秩-3）正交反射组合构</text>
+  <text x="662" y="335" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">  造更富表达力的状态转移矩阵，突破单秩 DeltaNet</text>
+  <text x="662" y="356" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">  在复杂状态追踪/检索任务上的记忆容量上限。</text>
+  <text x="662" y="382" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• 前端带宽度 conv_kernel=4 因果卷积；</text>
+  <text x="662" y="404" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• 后端接入 output_gate="mamba2" 门控衰减；</text>
+  <text x="662" y="426" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• 状态大小固定与上下文长度无关，O(1) 步进推理。</text>
+  <text x="662" y="454" font-family="JetBrains Mono, monospace" font-size="12" fill="#94a3b8">注：Flash softplus decay lower_bound=-20.0</text>
+
+  <!-- Innovation 2: Sparse MQA + NoPE + FP8 Indexer -->
+  <rect x="1092" y="204" width="430" height="278" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="1.4" />
+  <text x="1114" y="234" font-family="PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#c4b5fd">2. Sparse MQA + NoPE + FP8 DSA Indexer</text>
+  <text x="1114" y="260" font-family="PingFang SC, sans-serif" font-size="13" fill="#e2e8f0">全局精确召回锚点（Flash 12 层 / Nano 8 层全开启）</text>
+  <text x="1114" y="288" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#fde047">n_kv_heads = 1 (MQA!) | head_dim=256 | nope="nope"</text>
+  <text x="1114" y="314" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• 极致单 KV 头 MQA + FP8 KV Cache，把 1M 序列的</text>
+  <text x="1114" y="335" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">  物理显存开销压到传统 MHA/GQA 的极小零头。</text>
+  <text x="1114" y="362" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• 弃用 RoPE（nope="nope"），靠前方 GDP 隐式位置</text>
+  <text x="1114" y="383" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">  建序并消除长上下文外推衰减（match_nope=true）。</text>
+  <text x="1114" y="410" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• 内置 FP8 动态稀疏索引器（head_dim=128，Flash</text>
+  <text x="1114" y="431" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">  8 头 / Nano 4 头），1M 内每步只精挑 topk=2048 块。</text>
+  <text x="1114" y="454" font-family="JetBrains Mono, monospace" font-size="12" fill="#94a3b8">12/8 个 * 层全部设为 "full" 全量稀疏检索</text>
+
+  <!-- Innovation 3: Shortcut MoE + Clamped ReLU^2 -->
+  <rect x="640" y="504" width="430" height="286" rx="12" fill="#1e293b" stroke="#4ade80" stroke-width="1.4" />
+  <text x="662" y="534" font-family="PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#4ade80">3. Shortcut MoE 与 Clamped Squared ReLU</text>
+  <text x="662" y="560" font-family="PingFang SC, sans-serif" font-size="13" fill="#e2e8f0">超高专家细粒度（512 路由专家，top-10 + 1 共享）</text>
+  <text x="662" y="588" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#fde047">MoE 激活: 1536/768 低秩潜通道 + 稠密前 4 层 -</text>
+  <text x="662" y="616" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• 路由倍率 routed_scale = 3.16，除 512 个按 MXFP4</text>
+  <text x="662" y="637" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">  打包的路由专家外，额外配 latent 压缩通道与共享</text>
+  <text x="662" y="658" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">  专家，兼顾极致稀疏参数密度与稳定通信带宽。</text>
+  <text x="662" y="686" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• FFN 弃用经典 SwiGLU，改用 squared_relu 并配</text>
+  <text x="662" y="707" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">  tanh_clamp_scale = 16.0 硬钳位，防止低精度 FP8</text>
+  <text x="662" y="728" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">  / MXFP4 下 ReLU² 的二次方激活数值爆炸。</text>
+  <text x="662" y="758" font-family="JetBrains Mono, monospace" font-size="12" fill="#fca5a5">细节差异：Flash router_bias="logit" vs Nano="score"</text>
+
+  <!-- Innovation 4: Wide Residual & 3-token MTP -->
+  <rect x="1092" y="504" width="430" height="286" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="1.4" />
+  <text x="1114" y="534" font-family="PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#fbbf24">4. Wide Residual 多流残差与 3-Token MTP</text>
+  <text x="1114" y="560" font-family="PingFang SC, sans-serif" font-size="13" fill="#e2e8f0">打破传统单流 Pre-Norm 瓶颈的深层信息高速公路</text>
+  <text x="1114" y="588" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#fde047">num_residuals=3 | init_ret=0.999, max_forget=0.1</text>
+  <text x="1114" y="616" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• 维护 3 条并行残差流（Wide Residual）：子层按极</text>
+  <text x="1114" y="637" class="label" style="fill:#cbd5e1">  轻初值 write_init=0.01 读写多通道记忆，且滞留</text>
+  <text x="1114" y="658" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">  遗忘率上限封死在 0.1，防止极深网梯度消散。</text>
+  <text x="1114" y="686" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• 原生集成 1 层 3-token MoE 多步预测头（MTP）：</text>
+  <text x="1114" y="707" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">  mtp.n_layers=1, depth=3, is_moe=true，直接服务</text>
+  <text x="1114" y="728" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">  于自投机解码（Speculative Decoding）吞吐翻倍。</text>
+  <text x="1114" y="758" font-family="JetBrains Mono, monospace" font-size="12" fill="#94a3b8">量化打包: PackMxfp4RoutedExperts + fp8_e4m3 (1x32)</text>
+
+  <text x="56" y="852" class="foot">图注：全部架构参数均逐项核对自 HuggingFace 官方 NemoChonk-Flash-422B-A24B-Preview / NemoChonk-Nano-95B-A7B-Preview 的 params.json 与 GitHub 源码 ml5/ 目录。</text>
+</svg>

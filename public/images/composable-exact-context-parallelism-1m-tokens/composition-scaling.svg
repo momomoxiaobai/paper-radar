@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 28px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #182230; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13px; fill: #334155; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="68" class="title">1024K 百万上下文实测矩阵与配对架构替换前后收益对比（Ascend 集群）</text>
+  <text x="56" y="96" class="subtitle">依据 arXiv:2612.28227 Tables 4, 7, 8：左为全模型与 4 层 1024K 内存/步长实测；右为同配置下精确替换 CP 方案后的配对加速与省显存结果</text>
+
+  <!-- Left Panel: 1024K Scaling Matrix -->
+  <rect x="52" y="124" width="760" height="690" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="158" class="sec">一、1024K (1M) 序列长度实测显存与单步耗时（Tables 4 &amp; 7）</text>
+  <text x="76" y="182" class="label">灰色标签标注范围：Qwen3.5 系列为完整层数端到端；其余 5 项为 4 层 / 32 Die 模块组合验证</text>
+
+  <!-- Y-axis baseline & scale (Memory GB 0-70 GB mapped to bar width max 260px) -->
+  <text x="316" y="216" class="mono">配置 / 集群</text>
+  <text x="485" y="216" class="mono">峰值显存 (GB)</text>
+  <text x="688" y="216" class="mono">Step Time</text>
+  <line x1="76" y1="226" x2="788" y2="226" stroke="#cbd5e1" stroke-width="1.2" />
+
+  <!-- Row 1: Qwen3.5-35B Full Packed -->
+  <text x="76" y="256" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#182230">Qwen3.5-35B (全层 · Packed)</text>
+  <text x="76" y="275" class="mono">U2 KV64 · 128 dies · 40L</text>
+  <rect x="330" y="242" width="126" height="22" rx="4" fill="#3b82f6" />
+  <rect x="440" y="242" width="26" height="22" rx="4" fill="#93c5fd" />
+  <text x="476" y="258" class="val">30–37 GB</text>
+  <rect x="664" y="242" width="110" height="22" rx="6" fill="#eff6ff" stroke="#93c5fd" />
+  <text x="719" y="258" text-anchor="middle" class="val">176.81 s</text>
+
+  <!-- Row 2: Qwen3.5-35B Full Fixed -->
+  <text x="76" y="316" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#182230">Qwen3.5-35B (全层 · Fixed)</text>
+  <text x="76" y="335" class="mono">U2 KV32 · 64 dies · 40L</text>
+  <rect x="330" y="302" width="144" height="22" rx="4" fill="#2563eb" />
+  <rect x="458" y="302" width="24" height="22" rx="4" fill="#93c5fd" />
+  <text x="492" y="318" class="val">35–41 GB</text>
+  <rect x="664" y="302" width="110" height="22" rx="6" fill="#eff6ff" stroke="#93c5fd" />
+  <text x="719" y="318" text-anchor="middle" class="val">56.51 s</text>
+
+  <!-- Row 3: Qwen3.5-27B Full Packed -->
+  <text x="76" y="376" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#182230">Qwen3.5-27B (全层 · Packed)</text>
+  <text x="76" y="395" class="mono">U4 KV64 · 256 dies · 64L</text>
+  <rect x="330" y="362" width="220" height="22" rx="4" fill="#1d4ed8" />
+  <text x="560" y="378" class="val">55–57 GB</text>
+  <rect x="664" y="362" width="110" height="22" rx="6" fill="#eff6ff" stroke="#93c5fd" />
+  <text x="719" y="378" text-anchor="middle" class="val">156.85 s</text>
+
+  <!-- Row 4: Qwen3.5-27B Full Fixed -->
+  <text x="76" y="436" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#182230">Qwen3.5-27B (全层 · Fixed)</text>
+  <text x="76" y="455" class="mono">U4 KV32 · 128 dies · 64L</text>
+  <rect x="330" y="422" width="236" height="22" rx="4" fill="#1e40af" />
+  <text x="576" y="438" class="val">59–60 GB</text>
+  <rect x="664" y="422" width="110" height="22" rx="6" fill="#eff6ff" stroke="#93c5fd" />
+  <text x="719" y="438" text-anchor="middle" class="val">102.02 s</text>
+
+  <line x1="76" y1="472" x2="788" y2="472" stroke="#cbd5e1" stroke-dasharray="5 5" />
+
+  <!-- Row 5: Qwen3.8-Flash-Next (4L) -->
+  <text x="76" y="502" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#0f766e">Qwen3.8-Flash-Next (4L · 32 dies)</text>
+  <text x="76" y="521" class="mono">U2 KV16 · GDN + MoE512</text>
+  <rect x="330" y="488" width="176" height="22" rx="4" fill="#0d9488" />
+  <text x="516" y="504" class="val">44 GB</text>
+  <rect x="664" y="488" width="110" height="22" rx="6" fill="#f0fdfa" stroke="#5eead4" />
+  <text x="719" y="504" text-anchor="middle" class="val">356 s</text>
+
+  <!-- Row 6: Kimi K3 (4L) -->
+  <text x="76" y="562" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#0f766e">Kimi K3 (4L · 32 dies)</text>
+  <text x="76" y="581" class="mono">KCP32 + KV-AG · KDA + MLA</text>
+  <rect x="330" y="548" width="232" height="22" rx="4" fill="#0f766e" />
+  <text x="572" y="564" class="val">58 GB</text>
+  <rect x="664" y="548" width="110" height="22" rx="6" fill="#f0fdfa" stroke="#5eead4" />
+  <text x="719" y="564" text-anchor="middle" class="val">78 s</text>
+
+  <!-- Row 7: GLM-5.3-Flash (4L) -->
+  <text x="76" y="622" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#7e22ce">GLM-5.3-Flash (4L · 32 dies)</text>
+  <text x="76" y="641" class="mono">KCP32 + KV-AG · KDA + CSA2</text>
+  <rect x="330" y="608" width="200" height="22" rx="4" fill="#9333ea" />
+  <text x="540" y="624" class="val">50 GB</text>
+  <rect x="664" y="608" width="110" height="22" rx="6" fill="#faf5ff" stroke="#d8b4fe" />
+  <text x="719" y="624" text-anchor="middle" class="val">21.4 s</text>
+
+  <!-- Row 8: GLM-5.2 (4L, Table 7) -->
+  <text x="76" y="682" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#7e22ce">GLM-5.2 (4L · 32 NPUs / 4xA5)</text>
+  <text x="76" y="701" class="mono">kv32 矩阵吸收 + KV-AG · DSA</text>
+  <rect x="330" y="668" width="180" height="22" rx="4" fill="#7e22ce" />
+  <text x="520" y="684" class="val">45 GB</text>
+  <rect x="664" y="668" width="110" height="22" rx="6" fill="#faf5ff" stroke="#d8b4fe" />
+  <text x="719" y="684" text-anchor="middle" class="val">27.5 s</text>
+
+  <!-- Row 9: DeepSeek-V4-Flash (4L) -->
+  <text x="76" y="742" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#b45309">DeepSeek-V4-Flash (4L · 32 dies)</text>
+  <text x="76" y="761" class="mono">KVCmp CP32 · Engram + Sparse</text>
+  <rect x="330" y="728" width="192" height="22" rx="4" fill="#d97706" />
+  <text x="532" y="744" class="val">47–49 GB</text>
+  <rect x="664" y="728" width="110" height="22" rx="6" fill="#fffbeb" stroke="#fcd34d" />
+  <text x="719" y="744" text-anchor="middle" class="val">6.7 s</text>
+
+  <text x="76" y="796" class="label">注：32 dies 下 GLM-5.3-Flash 仅需 21.4s、DeepSeek-V4-Flash 仅需 6.7s，体现块稀疏与潜变量压缩的吞吐红利。</text>
+
+  <!-- Right Panel: Paired Before -> After Comparisons (Table 8) -->
+  <rect x="836" y="124" width="712" height="690" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="860" y="158" class="sec">二、配对架构改造前后收益对比（Table 8）</text>
+  <text x="860" y="182" class="label">同一模型在引入局部化/稀疏收集/状态传递等精确契约后的实测跃迁</text>
+
+  <!-- Pair 1: DeepSeek-V4-Flash 256K -->
+  <rect x="860" y="206" width="664" height="122" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="880" y="232" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#b45309">DeepSeek-V4-Flash @ 256K 上下文：KV-AG (kv16)  ->  KVCmp (CP16)</text>
+  <!-- Memory bar -->
+  <text x="880" y="262" class="label">峰值显存</text>
+  <rect x="965" y="246" width="228" height="18" rx="4" fill="#fca5a5" />
+  <text x="1202" y="260" class="mono">57 GB (改造前)</text>
+  <rect x="965" y="268" width="116" height="18" rx="4" fill="#16a34a" />
+  <text x="1090" y="282" class="val">29 GB (-49.1%)</text>
+  <!-- Time pill -->
+  <rect x="1338" y="246" width="166" height="64" rx="8" fill="#ecfdf5" stroke="#86efac" />
+  <text x="1421" y="271" text-anchor="middle" class="mono">5.30 s -> 2.65 s</text>
+  <text x="1421" y="294" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#15803d">步长直接减半 (2.0x)</text>
+
+  <!-- Pair 2: Qwen3.8 (128 exp) 96K -> 512K -->
+  <rect x="860" y="344" width="664" height="122" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="880" y="370" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#0f766e">Qwen3.8 (128 experts · 全套组合契约)：序列 96K -> 512K</text>
+  <text x="880" y="400" class="label">单卡显存</text>
+  <rect x="965" y="384" width="228" height="18" rx="4" fill="#cbd5e1" />
+  <text x="1202" y="398" class="mono">57 GB @ 96K</text>
+  <rect x="965" y="406" width="228" height="18" rx="4" fill="#0ea5e9" />
+  <text x="1202" y="420" class="val">57 GB @ 512K (5.3x 上下文)</text>
+  <rect x="1338" y="384" width="166" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+  <text x="1421" y="409" text-anchor="middle" class="mono">555.2 s -> 290.7 s</text>
+  <text x="1421" y="432" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1d4ed8">5.3x 长度反快 1.91x</text>
+
+  <!-- Pair 3: Kimi K3 & Qwen3.5-35B & Qwen3.8-512 -->
+  <rect x="860" y="482" width="664" height="176" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="880" y="510" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#182230">另外三组上下文上限拓展对比（显存不涨反降）</text>
+  <!-- Bar group -->
+  <text x="880" y="544" class="mono">Kimi K3:          16K -&gt; 512K (32x 序列)</text>
+  <rect x="1210" y="530" width="200" height="16" rx="3" fill="#e2e8f0" />
+  <rect x="1210" y="530" width="184" height="16" rx="3" fill="#2563eb" />
+  <text x="1418" y="543" class="val">63 -&gt; 58 GB</text>
+
+  <text x="880" y="584" class="mono">Qwen3.5-35B:      16K -&gt; 128K (8x 序列)</text>
+  <rect x="1210" y="570" width="200" height="16" rx="3" fill="#e2e8f0" />
+  <rect x="1210" y="570" width="171" height="16" rx="3" fill="#0d9488" />
+  <text x="1418" y="583" class="val">63 -&gt; 54 GB</text>
+
+  <text x="880" y="624" class="mono">Qwen3.8 (512 exp):64K -&gt; 256K (4x 序列)</text>
+  <rect x="1210" y="610" width="200" height="16" rx="3" fill="#e2e8f0" />
+  <rect x="1210" y="610" width="142" height="16" rx="3" fill="#7e22ce" />
+  <text x="1418" y="623" class="val">48 -&gt; 45 GB</text>
+
+  <!-- Numerical equivalence & Packing Callout -->
+  <rect x="860" y="676" width="664" height="114" rx="10" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2" />
+  <text x="880" y="704" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#3730a3">精确性与工程校验结论（Section 7–9）</text>
+  <text x="880" y="730" class="label">1. 数值精确性验证：在 8K 上下文连续训练 2,000 步，对比无 CP 基线验证 Loss 与梯度对齐。</text>
+  <text x="880" y="753" class="label">2. 混合变长打包规则：须对所有层压缩率的最小公倍数（LCM）对齐分片，且在切片前先全局移位</text>
+  <text x="880" y="774" class="label">   Labels 并用全局有效 Token 数作 Loss 分母，防止边界预测丢失或长短文档加权偏差。</text>
+
+  <text x="56" y="852" class="foot">图注：数据取自 Ma &amp; Zhang (2026) arXiv:2612.28227 Tables 4, 7, 8 及 Section 7, 9。注意左图后 5 项为 4 层模型实验，主要反映单卡显存边界与通信开销比例。</text>
+</svg>

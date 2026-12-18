@@ -1,0 +1,226 @@
+---
+title: "算法重访｜当 EM 卡死在高维鞍点：Hartigan-EM 与单样本剖分更新的回归"
+description: "重访经典聚类思想在概率潜变量模型中的现代重构（arXiv:2612.28302）：从 Hartigan vs Lloyd 到 Hartigan-EM，彻底看懂单样本剖分 ELBO、AECM 统一与高维过拟合陷阱。"
+pubDatetime: 2026-12-18T10:20:00+08:00
+author: "Yanjie Liang"
+category: "classic-algorithms"
+featured: false
+draft: false
+tags:
+  - "EM Algorithm"
+  - "Hartigan-EM"
+  - "Gaussian Mixture Models"
+  - "Optimization"
+  - "Statistical Theory"
+paper:
+  title: "Hartigan-EM: One-Sample Profiled Updates for Expectation-Maximization"
+  venue: "arXiv 2026"
+  paperUrl: "https://arxiv.org/abs/2612.28302"
+  pdfUrl: "https://arxiv.org/pdf/2612.28302"
+  codeUrl: "https://github.com/Lederman-Group/Hartigan-EM"
+  score: 91
+  scoreNote: "将经典的 Hartigan 逐点重定位思想与 EM、AECM、近端 KL 及 CCCP 严格打通；且作者极其诚实地报告了弱分离过拟合与 Hartigan+EM 预热基线，是经典算法重访的典范之作。"
+---
+
+> [!NOTE]
+> 本文解读论文 **Hartigan-EM: One-Sample Profiled Updates for Expectation-Maximization**（Amnon Balanov, Tamir Bendory, Roy R. Lederman, Gilles Mordant；Technion &amp; Yale；2026-12-17 提交 / 标注日期 2026-12-18，[arXiv:2612.28302](https://arxiv.org/abs/2612.28302)）。开源代码已发布于 [Lederman-Group/Hartigan-EM](https://github.com/Lederman-Group/Hartigan-EM)。这是「04 算法重访」方向对 EM 与 K-means 底层优化几何的精妙重访。
+
+## 核心结论速览
+
+- **用“动态回代参数”打破标准 EM 的对称僵局**：传统 EM 像 Lloyd K-means 一样在 E 步锁死全局参数 $\theta$ 再更新职责 $r_i$，这在高维小样本（$d \gg n$）或簇中心重合时极易卡在平坦鞍点；`Hartigan-EM`（H-EM）在一次精确 E 步后，固定其余样本职责 $r_{-i}$，求解单样本与参数的**联合剖分极值（Profiled ELBO）** $\max_{u \in \mathcal{R}_i} \sup_{\vartheta} F((r_{-i}, u), \vartheta)$，让样本 $i$“带着自己能把模型拽到哪”去选择归属。
+- **不动点严格收缩与零方差回归**：作者证明 H-EM 保持对数似然严格单调递增（Prop 3.1），且 H-EM 的不动点集是标准 EM 不动点集的**真子集**（Prop 3.2）。经典的 2 点对称反例 $\{-a, +a\}$ 上标准 EM 原地死锁，而 H-EM 只要 $a^2 > 3\sigma^2\log 2$ 立刻逃逸；当 $\sigma^2 \downarrow 0$ 时，H-EM 精确收敛为经典 **Hartigan K-means**（Prop 4.6–4.8）。
+- **等价于 AECM 的隐变量积分与可解的 CCCP 迭代**：在指数族下单步增益有精确定量闭式 $\mathrm{KL}(r_i \| r_i^+) - D_{A_r}(\theta^+, \theta)$（Prop 3.3），且在一般潜变量模型下等价于将第 $i$ 个隐变量 $z_i$ 边缘积掉的 AECM（Prop 3.4）。对球形高斯的差凹（DC）目标，作者给出了基于留一充分统计量的单调 **CCCP** 封闭迭代器。
+- **高维 0/30 -> 30/30 的惊人逃逸与不可忽视的两重边界**：在 $(n=30, d=400, \Delta=8)$ 等高维场景中，标准 EM 甚至连同算力多次随机重启都 **0/30 恢复**，而 H-EM 实现 **29/30–30/30** 精确恢复并大幅拉高检验似然（`+4.40` 到 `+29.25`）。**但作者也诚实揭露了双刃剑**：当簇分离极弱 $(30, 400, 3)$ 时 H-EM 会过拟合高维噪声让测试似然反降 **`-1.57`**；且轻量级 `Hartigan+EM` 预热往往能以 $1/3$ 耗时复现大部分恢复收益。
+
+---
+
+## 一句话结论
+
+**标准 EM 之所以在高维小样本下频繁卡死，是因为 E 步和 M 步彼此假装看不见单样本对参数重心的影响；把 K-means 领域沉睡了半个世纪的 Hartigan 单样本动态回代思想请回概率混合模型，不仅能一眼扫清大片伪不动点，还顺手接通了 AECM、近端正则与差凹规划的三条经典理论脉络。**
+
+---
+
+## 一、算法重访：从 Lloyd vs. Hartigan 到 EM 的隐性盲区
+
+**本节导读：半个世纪前统计学家就发现，逐点试算“如果搬走它、质心怎么变”的 Hartigan 算法，比“先锁死质心再划分”的 Lloyd K-means 能逃出更多坏局部极小；这篇论文精准回答了一个悬而未决的问题：把这一步搬进软职责（Soft Responsibility）和任意概率 EM 里，数学上到底是什么？**
+
+![单样本剖分更新几何原理与两点逃逸反例](/paper-radar/images/hartigan-em-one-sample-profiled-updates/profiled-elbo-geometry.svg)
+*图 1：左图为两点对称反例 $\{-a, +a\}$ 下标准 EM 锁死与 Hartigan-EM 逃逸机制（Prop 3.2）；右图为单样本剖分 ELBO 单调链、AECM 统一与 GMM 差凹（DC）CCCP 求解推导（arXiv:2612.28302 Sections 3–4）。*
+
+回到经典的聚类教材：1975 年 John Hartigan 与 Manchek Wong 提出序列重定位 K-means 时，它与 1957/1982 年流行的 **Lloyd K-means** 之间最大的区别绝不仅仅是“逐点更新 vs 批量更新”：
+- **Lloyd 的做法**：冻结当前质心 $\mu_1, \dots, \mu_K$，判断样本 $x_i$ 离谁近，直接归过去。
+- **Hartigan 的做法**：先假想把 $x_i$ 从原簇 $C_s$ 中拔出，算一算源簇少了它质心变成多少、目标簇 $C_j$ 加上它质心会被拉向哪里，再去对比目标函数真实增量 $\Delta^2_H(i, C_j)$！结果早已写入定理：每个 Hartigan 不动点一定是 Lloyd 不动点，但大量卡死的 Lloyd 局部极小会被 Hartigan 一脚踢散。
+
+作者敏锐地察觉到：**当今大家每天都在用的 Expectation-Maximization（EM），本质上就是概率世界里的 Lloyd！**
+在经典分解隐变量模型 $p_\theta(x, z) = \prod_{i=1}^n p_\theta(x_i, z_i)$ 中，Neal & Hinton（1998）早已告诉我们 EM 等价于对变分自由能（即 ELBO）做坐标上升：
+
+$$
+F(r, \theta) = \sum_{i=1}^n \mathbb{E}_{z_i \sim r_i}\left[\log p_\theta(x_i, z_i)\right] + \sum_{i=1}^n H(r_i)
+$$
+
+其中 $r = (r_1, \dots, r_n)$ 是各样本的后验职责分布。即使你用所谓的 **Incremental EM**（每次只对单个样本 $i$ 更新 $r_i$，再马上重算 M 步 $\theta$），本质上依然是 **Block Coordinate Ascent**——在挑 $r_i$ 的那一瞬间，$\theta$ 是**冻结不动**的！只要高维样本不多，单个或少量点一旦在初期靠错了边，或者全军落在对称原点上，冻结的 $\theta$ 会死死把 $r_i$ 吸在原地。
+
+**命题 3.2 的两点死锁反例（图 1 左）：**
+假设一维空间只有两个等权高斯分量 $\mathcal{N}(\mu_1, \sigma^2)$ 和 $\mathcal{N}(\mu_2, \sigma^2)$，数据集也极度简单：$x_1 = -a, x_2 = +a$。
+- 若从完美重合的点 $\mu_1 = \mu_2 = 0$ 出发跑标准 EM（或任何 Incremental EM）：E 步算得 $x_1, x_2$ 属于两簇的概率严格都是 $0.5$；M 步求加权平均 $\frac{0.5(-a) + 0.5(+a)}{1} = 0$。**哪怕两个数据点相距 $1000\sigma$，标准 EM 也会永远死在原地！**
+
+---
+
+## 二、核心机制：Profiled ELBO 更新、三大等价桥梁与 CCCP 求解器
+
+**本节导读：Hartigan-EM 的绝妙之处在于“把 M 步最大化直接嵌套进单个样本的 E 步目标里”：固定其他样本的职责 $r_{-i}$，让样本 $i$ 联合最优参数一起动；然后通过一轮全量 E 步刷新把坐标拉回精确似然面。**
+
+### 2.1 算法两阶段结构与严格单调性（Prop 3.1 & Prop 3.3）
+
+从任意一个已执行过精确 E 步的状态 $(r, \theta)$ 出发（此时满足紧致等式 $F(r, \theta) = \ell(\theta)$），Hartigan-EM 的一次单样本更新只有清晰的两步：
+
+1. **单样本剖分更新（Profiled Update）**：挑选一个样本 $i$，固定其余全部样本的职责分布 $r_{-i}$，求解单样本职责分布 $u \in \mathcal{R}_i$ 与模型参数的联合上确界：
+   $$u^\star \in \arg\max_{u \in \mathcal{R}_i} \sup_{\vartheta \in \Theta} F\big((r_{-i}, u), \vartheta\big), \qquad \theta^+ \in \arg\max_{\vartheta \in \Theta} F\big((r_{-i}, u^\star), \vartheta\big)$$
+2. **全量 E 步刷新（Full E-Refresh）**：带着刚刚跃迁出的新参数 $\theta^+$，立刻对所有样本执行一次标准精确 E 步：
+   $$r^+ \leftarrow \arg\max_{\tilde{r}} F(\tilde{r}, \theta^+)$$
+   从而将变分下界重新钉死在真实对数似然 $\ell(\theta^+) = F(r^+, \theta^+)$ 上。
+
+**为什么一定越跑越好？（Prop 3.1）**：只需要一行不等式链条就能看穿：
+
+$$
+\ell(\theta^+) - \ell(\theta) \ge F\big((r_{-i}, u^\star), \theta^+\big) - F(r, \theta) \ge F(r, \theta_{\mathrm{EM}}) - F(r, \theta) \ge 0
+$$
+
+中间那个关键放缩用到了 $u^\star$ 是在同时优化 $\vartheta$ 的前提下搜索整个可行域 $\mathcal{R}_i$（当然也包含原本冻结不动的 $r_i$）！也就是说，只要有任意一点能带着参数找到更好的落脚点，对数似然就严格抬升。在指数族模型下，**Prop 3.3** 还算出了增益的精确信息论分解：第一步剖分带来净增益 $\mathrm{KL}(r_i \| r_i^+) - D_{A_r}(\theta^+, \theta)$，第二步全量刷新再免费白捡全体样本的后验校准增益 $\sum_j \mathrm{KL}(r_j \| r_j^+)$。
+
+回到刚才的两点反例 $\{-a, +a\}$：**Prop 3.2** 严格证明，只要分离度满足：
+
+$$
+a^2 > 3\sigma^2 \log 2
+$$
+
+固定 $r_{-1}=(0.5, 0.5)$ 后去优化 $u$ 与 $\theta$ 的剖分值，在 $u^\star = e_2$（一侧顶点）处就会严格压过 $(0.5, 0.5)$ 的鞍点值，一举逃逸到不对称解 $(a/3, -a)$ 随后迅速收敛至全局最优 $(-a, +a)$！从而确立了整篇论文的核心集合关系：**精确 Hartigan-EM 的不动点集 $\subsetneq$ 标准 EM 的不动点集**。
+
+### 2.2 一条推导打通三条理论：AECM、近端 KL 与零方差极限
+
+作者在 Sections 3.4 与 4.3 建立了三个极其优雅的理论等价桥梁：
+- **Prop 3.4（与 AECM 统计采样/增广等价）**：在数据增广 EM 家族里，**Alternating Expectation-Conditional Maximization（AECM）** 允许你在某一步把部分缺失数据整合回观测模型。作者证明：固定 $r_{-i}$ 对 $u$ 和 $\vartheta$ 做剖分优化，在数学上**严格等价于**将第 $i$ 个样本的隐变量 $z_i$ 从缺失变量集合里边缘积分掉（使用边缘似然 $p_\vartheta(x, z_{-i}) = f_\vartheta(x_i) \prod_{j\ne i} p_\vartheta(x_j, z_j)$）后执行的一步 AECM 子步骤！同时，它还可以等价理解为对原对数似然在当前模型处叠加了一个关于 $r_{-i}$ 的**近端 KL 散度正则（Proximal KL Penalty）**。
+- **Prop 4.6–4.8（零方差退化回经典 Hartigan K-means）**：当球形混合高斯的噪声尺度 $\sigma^2 \downarrow 0$ 时，剖分最优解 $u^\star$ 自动坍缩到独热顶点 $e_h$（恰好就是 Hartigan 准测算出的最佳搬入簇 $h$），新参数 $\theta^+$ 趋近于迁移后的新簇均值 $\mu(P')$，随后的全量 E 步刷新 $r^+$ 则变成一步 Lloyd 硬指派 $1_Q$，且严格维持组内平方和下降 $\mathrm{SSE}(Q) < \mathrm{SSE}(P)$。至此，半世纪前启发式的 Hartigan 算法被完整收编为一个更一般概率家族的零温极限！
+
+### 2.3 等权球形 GMM 下的简洁公式与 CCCP 求解器
+
+针对实际中最常见的多维等方差高斯混合模型（固定混合权重 $\pi_k$，协方差 $\sigma^2 I_d$），如何避免每次试探一个 $u$ 都重新求一次全数据集均值？作者用**留一充足统计量（Leave-One-Out Sufficient Statistics）** 化解了一切冗余计算：
+
+对选中的样本 $i$，先在 $O(1)$ 增量代价内算出剔除它之后各簇的总权重与均值：
+
+$$
+A_k = \sum_{j \ne i} r_{jk}, \qquad \nu_k = \frac{1}{A_k} \sum_{j \ne i} r_{jk} x_j
+$$
+
+经过 **Lemma 4.1 & Prop 4.2** 的代数消元，最优化关于单样本职责向量 $u$ 的剖分目标函数竟然化简为极其干净的封闭形式：
+
+$$
+g_i(u) = \underbrace{H(u) + \sum_{k=1}^K u_k \log \pi_k}_{\text{严格凹函数（鼓励软分布）}} \;-\; \underbrace{\frac{1}{2\sigma^2} \sum_{k=1}^K \frac{A_k \, u_k}{A_k + u_k} \, \|x_i - \nu_k\|_2^2}_{\text{关于 } u \text{ 也是凹函数（减去它构成 DC 规划！）}}
+$$
+
+请仔细欣赏分母上的那个因子 **$\frac{A_k u_k}{A_k + u_k}$**！
+- 标准 E 步之所以在样本少、维度高时反应迟钝，是因为它在距离惩罚前面乘的是线性的 $u_k$（假装 $\mu_k = \nu_k$ 不会动）；
+- 而在真实剖分目标里，如果簇 $k$ 原本人就很少（$A_k$ 小），你分 $u_k$ 权重进来会把 $\mu_k$ 明显拽向 $x_i$，从而让真实残差缩小了一个比例因子 $\frac{A_k}{A_k + u_k}$！这正是一维与高维里“单点拉偏质心”带来的自由能折扣。
+
+此外，作者证明在留一状态下卡死的**充分不变条件**为 $D_n^2 < 2\sigma^2 (R_{\min} - 1)$（Prop 4.3），当样本量按 $(K(d + \log n + \Delta^2/\sigma^2))/n \to 0$ 增长时渐近不会受困于局部伪点；而为了高效求解这个经典的 **Difference-of-Convex（DC）** 非凹问题 $g_i(u)$，作者采用 **Concave-Convex Procedure（CCCP）** 构造出单调递增的封闭迭代式（Sec 4.4）：
+
+$$
+u_k^{(t+1)} \propto \pi_k \exp\!\left(-c_{ik}^{(t)}\right), \qquad c_{ik}^{(t)} = \left(\frac{A_k}{A_k + u_k^{(t)}}\right)^2 \frac{\|x_i - \nu_k\|_2^2}{2\sigma^2}
+$$
+
+为了防止在多解平面上漏掉边界尖点，作者从 $K$ 个角顶点中挑选目标最高的 $e_{k^\star}$ 作为热启动起点，数步之内即可单调收敛。
+
+---
+
+## 三、实验验证：高维小样本的压倒性逃逸与算力公平对决
+
+**本节导读：实验结果非常有戏剧张力——不仅证明了 H-EM 在 $d=400\text{–}1600$ 上把标准 EM 的 0/30 恢复率打成 30/30，还做了一件很少有论文肯认真做的“自揭其短”：同等 CPU 时间 PK 多起点重启、测试弱信噪比下的过拟合反噬、以及对比极简的 Hartigan+EM 预热基线。**
+
+![高维小样本逃逸恢复率与过拟合边界](/paper-radar/images/hartigan-em-one-sample-profiled-updates/high-dim-escape.svg)
+*图 2：30 次独立高维小样本实验的精确恢复率、等 CPU 算力预算 PK 随机重启 EM（Table 1），以及弱分离过拟合与 Hartigan+EM 预热对比（arXiv:2612.28302 Tables 1–3 & Section 5）。*
+
+### 3.1 高维小样本场景与等 CPU 预算对比（Tables 1–2）
+
+在高维少样本设定（$n=30$，$d \in \{400, 1600\}$）中，标准 EM 因为初期随机位置近似等距或缺乏有效信号方向，呈现出灾难性的塌缩：
+
+| 实验设置（30 次独立重复） | 标准 EM 恢复率 | Hartigan-EM 恢复率 | 逃逸次数 | Held-out 测试集对数似然增量（每样本） |
+| :--- | :--- | :--- | :--- | :--- |
+| 2 分量 $(n=30, d=400, \Delta=8)$ | **0 / 30** | **29 / 30** | 30 / 30 | **`+4.40`**（95% CI `[+4.15, +4.65]`） |
+| 随机中心 $\mathcal{N}(0, I_d/10)$（$d=400, n=30$） | **0 / 30** | **28 / 30** | — | **`+6.09`** |
+| 随机中心 $\mathcal{N}(0, I_d/10)$（$d=1600, n=30$） | **0 / 30** | **30 / 30** | — | **`+29.25`** |
+| 3 分量 $(n=60, d=200, \Delta=8)$ | **20 / 30** | **24 / 30** | 9 / 30 | **`+0.22`** |
+
+在 $(30, 400, 8)$ 下，分量均值参数估计误差平均狂降 **`11.8`**！更有说服力的是 **Table 1 的同等 CPU 时间（Equal CPU Budget）对决**：很多人会反驳“EM 跑一次只要几微秒，我用相同 CPU 时间随机重启几百次不就好了？”。作者真的跑了等算力控制变量实验：
+- 在 **$(30, 400, 8)$** 下：等时间多次重启的 EM 依然 **0 / 30** 全军覆没，单次 H-EM 在经验似然上 **30 / 30 完胜**，精确恢复 **29/30 vs 0/30**，检验似然胜出 **`+2.95`** / 样本；
+- 在 **$d=1600$ 随机中心** 下：H-EM 在经验似然上取得 **28 胜 / 0 平 / 2 负**，精确恢复率 **30/30 vs 3/30**，检验似然胜出 **`+13.83`** / 样本。原因非常简单：在 1600 维空间里，盲目靠随机重启撞中正确分割方向的概率指数级趋零，而 H-EM 能顺着单样本引力在确定的代数阶梯上一步步爬出来。
+
+---
+
+## 四、不可或缺的两条反面洞察：过拟合陷阱与强基线对照
+
+**本节导读：好论文看优点，顶级经典算法论文看边界。作者在 Section 5 专门剖析了 Hartigan-EM 会翻车的弱分离情形，并与极易被忽视的 `Hartigan+EM` 两段式热启动做直接比较。**
+
+1. **弱分离高维下的过拟合陷阱（$(n=30, d=400, \Delta=3)$）**：
+   在这组信号极微弱、噪声维度高达 400 的实验中，Hartigan-EM 依然 **30 / 30 全部成功“逃离”** 标准 EM 卡死的中心不动点，并且让训练集上的**经验总对数似然暴涨了 `+74.3`**！但把模型拿到独立测试集上一算：Held-out 对数似然反而**下降了 `-1.57` / 样本**！
+   - **背后的教训**：当真实簇分离度 $\Delta$ 不足、而维度 $d \gg n$ 时，赋予“单个样本拽动整个 400 维高维均值”的优化自由度，本质上是在**对着有限样本里的各向同性高斯噪声过拟合**——优化算法把假极小全拆了，却反而破坏了泛化。
+
+2. **`Hartigan+EM` 两段式热启动的工程性价比**：
+   既然球形高斯下的 H-EM 在 $\sigma^2 \to 0$ 时就对应 Hartigan K-means，那么先用超快硬划分 Hartigan K-means 跑一遍拿到初值，再交给标准 EM 精修（即 `Hartigan+EM`）表现如何？
+   - 在 $(30, 400, 8)$ 上，**`Hartigan+EM` 竟然同样拿到 `29 / 30` 的精确恢复率**，而平均计算时间只需要 **`0.39 ms`**，完整版软剖分 `Hartigan-EM` 则需要 **`1.25 ms`**（慢了 3 倍多）！
+   - **那么软剖分（Interior Soft Updates）还有用武之地吗？** 作者在 3 分量高度重叠场景 $(180, 200, 3)$ 中专门跟踪检查了内部更新轨迹，发现了 **14 个观测点**确实是通过位于单纯形内部（而非顶点硬跳）的软剖分移动才撬动了似然增量（尽管同期数据集中也伴随着其余硬跳跃），证明平滑概率边界和一般非球形/非 K-means 指数族潜变量模型中，通用 H-EM 依然保留着不可替代的理论与适用广度。
+
+---
+
+## 五、综合推荐评分：91 / 100
+
+- **推荐理由**：这是一篇“把旧方法真正读穿、再把它接回现代概率主干”的杰出算法文章。它没有虚构一个花哨的名字去包装增量 EM，而是准确识别出标准 EM = 概率 Lloyd 这一结构盲区，用紧凑严谨的数学给出了单样本剖分 ELBO、精确两点反例、AECM/近端 KL 等价定理与 DC/CCCP 封闭解；更难能可贵的是主动测出了弱分离过拟合反例和 `Hartigan+EM` 更快平替，治学极度诚实扎实。唯一局限是实证目前主要集中于合成球形 GMM 与低维指数族验证，尚未在真实超大规模潜变量模型（如高维因子分析/主题模型）上系统评测。
+
+---
+
+## 六、可折叠深度思考题
+
+<details class="thought-question">
+<summary>思考题 1：为什么 Incremental EM（每次只更新一个样本的 $r_i$ 就立刻跑一次 M 步重算 $\theta$）依然会被困在 $\{-a, +a\}$ 的对称中心 $\mu_1 = \mu_2 = 0$，而 Hartigan-EM 却能一击逃出？</summary>
+<div class="thought-answer">
+
+**核心答案：** 关键在于 **Update Order（是“先固定 $\theta$ 算 $r_i$”，还是“$\theta$ 作为 $r_i$ 的函数同步联动优化”）**。Incremental EM 虽然频率很高、每个点后都做 M 步，但在求第 $i$ 个点的职责 $r_i$ 的那一瞬间，参数 $\theta$ 仍然被当作常数冻住：当 $\mu_1 = \mu_2 = 0$ 时，无论 $x_1 = -a$ 距离中心多远，两个组件给出的密度比严格等于 1，所以 $r_1$ 永远算出 $(0.5, 0.5)$，接下来的 M 步面对对称均值自然也算出 $0$。而 Hartigan-EM 在比较“如果我把 $r_1$ 改成 $u$”的好坏时，同时把 $\theta$ 替换成最优响应函数 $\theta^\star(r_{-1}, u)$：随着 $u$ 向某一个分支倾斜，对应成分的均值 $\mu_k$ 被同步拉向 $-a$，另一个成分则由剩余点拉向 $+a$，自由能的曲率立刻出现负定/非零一阶上升方向，直接粉碎了原本的对称鞍点。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 2：在球形 GMM 剖分公式 $g_i(u)$ 中，惩罚项权重出现了 $\frac{A_k u_k}{A_k + u_k}$ 这个分式。当簇规模 $A_k \to \infty$（大样本极限）和 $A_k \sim 1$（极小样本）时，它分别退化出什么物理行为？</summary>
+<div class="thought-answer">
+
+**核心答案：**
+1. **当簇内有效样本量极大（$A_k \gg 1$，因为 $u_k \in [0, 1]$）**：$\frac{A_k u_k}{A_k + u_k} \approx u_k$，且留一均值 $\nu_k \approx \mu_k$。这时一个单样本根本拉不动庞大的簇重心，Hartigan-EM 剖分步自动平滑退化回标准 E 步的线性打分——既不会做无意义的额外搬动，也解释了为何渐近大样本下两者的有效区域趋同（Prop 4.3 给出了尺度界 $(K(d+\log n+\Delta^2/\sigma^2))/n \to 0$）。
+2. **当簇规模极小或为空/半空（$A_k$ 较小，即高维小样本设定）**：由于 $u_k$ 出现在分母上，$\frac{A_k}{A_k + u_k} \lt 1$ 会把“离开旧簇、并入一个新空簇/小簇”的实际距离代价明显打折（极致情况如果某簇只有极少样本甚至 $A_k \to 0$，样本自己就是簇心，残差项消失得极快）。正是这个非线性因子精确量化了“点对质心的牵引红利”，使得少数远端高维样本有能力独自撑开被标准 EM 压扁合并的小簇。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 3：为什么在 $(n=30, d=400, \Delta=3)$ 的弱分离高维数据上，Hartigan-EM 虽然大幅抬高了训练集经验对数似然（+74.3），测试集似然却反而掉成了 -1.57？</summary>
+<div class="thought-answer">
+
+**核心答案：** 在高维低信噪比区域（$d=400 \gg n=30$ 且均值差 $\Delta=3$ 相比高维标准正交噪声投影总能量几乎不可辨），样本云在各个随机正交方向上天然存在涨落不均的毛刺。当优化器被允许“让单样本同时拽着 400 个自由度挪动分量均值”时，它能够精准地把几个随机在某个坐标方向恰好同偏的噪声点单独划成一簇，人为造出一个训练残差极小、表面似然暴涨 `74.3` 的“噪声拟合解”。由于标准 EM 被对称鞍点锁死在原点均值附近反而起到了意外的“早停/隐式强收缩正则化”效果，逃得太积极的 H-EM 便出现了明显的方差放大和泛化下滑。这也提醒工程实践中一旦启用 H-EM，面对弱信号高维必须配合对均值的 L2 收缩、BIC 模型选择或交叉验证监控。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 4：既然论文自己都测出 `Hartigan+EM`（用硬 Hartigan K-means 初始化标准 EM）在 (30,400,8) 上同样能拿到 29/30 恢复率而且速度快 3 倍，什么时候我们还有必要真正实现 CCCP 版 Hartigan-EM？</summary>
+<div class="thought-answer">
+
+**核心答案：** 主要有三类不可替代的场景：第一，**模型根本无法化约为欧氏均值平方和（SSE）**——例如离散混合多项分布、非等方异方差高斯（允许完整或对角协方差矩阵随样本重估）、指数族隐变量图模型等，这时经典硬 Hartigan K-means 根本无法定义或严重错配真似然；第二，**高度重叠的多分量与不等混合权重场景**，如论文 3 分量 $(180,200,3)$ 中展示的软内点更新路径，当簇边缘高度交叠或分量先验差异悬殊时，纯硬分配容易在粗糙 Voronoi 边界附近产生系统偏差；第三，**持续流式增量到达或精细似然单调递增保证**——在 EM 跑了一半疑似停滞于局部解时，把 H-EM 作为通用“精确无偏探测算子（Escape Step）”插入运行中随时刷新状态，无需重退回几何硬聚类重启。
+
+</div>
+</details>
+
+---
+
+## 七、原始资料与官方链接
+
+- **论文主页（arXiv）**：[https://arxiv.org/abs/2612.28302](https://arxiv.org/abs/2612.28302)
+- **论文 PDF**：[https://arxiv.org/pdf/2612.28302](https://arxiv.org/pdf/2612.28302)
+- **官方代码仓库（GitHub）**：[https://github.com/Lederman-Group/Hartigan-EM](https://github.com/Lederman-Group/Hartigan-EM)

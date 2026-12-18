@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 28px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #182230; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="68" class="title">从 Lloyd vs Hartigan 到 EM vs Hartigan-EM：单样本剖分更新的几何原理</text>
+  <text x="56" y="96" class="subtitle">依据 arXiv:2612.28302 Sections 2–4：为什么“先把参数 θ 锁死做 E 步”会让高维/小样本 EM 卡死在对称鞍点？</text>
+
+  <!-- Left Panel: Two-Point Exact Escape Example (Prop 3.2) -->
+  <rect x="52" y="124" width="740" height="690" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="158" class="sec">一、极简 2 点反例（Prop 3.2）：{-a, +a} 上的严格不动点对比</text>
+  <text x="76" y="182" class="label">两个 1D 等权高斯分量 N(μ₁, σ²)、N(μ₂, σ²)，观测样本只有 x₁ = -a, x₂ = +a</text>
+
+  <!-- Top subbox: Standard EM stuck -->
+  <rect x="76" y="206" width="692" height="218" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5" />
+  <text x="98" y="236" font-family="PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#be123c">1. 标准 EM（固定参数交替）：永久卡死在 μ₁ = μ₂ = 0</text>
+  <!-- Number line -->
+  <line x1="140" y1="306" x2="700" y2="306" stroke="#64748b" stroke-width="2" />
+  <circle cx="240" cy="306" r="8" fill="#1e293b" />
+  <text x="240" y="290" text-anchor="middle" class="val">x₁ = -a</text>
+  <circle cx="600" cy="306" r="8" fill="#1e293b" />
+  <text x="600" y="290" text-anchor="middle" class="val">x₂ = +a</text>
+  <!-- Coincident centers at 0 -->
+  <circle cx="420" cy="306" r="11" fill="#e11d48" />
+  <text x="420" y="336" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#be123c">μ₁ = μ₂ = 0 (对称不动点)</text>
+  <text x="98" y="370" class="label">• E 步锁死 μ₁=μ₂=0：样本 x₁, x₂ 距两中心等距，职责均给出 r=(0.5, 0.5)。</text>
+  <text x="98" y="394" class="label">• M 步求平均：μ₁' = (0.5(-a)+0.5(+a))/1 = 0，无论 a 多大（即使 1000σ）原地纹丝不动！</text>
+
+  <!-- Bottom subbox: Hartigan-EM Escapes -->
+  <rect x="76" y="444" width="692" height="348" rx="10" fill="#ecfdf5" stroke="#86efac" stroke-width="1.5" />
+  <text x="98" y="474" font-family="PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#15803d">2. Hartigan-EM（单样本剖分）：只要 a² &gt; 3σ² log 2，立刻逃离到 (a/3, -a)</text>
+  <text x="98" y="502" class="label">做法：固定另一点职责 r₋₁=(0.5, 0.5)，让 x₁ 的职责 u=(u₁, 1-u₁) 与参数 θ 联合最大化 ELBO：</text>
+  <text x="98" y="532" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700" fill="#065f46">max_{u in R_1} sup_{θ} F((r_{-1}, u), θ)  ==>  u* = e₂ (完全归入分量 2)</text>
+
+  <!-- Number line after H-EM escape -->
+  <line x1="140" y1="600" x2="700" y2="600" stroke="#64748b" stroke-width="2" />
+  <circle cx="240" cy="600" r="8" fill="#1e293b" />
+  <text x="240" y="582" text-anchor="middle" class="val">x₁ = -a</text>
+  <circle cx="600" cy="600" r="8" fill="#1e293b" />
+  <text x="600" y="582" text-anchor="middle" class="val">x₂ = +a</text>
+  <!-- u* moves mu2 toward -a/3? Wait: with r1=(0,1) and r2=(0.5,0.5): mu1 = +a (Wait: prop 3.2 gives (a/3, -a) -> check weights: cluster 2 gets x1 (weight 1) and half x2 -> (1(-a)+0.5(a))/1.5 = -a/3? Let's write exact Prop 3.2 result (a/3, -a) accurately without inventing intermediate cluster labels!) -->
+  <circle cx="240" cy="600" r="11" fill="none" stroke="#16a34a" stroke-width="3" />
+  <text x="240" y="632" text-anchor="middle" class="val" fill="#15803d">逃离点之一: -a</text>
+  <circle cx="480" cy="600" r="9" fill="#16a34a" />
+  <text x="480" y="632" text-anchor="middle" class="val" fill="#15803d">a/3</text>
+
+  <text x="98" y="668" class="label">• 一旦允许 θ 随单样本职责 u 实时重估（Profiled），原本“去哪都一样”的对称性立即崩溃：</text>
+  <text x="98" y="692" class="label">  把 x₁=-a 推向分量 1 就等于把均值拽向 -a，ELBO 净增严格为正！</text>
+  <text x="98" y="716" class="label">• 逃离至 (a/3, -a) 后再跑一次全量 E 步刷新，立刻打破全部对称不动点（Prop 3.2：H-EM</text>
+  <text x="98" y="740" class="label">  的不动点集是标准 EM 不动点集的真子集；所有 EM 的真局部极小与鞍点大都会被筛掉）。</text>
+  <text x="98" y="764" class="mono">充分固定点条件 (Prop 4.3): D_n² &lt; 2σ²(R_min - 1) 才可能卡死，否则单样本即逃逸</text>
+
+  <!-- Right Panel: ELBO Profiled Geometry, Exponential Family & CCCP Solver -->
+  <rect x="816" y="124" width="732" height="690" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="840" y="158" font-family="PingFang SC, sans-serif" font-size="18.5" font-weight="700" fill="#f8fafc">二、一般概率模型推导：剖分 ELBO、AECM 等价与 CCCP 求解</text>
+  <text x="840" y="182" font-family="PingFang SC, sans-serif" font-size="13" fill="#94a3b8">把 k-means 中的“质心回代距离差”精准推广到指数族与高斯混合模型</text>
+
+  <!-- Card 1: Profiled Step & Monotonicity -->
+  <rect x="840" y="204" width="684" height="156" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="860" y="232" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#38bdf8">1. 单步流程与严格单调性保证（Prop 3.1 &amp; Prop 3.3）</text>
+  <text x="860" y="260" font-family="JetBrains Mono, monospace" font-size="13" fill="#e2e8f0">Step A (Profiled Opt): u* = argmax_{u} sup_{θ} F((r_{-i}, u), θ),  refit θ+</text>
+  <text x="860" y="284" font-family="JetBrains Mono, monospace" font-size="13" fill="#e2e8f0">Step B (Full E-Refresh): r+ = exact E-step(θ+)  [恢复 F(r+, θ+) = ℓ(θ+)]</text>
+  <text x="860" y="312" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#fde047">单调链: ℓ(θ+) - ℓ(θ) &gt;= F((r_{-i},u*), θ+) - F(r,θ) &gt;= F(r,θ_EM) - F(r,θ) &gt;= 0</text>
+  <text x="860" y="340" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">指数族精确增益 (Prop 3.3)：一步上升等于 KL(r_i || r_i+) - D_{A_r}(θ+, θ)，刷新后再加全样本 KL。</text>
+
+  <!-- Card 2: Connection to AECM & Hartigan k-means -->
+  <rect x="840" y="376" width="684" height="132" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="860" y="404" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#4ade80">2. 与 AECM（数据增广）及 Hartigan K-means 的严格统一</text>
+  <text x="860" y="432" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• 隐变量积分视角 (Prop 3.4)：固定 r_{-i} 剖分 u 与把第 i 个隐变量 z_i 积分掉的 AECM 子步完全等价，</text>
+  <text x="860" y="454" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">  等价于对参数施加近端 KL 正则，使每条单样本轨迹都能感知参数如何响应自己。</text>
+  <text x="860" y="482" font-family="PingFang SC, sans-serif" font-size="13" fill="#cbd5e1">• 零方差极限 (Prop 4.6–4.8)：当 σ² -&gt; 0，u* 退化为顶点 e_h（Hartigan 最佳目标簇），SSE 严格下降。</text>
+
+  <!-- Card 3: GMM Leave-One-Out Profiled Objective & CCCP Solver -->
+  <rect x="840" y="524" width="684" height="268" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="860" y="552" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#fbbf24">3. 等权球形 GMM（σ²I_d）的简洁闭式与 CCCP 迭代器（Sec 4）</text>
+  <text x="860" y="582" font-family="PingFang SC, sans-serif" font-size="13" fill="#e2e8f0">剔除样本 i 后的留一充足统计量：A_k = sum_{j!=i} r_{jk},   ν_k = (1/A_k) sum_{j!=i} r_{jk} x_j</text>
+  <text x="860" y="612" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#38bdf8">g_i(u) = H(u) + sum_k u_k log π_k  -  (1 / 2σ²) * sum_k [ A_k u_k / (A_k + u_k) ] * ||x_i - ν_k||²</text>
+
+  <!-- Concave-Concave Decomposition visual boxes -->
+  <rect x="860" y="632" width="310" height="62" rx="8" fill="#0f172a" stroke="#4ade80" />
+  <text x="876" y="656" font-family="PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#4ade80">凹项（倾向均匀分散）</text>
+  <text x="876" y="678" class="mono" style="fill:#cbd5e1">H(u) + sum u_k log π_k</text>
+
+  <rect x="1192" y="632" width="312" height="62" rx="8" fill="#0f172a" stroke="#f87171" />
+  <text x="1208" y="656" font-family="PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#f87171">减去凹项 =&gt; DC 规划！</text>
+  <text x="1208" y="678" class="mono" style="fill:#cbd5e1">u/(A+u) 是凹函数 =&gt; 易产生内点/边界极值</text>
+
+  <text x="860" y="720" font-family="PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#e2e8f0">CCCP 保证单调闭式迭代（从最佳顶点 e_{k*} 出发）：</text>
+  <text x="860" y="746" font-family="JetBrains Mono, monospace" font-size="13" fill="#fde047">u_k^{(t+1)}  ∝  π_k * exp( - c_{ik}^{(t)} ),   其中 c_{ik}^{(t)} = [ A_k / (A_k + u_k^{(t)}) ]² * ||x_i - ν_k||² / (2σ²)</text>
+  <text x="860" y="772" font-family="PingFang SC, sans-serif" font-size="12.5" fill="#94a3b8">注：因子 [A_k/(A_k+u_k)]² 自动降低了“样本 x_i 拉偏质心”的二次惩罚——小样本高维下极其关键！</text>
+
+  <text x="56" y="852" class="foot">图注：依据 Balanov, Bendory, Lederman &amp; Mordant (2026) "Hartigan-EM: One-Sample Profiled Updates for Expectation-Maximization" Sections 3–4 与 Propositions 3.1–4.8。</text>
+</svg>

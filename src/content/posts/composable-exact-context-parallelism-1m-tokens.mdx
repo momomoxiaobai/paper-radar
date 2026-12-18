@@ -1,0 +1,250 @@
+---
+title: "1024K 长上下文的精确并行拼图：Huawei Composable CP 契约与混合架构百万 Token 训练"
+description: "拆解 Huawei Ascend 团队最新系统论文：将 MoE、MLA、GDN/KDA 线性注意力、DSA/QSA 块稀疏与 Engram 查表统一抽象为六类上下文并行契约，并以七条组合不变量打通 1024K 精确训练。"
+pubDatetime: 2026-12-18T10:00:00+08:00
+author: "Yanjie Liang"
+category: "infra"
+featured: false
+draft: false
+tags:
+  - "Context Parallelism"
+  - "Long Context"
+  - "Distributed Training"
+  - "Hybrid Architecture"
+  - "Ascend"
+paper:
+  title: "Composable and Exact Context Parallelism for Million-Token LLM Training"
+  venue: "arXiv 2026"
+  paperUrl: "https://arxiv.org/abs/2612.28227"
+  pdfUrl: "https://arxiv.org/pdf/2612.28227"
+  score: 88
+  scoreNote: "精确定义六类混合架构上下文并行契约，7 条一线避坑不变量与 1024K 实测极有工程参考价值；部分模型为 4 层验证，且部分源码仓受访问限制待公开校验。"
+---
+
+> [!NOTE]
+> 本文解读论文 **Composable and Exact Context Parallelism for Million-Token LLM Training**（Honghao Ma &amp; Hengmao Zhang, Huawei Technologies，2026-12-17 提交，[arXiv:2612.28227](https://arxiv.org/abs/2612.28227)）。这是「02 前沿雷达 · Infra」方向在过去 24 小时内的最新长上下文分布式训练系统论文。
+>
+> 论文脚注披露的对应工程实践载体包括 Ascend 生态仓 [MindSpeed-MM](https://gitcode.com/Ascend/MindSpeed-MM)、[MindSpeed-LLM](https://gitcode.com/Ascend/MindSpeed-LLM) 与 [FSDPTurbo](https://gitcode.com/Ascend/FSDPTurbo)（注：自动化检查访问 `gitcode.com` 返回 HTTP 403，尚未直接拉取源码交叉核对）。
+
+## 核心结论速览
+
+- **六类模块契约统一现代混合模型**：作者把当下前沿混合大模型（Qwen3.5/3.8、DeepSeek-V4、Kimi K3、GLM-5.2/5.3）里五花八门的算子归约为 6 类上下文并行契约：`pointwise`、`causal-global`、`causal-state`、`block-global`、`image-local` 与 `row-lookup`，将“整模型设计 CP”降维为“按依赖契约组合协议”。
+- **两条正交的精确路径与关键内存剪枝**：对 GDN/KDA 等线性循环层提供无串行的 Ulysses 头交换与按秩串联的 State Passing（$S_r = A_r S_{r-1} + B_r$）；对 DSA/QSA 块稀疏层提出全局坐标打分 + 变长稀疏收集（`All-to-All`）+ 融合算子，避免 256K 朴素稀疏偏置矩阵单卡暴涨 **34 GB**，也避免 1024K 稠密掩码占掉 **1.8 TiB**。
+- **七条跨层组合不变量（CC1–CC7）**：很多分布式 Bug 并非单层实现错误，而是算子拼装后才暴露——例如树形前缀归约因矩阵乘结合性差异在 256K 反向传播炸出 `NaN/Inf`（CC1），`heads == local_seq` 时自动推断轴静默算错（CC2），以及 `B=1` 切片未 `.contiguous()` 死锁 **10–15 GiB** 父缓冲（CC6）。
+- **1024K 实测与配对收益显著**：在 Ascend 集群上，Qwen3.5-35B 与 Qwen3.5-27B 完成全层 1024K 训练（30–60 GB/die）；在配对对比中，DeepSeek-V4-Flash 256K 将 `KV-AG` 换为 `KVCmp` 后显存由 **57 GB 降至 29 GB**、步长由 **5.3 s 减半至 2.65 s**；Qwen3.8 在 **512K** 下比原先 **96K** 基线步长反快接近一半（555.19 s 降至 290.70 s）。
+
+---
+
+## 一句话结论
+
+**当大模型从单一 Softmax 注意力演化成“线性循环 + 块稀疏索引 + 多头潜变量 + MoE + N-gram 查表 + 视觉编码”的缝合怪时，靠特设（ad-hoc）补丁做百万上下文并行必然互相踩脚；必须用依赖局部性把所有层收口成六种精确通信契约，并用七条组合不变量锁死数值、拓扑与内存生命周期。**
+
+---
+
+## 一、问题背景：为什么 1024K 在现代混合模型上屡屡撞墙？
+
+**本节导读：传统 Context Parallelism（CP）默认全模型只有 Softmax 注意力和逐点 MLP，而新一代百万上下文模型同时混装了线性状态层、块稀疏索引器、低秩潜变量注意力、N-gram 大表嵌入与视觉编码器，任何一层的隐式假设被打破都会触发 OOM、死锁或梯度错位。**
+
+过去几代长上下文训练方案（Ring Attention、DeepSpeed-Ulysses 等）主要针对同构 Transformer：所有注意力层共用同一套 `causal-global` 计算图，剩余层全是逐 Token 独立的 Dense MLP 和 LayerNorm。在那种架构下，只要解决 $\mathrm{KV}$ 沿序列分布的带宽瓶颈，整个系统就跑通了。
+
+但在 2025–2026 年的新一代开源与工业架构（如 Qwen3.5/3.8、DeepSeek-V4、Kimi K3、GLM-5.2/5.3）中，为了压低长序列的推理状态与计算密度，单次前向传播往往同时混合五六类异构算子：
+
+1. **门控线性循环层（GDN / KDA）**：引入了带宽度 $w=4$ 的一维因果卷积 `Conv1d` 以及跨 Token 的矩阵递归状态 $S_t$，使得局部块不再独立。
+2. **动态块稀疏注意力（DSA / CSA2 / QSA）**：多了一个轻量化 `Indexer`，先以压缩率 $c$ 选出全局 Top-$K$ 历史块，再只取这批稀疏块做精细注意力。它既不像全注意力那样需要全部 KV，也不像固定窗口那样只看邻居。
+3. **多头潜变量注意力（MLA）**：如果直接按常规方式在收集完再投影全部 K/V，通信量会膨胀数倍；必须围绕共享低秩潜变量传输。
+4. **超大规模行查表层（Engram / PLE）**：引入跨序列 $n$-gram 哈希查表或逐层巨型词表嵌入，随上下文扩展而直接复制词表会立刻撑爆单卡显存。
+5. **变长多文档打包与视觉编码**：1M 序列不是单一超长文档，而是图文混合与长短文档打包（Packed Varlen），一旦跨文档边界发生信息泄漏或某张卡分到空分片，通信群立即挂起。
+
+此外，百万长度本身还引爆了一堆“教科书里不起眼、工程上必 OOM”的旁路开销：例如 1024K 下的标准布尔/浮点因果掩码仅单份就需要 $\approx 1.8\text{ TiB}$，而 256K 下的朴素块稀疏偏置矩阵单卡就要吞掉 $34\text{ GB}$。
+
+---
+
+## 二、核心框架：六类上下文并行契约（Module Contracts）
+
+**本节导读：作者将混合架构拆成六个按“空间依赖模式”划分的模块契约，明确规定每类层在局部（Local）和跨卡（Exchange）下的精确通信责任与等价边界。**
+
+![六类上下文并行契约与七条组合铁律](/paper-radar/images/composable-exact-context-parallelism-1m-tokens/module-contracts.svg)
+*图 1：六类混合架构模块的上下文并行契约与七条跨层组合不变量 CC1–CC7（依据 arXiv:2612.28227 Table 1 与 Sections 3–6）。*
+
+论文在 Table 1 中将所有可能出现在现代多模态大模型中的算子抽象为 **Local（L）** 与 **Exchange（E）** 两类依赖属性，具体落成以下 6 种契约：
+
+| 模块契约类型 | 依赖分类 | 典型代表层 | 合法 CP 调度方案 | 核心工程约束 |
+| :--- | :--- | :--- | :--- | :--- |
+| `pointwise` | Local (`L`) | Dense FFN、MoE、RMSNorm | 零序列通信，直接随外层 TP/EP | MoE 路由/容量保持全局，大序列分块控激活 |
+| `causal-global` | Exchange (`E`) | Softmax GQA/MQA、MLA | Ulysses（Head 切分）或 KV-AG | 1M 改用底部右对齐哑掩码；MLA 仅传低秩潜变量 |
+| `causal-state` | Exchange (`E`) | GDN、KDA、Mamba 风格线性注意力 | Ulysses 头交换 / KV-AG / State Passing | $w=4$ 卷积需 3-token Halo；按秩串联递推 |
+| `block-global` | Exchange (`E`) | DSA、CSA2、QSA | Ulysses / KV-AG / 变长稀疏收集 | Indexer 须在全局坐标打分，Fused 算子消 34 GB 偏置 |
+| `image-local` | `L` 或 `E` | ViT / Pixtral 风格视觉塔 | 图像级分片 + 按 CP 度缩放梯度，或头/KV 并行 | 局部均值梯度必须乘 `CP_degree`；2D 插值分块 |
+| `row-lookup` | `L` + 边界 Halo | Engram（N-gram）、PLE | 行分片（Row Shard）+ $(n-1)$ Halo 交换 | 跨文档边界清零 $n$-gram；PLE 支持 Host Offload |
+
+### 2.1 `causal-global`：Softmax 哑掩码与 MLA 低秩压缩传输
+
+在 `causal-global` 契约下，框架统一支持两类正交机制：
+- **Ulysses（头维重分布）**：在进入注意力前做序列-头互换的 `All-to-All`，把完整序列拼在一张卡上算部分注意力头。当并行度 $CP_u$ 大于 KV 头数 $n_{\text{kv}}$（如 MQA 只有 1 个 KV 头）时，可通过 KV 复制或切换至 KV-AG 来保持可组合性。
+- **KV-AG（序列收集）**：维持序列分片，仅收集 Key/Value 的完整序列。这里有两个关键细节：
+  1. **告别 1.8 TiB 掩码**：百万上下文不能构造 $S \times S$ 全矩阵掩码。框架采用 NPU/GPU 原生 Bottom-Right Causal 语义，并配合一个固定大小为 $2048 \times 2048$ 的**哑掩码（dummy mask）**完成形状合规而不占用高带宽内存。
+  2. **MLA 潜变量收集**：对 DeepSeek 系列使用的 MLA，若在解压出全部 $K, V$ 之后再 Gather，通信量会放大数倍；正确做法是在上投影之前，仅对共享低秩潜变量 $c_{KV}$（及解耦 RoPE 键）做 Gather，在本地解压计算。
+
+### 2.2 `causal-state`：Ulysses 通道切片 vs State Passing 精确递推
+
+对于 GDN、KDA 等线性注意力，论文给出了两条在数学上与单卡完全等价的路径：
+
+**路径 A：State Passing（序列分片 + 状态传递）**。设第 $r$ 号 CP Rank 拥有局部序列分片，它在本地先假设初始状态为 $0$，并行扫描算出该分片的外部累积状态 $B_r = S_{\text{ext}, r}$ 以及状态转移矩阵 $A_r = M_r$。真实跨卡状态递推遵循仿射递推式：
+
+$$
+S_r = A_r S_{r-1} + B_r
+$$
+
+其中 $S_{-1} = 0$。论文通过**单次 `AllGather`** 收集各 Rank 的 $(A_r, B_r)$，然后在每张卡上按 Rank 从低到高顺序合成前驱状态 $S_{r-1}$，再结合当前分片完成二阶段状态注入与输出更新。两个配套工程机制缺一不可：
+- **宽度 $w$ 的因果卷积边界（Halo）**：GDN/KDA 内含一维深度可分离卷积 `Conv1d`（典型 $w=4$）。Rank $r$ 需要从 Rank $r-1$ 拉取末尾 $w-1=3$ 个边界 Token 才能保证首位置卷积精确，同时在多文档拼接处依据 `cu_seqlens` 将跨文档的边界贡献清零。
+- **按层独立状态栈**：当开启激活重计算（Activation Recomputation）或流水线并行多 micro-batch 交错时，不能只用一个全局 buffer 存放运行时状态，必须维护按层与 micro-batch 索引的状态栈，避免重计算覆盖前序状态。
+
+**路径 B：Ulysses 头交换（零串行依赖）**。如果不走 State Passing，也可以先用序列-头互换的 `All-to-All` 让每张卡拥有全部时间步、部分注意力头；此时 Depthwise `Conv1d` 沿通道维正好可无缝切片执行，从而彻底绕开递归状态的串行前缀依赖，代之以规整的全对全通信。
+
+### 2.3 `block-global`：全局坐标索引与变长稀疏收集（Sparse Collect）
+
+针对 DSA、CSA2、QSA 这类块稀疏注意力，最大的陷阱在于**索引器（Indexer）如果只在局部序列上做 Top-$K$，选出来的绝对坐标就会丢失全局因果位置**：
+
+1. **全局坐标对齐的局部 Q 索引器**：为避免全量冗余跑 Indexer，可以让每张卡仅保留本地查询 $Q_{\text{local}}$，但通过一次轻量边界切片通信拿到相邻卡的上下文窗口 $w_{\text{prev}}$，在全序列的压缩表示（压缩比率 $c$）上计算全局注意力得分，并用全局 Token 位置做确定性平局打破（Deterministic Tie-breaking）。
+2. **分块评分控显存**：在 Indexer 阶段直接算 $Q_{\text{local}} \times (S/c)$ 依然会在超长序列时产生巨大临时矩阵，论文将其拆分为查询分块 $Q_c \times (S/c)$，把临时工作区显存封死在常数级。
+3. **变长稀疏收集（Sparse Collect）+ 融合算子**：根据选出的稀疏块索引，各 Rank 通过变长 `All-to-All` 精确抓取所需远程 KV 块。更重要的是，作者指出 **256K 序列下若用 Eager PyTorch 构造稀疏偏置矩阵，单卡会直接吞掉 34 GB**；改用 Fused Sparse-Flash 内核（KVCmp / KCP 管线）直接把稀疏块索引传进算子核内，内存与时延双双腰斩。
+
+### 2.4 `image-local` 与 `row-lookup`：多模态与查表层的边界闭环
+
+- **`image-local`**：多模态编码器在“图像级分片”模式下每卡各算各的图，但别忘了在训练全局 Loss 时文本分支梯度已在 `CP` 上均摊或求和，视觉分支只看到了局部图片，因此必须将视觉层梯度显式乘以 `CP_degree`（或者沿视觉序列本身开启 Ulysses / KV-AG）。另外，高分辨率图像的位置编码二维插值在长上下文打包下也要分块计算，防止瞬间爆显存。
+- **`row-lookup`**：如 DeepSeek Engram 或 Per-Layer Embeddings（PLE）。Embedding 大表按行分片（Row Shard）到各卡；对于需要拼接上下文 $n$-gram 的 Engram 层，必须像 `Conv1d` 一样交换相邻 Rank 的 $n-1$ 个边界 Token（Halo Exchange），并在文档起始处截断。对超大 PLE 参数表则进一步配合 Host Offload + Row Shard，避免随序列并行无谓复制。
+
+---
+
+## 三、血泪总结：七条组合铁律（CC1–CC7）与打包/显存优化
+
+**本节导读：单层单元测试全过，合在一起照样在 256K/1024K 上炸掉。Section 6 总结的 7 条组合条件（CC1–CC7）加上 Section 7–8 的变长打包与 6 项本地显存剪枝，才是这套系统能稳定跑到 1M 的真正护城河。**
+
+![百万上下文组合实测与配对架构替换收益](/paper-radar/images/composable-exact-context-parallelism-1m-tokens/composition-scaling.svg)
+*图 2：1024K 实测矩阵与配对架构替换前后收益（依据 arXiv:2612.28227 Tables 4, 7, 8 与 Sections 7–9）。*
+
+### 3.1 七条不可违背的组合不变量（CC1–CC7）
+
+1. **CC1（按秩顺序状态链，禁树形归约）**：对于线性层的仿射递推 $S_r = A_r S_{r-1} + B_r$，在浮点高精度/反向链路中，矩阵-向量乘的树形前缀归约因为数值重排极易放大误差，作者实测在 **256K 上下文反向传播中直接出现 `NaN / Inf`**。必须严格按 Rank 编号顺序串行组合前缀状态。
+2. **CC2（显式传递张量布局语义，禁止形状猜轴）**：分布式算子封装常根据张量某维是否等于预期序列长来自动猜测布局 `[batch, seq, heads]`。一旦遇到某一配置下 `heads == local_seq`（头数恰巧等于局部序列切片长度），形状推断就会**静默选错轴并悄悄算坏梯度**。必须显式传入维语义元数据。
+3. **CC3（梯度归一化在 DP $\times$ CP 上严格一致）**：当同一个 Global Batch 跨 DP 与 CP 切分，而图像分片、MoE 负载、打包样本长度各卡不等时，必须在全局视角统一按 `DP x CP` 累加并归一化梯度。
+4. **CC4（集合通信全员参与与计算图保活）**：多文档打包或图像分布不均时，某些 Rank 在某个模态或微批上可能分到 0 个样本。**绝不能直接跳过集合通信**，否则其他 Rank 会在 `AllGather / All-to-All` 处永久挂起；正确做法是构造带 `requires_grad` 的虚拟占位张量参与通信并接入计算图，确保反向通信也同步唤醒。
+5. **CC5（边界元数据形状契约）**：底层融合注意力对 `cu_seqlens` 的形状极为挑剔。某类实现若收到 2D `cu_seqlens` 而非 1D 展平张量，NPU Kernel Grid 启动维度计算会直接变成空网格，导致**整层注意力静默跳过不报错**。
+6. **CC6（切片后必须显式拷贝释放父缓冲区）**：在 `B=1` 长序列做局部张量视图切片时，如果不调用 `.contiguous()` 生成独立副本，PyTorch/底层分配器的 Storage 引用计数仍会钉住整条未经切分的 `10–15 GiB` 父张量不放，直到 OOM。
+7. **CC7（跨微批状态层禁止重计算覆盖）**：开启重计算时，前向阶段如果原地刷新了运行时状态缓存，反向重算阶段读到的就是被后续 micro-batch 覆写过的脏状态。必须按层和微批建独立栈，或禁用该区域的重计算。
+
+### 3.2 变长打包对齐与 6 项局部显存治理
+
+- **最小公倍数（LCM）对齐分片与无损打包**：混合模型里不同层可能有不同的序列压缩倍率 $c$（如 Indexer 下采样、视觉特征 merge、多层池化）。所有文档在打包后的局部切片长度，必须与整网所有层的压缩率 **LCM** 对齐，且只传同一份统一的文档边界数组，防止各层对文档起始点的切分理解产生半格错位。
+- **全局 Label Shift 与全局有效 Token 分母**：做 Causal LM Loss 时，必须先在全局序列上完成 `labels` 左移一位再切分到各 CP Rank（否则 Rank 交界处永远多掉一个真实预测目标，且跨文档首尾可能错连），并用全局 `DP x CP` 汇总的有效预测 Token 数作分母，而不是局部平均后再平均（局部样本密度不同会引入长度偏置）。
+- **6 项局部内存优化（Sec 8）**：分块交叉熵（Chunked Loss）、保留全局路由与容量语义的分块 MoE（Chunked MoE）、分块视觉 2D 位置插值、PLE 词表 Host 卸载与行分片、固定尺寸的 GDN/KDA 内核工作区，以及前述 QSA/DSA 分块打分。
+
+---
+
+## 四、实验设置与主要结果分析
+
+**本节导读：论文先用 8K 上下文 2,000 步验证严格数值等价性，再在 Ascend 集群上完成 Qwen3.5 全层 1024K 端到端测试、5 种前沿混合架构的 4 层 1024K 压力测试，以及 5 组配对前后对比。读者须仔细区分哪些是完整模型端到端数据，哪些是 4 层模块组合验证。**
+
+### 4.1 数值等价性与 1024K 训练全景（Tables 4 & 7）
+
+作者首先在 **8K 上下文长度连续训练 2,000 步**，将启用全套组合 CP 方案的模型与单机/无 CP 基线逐阶核对，确认 Loss 曲线与梯度数值达到等价精度。
+
+随后在百万上下文（1024K）下的集群实测结果如下：
+
+| 模型与实验范围 | 规模与集群配置 | 并行方案 | 单卡峰值显存 | 单步耗时 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Qwen3.5-35B（全 40 层）** | 128 dies · Packed 1024K | `U2 KV64` | 30–37 GB | 176.81 s |
+| **Qwen3.5-35B（全 40 层）** | 64 dies · Fixed 1024K | `U2 KV32` | 35–41 GB | 56.51 s |
+| **Qwen3.5-27B（全 64 层）** | 256 dies · Packed 1024K | `U4 KV64` | 55–57 GB | 156.85 s |
+| **Qwen3.5-27B（全 64 层）** | 128 dies · Fixed 1024K | `U4 KV32` | 59–60 GB | 102.02 s |
+| Qwen3.8-Flash-Next（4 层） | 32 dies · 1024K | `U2 KV16` | 44 GB | 356 s |
+| Kimi K3（4 层） | 32 dies · 1024K | `KCP32 + KV-AG` | 58 GB | 78 s |
+| GLM-5.3-Flash（4 层） | 32 dies · 1024K | `KCP32 + KV-AG` | 50 GB | 21.4 s |
+| GLM-5.2（4 层） | 4×A5 (32 NPUs) · 1024K | `kv32 矩阵吸收 + KV-AG` | 45 GB | 27.5 s |
+| DeepSeek-V4-Flash（4 层） | 32 dies · 1024K | `KVCmp CP32` | 47–49 GB | 6.7 s |
+
+这里有一项非常直观的对照值得重点指出：**在完全相同的 32 dies、4 层、1024K 条件下**，不同混合架构的底层计算-通信特征拉开了接近 **50 倍** 的步长差距——含有全量 GDN 状态与 512 专家 MoE 的 Qwen3.8-Flash-Next 单步需要 `356 s`，而采用高稀疏度块索引与 `KVCmp` 压缩传输的 DeepSeek-V4-Flash 仅需 `6.7 s`、GLM-5.3-Flash 仅需 `21.4 s`。同时需客观指出，后五组 32-die 测试聚焦于验证异构层组合的显存边界与通信协议可行性，全层端到端吞吐则需结合流水线并行调度综合评估（目前完整层数 1024K 实测仅在 Qwen3.5-35B/27B 上报告）。
+
+### 4.2 配对前后改造对比（Table 8）
+
+更具说服力的是论文 Table 8 给出的**同模型同硬件配对前后对照**（而不是只晒绝对数字）：
+
+- **DeepSeek-V4-Flash（256K 上下文）**：将朴素收集整个 KV 的 `KV-AG (kv16)` 替换为契约优化后的 `KVCmp (CP16)`，单卡峰值显存直接从 **57 GB 降至 29 GB（降幅 49.1%）**，单步训练时间从 **5.30 s 直接减半到 2.65 s**。
+- **Qwen3.8（128 专家）**：上下文长度从 **96K 一路推高到 512K（5.3 倍）**，单卡显存竟然维持在 **57 GB -> 57 GB** 不变，而单步时间从 `555.19 s` 反而加速到 **`290.70 s`（快了 1.91 倍）**，说明旧基线在高上下文区间已陷入严重的内存碎片或低效重算拖累。
+- **长度拓展均伴随显存下降**：Kimi K3 从 **16K 扩至 512K（32 倍）** 显存由 `63 GB -> 58 GB`；Qwen3.5-35B 从 **16K 扩至 128K（8 倍）** 由 `63 GB -> 54 GB`；Qwen3.8（512 专家）从 **64K 扩至 256K（4 倍）** 由 `48 GB -> 45 GB`。
+
+---
+
+## 五、局限性、实验边界与工程启示
+
+**本节导读：论文在异构层契约化和 Ascend 工程落地细节上极其扎实，但仍在完整层端到端验证广度、外部硬件泛化与公开源码可复现度上存在明显边界。**
+
+1. **实验边界需清醒区分“4 层组合实验”与“全模型端到端”**：除了 Qwen3.5-35B 和 Qwen3.5-27B 给出全层数（40L/64L）1024K 数据外，Kimi K3、GLM-5.2/5.3-Flash、DeepSeek-V4-Flash、Qwen3.8-Flash-Next 均是 4 层模型在 32 dies 下的测试，尚不能直接外推 PP 气泡和跨节点全层流水线缩放效率。
+2. **缺少与 Megatron-Core / Ring-Attention 在同一 H100/B200 硬件下的横向速度对照**：全文全部实测基于华为 Ascend NPU 平台（如 4×A5 节点），虽然六类契约与 CC1–CC7 具有框架无关性，但具体步长与硬件绑定较深；此外论文正文仅靠 8K 2,000 步做数值对齐验证，未给出 1M 长序列下的梯度范数与下游基准（如 Needle/RULER）收敛曲线对比。
+3. **工程启示——写分布式训练框架的三条立即能用的规范**：
+   - 把线性层序列并行里的前缀和从“图省事的二分归约”彻底改回严格按秩串联，并加长序列 256K+ 反向 `NaN` 回归单测（对应 CC1）。
+   - 给所有切分算子强制加上显式轴语义检查与空分片假通信路径（对应 CC2、CC4），消灭静默错算与概率挂死。
+   - 在引入块稀疏/视觉编码/N-gram 查表层时，优先做**变长稀疏收集 + 全局打分边界核对 + 切片显式 `.contiguous()`**，单这三招往往就能省出 30%–50% 的长序列静态缓冲。
+
+---
+
+## 六、综合推荐评分：88 / 100
+
+- **推荐理由**：这是一篇含金量极高的一线分布式系统工程实录。相比只跑在标准 Llama 上的“漂亮 CP 论文”，作者直面了当下混装 GDN/KDA、MLA、DSA/QSA、Engram、MoE、ViT 的最新工业架构，不仅给出严谨的六契约抽象，还把 `NaN`、死锁、空 Grid、15 GiB 切片泄漏等极难定位的真实故障总结成 CC1–CC7。扣分点在于多数新架构 1024K 数据基于 4 层实验，且缺乏与 CUDA 生态主流 CP 框架的跨平台对照。
+
+---
+
+## 七、可折叠深度思考题
+
+<details class="thought-question">
+<summary>思考题 1：为什么在 8K 甚至 64K 时都能顺利收敛的线性循环层（GDN/KDA），用树形前缀归约（Tree-reduction Prefix Scan）切到 256K 反向传播就容易炸出 NaN / Inf（CC1）？</summary>
+<div class="thought-answer">
+
+**核心答案：** 线性注意力状态递推 $S_r = A_r S_{r-1} + B_r$ 涉及连续的浮点矩阵乘法与衰减缩放。虽然数学上仿射变换具有结合律，但在 BF16/FP16 低精度下，树形前缀归约改变了乘法与加法的结合顺序（尤其是把很多近奇异或动态范围差异极大的转移因子先乘在一起构成高阶乘积矩阵 $A_{r_k}\cdots A_{r_1}$），导致指数级放大的舍入误差或下溢/上溢；而在长序列反向传播中，这些高阶转移积对状态梯度的敏感度呈序列尺度放大，最终突破数值表示上界出现 `NaN / Inf`。按 Rank 编号顺序执行链式组合使递推顺序与单卡串行执行（或分块对齐执行）高度一致，消除了结合序错配带来的病态累积。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 2：在 `block-global` 契约（如 DSA / QSA）中，为什么 Indexer 不能只在每张卡自己的局部 KV 切片上跑局部 Top-K 再合并，而必须引入“全局坐标 + 确定性 Tie-breaking”？</summary>
+<div class="thought-answer">
+
+**核心答案：** 两方面原因都会破坏与单卡的精确等价性：首先，全局 Top-$K$ 是跨全序列所有候选历史块竞争的，若每张卡先局部选 $K$ 个再合并或各自只看本地块，既可能漏掉远端得分更高的关键块，也无法对局部查询与远端历史块之间跨越边界的压缩块打分；其次，如果多个候选历史块出现完全相同的量化/低精度注意力分数，没有按全局绝对 Token/块索引做确定性 Tie-breaking 时，不同序列分片顺序或并发收集顺序选出的 Top-$K$ 集合就会产生漂移，破坏分布式与单卡输出严格一致的契约。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 3：当混合模型中既包含压缩率为 $c_1=4$ 的视觉分块（Patch Merge），又包含压缩率为 $c_2=64$ 的块稀疏索引器时，为什么变长打包（Varlen Packing）切分边界必须对齐到 LCM？不对齐会发生什么？</summary>
+<div class="thought-answer">
+
+**核心答案：** 如果第 $r$ 号卡拿到的局部 Token 长度只满足 $c_1=4$ 的整数倍而不满足 $\mathrm{lcm}(4, 64)=64$ 的整数倍，那么进入 $c_2=64$ 压缩层时，处于 Rank 交界处的那个 64-token 压缩块会被硬生生撕成两半——前半段在 Rank $r$，后半段在 Rank $r+1$。不仅各层在本地算出的压缩块个数不再等于统一语义，跨卡拼回时的文档归属掩码（`cu_seqlens`）也会跨块串台，从而破坏精确等价性。因此所有局部切片和文档边界在打包切分阶段就必须统一按整网压缩率的最小公倍数做对齐。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 4：为什么论文强调节约显存时不能只在局部做 `labels` shift 再本地算 Loss 平均，而一定要在切分之前先全局 shift 并用 DP x CP 全局有效 Token 数当分母？</summary>
+<div class="thought-answer">
+
+**核心答案：** 一方面，如果先把长度 $S$ 的序列切成 $P$ 份再各自做 `labels = input_ids[1:]` 移位，每张卡的最后一个 Token 在本地都找不到下一个真实目标 Token（除最后一张卡是正常文档结尾外），中间每跨越一个 Rank 边界都会凭空丢掉 1 个宝贵的监督信号，如果强行补齐又可能把跨文档的第一个 Token 错误关联到前一个文档末尾；另一方面，在多文档打包且不同文档可能包含大量被掩码掉的 Prompt/Padding/图像占位符时，各卡拥有的“有效预测 Token 数”并不相等，若每张卡先算各自均值再做 DP×CP 平均，稀疏有效 Token 所在分片上的梯度权重会被人为放大。全局移位 + 全局有效 Token 数归一化才能在梯度层面严格等于单卡结果。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 5：工程上如果一个激活张量在 `B=1` 百万序列下用标准切片 `x[:, start:end]` 取出了自己的局部片，为什么不加 `.contiguous()` 就会多卡住 10–15 GiB 显存？</summary>
+<div class="thought-answer">
+
+**核心答案：** PyTorch 等框架的切片操作默认返回的是原张量底层的**视图（View）**，两者共享同一块底层显存 `Storage`。即便你在后续计算中很快把完整长度 $1\text{M}$ 的父张量变量销毁（del 或离开作用域），只要这个局部视图子张量还留在反向传播计算图的激活缓存（Saved Tensors）里，底层那整块属于完整序列的 $10\text{–}15\text{ GiB}$ 连续存储页的引用计数就不归零，内存分配器就无法回收释放，累加几十层后必然导致 OOM。调用 `.contiguous()`（或 `.clone()`）会强制分配仅占 $1/\text{CP}$ 大小的新存储块并拷贝局部切片数据，彻底切断对巨大父存储的引用链。
+
+</div>
+</details>
+
+---
+
+## 八、原始资料与官方链接
+
+- **论文主页（arXiv）**：[https://arxiv.org/abs/2612.28227](https://arxiv.org/abs/2612.28227)
+- **论文 PDF**：[https://arxiv.org/pdf/2612.28227](https://arxiv.org/pdf/2612.28227)
+- **论文脚注披露的 Ascend 工程仓库**：[MindSpeed-MM](https://gitcode.com/Ascend/MindSpeed-MM)、[MindSpeed-LLM](https://gitcode.com/Ascend/MindSpeed-LLM)、[FSDPTurbo](https://gitcode.com/Ascend/FSDPTurbo)

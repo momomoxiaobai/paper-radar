@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 28px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #182230; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="68" class="title">高维小样本实测：何时 Hartigan-EM 救活全军覆没的 EM，何时又会过拟合？</text>
+  <text x="56" y="96" class="subtitle">依据 arXiv:2612.28302 Tables 1–3 与 Section 5：恢复率（Recovery）、等算力多起点重启对比、以及弱分离反噬边界</text>
+
+  <!-- Top Left: Exact Recovery & Held-out LL Gains -->
+  <rect x="52" y="124" width="760" height="390" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="158" class="sec">一、强/中分离高维场景（n=30）：30 次独立实验精确恢复率</text>
+  <text x="76" y="182" class="label">当维度 d 远大于样本数 n 时，标准 EM 几乎 0/30 卡死；Hartigan-EM 实现接近 100% 逃逸恢复</text>
+
+  <!-- Grouped horizontal bars (max width 340px = 30/30) -->
+  <!-- Row 1: (30, 400, Delta=8) -->
+  <text x="76" y="226" class="mono">(n=30, d=400, Δ=8)</text>
+  <rect x="290" y="208" width="4" height="16" rx="2" fill="#dc2626" />
+  <text x="304" y="221" class="mono" style="fill:#b91c1c">EM: 0/30 恢复</text>
+  <rect x="290" y="228" width="328" height="18" rx="3" fill="#16a34a" />
+  <text x="628" y="242" class="val" fill="#15803d">H-EM: 29/30 (逃逸 30/30, 检验 LL +4.40)</text>
+
+  <!-- Row 2: Random center d=400 -->
+  <text x="76" y="294" class="mono">随机中心 d=400, n=30</text>
+  <rect x="290" y="276" width="4" height="16" rx="2" fill="#dc2626" />
+  <text x="304" y="289" class="mono" style="fill:#b91c1c">EM: 0/30 恢复</text>
+  <rect x="290" y="296" width="317" height="18" rx="3" fill="#16a34a" />
+  <text x="617" y="310" class="val" fill="#15803d">H-EM: 28/30 (检验 LL +6.09)</text>
+
+  <!-- Row 3: Random center d=1600 -->
+  <text x="76" y="362" class="mono">随机中心 d=1600, n=30</text>
+  <rect x="290" y="344" width="4" height="16" rx="2" fill="#dc2626" />
+  <text x="304" y="357" class="mono" style="fill:#b91c1c">EM: 0/30 恢复</text>
+  <rect x="290" y="364" width="340" height="18" rx="3" fill="#15803d" />
+  <text x="640" y="378" class="val" fill="#15803d">H-EM: 30/30 (检验 LL +29.25)</text>
+
+  <!-- Row 4: 3-component (60, 200, 8) -->
+  <text x="76" y="430" class="mono">3分量 (n=60, d=200, Δ=8)</text>
+  <rect x="290" y="412" width="226" height="16" rx="3" fill="#f59e0b" />
+  <text x="526" y="425" class="mono">EM: 20/30 恢复</text>
+  <rect x="290" y="432" width="272" height="18" rx="3" fill="#16a34a" />
+  <text x="572" y="446" class="val" fill="#15803d">H-EM: 24/30 (逃逸 9/30, LL +0.22)</text>
+
+  <text x="76" y="488" class="label">注：在 (30, 400, 8) 下，分量均值估计误差平均大幅下降 11.8；H-EM 检验集对数似然增益 95% 区间为 [+4.15, +4.65]。</text>
+
+  <!-- Top Right: Equal-CPU Budget Comparison vs Multi-start EM (Table 1) -->
+  <rect x="836" y="124" width="712" height="390" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="860" y="158" class="sec">二、同等 CPU 算力预算：单次 H-EM vs 大量 EM 随机重启（Table 1）</text>
+  <text x="860" y="182" class="label">回答核心质疑：“为什么不直接多跑几十次随机初始化标准 EM？”</text>
+
+  <!-- Card A: (30, 400, 8) -->
+  <rect x="860" y="206" width="320" height="282" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="880" y="236" font-family="PingFang SC, sans-serif" font-size="15" font-weight="700" fill="#1d4ed8">固定配置 (n=30, d=400, Δ=8)</text>
+  <text x="880" y="270" class="label">等 CPU 时间对决结果：</text>
+  <text x="880" y="302" class="val" fill="#15803d">• 经验似然胜率：H-EM 30 / 30 完胜</text>
+  <text x="880" y="334" class="val" fill="#15803d">• 真实簇恢复率：29/30 vs 0/30</text>
+  <text x="880" y="366" class="val" fill="#15803d">• Held-out 似然优势：+2.95 / 样本</text>
+  <rect x="880" y="392" width="280" height="76" rx="8" fill="#eff6ff" />
+  <text x="894" y="418" class="label">多起点 EM 每次都在对称鞍点</text>
+  <text x="894" y="440" class="label">附近直接锁死，算力再多也无效。</text>
+
+  <!-- Card B: d=1600 Random -->
+  <rect x="1202" y="206" width="322" height="282" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+  <text x="1222" y="236" font-family="PingFang SC, sans-serif" font-size="15" font-weight="700" fill="#15803d">随机中心 (n=30, d=1600)</text>
+  <text x="1222" y="270" class="label">等 CPU 时间对决结果（胜/平/负）：</text>
+  <text x="1222" y="302" class="val" fill="#15803d">• 经验似然：H-EM 28 胜 / 0 平 / 2 负</text>
+  <text x="1222" y="334" class="val" fill="#15803d">• 真实簇恢复率：30/30 vs 3/30</text>
+  <text x="1222" y="366" class="val" fill="#15803d">• Held-out 似然优势：+13.83 / 样本</text>
+  <rect x="1222" y="392" width="282" height="76" rx="8" fill="#ecfdf5" />
+  <text x="1236" y="418" class="label">高维下随机抽中正交方向概率</text>
+  <text x="1236" y="440" class="label">呈指数衰减，单样本剖分直击靶心。</text>
+
+  <!-- Bottom Full-Width Dark Panel: Crucial Caveats & Failure Mode -->
+  <rect x="52" y="534" width="1496" height="280" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="76" y="570" font-family="PingFang SC, sans-serif" font-size="18.5" font-weight="700" fill="#f8fafc">三、关键边界与反面警钟：过拟合风险 &amp; “硬 Hartigan + EM” 强基线对照</text>
+  <text x="76" y="594" font-family="PingFang SC, sans-serif" font-size="13.5" fill="#94a3b8">论文极少见地坦诚报告了方法的适用边界——算法能力更强，也会把“过拟合高维噪声”的风险一并放大</text>
+
+  <!-- Three Caveat Boxes -->
+  <rect x="76" y="618" width="466" height="176" rx="10" fill="#1e293b" stroke="#f87171" stroke-width="1.4" />
+  <text x="98" y="648" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#fca5a5">警钟 1：弱分离高维场景反伤泛化</text>
+  <text x="98" y="678" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700" fill="#f8fafc">(n=30, d=400, Δ=3)：信噪比过低</text>
+  <text x="98" y="706" class="label" style="fill:#cbd5e1">• H-EM 逃逸率 30/30，训练总似然暴涨 +74.3</text>
+  <text x="98" y="732" class="label" style="fill:#fca5a5">• 但 Held-out 测试集似然反跌 -1.57 / 样本！</text>
+  <text x="98" y="758" class="label" style="fill:#cbd5e1">原因：真簇微弱时，允许单点拖拽 400 维均值</text>
+  <text x="98" y="778" class="label" style="fill:#cbd5e1">会精准“劈开各向同性高斯噪声”。</text>
+
+  <rect x="567" y="618" width="466" height="176" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4" />
+  <text x="589" y="648" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#38bdf8">警钟 2：Hartigan+EM 预热几乎同等奏效</text>
+  <text x="589" y="678" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700" fill="#f8fafc">恢复率同样 29/30，但耗时 0.39ms vs 1.25ms</text>
+  <text x="589" y="706" class="label" style="fill:#cbd5e1">• 在 (30,400,8) 下，先跑轻量硬 Hartigan K-means</text>
+  <text x="589" y="732" class="label" style="fill:#cbd5e1">  再接常规 EM，就能达到同样 29/30 恢复率，</text>
+  <text x="589" y="758" class="label" style="fill:#cbd5e1">  且速度比完整运行 H-EM 快出 3 倍以上！</text>
+
+  <rect x="1058" y="618" width="466" height="176" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="1.4" />
+  <text x="1080" y="648" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#4ade80">边界 3：何时必须用软剖分 H-EM 而非硬迁移？</text>
+  <text x="1080" y="678" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700" fill="#f8fafc">3 分量 (n=180, d=200, Δ=3)：高重叠多簇</text>
+  <text x="1080" y="706" class="label" style="fill:#cbd5e1">• 在多簇高度重叠地带，实验捕获到 14 个样本</text>
+  <text x="1080" y="732" class="label" style="fill:#cbd5e1">  通过“内点软剖分更新”解锁似然增益——</text>
+  <text x="1080" y="758" class="label" style="fill:#cbd5e1">  单靠硬顶点切换无法触发（但同数据集上也存在</text>
+  <text x="1080" y="778" class="label" style="fill:#cbd5e1">  其余硬移动），且通用指数族无硬 K-means 可借。</text>
+
+  <text x="56" y="852" class="foot">图注：全部数据严格采自 arXiv:2612.28302 Tables 1–3 与 Section 5。代码库：github.com/Lederman-Group/Hartigan-EM。</text>
+</svg>

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">DeepScaleR-1.5B-Preview vs DeepSeek-R1-Distill-Qwen-1.5B 在 1,060 道数学题上的 Pass@k 置信带与宽度对比</title>
+  <desc id="desc">依据 arXiv:2612.28138 Figures 1–2 与 Tables 3–4 绘制，展示 k=1..128 同步置信带、k=1..13 显著增益区间，以及分数权重相对于整数分块在 2k≤R 边界的平滑优势。</desc>
+  <rect width="1600" height="900" rx="28" fill="#f6f8fc"/>
+  <g font-family="system-ui, -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">
+    <text x="56" y="62" font-size="33" font-weight="700" fill="#141e33">1,060 道数学题 128 次采样复盘：同步 95% 置信带与分块丢样本陷阱</text>
+    <text x="56" y="94" font-size="17" fill="#52607a">依据论文 Figures 1–2 与 Tables 3–4 绘制 · DeepScaleR-1.5B-Preview − DeepSeek-R1-Distill-Qwen-1.5B（deepscaler32k, R = 128）</text>
+
+    <!-- Left Panel: Pointwise Widths & Rounding Comparison -->
+    <rect x="52" y="120" width="525" height="696" rx="24" fill="#ebf1ff" stroke="#7596db" stroke-width="2.5"/>
+    <text x="80" y="162" font-size="22" font-weight="700" fill="#1e438a">1. 分数权重 vs 整数分块宽度（Table 4 &amp; Fig. 1b）</text>
+    <text x="80" y="188" font-size="14.5" fill="#46597a">全集 1,060 题（135,680 次/模型），逐点 95% 全宽（百分点 pp）</text>
+
+    <!-- Table Card -->
+    <rect x="80" y="210" width="469" height="316" rx="14" fill="#ffffff" stroke="#c3d4f7" stroke-width="1.5"/>
+    <rect x="96" y="224" width="437" height="36" rx="8" fill="#e0edff"/>
+    <text x="115" y="247" font-size="13.5" font-weight="700" fill="#1e438a">预算 k</text>
+    <text x="180" y="247" font-size="13.5" font-weight="700" fill="#1e438a">块数</text>
+    <text x="242" y="247" font-size="13.5" font-weight="700" fill="#1e438a">定理 I</text>
+    <text x="310" y="247" font-size="13.5" font-weight="700" fill="#1e438a">定理 C⁻</text>
+    <text x="382" y="247" font-size="13.5" font-weight="700" fill="#1e438a">定理 M</text>
+    <text x="456" y="247" font-size="13.5" font-weight="700" fill="#9a4d11">分块 Pooled</text>
+
+    <!-- Rows -->
+    <text x="115" y="282" font-size="13.5" fill="#1e293b">k = 1</text><text x="180" y="282" font-size="13.5" fill="#52607a">128</text><text x="242" y="282" font-size="13.5" font-weight="700" fill="#1e438a">0.59</text><text x="310" y="282" font-size="13.5" fill="#364766">0.70</text><text x="382" y="282" font-size="13.5" fill="#364766">0.84</text><text x="456" y="282" font-size="13.5" fill="#9a4d11">0.75</text>
+    <line x1="98" y1="292" x2="530" y2="292" stroke="#f1f5f9"/>
+    <text x="115" y="314" font-size="13.5" fill="#1e293b">k = 8</text><text x="180" y="314" font-size="13.5" fill="#52607a">16</text><text x="242" y="314" font-size="13.5" font-weight="700" fill="#1e438a">1.08</text><text x="310" y="314" font-size="13.5" fill="#364766">1.17</text><text x="382" y="314" font-size="13.5" fill="#364766">1.57</text><text x="456" y="314" font-size="13.5" fill="#9a4d11">2.13</text>
+    <line x1="98" y1="324" x2="530" y2="324" stroke="#f1f5f9"/>
+    <text x="115" y="346" font-size="13.5" fill="#1e293b">k = 16</text><text x="180" y="346" font-size="13.5" fill="#52607a">8</text><text x="242" y="346" font-size="13.5" font-weight="700" fill="#1e438a">1.42</text><text x="310" y="346" font-size="13.5" fill="#364766">1.57</text><text x="382" y="346" font-size="13.5" fill="#364766">2.09</text><text x="456" y="346" font-size="13.5" fill="#9a4d11">3.02</text>
+    <line x1="98" y1="356" x2="530" y2="356" stroke="#f1f5f9"/>
+    <text x="115" y="378" font-size="13.5" fill="#1e293b">k = 32</text><text x="180" y="378" font-size="13.5" fill="#52607a">4</text><text x="242" y="378" font-size="13.5" font-weight="700" fill="#1e438a">1.97</text><text x="310" y="378" font-size="13.5" fill="#364766">2.26</text><text x="382" y="378" font-size="13.5" fill="#364766">2.95</text><text x="456" y="378" font-size="13.5" fill="#9a4d11">4.28</text>
+    <line x1="98" y1="388" x2="530" y2="388" stroke="#f1f5f9"/>
+    <rect x="96" y="394" width="437" height="62" rx="8" fill="#fff7ed"/>
+    <text x="115" y="416" font-size="13.5" font-weight="700" fill="#9a4d11">k = 64</text><text x="180" y="416" font-size="13.5" fill="#52607a">2</text><text x="242" y="416" font-size="13.5" font-weight="700" fill="#1e438a">2.82</text><text x="310" y="416" font-size="13.5" fill="#364766">3.40</text><text x="382" y="416" font-size="13.5" fill="#364766">4.32</text><text x="456" y="416" font-size="13.5" font-weight="700" fill="#9a4d11">6.07</text>
+    <text x="115" y="444" font-size="13.5" font-weight="700" fill="#9a4d11">k = 65</text><text x="180" y="444" font-size="13.5" font-weight="700" fill="#dc2626">1 (弃63!)</text><text x="242" y="444" font-size="13.5" font-weight="700" fill="#1e438a">2.84</text><text x="310" y="444" font-size="13.5" fill="#364766">3.43</text><text x="382" y="444" font-size="13.5" fill="#364766">4.36</text><text x="456" y="444" font-size="13.5" font-weight="700" fill="#dc2626">8.60 (+42%)</text>
+    <line x1="98" y1="464" x2="530" y2="464" stroke="#f1f5f9"/>
+    <text x="115" y="486" font-size="13.5" fill="#1e293b">k = 96</text><text x="180" y="486" font-size="13.5" fill="#52607a">1</text><text x="242" y="486" font-size="13.5" font-weight="700" fill="#1e438a">3.71</text><text x="310" y="486" font-size="13.5" fill="#364766">4.59</text><text x="382" y="486" font-size="13.5" fill="#364766">5.75</text><text x="456" y="486" font-size="13.5" fill="#9a4d11">8.60</text>
+    <line x1="98" y1="496" x2="530" y2="496" stroke="#f1f5f9"/>
+    <text x="115" y="516" font-size="13.5" fill="#1e293b">k = 128</text><text x="180" y="516" font-size="13.5" fill="#52607a">1</text><text x="242" y="516" font-size="13.5" font-weight="700" fill="#1e438a">4.83</text><text x="310" y="516" font-size="13.5" fill="#364766">6.00</text><text x="382" y="516" font-size="13.5" fill="#364766">7.51</text><text x="456" y="516" font-size="13.5" fill="#9a4d11">8.60</text>
+
+    <rect x="80" y="544" width="469" height="142" rx="14" fill="#ffffff" stroke="#c3d4f7" stroke-width="1.5"/>
+    <text x="100" y="572" font-size="16" font-weight="700" fill="#1c3566">为什么传统 ⌊R/k⌋ 分块在 k=43 和 k=65 剧烈跳变？</text>
+    <text x="100" y="598" font-size="14" fill="#364766">• 在 k=42→43 处，⌊128/k⌋ 从 3 掉到 2：若用整除权重，</text>
+    <text x="100" y="620" font-size="14" fill="#364766">  宽度从 2.29 pp 跳到 2.90 pp；本文分数权重平滑为 2.26→2.29 pp</text>
+    <text x="100" y="644" font-size="14" fill="#364766">• 在 k=64→65 处，Disjoint Block 丢弃 63 次采样且把 128 压成 1 bit，</text>
+    <text x="100" y="666" font-size="14" fill="#364766">  Pooled CP 宽度跳升 42%，本文靠单胜计数稳住到 2.82→2.84 pp</text>
+
+    <rect x="80" y="702" width="469" height="94" rx="14" fill="#dce7ff"/>
+    <text x="100" y="728" font-size="15.5" font-weight="700" fill="#1a3b7d">分题库精度（Table 3, k=1）</text>
+    <text x="100" y="752" font-size="13.5" fill="#2c416b">• AIME24 (30题)：Δ̂₁ = +12.01 pp（I 宽 4.54, Pooled CP 4.47）</text>
+    <text x="100" y="774" font-size="13.5" fill="#2c416b">• AMC23 (39) +11.82 | Gaokao (358) +5.58 | OlympiadBench (633) +8.27</text>
+
+    <!-- Right Panel: Simultaneous 95% Band over k=1..128 (Fig 2) -->
+    <rect x="602" y="120" width="946" height="696" rx="24" fill="#eaf8f2" stroke="#4da180" stroke-width="2.5"/>
+    <text x="630" y="162" font-size="22.5" font-weight="700" fill="#195e47">2. k = 1…128 全预算同步 95% 置信带（Figure 2 重绘与核心解读）</text>
+    <text x="630" y="188" font-size="14.5" fill="#2c5e4c">使用 Bonferroni 同步保护 α/128 · 纵轴：DeepScaleR − Base pass@k 差值（百分点 pp）</text>
+
+    <!-- Main Chart Box -->
+    <rect x="630" y="210" width="890" height="360" rx="14" fill="#ffffff" stroke="#b5e0ce" stroke-width="1.5"/>
+    <!-- Axes: x from k=1 to 128 mapped to x=700..1480; y from -8 to +9 mapped to y=525..245 (0 at y=393) -->
+    <!-- y(val) = 393 - val * 16.5 -->
+    <line x1="700" y1="393" x2="1480" y2="393" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <line x1="700" y1="327" x2="1480" y2="327" stroke="#e2e8f0"/>
+    <line x1="700" y1="261" x2="1480" y2="261" stroke="#e2e8f0"/>
+    <line x1="700" y1="459" x2="1480" y2="459" stroke="#e2e8f0"/>
+    <line x1="700" y1="525" x2="1480" y2="525" stroke="#e2e8f0"/>
+    <line x1="700" y1="240" x2="700" y2="535" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <text x="690" y="266" text-anchor="end" font-size="13" fill="#52607a">+8%</text>
+    <text x="690" y="332" text-anchor="end" font-size="13" fill="#52607a">+4%</text>
+    <text x="690" y="398" text-anchor="end" font-size="13" font-weight="700" fill="#1e293b">0%</text>
+    <text x="690" y="464" text-anchor="end" font-size="13" fill="#52607a">−4%</text>
+    <text x="690" y="530" text-anchor="end" font-size="13" fill="#52607a">−8%</text>
+
+    <!-- X ticks: 1, 10, 22, 32, 64, 96, 128 -->
+    <text x="700" y="556" text-anchor="middle" font-size="13" fill="#52607a">k=1</text>
+    <text x="755" y="556" text-anchor="middle" font-size="13" fill="#52607a">10</text>
+    <text x="829" y="556" text-anchor="middle" font-size="13" fill="#dc2626">22 (首负)</text>
+    <text x="890" y="556" text-anchor="middle" font-size="13" fill="#52607a">32</text>
+    <text x="1087" y="556" text-anchor="middle" font-size="13" fill="#52607a">64</text>
+    <text x="1283" y="556" text-anchor="middle" font-size="13" fill="#52607a">96</text>
+    <text x="1480" y="556" text-anchor="middle" font-size="13" fill="#52607a">128</text>
+
+    <!-- M band shaded area (approx envelope from Fig 2) -->
+    <!-- At k=1: +7.60 +/- 0.56 -> [+7.04, +8.16]; k=8: ~+1.4 +/- 1.0 -> [+0.4, +2.4]; k=22: 0 +/- 1.5; k=64: -1.1 +/- 2.7; k=128: -1.98 +/- 4.9 -->
+    <polygon points="700,258 755,342 829,365 890,375 1087,366 1283,355 1480,342 1480,508 1283,478 1087,454 890,425 829,418 755,400 700,277" fill="#a7f3d0" fill-opacity="0.45"/>
+    <!-- I band shaded area -->
+    <polygon points="700,262 755,350 829,374 890,384 1087,379 1283,372 1480,365 1480,486 1283,460 1087,440 890,415 829,408 755,391 700,273" fill="#3b82f6" fill-opacity="0.28"/>
+
+    <!-- Point estimate curve Δ̂_k: k=1:+7.60 (268), k=8:+1.45 (369), k=10:+1.0 (376), k=22:-0.05 (394), k=32:-0.45 (400), k=64:-1.1 (411), k=96:-1.5 (418), k=128:-21/1060=-1.98 (426) -->
+    <polyline points="700,268 743,369 755,376 829,394 890,400 1087,411 1283,418 1480,426" fill="none" stroke="#0f172a" stroke-width="3"/>
+    <circle cx="700" cy="268" r="5.5" fill="#0f172a"/>
+    <circle cx="755" cy="376" r="5" fill="#195e47"/>
+    <circle cx="829" cy="394" r="5" fill="#dc2626"/>
+    <circle cx="1480" cy="426" r="5.5" fill="#0f172a"/>
+
+    <!-- Callout boxes inside chart -->
+    <rect x="770" y="232" width="336" height="82" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="786" y="254" font-size="13.5" font-weight="700" fill="#195e47">k = 1：+7.60 pp（I: [7.30, 7.89]）</text>
+    <text x="786" y="276" font-size="13.5" font-weight="700" fill="#1e438a">同步下界严格为正：k=1..10（I / C⁻）与 k=1..8（M）</text>
+    <text x="786" y="298" font-size="13.5" fill="#dc2626">全部 k 上界均未跌破 0（未证实在大 k 处严格更差）</text>
+
+    <rect x="1150" y="232" width="350" height="82" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="1166" y="254" font-size="13.5" font-weight="700" fill="#9a4d11">k = 128 末端复盘（仅凭单胜计数）</text>
+    <text x="1166" y="276" font-size="13" fill="#4f3724">• A 解出 944 题（27 题仅对 1 次），B 923 题（21 题仅对 1 次）</text>
+    <text x="1166" y="298" font-size="13" fill="#4f3724">• Δ̂₁₂₈ = −21/1060 = −1.98 pp · H=48 · I:[−4.40, +0.43] pp</text>
+
+    <!-- Bottom Cards inside Right Panel -->
+    <rect x="630" y="590" width="434" height="206" rx="14" fill="#ffffff" stroke="#b5e0ce" stroke-width="1.5"/>
+    <text x="650" y="620" font-size="16.5" font-weight="700" fill="#1d3c31">为什么结论不同于「总体题库乘子法」？</text>
+    <text x="650" y="648" font-size="14" fill="#364766">• 原始数据集另一分析（Yang 2026）对「题目抽样总体」推断，</text>
+    <text x="650" y="670" font-size="14" fill="#364766">  报告 k=61..128 处上界为负（即大预算下 RL 探索退化）。</text>
+    <text x="650" y="696" font-size="14" fill="#364766">• 本文**固定这 1,060 题**并支付 128 个预算的同步 Bonferroni</text>
+    <text x="650" y="718" font-size="14" fill="#364766">  惩罚后，所有上界仍跨过 0（例如 k=128 上界为 +0.43 pp）。</text>
+    <text x="650" y="744" font-size="14" font-weight="700" fill="#195e47">• 关键区分：固定题库未能证伪≠总体不存在退化，两者</text>
+    <text x="650" y="766" font-size="14" font-weight="700" fill="#195e47">  回答的是不同层面的随机性（采样答案 vs 采样考题）。</text>
+
+    <rect x="1084" y="590" width="436" height="206" rx="14" fill="#d2f0e4"/>
+    <text x="1104" y="620" font-size="16.5" font-weight="700" fill="#154f3c">事后挑子集与「早停」陷阱（Section 2.2）</text>
+    <text x="1104" y="648" font-size="14" fill="#275e4b">• 若只对前 64 个预算做同步保护，正增益范围可延展到 k=11</text>
+    <text x="1104" y="672" font-size="14" fill="#275e4b">  （逐点检验可到 k=13），但这必须在看数据**之前**固定列表 K</text>
+    <text x="1104" y="698" font-size="14" fill="#275e4b">• 同样，Theorem 2.1 要求固定抽样深度 R——不能边跑 R 边偷看</text>
+    <text x="1104" y="720" font-size="14" fill="#275e4b">  置信区间一旦排除 0 就停下来，那会破坏有限样本覆盖率！</text>
+    <text x="1104" y="746" font-size="14" fill="#275e4b">• 即使恢复配对抽签号（由于 27 与 21 题不相交，J=0），k=128</text>
+    <text x="1104" y="768" font-size="14" fill="#275e4b">  下 C 宽度（6.00 pp）反比 I（4.83 pp）宽，因 b=2 与 b=1 不同</text>
+
+    <text x="56" y="862" font-size="14.5" fill="#64748b">说明：右图阴影包络依据论文 Figure 2 与 Table 4（k=1,8,16,32,64,65,96,128）趋势重绘；k=1、k=9 下界（+0.375/+0.278/−0.030 pp）与 k=128 区间均为论文精确数值。</text>
+  </g>
+</svg>

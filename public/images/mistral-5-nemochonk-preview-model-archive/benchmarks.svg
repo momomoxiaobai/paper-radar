@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 28px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #182230; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="68" class="title">Mistral 5 NemoChonk 实测能力定位、安全拒答表现与信息披露透明度清单</text>
+  <text x="56" y="96" class="subtitle">依据官方模型卡 Artificial Analysis (Max Reasoning) 评测表；明确标注已披露能力强弱项与尚未披露的技术细节</text>
+
+  <!-- Panel 1: Flash (422B/24B) Artificial Analysis Comparison -->
+  <rect x="52" y="124" width="750" height="390" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="158" class="sec">一、NemoChonk-Flash (422B / 24.1B) 旗舰档横向基准</text>
+  <text x="76" y="182" class="label">对比 DeepSeek V4.1 Flash (552B)、GLM-5.3 (744B/40B)、Amazon Ergo (1.1T/55B)</text>
+
+  <!-- Grouped horizontal bars: Scale 0-85 = 350px (4.1px per point) -->
+  <!-- Metric 1: Intelligence Index v5.0.2 -->
+  <text x="76" y="220" class="card-title" style="font-size:14.5px; font-weight:700;">Intelligence Index v5.0.2 (综合智能)</text>
+  <text x="76" y="244" class="mono">NemoChonk-Flash (24B act)</text>
+  <rect x="285" y="230" width="166" height="16" rx="3" fill="#2563eb" />
+  <text x="460" y="243" class="val" fill="#1d4ed8">40.4 (领先 Briefcase 58.7, CritPt 53.5)</text>
+
+  <text x="76" y="268" class="mono">DeepSeek V4.1 Flash 1214</text>
+  <rect x="285" y="254" width="167" height="16" rx="3" fill="#64748b" />
+  <text x="460" y="267" class="mono">40.6 (大致打平，参数更大)</text>
+
+  <text x="76" y="292" class="mono">Amazon Ergo / GLM-5.3</text>
+  <rect x="285" y="278" width="156" height="16" rx="3" fill="#94a3b8" />
+  <text x="449" y="291" class="mono">38.0 / 31.3 (Ergo 无幻觉 77.4 &gt; Flash 54.9)</text>
+
+  <!-- Metric 2: Coding Agent Index v2.1 -->
+  <text x="76" y="330" class="card-title" style="font-size:14.5px; font-weight:700;">Coding Agent Index v2.1 (代码智能体)</text>
+  <text x="76" y="354" class="mono">NemoChonk-Flash / GLM-5.3</text>
+  <rect x="285" y="340" width="177" height="16" rx="3" fill="#0d9488" />
+  <text x="470" y="353" class="val" fill="#0f766e">43.1 (GLM-5.3: 40.1; DS V4.1: 49.0 领先)</text>
+
+  <!-- Metric 3: Cyber Index v1 (Standout) -->
+  <text x="76" y="392" class="card-title" style="font-size:14.5px; font-weight:700;">Cyber Index v1 (网络安全攻防 · 绝对强项)</text>
+  <text x="76" y="416" class="mono">NemoChonk-Flash (Max)</text>
+  <rect x="285" y="402" width="266" height="18" rx="3" fill="#16a34a" />
+  <text x="560" y="416" class="val" fill="#15803d">65.0 (CyberGym 82.4 / DeepsecBench 45.2)</text>
+
+  <text x="76" y="442" class="mono">DeepSeek-1017 / GLM-5.3</text>
+  <rect x="285" y="428" width="233" height="16" rx="3" fill="#94a3b8" />
+  <text x="526" y="441" class="mono">56.8 / 36.4</text>
+
+  <text x="76" y="484" class="label">短板提示：Flash 在 Terminal-Bench 4.1 仅得 44.4（落后于 DS 的 53.0），非幻觉率 54.9 偏低。</text>
+
+  <!-- Panel 2: Nano (95B/6.7B) Artificial Analysis Comparison -->
+  <rect x="822" y="124" width="726" height="390" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="846" y="158" class="sec">二、NemoChonk-Nano (95.2B / 6.7B) 单卡档越级表现</text>
+  <text x="846" y="182" class="label">对比 Inkling 2 Small (594B/17B)、Qwen3.8-Flash-Next (125B/6B)、Qwen4 35B A3B</text>
+
+  <text x="846" y="220" class="card-title" style="font-size:14.5px; font-weight:700;">Intelligence Index v5.0.2 (越级领先同档与更大 MoE)</text>
+  <text x="846" y="244" class="mono">NemoChonk-Nano (6.7B act)</text>
+  <rect x="1060" y="230" width="146" height="16" rx="3" fill="#16a34a" />
+  <text x="1216" y="243" class="val" fill="#15803d">35.7 (无幻觉居然达 82.4% &gt; Flash!)</text>
+
+  <text x="846" y="268" class="mono">Inkling 2 Small (594B/17B)</text>
+  <rect x="1060" y="254" width="126" height="16" rx="3" fill="#64748b" />
+  <text x="1196" y="267" class="mono">30.7</text>
+
+  <text x="846" y="292" class="mono">Qwen3.8-Flash / Qwen4 35B</text>
+  <rect x="1060" y="278" width="116" height="16" rx="3" fill="#94a3b8" />
+  <text x="1186" y="291" class="mono">28.2 / 24.7</text>
+
+  <text x="846" y="330" class="card-title" style="font-size:14.5px; font-weight:700;">AutomationBench &amp; CritPt &amp; Coding v2.1</text>
+  <text x="846" y="354" class="mono">AutomationBench / CritPt</text>
+  <rect x="1060" y="340" width="288" height="16" rx="3" fill="#0d9488" />
+  <text x="1356" y="353" class="val" fill="#0f766e">70.2 / 40.0</text>
+
+  <text x="846" y="378" class="mono">Coding Agent v2.1</text>
+  <rect x="1060" y="364" width="128" height="16" rx="3" fill="#f59e0b" />
+  <text x="1196" y="377" class="mono">31.1 (落后于 GLM-5.3-Flash 320B 的 36.8)</text>
+
+  <text x="846" y="416" class="card-title" style="font-size:14.5px; font-weight:700;">Cyber Index v1 (仅 6.7B 激活参数即可接近旗舰)</text>
+  <text x="846" y="440" class="mono">NemoChonk-Nano vs GLM-5.3-Flash</text>
+  <rect x="1060" y="426" width="264" height="18" rx="3" fill="#16a34a" />
+  <text x="1334" y="440" class="val" fill="#15803d">64.4 vs 49.9 (+14.5 pt)</text>
+
+  <text x="846" y="484" class="label">安全拒答与发布许可：StrongREJECT / JailbreakBench / AgentHarm 拒答率 97.7%–100%；</text>
+
+  <!-- Panel 3: Disclosure Boundary Audit (Known vs Unknown) -->
+  <rect x="52" y="534" width="1496" height="280" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="76" y="570" font-family="PingFang SC, sans-serif" font-size="18.5" font-weight="700" fill="#f8fafc">三、模型档案透明度审计：已披露的一手技术事实 vs. 尚未披露的官方盲区</text>
+  <text x="76" y="594" font-family="PingFang SC, sans-serif" font-size="13.5" fill="#94a3b8">因官方完整 arXiv 技术报告 PDF 尚未公开，本档案严格区隔“已有模型卡/代码实锤”与“现阶段未知黑盒”</text>
+
+  <!-- Disclosed Left -->
+  <rect x="76" y="618" width="710" height="176" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="1.4" />
+  <text x="98" y="648" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#4ade80">已明确披露并经过代码/配置核验的一手事实</text>
+  <text x="98" y="676" class="label" style="fill:#e2e8f0">1. 发布日期与版本：2026-12-16 建仓（12-17 更新文档），开源 Flash 与 Nano 两大 Preview 权重。</text>
+  <text x="98" y="702" class="label" style="fill:#e2e8f0">2. 完整网络配方：92/72 子层配比、GDP/Sparse-MQA/MoE/Wide-Residual/MTP 全超参及参考代码。</text>
+  <text x="98" y="728" class="label" style="fill:#e2e8f0">3. 预训练策略概要：与 NVIDIA 联合从零预训练、70/30 两阶段课程、MXFP8 + Muon/AdamW 混合优化器。</text>
+  <text x="98" y="754" class="label" style="fill:#e2e8f0">4. 量化、许可证与安全：MXFP4+FP8 打包、Modified MIT 商业门槛（MaaS 或年收 &gt;$1B 须另签协议）。</text>
+  <text x="98" y="780" class="label" style="fill:#e2e8f0">5. Artificial Analysis Max Reasoning 与三项安全集（97.7%–100%）实测表。</text>
+
+  <!-- Undisclosed Right -->
+  <rect x="812" y="618" width="710" height="176" rx="10" fill="#1e293b" stroke="#f87171" stroke-width="1.4" />
+  <text x="834" y="648" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#fca5a5">官方尚未披露的关键技术黑盒（待后续技术报告补全）</text>
+  <text x="834" y="676" class="label" style="fill:#e2e8f0">1. 无完整技术报告或 arXiv PDF，尚缺少系统消融实验与损失平滑曲线。</text>
+  <text x="834" y="702" class="label" style="fill:#e2e8f0">2. 未公开总预训练 Token 量与“两阶段 70/30 数据课程”的具体语料领域配比。</text>
+  <text x="834" y="728" class="label" style="fill:#e2e8f0">3. 未公开实际 GPU 集群规模、总 GPU-Hours、算力利用率 MFU 与 1M 上下文长程延展阶段配方。</text>
+  <text x="834" y="754" class="label" style="fill:#e2e8f0">4. 缺少常规学术基线表（MMLU-Pro、SWE-bench Verified、GPQA、AIME25 等）及非推理模式对比。</text>
+  <text x="834" y="780" class="label" style="fill:#e2e8f0">5. 外部独立红队安全测试仍标注为“进行中（Ongoing）”，以及两型号 router_bias_space 分歧动因未解释。</text>
+
+  <text x="56" y="852" class="foot">图注：数据全部核对自 huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview 与 NemoChonk-Nano-95B-A7B-Preview 模型卡及公开代码仓。</text>
+</svg>
