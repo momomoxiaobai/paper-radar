@@ -106,14 +106,14 @@
 
   <text x="76" y="796" class="label">注：32 dies 下 GLM-5.3-Flash 仅需 21.4s、DeepSeek-V4-Flash 仅需 6.7s，体现块稀疏与潜变量压缩的吞吐红利。</text>
 
-  <!-- Right Panel: Paired Before -> After Comparisons (Table 8) -->
+  <!-- Right Panel: Paired Before → After Comparisons (Table 8) -->
   <rect x="836" y="124" width="712" height="690" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
   <text x="860" y="158" class="sec">二、配对架构改造前后收益对比（Table 8）</text>
   <text x="860" y="182" class="label">同一模型在引入局部化/稀疏收集/状态传递等精确契约后的实测跃迁</text>
 
   <!-- Pair 1: DeepSeek-V4-Flash 256K -->
   <rect x="860" y="206" width="664" height="122" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
-  <text x="880" y="232" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#b45309">DeepSeek-V4-Flash @ 256K 上下文：KV-AG (kv16)  ->  KVCmp (CP16)</text>
+  <text x="880" y="232" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#b45309">DeepSeek-V4-Flash @ 256K 上下文：KV-AG (kv16)  →  KVCmp (CP16)</text>
   <!-- Memory bar -->
   <text x="880" y="262" class="label">峰值显存</text>
   <rect x="965" y="246" width="228" height="18" rx="4" fill="#fca5a5" />
@@ -122,39 +122,39 @@
   <text x="1090" y="282" class="val">29 GB (-49.1%)</text>
   <!-- Time pill -->
   <rect x="1338" y="246" width="166" height="64" rx="8" fill="#ecfdf5" stroke="#86efac" />
-  <text x="1421" y="271" text-anchor="middle" class="mono">5.30 s -> 2.65 s</text>
+  <text x="1421" y="271" text-anchor="middle" class="mono">5.30 s → 2.65 s</text>
   <text x="1421" y="294" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#15803d">步长直接减半 (2.0x)</text>
 
-  <!-- Pair 2: Qwen3.8 (128 exp) 96K -> 512K -->
+  <!-- Pair 2: Qwen3.8 (128 exp) 96K → 512K -->
   <rect x="860" y="344" width="664" height="122" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
-  <text x="880" y="370" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#0f766e">Qwen3.8 (128 experts · 全套组合契约)：序列 96K -> 512K</text>
+  <text x="880" y="370" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#0f766e">Qwen3.8 (128 experts · 全套组合契约)：序列 96K → 512K</text>
   <text x="880" y="400" class="label">单卡显存</text>
   <rect x="965" y="384" width="228" height="18" rx="4" fill="#cbd5e1" />
   <text x="1202" y="398" class="mono">57 GB @ 96K</text>
   <rect x="965" y="406" width="228" height="18" rx="4" fill="#0ea5e9" />
   <text x="1202" y="420" class="val">57 GB @ 512K (5.3x 上下文)</text>
   <rect x="1338" y="384" width="166" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" />
-  <text x="1421" y="409" text-anchor="middle" class="mono">555.2 s -> 290.7 s</text>
+  <text x="1421" y="409" text-anchor="middle" class="mono">555.2 s → 290.7 s</text>
   <text x="1421" y="432" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1d4ed8">5.3x 长度反快 1.91x</text>
 
   <!-- Pair 3: Kimi K3 & Qwen3.5-35B & Qwen3.8-512 -->
   <rect x="860" y="482" width="664" height="176" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
   <text x="880" y="510" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#182230">另外三组上下文上限拓展对比（显存不涨反降）</text>
   <!-- Bar group -->
-  <text x="880" y="544" class="mono">Kimi K3:          16K -&gt; 512K (32x 序列)</text>
+  <text x="880" y="544" class="mono">Kimi K3:          16K → 512K (32x 序列)</text>
   <rect x="1210" y="530" width="200" height="16" rx="3" fill="#e2e8f0" />
   <rect x="1210" y="530" width="184" height="16" rx="3" fill="#2563eb" />
-  <text x="1418" y="543" class="val">63 -&gt; 58 GB</text>
+  <text x="1418" y="543" class="val">63 → 58 GB</text>
 
-  <text x="880" y="584" class="mono">Qwen3.5-35B:      16K -&gt; 128K (8x 序列)</text>
+  <text x="880" y="584" class="mono">Qwen3.5-35B:      16K → 128K (8x 序列)</text>
   <rect x="1210" y="570" width="200" height="16" rx="3" fill="#e2e8f0" />
   <rect x="1210" y="570" width="171" height="16" rx="3" fill="#0d9488" />
-  <text x="1418" y="583" class="val">63 -&gt; 54 GB</text>
+  <text x="1418" y="583" class="val">63 → 54 GB</text>
 
-  <text x="880" y="624" class="mono">Qwen3.8 (512 exp):64K -&gt; 256K (4x 序列)</text>
+  <text x="880" y="624" class="mono">Qwen3.8 (512 exp):64K → 256K (4x 序列)</text>
   <rect x="1210" y="610" width="200" height="16" rx="3" fill="#e2e8f0" />
   <rect x="1210" y="610" width="142" height="16" rx="3" fill="#7e22ce" />
-  <text x="1418" y="623" class="val">48 -&gt; 45 GB</text>
+  <text x="1418" y="623" class="val">48 → 45 GB</text>
 
   <!-- Numerical equivalence & Packing Callout -->
   <rect x="860" y="676" width="664" height="114" rx="10" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2" />

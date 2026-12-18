@@ -30,7 +30,7 @@
     <text x="100" y="380" font-size="14" fill="#364766">• Claude Sonnet 5.5 + OpenAI gpt-5.5（后设补充 gpt-6.1-sol）</text>
     <text x="100" y="404" font-size="14" fill="#364766">• 赋分 1 或 2 必须附带逐字引文（≥20 字符且存于指定切片）</text>
     <text x="100" y="428" font-size="14" fill="#dc2626">• 核验剥夺了 OpenAI 64/741、Claude 14/731 条正分</text>
-    <text x="100" y="452" font-size="14" font-weight="700" fill="#1e438a">• Resolved 规则：ℓ_bi = min(e_bi,c1, e_bi,c2)；Union 取 max</text>
+    <text x="100" y="452" font-size="14" font-weight="700" fill="#1e438a">• Resolved 规则：<tspan font-family="Georgia, 'Times New Roman', serif"><tspan font-style="italic">ℓ</tspan><tspan dy="3" font-size="10" font-style="italic">bi</tspan><tspan dy="-3"> = min(</tspan><tspan font-style="italic">e</tspan><tspan dy="3" font-size="10"><tspan font-style="italic">bi,c</tspan>1</tspan><tspan dy="-3">, </tspan><tspan font-style="italic">e</tspan><tspan dy="3" font-size="10"><tspan font-style="italic">bi,c</tspan>2</tspan><tspan dy="-3">)</tspan></tspan>；Union 取 max</text>
 
     <rect x="80" y="482" width="434" height="186" rx="14" fill="#ffffff" stroke="#c3d4f7" stroke-width="1.5"/>
     <text x="100" y="512" font-size="16.5" font-weight="700" fill="#1c3566">1,100 个单元格的状态分布（Section IV-B）</text>
@@ -104,12 +104,12 @@
     <!-- Design confound & scoring ablation -->
     <rect x="600" y="576" width="454" height="220" rx="14" fill="#d2f0e4"/>
     <text x="620" y="604" font-size="16" font-weight="700" fill="#154f3c">严谨归因：为什么不能武断地只怪裁判？（Fig. 4 &amp; Sec. V-A）</text>
-    <text x="620" y="630" font-size="14" fill="#275e4b">1. **信息不对称混杂**：两家裁判共享同一证据包、同一提示词、</text>
+    <text x="620" y="630" font-size="14" fill="#275e4b">1. <tspan font-weight="700">信息不对称混杂</tspan>：两家裁判共享同一证据包、同一提示词、</text>
     <text x="620" y="652" font-size="14" fill="#275e4b">   改编条目文本与量表映射；而专家当年可能实际运行过基准，</text>
     <text x="620" y="674" font-size="14" fill="#275e4b">   依据论文外的其他证据与原始量表打分。</text>
-    <text x="620" y="700" font-size="14" fill="#275e4b">2. **事后替换二号裁判仍复现**：换成 gpt-6.1-sol 后，两模型</text>
+    <text x="620" y="700" font-size="14" fill="#275e4b">2. <tspan font-weight="700">事后替换二号裁判仍复现</tspan>：换成 gpt-6.1-sol 后，两模型</text>
     <text x="620" y="722" font-size="14" fill="#275e4b">   在 ABC/BetterBench 互认 κ 达 0.85/0.83，对专家仍仅 0.21–0.53。</text>
-    <text x="620" y="748" font-size="14" fill="#275e4b">3. **分条目相关性**：BetterBench 互认 vs 专家呈 ρ=0.69，但 ABC</text>
+    <text x="620" y="748" font-size="14" fill="#275e4b">3. <tspan font-weight="700">分条目相关性</tspan>：BetterBench 互认 vs 专家呈 ρ=0.69，但 ABC</text>
     <text x="620" y="770" font-size="14" fill="#275e4b">   仅 ρ=0.19（5 项裁判 100% 互认，专家对齐却低至 0.11）。</text>
 
     <!-- Panel 3: Scoring Rule Ablation & Perturbation Traps -->
@@ -118,28 +118,28 @@
 
     <rect x="1140" y="188" width="380" height="194" rx="14" fill="#ffffff" stroke="#f0cba8" stroke-width="1.5"/>
     <text x="1160" y="218" font-size="16" font-weight="700" fill="#6b370f">五种判分组合规则与专家 κ 对比（Fig. 5）</text>
-    <text x="1160" y="246" font-size="14" fill="#364766">• **Resolved（无引文核验）**：ABC **0.34** | BetterBench **0.56**</text>
-    <text x="1160" y="270" font-size="14" fill="#364766">• **Claude 单模型**：ABC 0.29 | BetterBench 0.53 (425格)</text>
-    <text x="1160" y="294" font-size="14" fill="#364766">• **Resolved（带引文核验）**：ABC 0.29 | BetterBench 0.47</text>
-    <text x="1160" y="318" font-size="14" fill="#364766">• **Union 取并集**：ABC 0.25 | BetterBench 0.51</text>
-    <text x="1160" y="342" font-size="14" fill="#364766">• **OpenAI 单模型**：ABC 0.25 | BetterBench 0.45</text>
+    <text x="1160" y="246" font-size="14" fill="#364766">• <tspan font-weight="700">Resolved（无引文核验）</tspan>：ABC <tspan font-weight="700">0.34</tspan> | BetterBench <tspan font-weight="700">0.56</tspan></text>
+    <text x="1160" y="270" font-size="14" fill="#364766">• <tspan font-weight="700">Claude 单模型</tspan>：ABC 0.29 | BetterBench 0.53 (425格)</text>
+    <text x="1160" y="294" font-size="14" fill="#364766">• <tspan font-weight="700">Resolved（带引文核验）</tspan>：ABC 0.29 | BetterBench 0.47</text>
+    <text x="1160" y="318" font-size="14" fill="#364766">• <tspan font-weight="700">Union 取并集</tspan>：ABC 0.25 | BetterBench 0.51</text>
+    <text x="1160" y="342" font-size="14" fill="#364766">• <tspan font-weight="700">OpenAI 单模型</tspan>：ABC 0.25 | BetterBench 0.45</text>
     <text x="1160" y="368" font-size="13.5" font-weight="700" fill="#8e4610">没有一种带引文核验的组合规则在观测 κ 上胜过更强的单裁判</text>
 
     <rect x="1140" y="398" width="380" height="192" rx="14" fill="#ffffff" stroke="#f0cba8" stroke-width="1.5"/>
     <text x="1160" y="428" font-size="16" font-weight="700" fill="#6b370f">「已知阴性」13 个静态基准误加分校验（Fig. 6）</text>
     <text x="1160" y="456" font-size="14" fill="#364766">在 6 项仅属于动作型 Agent 的条目上，静态题库应全得 0 分：</text>
-    <text x="1160" y="482" font-size="14" fill="#991b1b">• 含 A11 时误加分 **13/78 (16.7%)**：A11 占 8 格（把数据集</text>
+    <text x="1160" y="482" font-size="14" fill="#991b1b">• 含 A11 时误加分 <tspan font-weight="700">13/78 (16.7%)</tspan>：A11 占 8 格（把数据集</text>
     <text x="1160" y="504" font-size="14" fill="#991b1b">  来源当成环境状态来源），A9 占 4/13，A3 占 1/13</text>
-    <text x="1160" y="530" font-size="14" fill="#065f46">• 剔除 A11 后误加分降至 **5/65 (7.7%)**；A5/A6/A7 为 0/13</text>
+    <text x="1160" y="530" font-size="14" fill="#065f46">• 剔除 A11 后误加分降至 <tspan font-weight="700">5/65 (7.7%)</tspan>；A5/A6/A7 为 0/13</text>
     <text x="1160" y="556" font-size="13.5" fill="#52607a">警示：Agent 基准里 41 个获 A11 分的案例有 37 个仅凭数据集</text>
     <text x="1160" y="576" font-size="13.5" fill="#52607a">出处，0 个仅凭真实环境状态出处——条目措辞混杂会制造假阳性</text>
 
     <rect x="1140" y="606" width="380" height="190" rx="14" fill="#ffe7d1"/>
     <text x="1160" y="636" font-size="16" font-weight="700" fill="#8e4610">扰动测试与「失效特异度」自检（Sec. V-A）</text>
-    <text x="1160" y="664" font-size="14" fill="#5b3412">• **植入标准句子敏感度**：Resolved 找回 **93.7%**（易被</text>
+    <text x="1160" y="664" font-size="14" fill="#5b3412">• <tspan font-weight="700">植入标准句子敏感度</tspan>：Resolved 找回 <tspan font-weight="700">93.7%</tspan>（易被</text>
     <text x="1160" y="686" font-size="14" fill="#5b3412">  文档里粘贴标准句刷高，无法衡量真实未改写文档召回）</text>
-    <text x="1160" y="712" font-size="14" fill="#5b3412">• **删改/诱饵测试报废**：协议原定用删去原引文+加诱饵测</text>
-    <text x="1160" y="734" font-size="14" fill="#5b3412">  特异度，但事后拆解 173 个 Claude 未过案例发现，**167 个**</text>
+    <text x="1160" y="712" font-size="14" fill="#5b3412">• <tspan font-weight="700">删改/诱饵测试报废</tspan>：协议原定用删去原引文+加诱饵测</text>
+    <text x="1160" y="734" font-size="14" fill="#5b3412">  特异度，但事后拆解 173 个 Claude 未过案例发现，<tspan font-weight="700">167 个</tspan></text>
     <text x="1160" y="756" font-size="14" fill="#5b3412">  仍合法引用了包内漏删原文或其他条目语句——做审计前必须</text>
     <text x="1160" y="778" font-size="14" fill="#5b3412">  人工读失败样例，切勿直接把自动化指标当特异度！</text>
 

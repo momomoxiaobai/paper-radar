@@ -30,7 +30,7 @@
   <text x="214" y="209" class="card-title">pointwise（MLP / MoE / Norm）</text>
   <text x="92" y="236" class="body">典型层：Dense FFN、Routed + Shared MoE、RMSNorm</text>
   <text x="92" y="258" class="body">机制：沿序列维严格逐 Token 独立，天然适配任意分片</text>
-  <text x="92" y="280" class="mono">Contract: [B, S_local, D] -> zero seq comm</text>
+  <text x="92" y="280" class="mono">Contract: [<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">B</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan><tspan dy="3" font-size="9.5">local</tspan><tspan dy="-3">, </tspan><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">D</tspan>] → zero seq comm</text>
   <text x="92" y="304" class="body">工程陷阱：MoE 路由/容量须保持全局视角，不可误降为</text>
   <text x="92" y="324" class="body">单卡容量因子；大序列下启用 Chunked MoE 控显存</text>
   <text x="92" y="348" class="mono">组合方式：外层直接套入 TP / EP，不触碰序列通信</text>
@@ -42,7 +42,7 @@
   <text x="726" y="209" class="card-title">causal-global（Softmax / MLA）</text>
   <text x="590" y="236" class="body">典型层：标准 GQA/MQA Softmax 注意力、DeepSeek MLA</text>
   <text x="590" y="258" class="body">方案：Ulysses（Head 切分）或 KV-AG（序列 Gather）</text>
-  <text x="590" y="280" class="mono">MLA 优化：仅 Gather 共享低秩潜变量 c_KV (1份)</text>
+  <text x="590" y="280" class="mono">MLA 优化：仅 Gather 共享低秩潜变量 <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan><tspan dy="3" font-size="9.5">KV</tspan><tspan dy="-3">（1 份）</tspan></text>
   <text x="590" y="304" class="body">关键修复：1M 序列稠密 Mask 需 1.8 TiB 内存；改用原生</text>
   <text x="590" y="324" class="body">Bottom-Right 因果模式 + 固定 2048x2048 哑 Mask</text>
   <text x="590" y="348" class="mono">Ulysses 约束：CP_u 须整除 n_kv_heads 或启用复制</text>
@@ -53,7 +53,7 @@
   <text x="154" y="416" text-anchor="middle" class="badge">Class 3 · Exchange (E)</text>
   <text x="228" y="417" class="card-title">causal-state（GDN / KDA 线性循环）</text>
   <text x="92" y="444" class="body">两条等价路径（Ulysses 无串行依赖 vs State Passing）：</text>
-  <text x="92" y="466" class="mono">State Passing: S_r = A_r S_{r-1} + B_r (A_r=M_r, B_r=S_ext)</text>
+  <text x="92" y="466" font-size="14.5" fill="#9a3412"><tspan font-weight="700">State Passing：</tspan><tspan font-family="Georgia, 'Times New Roman', serif"><tspan font-style="italic">S</tspan><tspan dy="3" font-size="10" font-style="italic">r</tspan><tspan dy="-3"> = </tspan><tspan font-style="italic">A</tspan><tspan dy="3" font-size="10" font-style="italic">r</tspan><tspan dy="-3"> </tspan><tspan font-style="italic">S</tspan><tspan dy="3" font-size="10"><tspan font-style="italic">r</tspan>−1</tspan><tspan dy="-3"> + </tspan><tspan font-style="italic">B</tspan><tspan dy="3" font-size="10" font-style="italic">r</tspan><tspan dy="-3">（</tspan><tspan font-style="italic">A</tspan><tspan dy="3" font-size="10" font-style="italic">r</tspan><tspan dy="-3">=<tspan font-style="italic">M</tspan><tspan dy="3" font-size="10" font-style="italic">r</tspan><tspan dy="-3">, <tspan font-style="italic">B</tspan><tspan dy="3" font-size="10" font-style="italic">r</tspan><tspan dy="-3">=<tspan font-style="italic">S</tspan><tspan dy="3" font-size="9.5">ext,<tspan font-style="italic">r</tspan></tspan><tspan dy="-3">）</tspan></tspan></tspan></tspan></tspan></text>
   <text x="92" y="488" class="body">1) 单次 AllGather + 按秩严格前缀复合（不可用树形归约）</text>
   <text x="92" y="510" class="body">2) Depthwise Conv1d(w=4) 交换 3-token 边界 Halo，跨文档重置</text>
   <text x="92" y="532" class="body">3) 按层栈保存独立跨 micro-batch 状态以支持重计算</text>
@@ -64,11 +64,11 @@
   <rect x="590" y="400" width="124" height="24" rx="12" fill="#7e22ce" />
   <text x="652" y="416" text-anchor="middle" class="badge">Class 4 · Exchange (E)</text>
   <text x="726" y="417" class="card-title">block-global（DSA / CSA2 / QSA）</text>
-  <text x="590" y="444" class="body">Indexer 必须在全局坐标打分（局部 Q + 跨界窗口 w_prev）：</text>
+  <text x="590" y="444" class="body">Indexer 必须在全局坐标打分（局部 <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Q</tspan> + 跨界窗口 <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">w</tspan><tspan dy="3" font-size="9.5">prev</tspan><tspan dy="-3">）：</tspan></text>
   <text x="590" y="466" class="mono">压缩比率 c | 全局位置确定性 Tie-breaking Top-K</text>
   <text x="590" y="488" class="body">Sparse Collect：对远程选中的 KV 块执行变长 All-to-All</text>
   <text x="590" y="510" class="body">内存墙破解：256K 朴素稀疏偏置矩阵单卡占 34 GB！</text>
-  <text x="590" y="532" class="body">改为 Fused Sparse-Flash + 分块打分 Q_c x S/c 绑定上界</text>
+  <text x="590" y="532" class="body">改为 Fused Sparse-Flash + 分块打分 <tspan font-family="Georgia, 'Times New Roman', serif"><tspan font-style="italic">Q</tspan><tspan dy="3" font-size="9.5" font-style="italic">c</tspan><tspan dy="-3"> × </tspan><tspan font-style="italic">S</tspan>/<tspan font-style="italic">c</tspan></tspan> 绑定上界</text>
   <text x="590" y="556" class="mono">兼容层：同时承接 Ulysses 与 KV-AG 序列分布模式</text>
 
   <!-- Card 5: Image-Local -->

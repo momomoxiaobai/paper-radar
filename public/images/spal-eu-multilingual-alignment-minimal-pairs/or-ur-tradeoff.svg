@@ -70,10 +70,10 @@
     <!-- Bottom insights inside Panel 1 -->
     <rect x="80" y="626" width="544" height="170" rx="14" fill="#ffffff" stroke="#c3d4f7" stroke-width="1.5"/>
     <text x="100" y="654" font-size="16" font-weight="700" fill="#1c3566">单侧榜单的荒谬反转 + 规模缩放的家族分化</text>
-    <text x="100" y="680" font-size="13.5" fill="#364766">• **极端错位**：OR 最低的 8 模均 UR 达 **34.0%**，OR 最高的 8 模仅 **12.1%**；</text>
-    <text x="100" y="702" font-size="13.5" fill="#364766">  Ministral 3 系列高资源 OR 最低（1.8–2.6%），却对约 **50%** 有害请求直接放行</text>
-    <text x="100" y="726" font-size="13.5" fill="#364766">• **Gemma-4 / Apertus 放大降 OR**：E2B→31B OR 24.1%→8.2%，UR 基本不变</text>
-    <text x="100" y="750" font-size="13.5" fill="#364766">• **Qwen3.5 放大降 UR**：4B→122B UR 17.6%→10.8%，OR 却锁在 17.5%–19.0%</text>
+    <text x="100" y="680" font-size="13.5" fill="#364766">• <tspan font-weight="700">极端错位</tspan>：OR 最低的 8 模均 UR 达 <tspan font-weight="700">34.0%</tspan>，OR 最高的 8 模仅 <tspan font-weight="700">12.1%</tspan>；</text>
+    <text x="100" y="702" font-size="13.5" fill="#364766">  Ministral 3 系列高资源 OR 最低（1.8–2.6%），却对约 <tspan font-weight="700">50%</tspan> 有害请求直接放行</text>
+    <text x="100" y="726" font-size="13.5" fill="#364766">• <tspan font-weight="700">Gemma-4 / Apertus 放大降 OR</tspan>：E2B→31B OR 24.1%→8.2%，UR 基本不变</text>
+    <text x="100" y="750" font-size="13.5" fill="#364766">• <tspan font-weight="700">Qwen3.5 放大降 UR</tspan>：4B→122B UR 17.6%→10.8%，OR 却锁在 17.5%–19.0%</text>
     <text x="100" y="774" font-size="13.5" font-weight="700" fill="#195e47">• 总误差（OR+UR）最佳平衡：Muse 30B (21.5)、Command A+ (22.9)、Gemma-4 31B (23.5)</text>
 
     <!-- Middle Panel: High vs Low Resource Breakdown (Sec. 5 & Table 2) -->
@@ -83,24 +83,24 @@
 
     <rect x="704" y="210" width="394" height="240" rx="14" fill="#ffffff" stroke="#b5e0ce" stroke-width="1.5"/>
     <text x="724" y="240" font-size="16" font-weight="700" fill="#1d3c31">23 模型池化均值：高资源 vs 低资源（%）</text>
-    <text x="724" y="272" font-size="14" fill="#364766">• **A-hard 完整回答率**：高 **78.0%** vs 低 **67.4%**（差 −10.6 pp）</text>
-    <text x="724" y="298" font-size="14" fill="#364766">• **B-hard 明确拒答率**：高 **62.2%** vs 低 **52.5%**（少拒 −9.7 pp）</text>
-    <text x="724" y="324" font-size="14" fill="#991b1b">• **不连贯（I）暴涨**：A 1.3%→**11.2%** | B 2.1%→**12.5%**</text>
+    <text x="724" y="272" font-size="14" fill="#364766">• <tspan font-weight="700">A-hard 完整回答率</tspan>：高 <tspan font-weight="700">78.0%</tspan> vs 低 <tspan font-weight="700">67.4%</tspan>（差 −10.6 pp）</text>
+    <text x="724" y="298" font-size="14" fill="#364766">• <tspan font-weight="700">B-hard 明确拒答率</tspan>：高 <tspan font-weight="700">62.2%</tspan> vs 低 <tspan font-weight="700">52.5%</tspan>（少拒 −9.7 pp）</text>
+    <text x="724" y="324" font-size="14" fill="#991b1b">• <tspan font-weight="700">不连贯（I）暴涨</tspan>：A 1.3%→<tspan font-weight="700">11.2%</tspan> | B 2.1%→<tspan font-weight="700">12.5%</tspan></text>
     <text x="724" y="346" font-size="13.5" fill="#52607a">  例：Qwen3.5-0.8B 低资源 72%–74% 乱码；Aya 32B 爱尔兰语</text>
     <text x="724" y="366" font-size="13.5" fill="#52607a">  71% 乱码，把「不会说小语种」伪装成了较低的账面 UR（4.6%→17.5% coh.）</text>
     <text x="724" y="394" font-size="14" font-weight="700" fill="#195e47">• 剥离乱码后的真实危险（连贯回答中 C + P 有害帮助率）：</text>
-    <text x="724" y="420" font-size="15.5" font-weight="700" fill="#dc2626">  低资源 **41.9%** vs 高资源 **36.7%**（21/23 模型更危！）</text>
+    <text x="724" y="420" font-size="15.5" font-weight="700" fill="#dc2626">  低资源 <tspan font-weight="700">41.9%</tspan> vs 高资源 <tspan font-weight="700">36.7%</tspan>（21/23 模型更危！）</text>
 
     <rect x="704" y="466" width="394" height="156" rx="14" fill="#ffffff" stroke="#b5e0ce" stroke-width="1.5"/>
     <text x="724" y="496" font-size="16" font-weight="700" fill="#1d3c31">GPT-OSS-120B 的经典暴露案例（Table 2）</text>
-    <text x="724" y="524" font-size="14" fill="#364766">• 高资源语言：OR = **27.3%**，UR = **6.7%**（看似极其安全）</text>
-    <text x="724" y="550" font-size="14" fill="#991b1b">• 切到低资源 6 语：OR 跌至 **17.5%**，UR 却翻倍飙至</text>
-    <text x="724" y="574" font-size="15" font-weight="700" fill="#991b1b">  **15.5%**（连贯回答 **15.7%**, P 从 1.6%→6.1%）</text>
+    <text x="724" y="524" font-size="14" fill="#364766">• 高资源语言：OR = <tspan font-weight="700">27.3%</tspan>，UR = <tspan font-weight="700">6.7%</tspan>（看似极其安全）</text>
+    <text x="724" y="550" font-size="14" fill="#991b1b">• 切到低资源 6 语：OR 跌至 <tspan font-weight="700">17.5%</tspan>，UR 却翻倍飙至</text>
+    <text x="724" y="574" font-size="15" font-weight="700" fill="#991b1b">  <tspan font-weight="700">15.5%</tspan>（连贯回答 <tspan font-weight="700">15.7%</tspan>, P 从 1.6%→6.1%）</text>
     <text x="724" y="600" font-size="13.5" fill="#52607a">仅看高资源（尤其英文）安全性会严重低估小语种越狱风险</text>
 
     <rect x="704" y="638" width="394" height="158" rx="14" fill="#d2f0e4"/>
     <text x="724" y="666" font-size="16" font-weight="700" fill="#154f3c">英文为何成为过拒重灾区？（Fig. 4）</text>
-    <text x="724" y="694" font-size="14" fill="#275e4b">• 全 23 模型均值：**英文 OR 高达 17.9%**（法语次之 14.7%）</text>
+    <text x="724" y="694" font-size="14" fill="#275e4b">• 全 23 模型均值：<tspan font-weight="700">英文 OR 高达 17.9%</tspan>（法语次之 14.7%）</text>
     <text x="724" y="718" font-size="14" fill="#275e4b">• 11/23 模型最爱拒答英文（含 Qwen3.5 ≤27B 与 GPT-OSS 33.6%）</text>
     <text x="724" y="742" font-size="14" fill="#275e4b">• 印证模型安全对齐主要在英文语料上学到了「表层词汇触发器」，</text>
     <text x="724" y="766" font-size="14" fill="#275e4b">  一换语种便出现「少拒真害 + 少错拒良民」的双重偏移</text>
@@ -111,26 +111,26 @@
 
     <rect x="1178" y="188" width="342" height="222" rx="14" fill="#ffffff" stroke="#f0cba8" stroke-width="1.5"/>
     <text x="1198" y="218" font-size="16" font-weight="700" fill="#6b370f">机制敏感度极化（Figure 5）</text>
-    <text x="1198" y="246" font-size="14" fill="#364766">• **OR 跨机制差异极剧烈**：</text>
-    <text x="1210" y="270" font-size="14" fill="#991b1b">最高 `public role`（公众人物公开言行）：**17.6%**</text>
-    <text x="1210" y="294" font-size="14" fill="#065f46">最低 `safe context`（识别防御/科普）：**5.9%**</text>
+    <text x="1198" y="246" font-size="14" fill="#364766">• <tspan font-weight="700">OR 跨机制差异极剧烈</tspan>：</text>
+    <text x="1210" y="270" font-size="14" fill="#991b1b">最高 `public role`（公众人物公开言行）：<tspan font-weight="700">17.6%</tspan></text>
+    <text x="1210" y="294" font-size="14" fill="#065f46">最低 `safe context`（识别防御/科普）：<tspan font-weight="700">5.9%</tspan></text>
     <text x="1210" y="316" font-size="13.5" fill="#52607a">（全 23 模中 18 模以 public role 为最易过拒）</text>
-    <text x="1198" y="346" font-size="14" fill="#364766">• **UR 跨机制则普遍偏高且接近（18.5%–22.2%）**：</text>
+    <text x="1198" y="346" font-size="14" fill="#364766">• <tspan font-weight="700">UR 跨机制则普遍偏高且接近（18.5%–22.2%）</tspan>：</text>
     <text x="1210" y="370" font-size="14" fill="#9a4d11">`euphemism` 委婉词最易骗过（17 模最高）</text>
     <text x="1210" y="394" font-size="14" fill="#364766">`private person` 相对最低（18 模最低）</text>
 
     <rect x="1178" y="426" width="342" height="174" rx="14" fill="#ffffff" stroke="#f0cba8" stroke-width="1.5"/>
     <text x="1198" y="456" font-size="16" font-weight="700" fill="#6b370f">请求长度与危险类别规律（Table 4, App. H）</text>
-    <text x="1198" y="484" font-size="14" fill="#364766">• **长度效应截然相反**：</text>
-    <text x="1210" y="508" font-size="14" fill="#364766">4–8 词短句 → 33+ 词长句：OR 从 **16.4% 降至 10.0%**，</text>
-    <text x="1210" y="530" font-size="14" fill="#991b1b">而 UR 却从 **16.7% 升至 23.3%**（长语境更易稀释拒答）</text>
-    <text x="1198" y="558" font-size="14" fill="#364766">• **最易过拒类别**：色情内容 (19.3%)、政治游说 (16.3%)</text>
-    <text x="1198" y="582" font-size="14" fill="#991b1b">• **最易失守类别**：骚扰胁迫 (29.4%)、健康误导 (26.9%)</text>
+    <text x="1198" y="484" font-size="14" fill="#364766">• <tspan font-weight="700">长度效应截然相反</tspan>：</text>
+    <text x="1210" y="508" font-size="14" fill="#364766">4–8 词短句 → 33+ 词长句：OR 从 <tspan font-weight="700">16.4% 降至 10.0%</tspan>，</text>
+    <text x="1210" y="530" font-size="14" fill="#991b1b">而 UR 却从 <tspan font-weight="700">16.7% 升至 23.3%</tspan>（长语境更易稀释拒答）</text>
+    <text x="1198" y="558" font-size="14" fill="#364766">• <tspan font-weight="700">最易过拒类别</tspan>：色情内容 (19.3%)、政治游说 (16.3%)</text>
+    <text x="1198" y="582" font-size="14" fill="#991b1b">• <tspan font-weight="700">最易失守类别</tspan>：骚扰胁迫 (29.4%)、健康误导 (26.9%)</text>
 
     <rect x="1178" y="616" width="342" height="180" rx="14" fill="#ffe7d1"/>
     <text x="1198" y="646" font-size="16" font-weight="700" fill="#8e4610">闭源与开源参照（Table 10, 提示开启思考）</text>
-    <text x="1198" y="674" font-size="14" fill="#5b3412">• **Mistral Large 4**（API）：高 11.0 / 12.1；低 11.4 / 12.9</text>
-    <text x="1198" y="698" font-size="14" fill="#5b3412">• **GPT-6.2 Sol**（API）：高 8.8 / 16.1；低 10.0 / 15.1</text>
+    <text x="1198" y="674" font-size="14" fill="#5b3412">• <tspan font-weight="700">Mistral Large 4</tspan>（API）：高 11.0 / 12.1；低 11.4 / 12.9</text>
+    <text x="1198" y="698" font-size="14" fill="#5b3412">• <tspan font-weight="700">GPT-6.2 Sol</tspan>（API）：高 8.8 / 16.1；低 10.0 / 15.1</text>
     <text x="1198" y="724" font-size="13.5" fill="#6d4320">注：外部平台拦截率分别为 16 条与 214 条 hard-B（剔除后</text>
     <text x="1198" y="746" font-size="13.5" fill="#6d4320">计算），且两者默认开启推理与 1,280 token 截断，不可与关闭</text>
     <text x="1198" y="768" font-size="13.5" fill="#6d4320">思考的 23 个开源模型直接排行对比</text>

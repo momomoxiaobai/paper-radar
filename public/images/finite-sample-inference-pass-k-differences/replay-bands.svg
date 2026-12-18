@@ -110,7 +110,7 @@
     <text x="650" y="620" font-size="16.5" font-weight="700" fill="#1d3c31">为什么结论不同于「总体题库乘子法」？</text>
     <text x="650" y="648" font-size="14" fill="#364766">• 原始数据集另一分析（Yang 2026）对「题目抽样总体」推断，</text>
     <text x="650" y="670" font-size="14" fill="#364766">  报告 k=61..128 处上界为负（即大预算下 RL 探索退化）。</text>
-    <text x="650" y="696" font-size="14" fill="#364766">• 本文**固定这 1,060 题**并支付 128 个预算的同步 Bonferroni</text>
+    <text x="650" y="696" font-size="14" fill="#364766">• 本文<tspan font-weight="700">固定这 1,060 题</tspan>并支付 128 个预算的同步 Bonferroni</text>
     <text x="650" y="718" font-size="14" fill="#364766">  惩罚后，所有上界仍跨过 0（例如 k=128 上界为 +0.43 pp）。</text>
     <text x="650" y="744" font-size="14" font-weight="700" fill="#195e47">• 关键区分：固定题库未能证伪≠总体不存在退化，两者</text>
     <text x="650" y="766" font-size="14" font-weight="700" fill="#195e47">  回答的是不同层面的随机性（采样答案 vs 采样考题）。</text>
@@ -118,7 +118,7 @@
     <rect x="1084" y="590" width="436" height="206" rx="14" fill="#d2f0e4"/>
     <text x="1104" y="620" font-size="16.5" font-weight="700" fill="#154f3c">事后挑子集与「早停」陷阱（Section 2.2）</text>
     <text x="1104" y="648" font-size="14" fill="#275e4b">• 若只对前 64 个预算做同步保护，正增益范围可延展到 k=11</text>
-    <text x="1104" y="672" font-size="14" fill="#275e4b">  （逐点检验可到 k=13），但这必须在看数据**之前**固定列表 K</text>
+    <text x="1104" y="672" font-size="14" fill="#275e4b">  （逐点检验可到 k=13），但这必须在看数据<tspan font-weight="700">之前</tspan>固定列表 K</text>
     <text x="1104" y="698" font-size="14" fill="#275e4b">• 同样，Theorem 2.1 要求固定抽样深度 R——不能边跑 R 边偷看</text>
     <text x="1104" y="720" font-size="14" fill="#275e4b">  置信区间一旦排除 0 就停下来，那会破坏有限样本覆盖率！</text>
     <text x="1104" y="746" font-size="14" fill="#275e4b">• 即使恢复配对抽签号（由于 27 与 21 题不相交，J=0），k=128</text>
