@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 14px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #182230; }
+      .sec-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #f8fafc; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .label-b { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .label-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #cbd5e1; }
+      .label-wb { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .mono-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #e2e8f0; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .val-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+      .m-it { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: italic; }
+      .m-rm { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="66" class="title">LLM Agent Harness 的自发压缩活锁：形式化边界与真实仓库爆发实证</text>
+  <text x="56" y="94" class="subtitle">依据 arXiv:2612.29384 Sec 3–4, Fig 2, Table 3 &amp; Lemma 4.1 / Thm 4.2 / Prop 4.3：完美理性 Agent 照样卡死</text>
+
+  <!-- Left panel: Theory -->
+  <rect x="52" y="118" width="736" height="702" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="150" class="sec">一、容量碰撞环路与三大核心定理（Sec 4.2–4.3）</text>
+  <text x="76" y="174" class="label">Context C = P · h · s₁⋯s_m；压缩保留摘要 S* 与不超 k 的尾巴，只要工作集 w_j 塞不进就无限打转</text>
+
+  <!-- Cycle diagram -->
+  <rect x="76" y="196" width="688" height="178" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.4" />
+  <text x="98" y="224" font-family="PingFang SC, sans-serif" font-size="15" font-weight="700" fill="#be123c">1. Lemma 4.1 必然活锁区间：w_j &gt; k 且 p + S* + w_j + g &gt; θ</text>
+  <rect x="98" y="242" width="150" height="58" rx="8" fill="#ffffff" stroke="#fb7185" />
+  <text x="173" y="266" text-anchor="middle" class="label-b">读取缺失文件 F_A</text>
+  <text x="173" y="286" text-anchor="middle" class="foot">凑工作集 W_j</text>
+  <line x1="252" y1="271" x2="282" y2="271" stroke="#be123c" stroke-width="2" />
+  <rect x="286" y="242" width="150" height="58" rx="8" fill="#ffffff" stroke="#fb7185" />
+  <text x="361" y="266" text-anchor="middle" class="label-b">|C| 超触发线 θ−g</text>
+  <text x="361" y="286" text-anchor="middle" class="foot">Harness 强制压缩</text>
+  <line x1="440" y1="271" x2="470" y2="271" stroke="#be123c" stroke-width="2" />
+  <rect x="474" y="242" width="142" height="58" rx="8" fill="#ffffff" stroke="#fb7185" />
+  <text x="545" y="266" text-anchor="middle" class="label-b">尾部仅留 ≤k</text>
+  <text x="545" y="286" text-anchor="middle" class="foot">旧文件 F_B 被逐出</text>
+  <line x1="620" y1="271" x2="650" y2="271" stroke="#be123c" stroke-width="2" />
+  <rect x="654" y="242" width="90" height="58" rx="8" fill="#be123c" />
+  <text x="699" y="266" text-anchor="middle" class="val-w">重读 F_B</text>
+  <text x="699" y="286" text-anchor="middle" font-size="11" fill="#fecdd3">把 F_A 挤出</text>
+  <text x="98" y="330" class="label">• <tspan font-weight="700">历史滞后带（Cor. H.11）</tspan>：宽度为 <tspan font-weight="700" fill="#be123c">S* − q</tspan> 的窗口区间，空白新会话每次通关，一旦压缩过一次即永远卡死！</text>
+  <text x="98" y="356" class="label">• <tspan font-weight="700">安全可保带</tspan>：仅当 w_j ≤ k 且 p + S* + k + g ≤ θ，才能在 ≤|W_j|+1 步内稳健完工。</text>
+
+  <!-- Theorem 4.2 Joint Load -->
+  <rect x="76" y="392" width="688" height="206" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="98" y="422" class="sec" fill="#1e3a8a">2. Theorem 4.2：并发子目标“前沿账本”联合负载充要界</text>
+  <rect x="98" y="436" width="644" height="52" rx="8" fill="#ffffff" stroke="#bfdbfe" />
+  <text x="116" y="468" font-size="16" fill="#0f172a">
+    <tspan class="m-it" font-weight="700">κ</tspan><tspan class="m-rm"> = max</tspan><tspan dy="4" font-size="11" class="m-it">j∈Π</tspan><tspan dy="-4" class="m-rm"> [ </tspan><tspan class="m-it" font-weight="700">ℓ</tspan><tspan class="m-rm"> · </tspan><tspan class="m-it" font-weight="700">ω</tspan><tspan class="m-rm">(</tspan><tspan class="m-it">X</tspan><tspan dy="4" font-size="11" class="m-it">j</tspan><tspan dy="-4" class="m-rm">) + </tspan><tspan class="m-it">w</tspan><tspan dy="4" font-size="11" class="m-it">j</tspan><tspan dy="-4" class="m-rm"> ],       全部完工 ⟺  </tspan><tspan class="m-it">p</tspan><tspan class="m-rm"> + </tspan><tspan class="m-it">s</tspan><tspan dy="4" font-size="11">0</tspan><tspan dy="-4" class="m-rm"> + </tspan><tspan class="m-it">g</tspan><tspan class="m-rm"> + </tspan><tspan class="m-it" font-weight="700">κ</tspan><tspan class="m-rm"> ≤ </tspan><tspan class="m-it">θ</tspan>
+  </text>
+  <text x="98" y="516" class="label">• <tspan font-weight="700">并发反链宽度 ω(X_j)</tspan>：并行展开 20 项子任务时，摘要账本每多一条已完成指针占 ℓ tokens。</text>
+  <text x="98" y="542" class="label">• <tspan font-weight="700">pi 盲测</tspan>：20 项并发（3k×2, ℓ=400）完成第 8 项时账本撑爆窗口，死于第 9 项（776 次压缩）；</text>
+  <text x="112" y="568" class="label">改排成依赖链（ω=1）或把账本写进工作区磁盘文件（消除 ℓ·ω），20 个子目标瞬间全部跑通！</text>
+
+  <!-- Prop 4.3 Lossy Ledger -->
+  <rect x="76" y="616" width="688" height="184" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.3" />
+  <text x="98" y="646" class="sec" fill="#9a3412">3. Proposition 4.3：有损摘要账本在 n* = c / (1 − f) 处的指数相变悬崖</text>
+  <text x="98" y="676" class="label">每轮指针以 f 幸存、推进 c 项，跨过阈值后期望轮数暴涨至 <tspan font-weight="700" fill="#c2410c">exp((n(1−f)−c)² / 2n(1−f))</tspan>：</text>
+  <rect x="98" y="694" width="204" height="86" rx="8" fill="#ffffff" stroke="#86efac" />
+  <text x="200" y="720" text-anchor="middle" class="val" fill="#15803d">n = 6–12 (临界 n*=10)</text>
+  <text x="200" y="748" text-anchor="middle" class="label">≤ 23 周期顺利完赛</text>
+  <rect x="320" y="694" width="204" height="86" rx="8" fill="#ffffff" stroke="#fbbf24" />
+  <text x="422" y="720" text-anchor="middle" class="val" fill="#b45309">n = 14 并发</text>
+  <text x="422" y="748" text-anchor="middle" class="label">暴增至 73–152 周期</text>
+  <rect x="542" y="694" width="200" height="86" rx="8" fill="#fef2f2" stroke="#f87171" />
+  <text x="642" y="720" text-anchor="middle" class="val" fill="#be123c">n = 18 并发</text>
+  <text x="642" y="748" text-anchor="middle" class="label">0/4 完赛（400 周期耗尽）</text>
+
+  <!-- Right panel: 20 repos trend & 6 harnesses table -->
+  <rect x="812" y="118" width="736" height="702" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="836" y="150" class="sec-w">二、20 大开源 Harness 故障趋势（Fig 2）与六大平台真实复现（Table 3）</text>
+  <text x="836" y="174" class="label-w">6,011 份过滤后 Issue 经分类得 2,452 起循环问题；2025Q1 → 2026Q3 占比翻倍且 46/46 补丁失灵</text>
+
+  <!-- Top card: Trend -->
+  <rect x="836" y="198" width="688" height="202" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="226" class="label-wb">1. 20 个仓库每万条 Issue 循环率翻倍以上（34.6 → 88.3 / 10k，Fig 2）</text>
+  <!-- Timeline bars -->
+  <text x="858" y="264" class="mono-w">2025Q1 全部循环率：</text>
+  <rect x="1040" y="248" width="130" height="22" rx="4" fill="#64748b" /><text x="1180" y="264" class="val-w">34.6 / 10k（压缩循环仅 2.5，重试 2.5）</text>
+  <text x="858" y="302" class="mono-w">2026Q3 全部循环率：</text>
+  <rect x="1040" y="286" width="332" height="22" rx="4" fill="#e11d48" /><text x="1382" y="302" class="val-w" fill="#fda4af">88.3 / 10k (+155%!)</text>
+  <text x="858" y="338" class="label-w">• 增长主因：<tspan font-weight="700" fill="#fbbf24">压缩循环涨 7.3×（2.5→18.2）</tspan>，重试涨 10.8×（2.5→27.0），续写/恢复从 0 起飞。</text>
+  <text x="858" y="366" class="label-w">• 补丁失效：追踪 5 大仓库 46 次调高循环上限（≥3 周前后窗），<tspan font-weight="700" fill="#fda4af">46/46 (100%)</tspan> 随后再发环路。</text>
+
+  <!-- Bottom card: 6 real harnesses -->
+  <rect x="836" y="418" width="688" height="382" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="446" class="label-wb">2. 六大真实开源 Harness 脚本复现（全员触发死循环或耗尽配额，Table 3 &amp; App. C）</text>
+
+  <text x="858" y="476" class="mono-w" fill="#93c5fd">Harness</text>
+  <text x="1028" y="476" class="mono-w" fill="#93c5fd">压缩 / 重读</text>
+  <text x="1158" y="476" class="mono-w" fill="#93c5fd">空耗输入 Token</text>
+  <text x="1312" y="476" class="mono-w" fill="#93c5fd">守卫失效源码根因</text>
+  <line x1="858" y1="486" x2="1502" y2="486" stroke="#475569" />
+
+  <text x="858" y="514" class="val-w">Hermes bddd22be</text>
+  <text x="1028" y="514" class="mono-w">716 / 3,577</text>
+  <rect x="1158" y="499" width="142" height="18" rx="3" fill="#e11d48" /><text x="1164" y="513" class="val-w">132.05 M (240s)</text>
+  <text x="1312" y="514" class="label-w">回复即重置计数 + 压后清空去重</text>
+
+  <text x="858" y="556" class="val-w">OpenHands 1.50</text>
+  <text x="1028" y="556" class="mono-w">1,249 / 3,751</text>
+  <rect x="1158" y="541" width="108" height="18" rx="3" fill="#f97316" /><text x="1164" y="555" class="val-w">77.01 M (5k步)</text>
+  <text x="1312" y="556" class="label-w">周期-3 骗过周期-2 + 目标裁判重开</text>
+
+  <text x="858" y="598" class="val-w">pi 0.99.1</text>
+  <text x="1028" y="598" class="mono-w">2,731 / 2,730</text>
+  <rect x="1158" y="583" width="84" height="18" rx="3" fill="#f59e0b" /><text x="1164" y="597" class="val-w">51.98 M (180s)</text>
+  <text x="1312" y="598" class="label-w">无压缩总数限 + 下次读即解禁重复</text>
+
+  <text x="858" y="640" class="val-w">Codex CLI 0.159</text>
+  <text x="1028" y="640" class="mono-w">1,269 / 1,268</text>
+  <rect x="1158" y="625" width="66" height="18" rx="3" fill="#eab308" /><text x="1232" y="639" class="val-w">29.26 M</text>
+  <text x="1312" y="640" class="label-w">计数从不判限 + 丢输出致前沿遗忘</text>
+
+  <text x="858" y="682" class="val-w">opencode 1.18.33</text>
+  <text x="1028" y="682" class="mono-w">330 / 993</text>
+  <rect x="1158" y="667" width="62" height="18" rx="3" fill="#38bdf8" /><text x="1228" y="681" class="val-w">27.67 M</text>
+  <text x="1312" y="682" class="label-w">文本回复照样触发 + 强推 Continue</text>
+
+  <text x="858" y="724" class="val-w">OpenClaw 2026.9</text>
+  <text x="1028" y="724" class="mono-w">32 / 249</text>
+  <rect x="1158" y="709" width="32" height="18" rx="3" fill="#818cf8" /><text x="1198" y="723" class="val-w">9.28 M (32次)</text>
+  <text x="1312" y="724" class="label-w">3 次限停在 1/3 (删 1 行即停!)</text>
+
+  <text x="858" y="772" class="foot" fill="#94a3b8">注：放大窗口后 6 款全 0 次压缩写完（78k–790k）；OpenClaw 删 1 行重置即由 9.28M 降至 1.25M 停机。</text>
+  <text x="56" y="858" class="foot">来源：arXiv:2612.29384 (Xu, Liu, Liu, Lu 2026) Sec 3–5, Figs 2–3, Tables 3–4, 11。</text>
+</svg>

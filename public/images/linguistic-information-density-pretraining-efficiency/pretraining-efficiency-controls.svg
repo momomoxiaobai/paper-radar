@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 14px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #182230; }
+      .sec-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #f8fafc; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .label-b { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .label-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #cbd5e1; }
+      .label-wb { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .mono-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #e2e8f0; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .val-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+      .m-it { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: italic; }
+      .m-rm { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="66" class="title">步数节省 23%、总文档似然胜出与双语对照实验解剖</text>
+  <text x="56" y="94" class="subtitle">依据 arXiv:2612.28351 Tables 3, 5–13, 15：8 次 752M/572M 从零预训练与 20,623 题配对评测的因果拆解</text>
+
+  <!-- Left panel: Wall time & Total Document NLL -->
+  <rect x="52" y="118" width="736" height="702" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="150" class="sec">一、墙钟预训练时长（Table 5）与跨词表 Total NLL 反转（Table 13）</text>
+  <text x="76" y="174" class="label">相同 72k 词表与 752.33M 参数下每步耗时几无差异（10.34 vs 10.35s），节省几乎全来自少走 22–23% 步数</text>
+
+  <!-- Top box: Wall-clock hours -->
+  <rect x="76" y="198" width="688" height="276" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="98" y="228" class="label-b">1. 4×RTX PRO 5000 预训练墙钟总时长与更新步数（752M 主组 &amp; 248k 词表组）</text>
+
+  <text x="98" y="266" class="mono">EN-BPE (72k, 5.32B)</text>
+  <rect x="290" y="250" width="204" height="22" rx="4" fill="#64748b" />
+  <text x="504" y="266" class="val">29.17 h (10,149 步)</text>
+
+  <text x="98" y="302" class="mono">ZH-BPE (72k, 4.10B)</text>
+  <rect x="290" y="286" width="157" height="22" rx="4" fill="#2563eb" />
+  <text x="457" y="302" class="val" fill="#1d4ed8">22.47 h (−23.0% | 7,822 步)</text>
+
+  <text x="98" y="338" class="mono">ZH-LexDP (72k, 4.18B)</text>
+  <rect x="290" y="322" width="159" height="22" rx="4" fill="#10b981" />
+  <text x="459" y="338" class="val" fill="#047857">22.72 h (−22.1% | 7,967 步)</text>
+
+  <text x="98" y="382" class="mono">EN-Stock (248k, 5.57B)</text>
+  <rect x="290" y="366" width="346" height="20" rx="4" fill="#94a3b8" />
+  <text x="644" y="381" class="mono">49.60 h (10,623 步)</text>
+
+  <text x="98" y="416" class="mono">ZH-Stock (248k, 4.63B)</text>
+  <rect x="290" y="400" width="295" height="20" rx="4" fill="#8b5cf6" />
+  <text x="594" y="415" class="mono">42.35 h (−14.6%)</text>
+
+  <text x="98" y="454" class="foot">等时扩展（Table 6, 572M 跑 25.83h）：ZH-LexDP-S 多吞吐 1.66M 篇 (+27.4%)，Val Loss 3.9150</text>
+
+  <!-- Bottom box: NLL/token vs Total Document NLL trap -->
+  <rect x="76" y="494" width="688" height="306" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2" />
+  <text x="98" y="524" class="sec" fill="#9a3412">2. 为什么不能直接比 NLL/token？看 Total NLL（6,016 验证文档，Table 13）</text>
+  <text x="98" y="550" class="label">切分越长、每 Token 损失看似越低，但真正衡量语言模型对整篇文档联合概率建模优劣的是 <tspan font-weight="700">Total NLL</tspan>：</text>
+
+  <rect x="98" y="568" width="644" height="32" rx="6" fill="#ffedd5" />
+  <text x="114" y="589" class="label-b">752M 中文模型</text>
+  <text x="275" y="589" class="label-b">验证集 Tokens</text>
+  <text x="415" y="589" class="label-b">NLL / token (假象)</text>
+  <text x="580" y="589" class="label-b">Total NLL (百万 nats ↓)</text>
+
+  <text x="114" y="626" class="mono">ZH-Stock (248k)</text>
+  <text x="295" y="626" class="mono">4.61 M</text>
+  <text x="440" y="626" class="mono" fill="#64748b">3.59 (看似最低)</text>
+  <text x="610" y="626" class="mono">16.56 M</text>
+  <line x1="98" y1="640" x2="742" y2="640" stroke="#fed7aa" />
+
+  <text x="114" y="666" class="mono">ZH-BPE (72k)</text>
+  <text x="295" y="666" class="mono">4.11 M (最短)</text>
+  <text x="440" y="666" class="mono">4.04</text>
+  <text x="610" y="666" class="mono" fill="#dc2626">16.59 M (最高!)</text>
+  <line x1="98" y1="680" x2="742" y2="680" stroke="#fed7aa" />
+
+  <text x="114" y="708" class="val" fill="#15803d">ZH-LexDP (72k)</text>
+  <text x="295" y="708" class="val" fill="#15803d">4.19 M (+1.95%)</text>
+  <text x="440" y="708" class="mono">3.91</text>
+  <text x="610" y="708" class="val" fill="#15803d">16.40 M (全局最低!)</text>
+
+  <text x="98" y="750" class="label">• <tspan font-weight="700">核心结论</tspan>：同锁 7,500 步，ZH-LexDP 文档总似然仍比 ZH-BPE 低 <tspan font-weight="700" fill="#15803d">1.07% [1.03%, 1.11%]</tspan>。</text>
+  <text x="98" y="776" class="label">• 盲目追求极限 Token 压缩的 BPE 破坏了词语边界，而词典+DP 切分换来了更好的文档联合似然。</text>
+
+  <!-- Right panel: Downstream accuracy + Mix-Stock & Context controls -->
+  <rect x="812" y="118" width="736" height="702" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="836" y="150" class="sec-w">二、20,623 题下游评测与诚实归因控制（Tables 3, 7–12）</text>
+  <text x="836" y="174" class="label-w">省下 22–23% 算力仍小幅领先；用 Mix-Stock 同权重与上下文打乱把“语料/词表/题面”剥离干净</text>
+
+  <!-- Card 1: 8-task micro/macro + per-char -->
+  <rect x="836" y="198" width="688" height="224" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="228" class="label-wb">1. 752M 八大配对基准零样本准确率（Tables 3, 7, 9）</text>
+
+  <rect x="870" y="252" width="175" height="90" rx="8" fill="#334155" />
+  <text x="957" y="278" text-anchor="middle" class="label-w">EN-BPE (基线)</text>
+  <text x="957" y="308" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#e2e8f0">37.69%</text>
+  <text x="957" y="330" text-anchor="middle" class="mono-w">宏均 41.74%</text>
+
+  <rect x="1072" y="252" width="200" height="90" rx="8" fill="#1e3a8a" stroke="#60a5fa" />
+  <text x="1172" y="278" text-anchor="middle" class="label-wb">ZH-BPE (−23.0% 耗时)</text>
+  <text x="1172" y="308" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#93c5fd">38.89% (+1.20)</text>
+  <text x="1172" y="330" text-anchor="middle" class="mono-w">宏均 42.91% | 按字均 +2.30</text>
+
+  <rect x="1298" y="252" width="205" height="90" rx="8" fill="#065f46" stroke="#34d399" />
+  <text x="1400" y="278" text-anchor="middle" class="label-wb">ZH-LexDP (−22.1% 耗时)</text>
+  <text x="1400" y="308" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#6ee7b7">39.27% (+1.58)</text>
+  <text x="1400" y="330" text-anchor="middle" class="mono-w">宏均 43.71% | 按字均 +2.87</text>
+
+  <text x="858" y="372" class="label-w">• <tspan font-weight="700">95.71% 净增题来自两项</tspan>：HellaSwag (+2.29 pp) 与 DREAM (+4.02 pp)；其余 6 项汇总 +0.16 pp。</text>
+  <text x="858" y="398" class="label-w">• <tspan font-weight="700">上下文置换（Table 8）</tspan>：恢复上下文后，ZH-LexDP 净增益高出 EN-BPE <tspan font-weight="700" fill="#6ee7b7">+1.18 pp [0.42, 1.97]</tspan>。</text>
+
+  <!-- Card 2: Mix-Stock bilingual matrix (Tables 11-12) -->
+  <rect x="836" y="440" width="688" height="360" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="470" class="label-wb">2. 关键对照组：固定测试语言（上）与固定权重 Mix-Stock（下，Tables 11–12）</text>
+
+  <!-- Matrix -->
+  <rect x="858" y="492" width="644" height="172" rx="8" fill="#0f172a" stroke="#475569" />
+  <text x="880" y="522" class="label-wb">模型（共用 248k Qwen 词表）</text>
+  <text x="1130" y="522" class="label-wb">训练时长</text>
+  <text x="1250" y="522" class="label-wb">中文全题测试</text>
+  <text x="1390" y="522" class="label-wb">英文全题测试</text>
+  <line x1="870" y1="534" x2="1490" y2="534" stroke="#334155" />
+
+  <text x="880" y="562" class="mono-w">ZH-Stock（纯中文文档）</text>
+  <text x="1130" y="562" class="mono-w">42.35 h</text>
+  <text x="1265" y="562" class="val-w" fill="#34d399">38.62%</text>
+  <text x="1405" y="562" class="mono-w" fill="#f87171">30.89%</text>
+
+  <text x="880" y="596" class="mono-w">Mix-Stock（中英各半，同一权重！）</text>
+  <text x="1130" y="596" class="mono-w">45.71 h</text>
+  <text x="1265" y="596" class="val-w" fill="#93c5fd">37.40%</text>
+  <text x="1405" y="596" class="mono-w" fill="#cbd5e1">35.81%</text>
+
+  <text x="880" y="630" class="mono-w">EN-Stock（纯英文文档）</text>
+  <text x="1130" y="630" class="mono-w">49.60 h</text>
+  <text x="1265" y="630" class="mono-w" fill="#f87171">29.45%</text>
+  <text x="1405" y="630" class="val-w" fill="#34d399">37.38%</text>
+
+  <text x="858" y="694" class="label-w">• <tspan font-weight="700" fill="#fbbf24">题面效应揭示</tspan>：同一组 Mix-Stock 权重在中文题面上也比英文高 <tspan font-weight="700">+1.59 pp [0.95, 2.22]</tspan>，使得</text>
+  <text x="872" y="720" class="label-w">单语净语言差距 Δ = (ZH−EN) − MixGap 为 −0.01 ~ −0.39 pp（CI 跨零）。</text>
+  <text x="858" y="750" class="label-w">• <tspan font-weight="700" fill="#34d399">固定语言匹配优势</tspan>：相同测试语种下同语言预训练胜出 <tspan font-weight="700">+9.16 pp (中文)</tspan> 与 <tspan font-weight="700">+6.49 pp (英文)</tspan>。</text>
+  <text x="858" y="776" class="label-w">→ 真实贡献：少花 22–23% 算力即拿回与全量英文持平（乃至更低文档 NLL）的完整表征能力。</text>
+  <text x="56" y="858" class="foot">来源：arXiv:2612.28351 Tables 3, 5, 6, 7, 8, 9, 11, 12, 13。</text>
+</svg>

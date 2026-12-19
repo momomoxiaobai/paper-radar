@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 14px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #182230; }
+      .sec-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #f8fafc; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .label-b { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .label-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #cbd5e1; }
+      .label-wb { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .mono-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #e2e8f0; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .val-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+      .m-it { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: italic; }
+      .m-rm { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="66" class="title">随机性隔离打破 ε-DP T^(1/3)/ε^(2/3) 壁垒：纯隐私下遗忘对手等于随机对手</text>
+  <text x="56" y="94" class="subtitle">依据 arXiv:2612.28113 Sec 1.1, 5 &amp; Algs 5–6：把高频切换全部免费化为差分隐私后处理（Theorem 5 &amp; Corollary 1）</text>
+
+  <!-- Left panel: HarvestGainDP privacy decomposition -->
+  <rect x="52" y="118" width="736" height="702" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="150" class="sec">一、MainDP 与 HarvestGainDP 的随机源解耦与 ε 预算三路拆账（Sec 5）</text>
+  <text x="76" y="174" class="label">把“谁进池 / 何时停（随机源 R）”与“池内怎么切（随机源 S）”物理拆离，总隐私成本仅 ε/3+ε/3+ε/3 = ε</text>
+
+  <!-- Box 1: Exponential Mech -->
+  <rect x="76" y="198" width="688" height="132" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.3" />
+  <text x="98" y="226" class="label-b" fill="#1e3a8a">第 1 路（预算 ≤ ε/3）：底池采样 I —— 指数机制（Exponential Mechanism）</text>
+  <text x="98" y="254" class="label">• 因 L₀ + E_S[G_alg] − G_{it₀} 公共项对所有专家相同，D(i) ∝ exp(η G_{it₀})，敏感度仅 1！</text>
+  <text x="98" y="282" class="label">• 对仅含 m = 4r/q 个抽样的底池直接跑 2η-DP 指数机制；跨尺度按 L₀/L 几何加和严格不超 ε/3。</text>
+  <text x="98" y="310" class="foot">由 随机源 R 掌控，停时独立于后续切换随机性 S。</text>
+
+  <!-- Box 2: Sparse Vector -->
+  <rect x="76" y="346" width="688" height="148" rx="10" fill="#fefce8" stroke="#facc15" stroke-width="1.3" />
+  <text x="98" y="374" class="label-b" fill="#854d0e">第 2 路（预算 ≤ ε/3）：越界与停机判定 —— 双稀疏向量（AboveThreshold, SV_tr &amp; SV_stop）</text>
+  <text x="98" y="402" class="label">• <tspan font-weight="700">关键替换</tspan>：把依赖 S 的高敏 G_{Bt} 换为仅看输入与底池的离线最大值 <tspan font-weight="700">G*_t = max_{j∈I} G_j(t₀, t]</tspan>！</text>
+  <text x="98" y="430" class="label">• G*_t 单轮敏感度仅 1（H*_s 为 2），令 SV_tr (≥ αℓ/8) 与 SV_stop (≥ 7αℓ/8) 敏感度锁死在 4。</text>
+  <text x="98" y="458" class="label">• 噪声误差 a_sv ≤ αℓ/16，由随机源 R 决定全部停时，条件于 R 下停时即确定常数！</text>
+
+  <!-- Box 3: Binary Tree + Free Post-processing -->
+  <rect x="76" y="510" width="688" height="170" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text x="98" y="538" class="label-b" fill="#15803d">第 3 路（预算 ≤ ε/3）：池内跟踪 —— 二叉树前缀和 + 百万次切换全部免费！</text>
+  <text x="98" y="566" class="label">• 仅仅为数量极少（polylog）的已订阅专家开启独立 <tspan font-weight="700">Binary Tree Prefix-Sum</tspan> 持续输出加噪累计收益。</text>
+  <text x="98" y="594" class="label">• <tspan font-weight="700" fill="#065f46">PrivateHedge（随机源 S）在池内每轮怎么选、切多少万次，全是已公开前缀和的纯后处理！</tspan></text>
+  <text x="98" y="622" class="label">• 后处理零额外隐私泄漏（0 ε 消耗），同时条件于公开转录 R 严格满足无偏停时遗憾上界。</text>
+  <text x="98" y="654" class="val" fill="#15803d">最终遗憾：Õ(√T + 1/ε) 且为纯粹 ε-DP（δ = 0）—— 彻底绕开懒惰切换的 T^(1/3)/ε^(2/3) 魔咒！</text>
+
+  <!-- Bottom note -->
+  <rect x="76" y="698" width="688" height="102" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="98" y="726" class="label-b">交错组合（Interleaved Composition）与尺度几何级数护航（Sec 5.3）</text>
+  <text x="98" y="754" class="label">• 跨尺度预算 ∑_{k≥0} εL₀/(6·2^k L₀) ≤ ε/3；主转录 (I, SV_tr, SV_stop, {r_i}) 为 2ε/3-DP。</text>
+  <text x="98" y="780" class="label">• 加上条件于转录的 PrivateHedge 消耗 ε/3，合成精确 ε-DP，且多项式时间可执行。</text>
+
+  <!-- Right panel: Theoretical Landscape & DP-OCO -->
+  <rect x="812" y="118" width="736" height="702" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="836" y="150" class="sec-w">二、扫清两大公开问题：纯 DP 专家预测与任意维 DP-OCO 全景</text>
+  <text x="836" y="174" class="label-w">依据 Theorems 4–7 &amp; Corollary 1：证明随机对手 ≈ 遗忘对手，并将最优速率推广到任意固定维 d</text>
+
+  <!-- Landscape comparison -->
+  <rect x="836" y="198" width="688" height="330" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="228" class="label-wb">1. 隐私在线预测遗憾阶数大突破（隐去 polylog(N, T) 因子）</text>
+
+  <rect x="858" y="248" width="644" height="58" rx="6" fill="#450a0a" stroke="#f87171" />
+  <text x="876" y="272" class="label-wb" fill="#fecaca">先前懒惰少切换算法（近似 (ε, δ)-DP, AKLT24）</text>
+  <text x="876" y="294" class="mono-w">Õ(√T + min(√N/ε,  T^(1/3) / ε^(2/3)))   ← 被 AKLT24 证明对懒惰切换存在不可逾越匹配下界</text>
+
+  <rect x="858" y="318" width="644" height="58" rx="6" fill="#334155" stroke="#94a3b8" />
+  <text x="876" y="342" class="label-wb">先前纯 ε-DP 最佳界（AS17, AFKT23b）</text>
+  <text x="876" y="364" class="mono-w">Õ(√T + min(N, √T) / ε)   ← N 大时仍带 √T/ε 多项式惩罚！</text>
+
+  <rect x="858" y="388" width="644" height="72" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="2" />
+  <text x="876" y="414" class="val-w" fill="#6ee7b7">本文 Theorem 5（纯 ε-DP，δ=0，遗忘对手）</text>
+  <text x="876" y="442" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#a7f3d0">Õ( √T + 1/ε )   （彻底摆脱 T^(1/3) 与 √T 隐私乘子！）</text>
+
+  <text x="858" y="490" class="label-w">• 对比随机对手下界 Ω̃(√T + 1/ε)（SU17, AFKT23b，即便近似 DP）：上下界仅差对数因子！</text>
+  <text x="858" y="514" class="label-w">• <tspan font-weight="700" fill="#fde047">核心结论</tspan>：在差分隐私在线学习中，面对固定序列的遗忘对手并不比随机独立同分布对手更难。</text>
+
+  <!-- DP-OCO & Open Problems -->
+  <rect x="836" y="546" width="688" height="254" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="576" class="label-wb">2. Corollary 1（DP-OCO 推广）与待解公开难题（Sec 1.1 &amp; App. A）</text>
+  <rect x="858" y="594" width="644" height="58" rx="8" fill="#0f172a" stroke="#60a5fa" />
+  <text x="876" y="618" class="label-wb" fill="#93c5fd">任意固定维 d 下 1-Lipschitz 损失（甚至无需 K 或 f_t 凸性！）</text>
+  <text x="876" y="640" class="mono-w">在 (1/T)-覆盖网（N ≤ (2T+1)^d）上直接跑 Thm 5  ⇒  期望遗憾 Õ(d²√T + d⁵/ε)  (耗时 T^O(d))</text>
+
+  <text x="858" y="682" class="label-w">• <tspan font-weight="700" fill="#fca5a5">开放问题 1</tspan>：订阅次数能否去掉 log⁶ T，从 polylog(N, T) 压紧到匹配下界 Ω(log N)？</text>
+  <text x="858" y="708" class="label-w">• <tspan font-weight="700" fill="#fca5a5">开放问题 2</tspan>：非隐私限订阅遗憾能否摆脱多余 log 因子，追平最优 O(√(T log N))？</text>
+  <text x="858" y="734" class="label-w">• <tspan font-weight="700" fill="#fca5a5">开放问题 3</tspan>：DP-OCO 如何在<tspan font-weight="700">多项式时间</tspan>（非 T^O(d) 网格枚举）下保持 Õ(poly(d)(√T + 1/ε))？</text>
+  <text x="858" y="766" class="foot" fill="#94a3b8">注：上述上界仅针对遗忘对手；Theorem 7 证明在自适应对手下任何优胜遗憾都必须付出 Ω(T) 线性订阅。</text>
+  <text x="56" y="858" class="foot">来源：arXiv:2612.28113 Sec 1.1, 5, 6, Algs 5–6 &amp; App. A。</text>
+</svg>

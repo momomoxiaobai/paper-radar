@@ -1,0 +1,228 @@
+---
+title: "MARINER：在多轮次重复预训练时代，如何把数据混合从单调外推变成可微的收益—伤害模型？"
+description: "解读 arXiv:2612.28402：揭露传统 Log-Linear 与 GBDT 数据配比在多轮重复下的系统性失灵，通过模拟轮次下采样与 Weibull 收益 + Softplus 对数重复伤害模型，在 10^21 FLOPs 下实现相对比例配比 3.2x–5.9x、相对 Olmix 1.3x–1.6x 算力节省。"
+pubDatetime: 2026-12-19T08:50:00+08:00
+author: "Yanjie Liang"
+category: "pretrain-eval"
+featured: false
+draft: false
+tags:
+  - "Pretraining Evaluation"
+  - "Data Mixing"
+  - "Scaling Laws"
+  - "Multi-Epoch Training"
+  - "Repetition Harm"
+paper:
+  title: "MARINER: Measuring and Modeling Repetition Harm for Multi-Epoch Data Mixing"
+  venue: "arXiv 2026"
+  paperUrl: "https://arxiv.org/abs/2612.28402"
+  pdfUrl: "https://arxiv.org/pdf/2612.28402"
+  codeUrl: "https://github.com/Calvin-Xu/mariner"
+  datasetUrl: "https://huggingface.co/datasets/Calvin-Xu/mariner-data"
+  score: 94
+  scoreNote: "多轮次预训练数据配比评测的里程碑之作：将 Simulated Epoching、U 形重复伤害机理与严格的跨尺度/跨架构盲测闭环打通，并开源完整代码与 39 桶数据集。"
+---
+
+> [!NOTE]
+> 本文解读论文 **MARINER: Measuring and Modeling Repetition Harm for Multi-Epoch Data Mixing**（Pinlin Xu, Suhas Kotha, Kaiyue Wen, William Held, Percy Liang，2026-12-17 提交，[arXiv:2612.28402](https://arxiv.org/abs/2612.28402)）。作者团队同步开源了完整代码库 [Calvin-Xu/mariner](https://github.com/Calvin-Xu/mariner) 与实验数据集 [Calvin-Xu/mariner-data](https://huggingface.co/datasets/Calvin-Xu/mariner-data)。这是「01 模型评测 · 预训练评测」中把 Data Mixing 评测协议与 Scaling Law 建模推向多轮次真实工况的关键工作。
+
+## 核心结论速览
+
+- **未按比例下采样的小模型 Proxy 必然误判稀缺高质量语料**：在 `10T` 规模目标训练中仅占比 `0.1%` 的 `1B` 桶也会被重复 `10` 轮，而直接跑全量语料的 `10B` 小模型 Proxy 只见到 `0.01` 轮。通过在 Proxy 阶段按目标比例等比缩小各桶样本池（**Simulated Epoching**），仅这一步就让双桶 StarCoder 选型从错误的 `100%`（目标损失 `0.801 BPB`）修正至 `53%`（`0.774 BPB`），消除 **74.7%** 的超额损失差距。
+- **Log-Linear 回归（如 Olmix）在数学上无法表达“先降后升”的 U 形重复曲线**：作者在 Proposition 1 中证明，任何 $G(\theta^\top w)$ 形式的单调回归在出现深度为 $d$ 的 U 形谷底时，误差下界必不低于 **$d/2$**（实测超过 `0.11 BPB`）；而 RegMix 这类基于树的分段常数模型在 39 桶高维空间极易过拟合（最佳未见测试集上调优 RegMix 的 RMSE 退化到 `0.0190 / 0.0368 BPB`，而 MARINER 保持 **`0.0038 / 0.0089 BPB`**）。
+- **MARINER 用可分离的“饱和收益 + 对数重复伤害”零超参直出最优配比**：将每个数据桶 $i$ 暴露轮次 $E_i(w)$ 拆为 Weibull 饱和收益 $b(E)=1-\exp(-(\rho E)^\kappa)$ 与对数轮次平滑二次惩罚 $h(E)=[\operatorname{softplus}(\log(1+E)-\tau)]^2$，每任务仅 `2M+5=83` 个参数。无需人工设置全局轮次上限（Epoch Cap）或 KL 偏离惩罚，自动识别出不同桶相差 **7 倍** 的最优耐受轮次（如 Dolmino FLAN 最优 `1.6` 轮 vs. FineMath-3+ 最优 `11.1` 轮）。
+- **从 $3\times 10^{18}$ 到 $10^{21}$ FLOPs 实测省算力最高 5.9 倍，67B MoE 生产验证成立**：在 `10^21` FLOPs（3.38B 模型、46.3B tokens）全尺度验证上，达到 MARINER 的 Bits-per-Byte（BPB）水平，比例混合（Proportional）分别需要 **3.2×（Uncheatable Eval）** 与 **5.9×（OlmoBaseEval Easy）** 算力，调优后的 Olmix 仍需 **1.6×** 与 **1.3×** 算力；51 项下游任务平均准确率从 `30.1%`（Proportional）和 `35.1%`（Olmix）跃升至 **`36.4%`**。在独立 `67B MoE（10T tokens）` 大模型验证中，同样取得比比例配比低 `3.8%` 的 BPB（等效 **2.5×** 算力乘数）。
+
+---
+
+## 一句话结论
+
+**多轮次预训练时代的数据配比评测，不能再靠“小模型无重复试跑 + 单调对数线性回归 + 拍脑袋全局轮次上限”；只有让小模型代理精确复现目标训练的轮次重复率（Simulated Epoching），并用 MARINER 显式分离“边际递减收益”与“超阈值重复过拟合伤害”，才能在无额外正则超参的情况下稳定外推出 3×–6× 的算力红利。**
+
+---
+
+## 一、问题背景：为什么“小代理 + Log-Linear”会在多轮预训练里系统性翻车？
+
+**本节导读：先揭示当前业界主流 Data Mixing 流水线隐藏的两层结构性失真——第一层是 Proxy 与目标运行之间的“重复率断层”，第二层是单调参数化与树模型代理函数在 U 形重复曲线面前的几何失效。**
+
+<figure><img src="/paper-radar/images/mariner-repetition-harm-multi-epoch-data-mixing/repetition-harm-curve.svg" alt="MARINER 的收益-伤害函数结构、Olmix 单调失灵下界与不同桶最优轮次分化" width="1600" height="900" loading="lazy"/><figcaption>图 1：左栏展示 Proposition 1 揭示的 Log-Linear 单调回归在 U 形损失曲线上的不可避免下界（≥ d/2），以及 MARINER 的 Weibull 饱和收益 b(E) 与对数重复伤害 h(E) 耦合曲线（依据论文 Sec 4.1–4.2、Figs 4–5）；右栏对比 5 组桶-任务对截然不同的最优轮次窗口（Sec 6.2、Fig 15）与 Simulated Epoching 消除 74.7% 超额损失的效果（Sec 3.1、Fig 2）。</figcaption></figure>
+
+现代大模型预训练语料早已不是“单遍过完”的无限流：优质代码、数学、推理与合成问答数据集往往只有几亿到几百亿 Token，而总训练预算 $D_{\text{tgt}}$ 动辄达到 `6T–18T` tokens。假设第 $i$ 个数据桶共有 $U_i$ 个唯一 Token，我们赋予其混合权重 $w_i$（$\sum_{i=1}^M w_i = 1$），那么目标训练中该桶实际经历的轮次（Epochs）为：
+
+$$
+E_i^{\text{tgt}}(w) = \frac{D_{\text{tgt}} w_i}{U_i}
+$$
+
+过去几乎所有自动化配比评测（如 RegMix、DoReMi、Olmix）都在小算力 Proxy（总 Token $D_{\text{proxy}} \ll D_{\text{tgt}}$）上跑一组随机配比 Swarm，再拟合一个代理模型 $\hat{f}_t(w)$ 预测目标损失。这一流程在多轮时代面临两个致命陷阱：
+
+1. **重复率错位（Repetition Mismatch）**：如果 Proxy 直接从全量桶 $U_i$ 抽样，它的实际重复轮次仅为 $E_i(w) = E_i^{\text{tgt}}(w)\cdot (D_{\text{proxy}} / D_{\text{tgt}})$。小桶在 Proxy 里几乎从不重复，模型便会误以为把 `100%` 权重塞给小高质量桶是最优解。作者在 Nemotron-CC + StarCoder 双桶受控实验（Sec 3.1, Fig 2）中复现了这一灾难：未做轮次对齐的 Proxy 选择了 **100% StarCoder**，放到真实目标规模时 StarCoder 被重复 ~15.8 轮，导致目标测试集损失恶化到 **`0.801 BPB`**。
+2. **代理函数的几何失真（Surrogate Failure）**：即便修正了 Proxy 的重复率，常见的拟合模型依然会在高维配比优化时崩溃：
+   - **Log-Linear（Olmix 类）模型** $\hat{f}_t^{\text{Olmix}}(w) = \phi + \exp(\theta^\top w)$ 是权重 $w$ 线性投影的单调函数。**Proposition 1（Appendix F.1）** 严格证明：只要真实损失沿着某条配比线段出现先降后升、谷底深度为 $d$ 的 U 形非单调曲线，**任何单调广义线性模型 $G(\theta^\top w)$ 在左、中、右三点上的最大预测误差必不低于 $d/2$**（在 Fig 4 的低算力曲线上 U 形深达 `>0.22 BPB`，理论强制误差 `>0.11 BPB`）。而且 **Proposition 2** 说明，把特征从权重 $w$ 机械替换成轮次 $E = Sw$ 依然等价于原函数，救不了单调性。于是无正则的 Olmix 会把绝大多数桶清零（39 桶里把 27–35 个桶压到 0 权重），在未设上限时悲观低估损失 `0.13–0.23 BPB`（预测 `0.965 / 1.085` 实际跑出 `1.193 / 1.216`）。工程师被迫打补丁：加上全局 Epoch Cap $E_i \le K$ 与相对比例分布的 KL 惩罚 $\lambda D_{\text{KL}}(w \| w^{\text{prop}})$。但作者在 Sec 6.2 证实，不同数据桶的抗重复能力相差近 **7 倍**——Dolmino FLAN 在 SciQ 上 `1.4–2.9` 轮（最优点 `1.6` 轮）就开始过拟合，而 FineMath-3+ 在 GSM8K 上到 **`9.6–12.1` 轮（最优点 `11.1` 轮）** 才见底！一刀切的全局上限 $K$ 必然顾此失彼。
+   - **非参数树模型（RegMix / LightGBM）**：在 `M=39` 维单纯形上，280 次 Proxy 试跑对于分段常数、轴对齐切分的梯度提升树而言极度稀疏。结果就是训练集内拟合漂亮（RMSE 仅 `0.0037 / 0.0082`），一旦面对新配比尤其是最优区间的外推，误差飙升至 MARINER 的 **4–5 倍**。
+
+---
+
+## 二、MARINER 核心框架：模拟轮次对齐 + 收益/伤害参数化建模
+
+**本节导读：MARINER 通过两步闭环解决上述困境——先在实验设计侧用 Simulated Epoching 对齐重复暴露次数，再在统计建模侧用仅含 `2M+5` 个参数的结构化对数可加模型，把每个桶的“收益曲线”和“伤害曲线”彻底解耦。**
+
+### 2.1 Simulated Epoching：让小代理与大目标经历完全一致的重复分布
+
+给定目标总预算 $D_{\text{tgt}}$ 与代理总预算 $D_{\text{proxy}}$，MARINER 在运行任何 Proxy 之前，先从每个数据桶 $B_i$ 中固定抽样一个规模为 $S_i$ 的子池：
+
+$$
+S_i \approx U_i \cdot \frac{D_{\text{proxy}}}{D_{\text{tgt}}}, \qquad E_i(w) = \frac{D_{\text{proxy}} w_i}{S_i} \approx \frac{D_{\text{tgt}} w_i}{U_i} = E_i^{\text{tgt}}(w)
+$$
+
+这样无论混合权重 $w \in \Delta^{M-1}$ 如何取值，Proxy 模型在桶 $i$ 上看到的**重复轮次**严格等于目标模型在全量池上看到的重复轮次。仅凭 Simulated Epoching，双桶实验的 Proxy 选择就从 `100% StarCoder` 回落到平均 `53%`，目标测试损失降到 `0.774 BPB`（距网格实测最优 `0.766 BPB` 已消除 `74.7%` 差距）。
+
+同时，作者在 Sec 3.2（Fig 3）专门检验了 Proxy 尺度的缩放规律：当固定模型大小 $N$ 增大 Token 数 $D$ 时，最优占比温和上升（$\hat{p}^* \propto D^{0.338}$）；固定 $D$ 增大 $N$ 时略微下降（$\hat{p}^* \propto N^{-0.078}$）；当按目标接近的 **Tokens-per-Parameter（TPP）** 同步放大时（如 $D/N_{\text{tot}}=5.0$），移位幅度明显收窄（$\hat{p}^* \propto N^{0.326}$）。因此所有 39 桶 Swarm 都保持在与目标相近的 TPP 区间（`12–58 TPP`）。
+
+### 2.2 MARINER 公式推导与几何性质
+
+对于每个评估子任务 $t$（各任务独立拟合），MARINER 将所有数据桶的轮次向量 $E_i(w)$ 映射到预测损失 $\hat{f}_t(w)$：
+
+$$
+\begin{aligned}
+b(E) &= 1 - \exp\!\left(-(\rho E)^\kappa\right), \qquad \rho > 0,\; 0 < \kappa \le 1 \\
+h(E) &= \left[\operatorname{softplus}\!\left(\log(1 + E) - \tau\right)\right]^2, \qquad \operatorname{softplus}(x) = \log(1 + e^x) \\
+\eta_t(w) &= c_t - \sum_{i=1}^M \alpha_{t,i} \, b(E_i(w)) + \sum_{i=1}^M \beta_{t,i} \, h(E_i(w)), \qquad \alpha_{t,i}, \beta_{t,i} \ge 0 \\
+\hat{f}_t(w) &= \phi_t + \exp(\eta_t(w))
+\end{aligned}
+$$
+
+拆解其中每一个数学设计背后的深意：
+
+1. **饱和收益项 $b(E)$（Weibull CDF）**：单调递增且当 $0 < \kappa \le 1$ 时严格凹。$\kappa = 1$ 时退化为 Muennighoff 等人（2023）经典的指数收益递减曲线；而允许 $\kappa < 1$ 时，$b'(E) \propto E^{\kappa-1} \to +\infty$（当 $E \downarrow 0$），这从微积分层面保证了任意正收益桶（$\alpha_{t,i} > 0$）**在连续优化下绝不会被粗暴剔除为零**（Appendix F.4 解释了为什么在 OlmoBaseEval Easy 上 $\kappa < 1$ 自动保留全部 39 桶，而 Uncheatable Eval 上 $\kappa = 1$ 会果断把 15 个无益或重叠桶压到 0 权重）。
+2. **重复伤害项 $h(E)$（对数轮次平滑阈值惩罚）**：$h(E)$ 在 $E \ll e^\tau - 1$ 时接近于 0（例如 $\tau = 1 \Rightarrow 1.7$ 轮，$\tau = 2 \Rightarrow 6.4$ 轮，$\tau = 3 \Rightarrow 19$ 轮），一旦越过拐点阈值，伤害随对数轮次的平方平滑抬升，避免线性惩罚在超高轮次下把小桶一棍子打死、也避免陡峭折线不可微。
+3. **非负约束下的乘法叠加（Lemma 3）**：令 $\delta_t(w) = \hat{f}_t(w) - \phi_t = e^{c_t} \prod_{i=1}^M e^{\eta_{t,i}(E_i(w))}$。每一个数据桶在可约损失空间中分别贡献一个收益折减因子 $e^{-\alpha_{t,i} b(E_i)} \in [e^{-\alpha_{t,i}}, 1]$ 与一个伤害放大因子 $e^{\beta_{t,i} h(E_i)} \ge 1$，且严格远离不可约下界 $\phi_t$。**Proposition 4** 证明，只要 $\alpha, \beta, \rho > 0$ 且 $0 < \kappa < 1$（或 $\kappa=1$ 且 $\alpha\rho > 2\beta \operatorname{softplus}(-\tau)\sigma(-\tau)$），单个桶的净效用曲线 $\eta_i(E)$ 必然存在唯一的有限内部最优轮次 $E^* > 0$。
+4. **局部凸性与全局优化（Lemma 5）**：计算二阶导 $h''(E) = \frac{2\sigma(z)^2(1-\operatorname{softplus}(z))}{(1+E)^2}$（其中 $z = \log(1+E)-\tau$）可知，$h(E)$ 在 $E < E_\tau = (e-1)e^\tau - 1$ 区间内严格凸（$\tau=1,2,3$ 分别对应 `3.7, 11.7, 33.5` 轮），故在此安全区间内 $\eta_t$ 与 $\hat{f}_t$ 均是凸函数！即使在全单纯形上使用 5 起点 SLSQP，实际也能在 $10^{-10}$ BPB 内收敛至同一全局最优解，**且总参数量只有 $2M+5 = 83$（$M=39$）**。
+
+### 2.3 锚点不可约损失标定与正则化拟合（Algorithm 1）
+
+直接把 $\phi_t$ 当自由参数与 $\eta_t$ 一起非线性优化极易与截距 $c_t$ 发生共线性退化。MARINER 的标定与拟合管线设计得非常克制：
+- **用重复比例基准定不可约误差下界 $\phi_t$（Eq. 8）**：主 Swarm 中包含 `10` 次完全相同的 Proportional 锚点运行，直接测出训练器随机种子方差 $\hat{\sigma}_t$，令
+  $$
+  \phi_t = \bar{y}_t^{\text{prop}} - \max\!\left\{\nu_t \left(\bar{y}_t^{\text{prop}} - \min_r y_{r,t}\right),\; 3\hat{\sigma}_t\right\}
+  $$
+  其中 $\nu_t \in [1, 6]$ 经 3 折 **Mixture-Blocked 交叉验证**（用 $k$-means 对混合向量聚类防泄漏）与形状超参 $(\rho_t, \kappa_t, \tau_t)$（`7×4×6 = 168` 网格）及岭回归权重 $\gamma_t \in \{0, 10^{-3}, 10^{-2}, 0.1, 1\}$ 一同选出。
+- **固定 $(\phi_t, \rho_t, \kappa_t, \tau_t)$ 后的非负岭回归**：对 $\log(y_{r,t} - \phi_t) - \eta_t(w_r)$ 做带有 $\gamma_t \sum_i (\alpha_{t,i}^2 + \beta_{t,i}^2)$ 的凸优化求解 $(c_t, \alpha_t, \beta_t)$。
+- **无额外惩罚求提案**：直接最小化加权任务损失总和 $\hat{w}_{\text{tgt}}^* = \arg\min_{w \in \Delta^{M-1}} \sum_t a_t \hat{f}_t(w)$——**零 Epoch Cap，零 KL 正则超参**！
+
+---
+
+## 三、实验设置与核心验证结果
+
+**本节导读：论文在 6.99T 真实多源数据（39 个精细分桶）、三大 Proxy 架构/Token 配比 Swarm，以及横跨 3×10^18 到 10^21 FLOPs 的缩放阶梯（外加 67B MoE 生产级验证）上，对预测精度、省算力倍数与下游准确率做了迄今最扎实的对照评测。**
+
+<figure><img src="/paper-radar/images/mariner-repetition-harm-multi-epoch-data-mixing/scaling-and-accuracy.svg" alt="MARINER 跨算力缩放阶梯、省算力乘数与下游 51 任务准确率对比" width="1600" height="900" loading="lazy"/><figcaption>图 2：左栏绘制从 3×10^18 到 10^21 FLOPs 的缩放轨迹与等效算力乘数（Uncheatable Eval 相对比例省 3.25×、相对 Olmix 省 1.61×；OBE Easy 分别省 5.88× 与 1.35×，依据 Tables 2, 14 & Fig 10）；右栏对比 425/264 组未见配比及最佳子集上的 RMSE/Spearman ρ（Table 10）与 10^21 FLOPs 下 51 项下游任务平均准确率（36.4% vs 30.1%/35.1%，Table 15 & Fig 11）。</figcaption></figure>
+
+### 3.1 实验配置与公平性审计
+
+- **39 桶 6.99T 数据池（Table 3）**：从 Olmo 3 的 Dolma 3 与 Dolmino 中划出 `6,986.4B` 唯一 tokens，设目标总预算 $D_{\text{tgt}} = 6.33\text{T}$（对应全局比例混采刚好 `0.9` 轮），包括 26 个 Common Crawl 主题×质量高低桶（`37.2B–544.0B`）、4 个经典集合（Stack-Edu `134.1B`、FineMath-3+ `34.0B`、arXiv `28.2B`、Wikipedia `3.7B`）以及 9 个 Dolmino 高质量/合成桶（小至 `5.2B` 的 STEM 爬虫与 `18.0B–39.9B` 合成指令/代码/数学/思维链）。
+- **三大 Swarm（Table 4）**：主 Swarm 为 `Qwen3 360M / 1.58B tokens`（12 TPP 非嵌入，280 次 Sobol/D-optimal/单桶剔除拟合运行 + 10 次比例锚点 + 505 次冻结测试集运行）；辅以 `Llama 160M / 1.2B`（20 TPP）和 `Llama 200M / 6.0B`（58 TPP）检验跨架构跨 TPP 迁移性。
+- **两大无污染目标函数**：（1）**Uncheatable Eval**（2025 年 9 月 1–14 日实时抓取，严格晚于全部训练语料）7 类语料字节加权 BPB；（2）**OlmoBaseEval Easy（OBE Easy）** 51 项基础能力测试的等权 BPB 与下游零/少样本/pass@1 准确率。
+- **基线公平性**：所有竞品（Olmix、RegMix 原版与 CV 调优版、UniMax-8、三次样条、二次回归、核岭回归、以及 Shukor/Sedova/InfoLaw/CAMEL/AutoScale 等 5 种已发表配比律）**全部跑在完全相同的 Simulated Epoching 代理池与预算下**；Olmix 甚至额外横扫了 45 组 `(Cap, λ)` 网格（Table 6），RegMix 也在最优 MILP 求解器下测过上限（Table 8）。
+
+### 3.2 未见配比预测精度：尤其在“高价值最优区间”甩开竞品一个量级（Tables 10–11）
+
+在真正决定提案质量的 **Best Held-out 子集**（即实际表现超越 Swarm 中历史最佳配比的 126 / 95 组顶尖配比）上，几乎所有竞品因为缺乏重复伤害结构而排名失真：
+
+| 代理模型（Qwen3 360M/1.6B） | Uncheatable CV RMSE / $\rho$ | Uncheatable Best-Held-Out RMSE / $\rho$ | OBE Easy CV RMSE / $\rho$ | OBE Easy Best-Held-Out RMSE / $\rho$ |
+| :--- | :---: | :---: | :---: | :---: |
+| **MARINER（83 参数/任务）** | `0.0076 / 0.960` | **`0.0038 / 0.931`** | `0.0248 / 0.878` | **`0.0089 / 0.802`** |
+| **Olmix（Log-Linear）** | `0.0123 / 0.899` | `0.0145 / 0.589` | `0.0308 / 0.821` | `0.0314 / 0.693` |
+| **RegMix（CV 调优 LightGBM）** | `0.0100 / 0.911` | `0.0190 / 0.613` | `0.0244 / 0.862` | `0.0368 / 0.779` |
+| **RegMix（原始发布配置）** | `0.0167 / 0.817` | `0.0284 / 0.303` | `0.0330 / 0.747` | `0.0646 / 0.474` |
+| **Natural Cubic Spline（158 参数）** | `0.0062 / 0.973` | `0.0156 / 0.597` | `0.0237 / 0.886` | `0.0480 / -0.208` |
+
+注意三次样条（Natural Cubic Spline）在交叉验证上看似亮眼（$\rho=0.973 / 0.886$），但在高价值边缘区彻底崩盘（OBE Easy 最佳子集 Spearman 相关性跌至 **$-0.208$**）！Table 11 的消融进一步证明：在三大 Swarm 上，一旦拿掉 MARINER 的伤害项 $h(E)$（降为 43 参），CV $\rho$ 在 OBE Easy 上直接从 `0.878` 掉到 `0.754`；若把轮次 $E_i$ 换成权重 $w_i$，则掉到 `0.828`（Uncheatable 从 `0.960` 掉到 `0.919`）。
+
+### 3.3 端到端提案与 $3\times 10^{18} \to 10^{21}$ FLOPs 缩放验证（Tables 1, 2, 13, 14, 15）
+
+在 Proxy 尺度（`3×10^18` FLOPs，3 种子均值），MARINER 的无正则提案在两大目标上**全部实测第一**，而且没有使用任何手工调参：
+- **Uncheatable Eval**：MARINER 实测 **`0.9825 ± 0.0010 BPB`**（模型预测值 `0.9810` 极其准确），完胜最优 MILP RegMix（`0.9875`）、Natural Cubic Spline（`0.9857`）、45 格最优 Olmix（`0.9958`）、部署 Olmix（`1.0022`）及 Swarm 自身最佳配比（`1.0080`）。
+- **OBE Easy**：MARINER 实测 **`1.0678 ± 0.0052 BPB`**（预测 `1.0631`），显著优于 RegMix MILP（`1.0726`）、Spline（`1.0803`）、Olmix（`1.0922`）和 Swarm 最佳（`1.1087`）。给 MARINER 强行加 KL 惩罚（Table 9）在所有 $\lambda \ge 0.025$ 上均使结果变差。
+
+放大到 4 级算力阶梯直至 **`10^21` FLOPs（3.38B 参数、46.3B tokens）**（Tables 2 & 14）：
+
+| 配比方案 | `3×10^18` BPB | `2×10^19` BPB | `3×10^20` BPB | `10^21` BPB | `10^21` 等效算力倍率（省算力） | `10^21` 51 任务均值 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Proportional** | `1.038 / 1.198` | `0.902 / 0.972` | `0.770 / 0.754` | `0.721 / 0.673` | **`3.25×`（69%）/ `5.88×`（83%）** | `30.1%` |
+| **UniMax-8** | `1.021 / 1.133` | `0.892 / 0.918` | `0.762 / 0.701` | `0.715 / 0.625` | `2.57×`（61%）/ `2.00×`（50%） | `32.7%` |
+| **Olmix（已调优）** | `1.002 / 1.092` | `0.873 / 0.892` | `0.745 / 0.676` | `0.700 / 0.607` | **`1.61×`（38%）/ `1.35×`（26%）** | `35.1%` |
+| **MARINER（无超参）** | **`0.982 / 1.068`** | **`0.854 / 0.868`** | **`0.729 / 0.656`** | **`0.686 / 0.589`** | **1.00× 基准** | **`36.4%`** |
+
+更可贵的是，作者公开汇报了 **67B MoE（2B 激活、10T tokens）** 生产级训练验证（Sec 5.3, Fig 13）：基于类似 MARINER 伤害模型与两阶段 168 桶 840 次 Proxy 优化的 10T 模型，在 HumanEval 10-shot / GSM8K 5-shot 平均 BPB 达到 `0.252` vs. 比例混采 `0.262`（降低 `3.8%`），外推等同于省下 **2.5×** 算力！而且在两阶段课程学习对比实验（Sec 6.5, Tables 21–22）中，作者还揭示了一个很反直觉的事实：在 39 桶正常工况下，两阶段课程（先常规后高质）并没有稳定胜过直接用对应平均配比的单阶段训练（`-0.0011` 到 `-0.0051` BPB），只有在极端高重复（7.4B 场景）下才带来相当于 `1.15–1.20×` Token 的温和收益——远不如把单阶段多轮最优静态配比算对（`>7×` 收益）。
+
+---
+
+## 四、局限与风险
+
+1. **单尺度外推与全量 6.33T 实跑缺口（Sec 3.2, 8）**：一次 MARINER 拟合绑定一个固定目标预算 $D_{\text{tgt}}$ 与对应 TPP 的 Proxy 尺度；若更换语料桶划分或总预算，需要重跑 Proxy Swarm（本论文主 Swarm 消耗了 $9.9 \times 10^{20}$ FLOPs）。同时由于算力上限，缩放阶梯止于 $10^{21}$ FLOPs（46.3B tokens），尚未在真 6.33T 全量 Dense 模型上闭环验算。
+2. **悲观偏置与局部微调失真（Sec 6.4, App. D.1–D.2）**：Olmix 与样条外推时容易“过度乐观”（高估未知角落，触发 Optimizer's Curse）；MARINER 恰恰相反，随着待测点到 Swarm 最近样本的 Total Variation 距离增大，倾向于**保守高估（悲观偏置）**损失（例如 top-30 测试集上 SciQ 相关性反转为 $-0.23$）。这虽然防止了提案崩溃，但也会导致局部微调阶段（`2^(5-1)` 析因实验）在 OBE Easy 上的局部排序相关性降至 `0.21`，错过如合成问答/合成推理的微调增幅。
+3. **低信噪比（SNR）子任务的天花板与任务权衡（Sec 6.1, 6.4, Table 18）**：对于种子噪声极大、$\text{SNR}=1.1$ 的任务（如 Basic Skills Pattern），可解释方差受限于理论上限 $1 - 1/\text{SNR}^2$；另外，针对单一均值目标优化不可避免会牺牲部分非目标项（如 OBE Easy 优化模型在 Natural Questions 上从 `35.7%` 降至 `32.5%`、HellaSwag 从 `63.1%` 降至 `58.8%`），且未覆盖后训练/RL 阶段对基准能力的再塑。
+4. **静态固定配比与桶粒度约束**：不输出动态课程表，也不具备自动细分桶内部（例如 Stack-Edu 内部各编程语言）的能力。
+
+---
+
+## 五、工程启示
+
+- **Proxy 沙盒第一铁律——先做 Simulated Epoching**：任何规模超过 1T tokens 的预训练在跑 Data Mixing 试训前，务必按 $S_i = U_i (D_{\text{proxy}} / D_{\text{tgt}})$ 锁定每个子数据源的独立样本池，且 Proxy 的 Tokens-per-Parameter（TPP）尽量靠近目标训练，否则小高质量桶一定会把权重优化器彻底带偏。
+- **用“收益-伤害”替代“全局 Epoch 上限 + KL 惩罚”**：不同数据领域耐受重复的物理极限差距高达一个数量级（推理/数学可高至 10+ 轮，对话指令不到 2 轮就开始背题）。将全局 Cap 换成 MARINER 这种低维可微的 Weibull + Softplus 参数化曲线，可以一举省去 $\lambda$ 与 $K$ 的反复网格试错。
+- **盯紧评估信噪比与 Anchor Repeats**：在做小代理拟合前，跑 `5–10` 次相同配比的随机种子重复（Anchor Repeats）绝不是浪费算力——它能同时给你不可约下界标定 $\phi_t$ 与每个评测子任务的真实 $\text{SNR}$，避免优化器对着统计噪声做无效拟合。
+
+---
+
+## 六、推荐分与理由
+
+**推荐分：94 / 100**
+
+论文直击预训练数据工程中最隐蔽、最烧钱的痛点：当高质量语料见底、不得不进入多轮重复混合时，传统代理实验和单调回归律同时失效。作者既有 Proposition 1/2/4 与 Lemma 3/5 构成的严谨数学刻画，又有 39 桶 6.99T 真实数据、三大 Swarm、800+ 次运行、跨越三个数量级算力直至 $10^{21}$ FLOPs 与 `67B MoE (10T)` 的完整实证，并诚实披露了悲观偏置、低 SNR 天花板与部分任务权衡，还大方开源代码与完整实验日志，堪称预训练评测与配方工程的教科书级范本。
+
+---
+
+<details class="thought-question">
+<summary>思考题 1：为什么在 Olmix（Log-Linear）回归中，即使把特征从混合权重 w 线性变换为轮次 E = Sw，依然无法解决多轮重复下的最优配比失灵？</summary>
+<div class="thought-answer">
+
+由论文 Appendix F.1 的 Proposition 1 与 Proposition 2 可知：对于任意线性投影 + 单调链接函数 $g(w) = G(\theta^\top w)$，用正定对角缩放矩阵 $S = \operatorname{diag}(D_{\text{tgt}}/U_i)$ 做变量代换 $E = Sw$ 后，有 $\tilde{\theta}^\top E = (\tilde{\theta}^\top S)w = \theta^\top w$，模型表达的函数族与几何等高面完全不变。而沿着单形体中任意一条导致先收益后过拟合的线段，真实损失存在深度为 $d$ 的 U 形谷底；单调函数只能沿着方向 $\theta$ 单向爬升或下降，数学上注定在三点上产生至少 $d/2$ 的最大逼近误差。只有通过非线性、非单调的分项（如 MARINER 的 $b(E)$ 与 $h(E)$），才能把单调向量投影破开为可折返的桶级 U 形曲面。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 2：在 MARINER 公式中，形状参数 κ = 1 与 0 &lt; κ &lt; 1 对“小质量桶或重叠桶是否被清零（赋权 0）”有什么决定性影响？</summary>
+<div class="thought-answer">
+
+在 Appendix F.4（Eq. 18）中，一阶 KKT 条件要求所有获得正权重的桶拥有相等的负边际梯度 $g_i(w^*) = \xi$，而权重为 0 的桶必须满足 $g_i(w^*) \ge \xi$。对 Weibull 收益项 $b(E) = 1 - \exp(-(\rho E)^\kappa)$ 求导，在 $E \downarrow 0$ 时，$b'(E) = \kappa \rho^\kappa E^{\kappa-1} e^{-(\rho E)^\kappa}$：当 $0 < \kappa < 1$ 时，$E^{\kappa-1} \to +\infty$，只要该桶有一丁点正向增益 $\alpha_{t,i} > 0$，它在原点处的负收益斜率就是 $-\infty$，严格小于任何有限 $\xi$，因此连续最优解必然为所有正收益桶分配正权重（比如 OBE Easy 保留全部 39 桶）；反之，当 $\kappa = 1$ 时，$b'(0) = \rho$ 是有限常数，只要某个桶的初始收益斜率比乘上尺度 $s_i$ 仍拼不过主流高价值桶的拉格朗日乘子，KKT 就会毫不留情地将其压为 0 权重（例如 Uncheatable Eval 上自动清零 15 个低效桶）。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 3：为什么作者强调在 Proxy 阶段“跑 10 次相同 Proportional 锚点”以及用 Mixture-Blocked CV 划分折，而不是普通的随机 K 折交叉验证？</summary>
+<div class="thought-answer">
+
+有两层统计原因：（1）校准不可约损失下界 $\phi_t$ 与识别假信号：各评测任务本身的训练种子方差 $\hat{\sigma}_t$ 相差悬殊，只有靠多次重复同一配比测出 $\hat{\sigma}_t$ 与单任务信噪比 $\text{SNR}$，才能通过 Eq. 8 把 $\phi_t$ 稳妥锚定在物理噪声门限下方（避免把随机种子波动误拟合为配比改进），并在 Appendix C 中识别出 $\text{SNR} \approx 1.1$ 的不可拟合任务；（2）防止数据泄漏式的乐观 CV：Swarm 中的采样往往包含相似近邻点与单桶剔除微扰，普通随机 K 折会把高度相似的配比拆进训练与验证集，导致像三次样条这种局部插值器虚高；用 $k$-means 聚类做 Mixture-Blocked 折划分，能逼迫超参选择真正面对未见区域的泛化考验。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 4：对比 Olmix/Spline 的“乐观外推误差”与 MARINER 的“悲观外推偏置”，为什么两者对自动化配比提案的工程风险截然不同？</summary>
+<div class="thought-answer">
+
+在最优解搜索（Optimizer's Curse）中，如果代理函数在数据稀疏角落存在“乐观低估误差”（例如无约束 Olmix 在极少数高重复桶上预测 `0.965 BPB`，实际跑出 `1.193 BPB`；三次样条低估了 `0.07 BPB`），优化器会像寻宝一样一头扎进那些未充分测量的极端配比里，导致实机烧卡时成绩崩溃；相反，MARINER 在远离 Swarm 样本的区域系统性高估损失（悲观偏置，Fig 18–19），就像内建了隐式的悲观不确定性惩罚（Pessimistic Lower/Upper Confidence Bound），自动把提案拉回证据充分的可信前沿。不过代价也明确：当我们需要精细调优高度合成语料或极端稀缺数据配比时，单纯全局 MARINER 可能过于保守，局部仍需围绕提案做小范围析因加密实验。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 5：论文指出“在 39 桶普通工况下两阶段课程几乎不赢单阶段平均配比”，为什么业界在后半程（Cooldown/Annealing）依然广泛使用二阶段混料？这与本文结论矛盾吗？</summary>
+<div class="thought-answer">
+
+并不矛盾，两者其实揭示了同一枚硬币的两面。论文 Sec 6.5 与 Appendix E 对比的是“固定整体平均配比 $\bar{w}$ 不变，仅把高质量高重复桶集中放到后半程退火（且对比单阶段全程用相同 $\bar{w}$ 退火到相同学习率终点）”：在 39 桶常规重复强度下，总平均配比 $\bar{w}$ 决定了一阶主导增益，仅仅改变出现时序几乎没有额外收益，甚至略逊于全程均匀接触；只有当某高质量数据本身极少且总重复非常极端时（如 7.4B 双桶高重复场景），后置高质数据才因缓解早期的局部遗忘或末端权重覆盖而赚出 `1.15–1.20×` Token 等效收益。业界常见的二阶段 Cooldown 之所以显得收益巨大，往往是因为第二阶段同时**大幅改变了总有效混合配比 $\bar{w}$ 加上学习率快速退火**，而非单纯因为“把同一个均值拆成两段”。
+
+</div>
+</details>

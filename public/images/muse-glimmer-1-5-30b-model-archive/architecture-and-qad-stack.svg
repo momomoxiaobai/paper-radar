@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 14px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #182230; }
+      .sec-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #f8fafc; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .label-b { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .label-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #cbd5e1; }
+      .label-wb { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .mono-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #e2e8f0; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .val-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+      .m-it { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: italic; }
+      .m-rm { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="66" class="title">Muse Glimmer 1.5 (30B) 混合滑窗/NoPE 拓扑与 QAD + DFlash-2 部署栈</text>
+  <text x="56" y="94" class="subtitle">依据 2026-12-18 官方模型卡、config.json（及与 1.0 逐字段 Diff）、qat_quantization_spec.json 与 assistant/config.json</text>
+
+  <!-- Left panel: Architecture Topology -->
+  <rect x="52" y="118" width="736" height="702" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="150" class="sec">一、29.6B 稠密多模态主干精确规格（已从 config.json 源码核验）</text>
+  <text x="76" y="174" class="label">相比 1.0 版本：语言主干参数规模不变，上下文扩窗 8×（131K→1M）且视觉编码新增 ij 编码与 4× 视频压缩</text>
+
+  <!-- Language backbone card -->
+  <rect x="76" y="196" width="688" height="278" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="98" y="226" class="label-b">1. 52 层语言解码器：13 组 × [Local SWA-2048 × 3 + Global NoPE × 1]</text>
+
+  <!-- 4-layer block visual -->
+  <rect x="98" y="242" width="144" height="58" rx="6" fill="#dbeafe" stroke="#3b82f6" />
+  <text x="170" y="266" text-anchor="middle" class="val" fill="#1e3a8a">Local 0,1,2 (×13)</text>
+  <text x="170" y="288" text-anchor="middle" class="foot">SWA=2048 · RoPE θ=500k</text>
+
+  <rect x="256" y="242" width="144" height="58" rx="6" fill="#dbeafe" stroke="#3b82f6" />
+  <text x="328" y="266" text-anchor="middle" class="val" fill="#1e3a8a">39 层局部层</text>
+  <text x="328" y="288" text-anchor="middle" class="foot">KV 保留 BF16/FP16!</text>
+
+  <line x1="406" y1="271" x2="432" y2="271" stroke="#64748b" stroke-width="2" />
+  <rect x="436" y="242" width="306" height="58" rx="6" fill="#065f46" stroke="#34d399" stroke-width="1.5" />
+  <text x="589" y="266" text-anchor="middle" class="val-w" fill="#6ee7b7">Global 层 [3,7,11,...,51] (共 13 层)</text>
+  <text x="589" y="288" text-anchor="middle" class="mono-w" fill="#a7f3d0">全 NoPE (rope_theta=0) · 1M 窗口主力</text>
+
+  <text x="98" y="328" class="label">• <tspan font-weight="700">16:1 GQA+门控</tspan>：<tspan class="mono">hidden=6656</tspan>、<tspan class="mono">SwiGLU=19968</tspan>、<tspan class="mono">32Q/2KV (d=128)</tspan> + <tspan class="mono">sigmoid(gate)</tspan>。</text>
+  <text x="98" y="356" class="label">• <tspan font-weight="700">数值稳定项</tspan>：<tspan class="mono">qk_scale_factor=3.87</tspan>、<tspan class="mono">softcapping=20.0</tspan>、<tspan class="mono">output_mult=0.1961</tspan>。</text>
+  <text x="98" y="384" class="label">• <tspan font-weight="700">词表与嵌入</tspan>：<tspan class="mono">vocab=202,048</tspan>（200k BPE + 2,048 特殊符），非共享输入输出嵌入（<tspan class="mono">tie=false</tspan>）。</text>
+  <text x="98" y="414" class="val" fill="#1d4ed8">• 与 1.0 逐字段 Diff：text_config 仅改 max_position_embeddings (131K→1M) 与 pad_token_id！</text>
+  <text x="98" y="446" class="foot">为什么 Global 层用 NoPE？全局层不绑 RoPE 旋转频率，128K 扩至 1M 时完全避开相位外推崩溃。</text>
+
+  <!-- Vision tower card -->
+  <rect x="76" y="492" width="688" height="162" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="98" y="522" class="sec" fill="#1e3a8a">2. 感知视觉编码器（~1.8B ViT-G/14, 50 层）与 1.5 专属视觉升级</text>
+  <text x="98" y="550" class="label">• <tspan font-weight="700">主干拓扑</tspan>：50 层（3:1 win/full+双全），width=1536, MLP=8960, 16头, patch=14, 2×2。</text>
+  <text x="98" y="578" class="label">• <tspan font-weight="700">1.5 新特性</tspan>：<tspan class="mono" fill="#1d4ed8">use_ij_pos_encoding: true</tspan>（2D 网格）+ <tspan class="mono" fill="#1d4ed8">video_compression_ratio: 4</tspan>。</text>
+  <text x="98" y="606" class="label">• <tspan font-weight="700">投影与上限</tspan>：每图 ≤4,096 tokens，经 4096→6144 GELU 接语言流（支持图/视频）。</text>
+  <text x="98" y="634" class="foot">注：视觉塔不跑粗暴全 4-bit，而是经重要度校准混合 PTQ（q/k/o/fc1 4-bit，v/fc2 稳在 INT8/FP8）。</text>
+
+  <!-- Open ecosystems -->
+  <rect x="76" y="672" width="688" height="128" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="98" y="700" class="label-b">3. 八仓库生态与上游引擎 PR 就绪度（GETTING_STARTED.md）</text>
+  <text x="98" y="728" class="label">• 推理包 <tspan class="mono" font-weight="700">muse-inference</tspan>（PyTorch+ExecuTorch+Helion）三行命令跑本地 HTTP + 工具调用。</text>
+  <text x="98" y="756" class="label">• 原生草稿 PR 已提交：<tspan class="mono">llama.cpp (#35153/#35154)</tspan> · <tspan class="mono">SGLang (#59492)</tspan> · <tspan class="mono">vLLM (#75696)</tspan>。</text>
+  <text x="98" y="782" class="foot">Apache 2.0 开源许可（附带 Usage Policy，不提供音频模态，知识截止 2026-02-28）。</text>
+
+  <!-- Right panel: Dual QAD 4-bit + DFlash-2 -->
+  <rect x="812" y="118" width="736" height="702" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="836" y="150" class="sec-w">二、双路 QAD 4-bit 量化网格与 DFlash-2 块扩散投机草稿器</text>
+  <text x="836" y="174" class="label-w">把 59.6 GB BF16 压缩至 ~17.4 GB + 1.9 GB，精确适配 Blackwell GPU 与 32 GB Mac / 消费单卡</text>
+
+  <!-- NVFP4 vs INT4 comparison -->
+  <rect x="836" y="198" width="334" height="304" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4" />
+  <text x="856" y="226" class="val-w" fill="#7dd3fc">方案 A：NVFP4 (Blackwell GPU)</text>
+  <text x="856" y="252" class="mono-w">体积：17.4 GB + 1.9 GB (ModelOpt)</text>
+  <text x="856" y="280" class="label-w">• <tspan font-weight="700">权重</tspan>：NVFP4 (1×16 块, FP8/FP32 scale)</text>
+  <text x="856" y="308" class="label-w">• <tspan font-weight="700">激活</tspan>：仅 FFN 走 NVFP4；</text>
+  <text x="870" y="330" class="label-w">Attention 投影与 lm_head 留 BF16</text>
+  <text x="856" y="358" class="label-w">• <tspan font-weight="700">混合 KV</tspan>：13 全局层 NVFP4 (无全局缩放)</text>
+  <text x="870" y="380" class="label-w">39 局部滑窗层保持 BF16</text>
+  <text x="856" y="408" class="label-w">• <tspan font-weight="700">引擎</tspan>：SGLang / vLLM + flashinfer</text>
+  <rect x="856" y="434" width="294" height="48" rx="6" fill="#0c4a6e" />
+  <text x="1003" y="464" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#bae6fd">相对 BF16 仅掉点 1.3%</text>
+
+  <rect x="1190" y="198" width="334" height="304" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.4" />
+  <text x="1210" y="226" class="val-w" fill="#6ee7b7">方案 B：INT4w/INT8a (Mac / 通用)</text>
+  <text x="1210" y="252" class="mono-w">体积：16.0 GB + 1.8 GB (GGUF 17.4)</text>
+  <text x="1210" y="280" class="label-w">• <tspan font-weight="700">权重</tspan>：非对称 fractional_q4 (gs=256)</text>
+  <text x="1224" y="302" class="mono-w">dequant = (q + offset)·scale</text>
+  <text x="1210" y="330" class="label-w">• <tspan font-weight="700">激活</tspan>：线性层动态逐 Token 对称 INT8</text>
+  <text x="1210" y="358" class="label-w">• <tspan font-weight="700">混合 KV</tspan>：13 全局层 INT4 (gs=32)</text>
+  <text x="1224" y="380" class="label-w">39 局部滑窗层保持 BF16/FP16</text>
+  <text x="1210" y="408" class="label-w">• <tspan font-weight="700">引擎</tspan>：llama.cpp Q4_K / muse-inf</text>
+  <rect x="1210" y="434" width="294" height="48" rx="6" fill="#064e3b" />
+  <text x="1357" y="464" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#a7f3d0">相对 BF16 仅掉点 2.0%</text>
+
+  <!-- Requantization warning -->
+  <rect x="836" y="518" width="688" height="72" rx="8" fill="#450a0a" stroke="#f87171" />
+  <text x="856" y="544" class="val-w" fill="#fecaca">qat_quantization_spec.json 严格警告：禁止拿反量化权重用更小块（如 MLX gs=64）重量化！</text>
+  <text x="856" y="570" class="label-w">必须复制 gs=256 的 scale/offset 无损对齐 QAD 网格，否则重取整致困惑度恶化 +3.1%~+3.7%。</text>
+
+  <!-- DFlash-2 Drafter -->
+  <rect x="836" y="608" width="688" height="192" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.4" />
+  <text x="858" y="638" class="label-wb" fill="#ddd6fe">DFlash-2 块扩散投机草稿器（~2.8B, 5 层非因果注意力, assistant/config.json）</text>
+  <text x="858" y="668" class="label-w">• <tspan font-weight="700" fill="#c4b5fd">特征挂载</tspan>：取主干 <tspan class="mono-w" font-weight="700">[1, 13, 25, 37, 49]</tspan> 五层隐状态，经 <tspan class="mono-w">conv_kernel=2, rank=256</tspan> 融合。</text>
+  <text x="858" y="698" class="label-w">• <tspan font-weight="700" fill="#c4b5fd">并行块起草（block=16）</tspan>：<tspan class="mono-w">is_causal=false</tspan> 双向滑窗 2048（32Q/8KV），单步并发吐 15–16 词。</text>
+  <text x="858" y="728" class="label-w">• <tspan font-weight="700" fill="#c4b5fd">专属 QAT W4A16</tspan>：与主干同 4-bit（NVFP4 / INT4 gs=256），激活与草稿 KV 留全精度免失真。</text>
+  <text x="858" y="762" class="foot" fill="#94a3b8">配合仅 13 层 4-bit 全局 KV 缓存策略，让 1M 长上下文与高并发本地推理同时落入消费硬件舒适区。</text>
+  <text x="56" y="858" class="foot">来源：huggingface.co/meta-models/Muse-Glimmer-1.5-30B 官方模型卡、config.json、qat_quantization_spec.json 与 assistant/config.json。</text>
+</svg>

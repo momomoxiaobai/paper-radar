@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 14px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #182230; }
+      .sec-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #f8fafc; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .label-b { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .label-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #cbd5e1; }
+      .label-wb { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .mono-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #e2e8f0; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .val-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+      .m-it { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: italic; }
+      .m-rm { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="66" class="title">Muse Glimmer 1.5 (30B) 基准跃升、输出简洁度与一手披露边界审计</text>
+  <text x="56" y="94" class="subtitle">依据 2026-12-18 官方模型卡 Benchmarks &amp; Safety：Agentic Coding 暴涨的同时仅输出竞品 1/3 的废话 Token</text>
+
+  <!-- Left panel: Benchmarks & Token Conciseness -->
+  <rect x="52" y="118" width="760" height="702" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="150" class="sec">一、xhigh 推理档位同量级横评（vs. 1.0、Qwen 3.8-27B、Qwen4-35B-A3B）</text>
+  <text x="76" y="174" class="label">从 1.0 到 1.5 保持相同 29.6B 体积；在编码、终端、桌面控制与智商总榜实现跨代超越</text>
+
+  <!-- Grouped horizontal bar chart -->
+  <rect x="76" y="196" width="712" height="404" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+  <!-- Legend -->
+  <rect x="98" y="212" width="12" height="12" fill="#2563eb" /><text x="116" y="223" class="val" fill="#1d4ed8">Muse Glimmer 1.5</text>
+  <rect x="268" y="212" width="12" height="12" fill="#10b981" /><text x="286" y="223" class="mono">Qwen4-35B-A3B</text>
+  <rect x="424" y="212" width="12" height="12" fill="#f59e0b" /><text x="442" y="223" class="mono">Qwen 3.8-27B</text>
+  <rect x="572" y="212" width="12" height="12" fill="#94a3b8" /><text x="590" y="223" class="mono">Glimmer 1.0</text>
+
+  <!-- Scale max 100 -> 400px (4 px per point) starting at x=280 -->
+  <!-- Row 1: DeepSWE v1.1 (74.1 / 63.0 / 49.1 / 4.4) -->
+  <text x="98" y="264" class="label-b">DeepSWE v1.1 (软件工程)</text>
+  <rect x="280" y="242" width="296" height="13" rx="2" fill="#2563eb" /><text x="584" y="253" class="val" fill="#1d4ed8">74.1</text>
+  <rect x="280" y="257" width="252" height="10" rx="2" fill="#10b981" /><text x="540" y="266" class="mono">63.0</text>
+  <rect x="280" y="269" width="196" height="10" rx="2" fill="#f59e0b" /><text x="484" y="278" class="mono">49.1 (1.0 仅 4.4)</text>
+
+  <!-- Row 2: AutomationBench (65.0 / 57.9 / 48.2 / 6.8) -->
+  <text x="98" y="322" class="label-b">AutomationBench (自动化)</text>
+  <rect x="280" y="300" width="260" height="13" rx="2" fill="#2563eb" /><text x="548" y="311" class="val" fill="#1d4ed8">65.0</text>
+  <rect x="280" y="315" width="232" height="10" rx="2" fill="#10b981" /><text x="520" y="324" class="mono">57.9</text>
+  <rect x="280" y="327" width="193" height="10" rx="2" fill="#f59e0b" /><text x="481" y="336" class="mono">48.2 (1.0 仅 6.8)</text>
+
+  <!-- Row 3: Terminal-Bench 4.1 (34.9 / 21.2 / 5.6 / 0.5) -->
+  <text x="98" y="380" class="label-b">Terminal-Bench 4.1 (终端)</text>
+  <rect x="280" y="358" width="140" height="13" rx="2" fill="#2563eb" /><text x="428" y="369" class="val" fill="#1d4ed8">34.9</text>
+  <rect x="280" y="373" width="85" height="10" rx="2" fill="#10b981" /><text x="373" y="382" class="mono">21.2</text>
+  <rect x="280" y="385" width="22" height="10" rx="2" fill="#f59e0b" /><text x="310" y="394" class="mono">5.6 (1.0 仅 0.5)</text>
+
+  <!-- Row 4: OSWorld v2.1 (32.1 / 17.2 / 22.4 / 1.9) -->
+  <text x="98" y="438" class="label-b">OSWorld v2.1 (桌面操作)</text>
+  <rect x="280" y="416" width="128" height="13" rx="2" fill="#2563eb" /><text x="416" y="427" class="val" fill="#1d4ed8">32.1</text>
+  <rect x="280" y="431" width="90" height="10" rx="2" fill="#f59e0b" /><text x="378" y="440" class="mono">22.4 (Qwen3.8) / 17.2 (Qwen4)</text>
+
+  <!-- Row 5: AA Intelligence Index (34 / 25 / 20 / 6) -->
+  <text x="98" y="496" class="label-b">AA Intelligence Index v5</text>
+  <rect x="280" y="474" width="136" height="13" rx="2" fill="#2563eb" /><text x="424" y="485" class="val" fill="#1d4ed8">34 (Briefcase Elo 1547)</text>
+  <rect x="280" y="489" width="100" height="10" rx="2" fill="#10b981" /><text x="388" y="498" class="mono">25 (Qwen4) / 20 (Qwen3.8/Inkling2)</text>
+
+  <!-- Row 6: Weaknesses -->
+  <text x="98" y="544" class="label-b" fill="#be123c">已知短板项（诚实对照）</text>
+  <text x="280" y="544" class="label">• AA-Omniscience v1.1（事实防幻觉）：<tspan font-weight="700" fill="#be123c">−5.9</tspan>（落后 Qwen4 的 <tspan font-weight="700" fill="#15803d">+2.0</tspan>）</text>
+  <text x="280" y="570" class="label">• ScreenSpot Pro：72.6 / 83.9（略逊 Inkling 2 Mini 的 76.5 / 87.7）</text>
+
+  <!-- Output token conciseness box -->
+  <rect x="76" y="618" width="712" height="182" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="98" y="646" class="sec" fill="#1e3a8a">端侧速度杀手锏：每任务仅输出 66.2K Tokens（不到 Qwen4 的三分之一！）</text>
+  <text x="98" y="680" class="mono">Muse Glimmer 1.5:</text><rect x="260" y="666" width="110" height="18" rx="4" fill="#2563eb" /><text x="378" y="680" class="val" fill="#1d4ed8">66.2K tokens (Intelligence 34)</text>
+  <text x="98" y="712" class="mono">Qwen 3.8-27B:</text><rect x="260" y="698" width="183" height="18" rx="4" fill="#f59e0b" /><text x="451" y="712" class="mono">110.0K (1.66× 废话，仅 20 分)</text>
+  <text x="98" y="744" class="mono">Inkling 2 Mini:</text><rect x="260" y="730" width="252" height="18" rx="4" fill="#64748b" /><text x="520" y="744" class="mono">151.8K (2.29×，仅 20 分)</text>
+  <text x="98" y="776" class="mono">Qwen4-35B-A3B:</text><rect x="260" y="762" width="340" height="18" rx="4" fill="#10b981" /><text x="608" y="776" class="mono">205.1K (3.10×!)</text>
+
+  <!-- Right panel: Safety & Disclosure Audit -->
+  <rect x="836" y="118" width="712" height="702" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="860" y="150" class="sec-w">二、MSSF 安全护栏实测与一手披露边界透明矩阵</text>
+  <text x="860" y="174" class="label-w">严格区分“模型卡与源码配置白纸黑字核验的事实”与“官方尚未发布的训练黑箱”</text>
+
+  <!-- Safety Card -->
+  <rect x="860" y="198" width="664" height="206" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="882" y="226" class="label-wb">1. 安全对齐与 MSSF 风险评估（Moderate or Lower 批准开源）</text>
+  <text x="882" y="256" class="label-w">• <tspan font-weight="700" fill="#6ee7b7">Siren AgentDojo 提示注入</tspan>：攻击 pass@5 从 1.0 的 32.2% 降至 <tspan font-weight="700" fill="#6ee7b7">1.3%</tspan>（正常任务 95.9%）。</text>
+  <text x="882" y="286" class="label-w">• <tspan font-weight="700" fill="#93c5fd">网安自适应越狱拒绝</tspan>：内部 98.3% / 公开聚合 95.8%（对比 Kimi K3 仅 75.5% / 70.2%）。</text>
+  <text x="882" y="316" class="label-w">• <tspan font-weight="700" fill="#93c5fd">化生越狱拒绝</tspan>：BioTIER 98.0% / 内部化学单轮 99.4%（多轮生物/化学 98.3% / 98.8%）。</text>
+  <text x="882" y="346" class="label-w">• <tspan font-weight="700" fill="#93c5fd">失控与诚实度</tspan>：MASK 诚实率 <tspan font-weight="700">91.4%</tspan>，Agentic Misalignment 异常行为仅 <tspan font-weight="700">0.1%</tspan>。</text>
+  <text x="882" y="380" class="foot" fill="#94a3b8">去除拒答后的网安能力分（MBCT 52.3 / HPCT 60.5 / VCT 47.2）显示基础能力强劲；开源微调可能削弱安全护栏。</text>
+
+  <!-- Disclosure Audit Matrix -->
+  <rect x="860" y="422" width="664" height="378" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="882" y="452" class="label-wb">2. 一手资料披露透明审计表（依据 2026-12-18 公开制品）</text>
+
+  <rect x="882" y="472" width="620" height="148" rx="8" fill="#064e3b" stroke="#34d399" />
+  <text x="900" y="498" class="val-w" fill="#a7f3d0">✓ 已通过权重仓库 &amp; JSON 配置完全证实</text>
+  <text x="900" y="526" class="label-w">• 完整 52 层 SWA/NoPE 架构与 50 层 ViT-G/14 参数（含 1.0→1.5 Diff）</text>
+  <text x="900" y="552" class="label-w">• INT4 / NVFP4 数学公式、混合 KV 范围与 DFlash-2 挂载层 [1,13,25,37,49]</text>
+  <text x="900" y="578" class="label-w">• 八仓库 weights + muse-inference + llama.cpp/SGLang/vLLM 启动命令与 PR</text>
+  <text x="900" y="604" class="label-w">• 模型卡 25+ 项能力/安全基准分、采样参数与 Apache 2.0 授权边界</text>
+
+  <rect x="882" y="636" width="620" height="144" rx="8" fill="#450a0a" stroke="#f87171" />
+  <text x="900" y="662" class="val-w" fill="#fecaca">✕ 尚未公开或暂无法通过公开文档核验（拒绝臆测）</text>
+  <text x="900" y="690" class="label-w">• 完整独立技术报告 PDF 尚未发布（methodology 网页对脚本返回 HTTP 403）</text>
+  <text x="900" y="716" class="label-w">• 预训练总 Token 数、多阶段退火配比及第三方/Meta 内部数据比例</text>
+  <text x="900" y="742" class="label-w">• 后训练 Agentic RL 奖励细节、reasoning_effort 四档训练策略与总算力 FLOPs</text>
+  <text x="900" y="768" class="label-w">• 硬件实测 tokens/s 吞吐曲线及 QAD 分任务细粒度掉点对照表</text>
+  <text x="56" y="858" class="foot">来源：huggingface.co/meta-models/Muse-Glimmer-1.5-30B 官方模型卡（2026-12-18）及一手仓库文件核查。</text>
+</svg>

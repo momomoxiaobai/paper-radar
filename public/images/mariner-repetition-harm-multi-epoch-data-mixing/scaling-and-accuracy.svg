@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 14px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #182230; }
+      .sec-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #f8fafc; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .label-b { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .label-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #cbd5e1; }
+      .label-wb { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .mono-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #e2e8f0; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .val-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+      .m-it { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: italic; }
+      .m-rm { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="66" class="title">从 3×10¹⁸ 到 10²¹ FLOPs：MARINER 的省算力倍率与未见测试集保真度</text>
+  <text x="56" y="94" class="subtitle">依据 arXiv:2612.28402 Tables 2, 10, 14, 15 &amp; Figs 10, 11, 13：在 39 桶 6.99T 数据池与 67B MoE 上的全链路实证</text>
+
+  <!-- Left panel: Scaling ladder -->
+  <rect x="52" y="118" width="736" height="702" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="150" class="sec">一、跨 350 倍算力阶梯（Uncheatable Eval BPB &amp; 等效算力倍率）</text>
+  <text x="76" y="174" class="label">四档模型缩放至 3.38B / 46.3B tokens（10<tspan dy="-4" font-size="10">21</tspan><tspan dy="4"> FLOPs）；同等 BPB 下省算力优势随规模反而继续扩大</tspan></text>
+
+  <rect x="92" y="202" width="664" height="340" fill="#ffffff" stroke="#cbd5e1" />
+  <line x1="120" y1="510" x2="730" y2="510" stroke="#94a3b8" stroke-width="1.5" />
+  <line x1="120" y1="225" x2="120" y2="510" stroke="#94a3b8" stroke-width="1.5" />
+  <line x1="120" y1="447" x2="730" y2="447" stroke="#e2e8f0" stroke-dasharray="4 4" />
+  <line x1="120" y1="353" x2="730" y2="353" stroke="#e2e8f0" stroke-dasharray="4 4" />
+  <line x1="120" y1="260" x2="730" y2="260" stroke="#e2e8f0" stroke-dasharray="4 4" />
+  <text x="112" y="451" text-anchor="end" class="mono">0.75</text>
+  <text x="112" y="357" text-anchor="end" class="mono">0.90</text>
+  <text x="112" y="264" text-anchor="end" class="mono">1.05</text>
+
+  <polyline fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 4" points="140,266.4 305,351.8 515,434.7 700,465.4" />
+  <polyline fill="none" stroke="#f59e0b" stroke-width="3" points="140,289.0 305,370.0 515,450.3 700,478.6" />
+  <polyline fill="none" stroke="#2563eb" stroke-width="4" points="140,301.5 305,381.9 515,460.4 700,487.4" />
+  <circle cx="140" cy="266.4" r="5" fill="#64748b"/><circle cx="305" cy="351.8" r="5" fill="#64748b"/><circle cx="515" cy="434.7" r="5" fill="#64748b"/><circle cx="700" cy="465.4" r="5" fill="#64748b"/>
+  <circle cx="140" cy="289.0" r="5" fill="#d97706"/><circle cx="305" cy="370.0" r="5" fill="#d97706"/><circle cx="515" cy="450.3" r="5" fill="#d97706"/><circle cx="700" cy="478.6" r="5" fill="#d97706"/>
+  <circle cx="140" cy="301.5" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/><circle cx="305" cy="381.9" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/><circle cx="515" cy="460.4" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/><circle cx="700" cy="487.4" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+
+  <text x="150" y="238" class="mono" fill="#64748b">1.038 (Prop)</text>
+  <text x="150" y="294" class="mono" fill="#d97706">1.002 (Olmix)</text>
+  <text x="148" y="330" class="val" fill="#1d4ed8">0.982 (MARINER)</text>
+
+  <text x="695" y="446" text-anchor="end" class="mono" fill="#64748b">Prop: 0.721 (3.25× 算力)</text>
+  <text x="695" y="466" text-anchor="end" class="mono" fill="#d97706">Olmix: 0.700 (1.61× 算力)</text>
+  <text x="695" y="503" text-anchor="end" class="val" fill="#1d4ed8">MARINER: 0.686 (1.00×)</text>
+
+  <text x="140" y="532" text-anchor="middle" class="mono">3×10¹⁸</text>
+  <text x="305" y="532" text-anchor="middle" class="mono">2×10¹⁹</text>
+  <text x="515" y="532" text-anchor="middle" class="mono">3×10²⁰</text>
+  <text x="700" y="532" text-anchor="middle" class="mono">10²¹ FLOPs</text>
+
+  <!-- Multiplier summary table card -->
+  <rect x="76" y="562" width="688" height="238" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="98" y="592" class="sec">两大目标 10²¹ FLOPs 实测省算力倍率与 67B MoE 验证（Tables 14 &amp; Sec 5.3）</text>
+  <rect x="98" y="610" width="644" height="32" rx="6" fill="#eff6ff" />
+  <text x="114" y="631" class="label-b">目标与规模</text>
+  <text x="360" y="631" class="label-b">相对 Proportional</text>
+  <text x="520" y="631" class="label-b">相对 UniMax-8</text>
+  <text x="645" y="631" class="label-b">相对 Olmix</text>
+
+  <text x="114" y="666" class="label">Uncheatable Eval (10²¹)</text>
+  <text x="360" y="666" class="val" fill="#1d4ed8">3.25× (省 69%)</text>
+  <text x="520" y="666" class="mono">2.57× (61%)</text>
+  <text x="645" y="666" class="val" fill="#d97706">1.61× (38%)</text>
+  <line x1="98" y1="680" x2="742" y2="680" stroke="#e2e8f0" />
+
+  <text x="114" y="706" class="label">OlmoBaseEval Easy (10²¹)</text>
+  <text x="360" y="706" class="val" fill="#1d4ed8">5.88× (省 83%)</text>
+  <text x="520" y="706" class="mono">2.00× (50%)</text>
+  <text x="645" y="706" class="val" fill="#d97706">1.35× (26%)</text>
+  <line x1="98" y1="720" x2="742" y2="720" stroke="#e2e8f0" />
+
+  <text x="114" y="746" class="label">生产级 67B MoE (10T tokens)</text>
+  <text x="360" y="746" class="val" fill="#15803d">2.5× 算力乘数 (BPB 0.252 vs 0.262, −3.8%)</text>
+  <text x="114" y="778" class="foot">注：在 10²¹ FLOPs（3.38B / 46.3B）与 67B MoE 上均采用同一套模拟轮次对齐下采样准则，未重调超参。</text>
+
+  <!-- Right panel: Held-out generalization & Downstream Accuracy -->
+  <rect x="812" y="118" width="736" height="702" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="836" y="150" class="sec-w">二、未见最优区外推精度（Table 10）与 51 任务下游准确率（Fig 11）</text>
+  <text x="836" y="174" class="label-w">RegMix/样条在训练集或 CV 上漂亮但一进最佳区间即崩塌；MARINER 实测将 51 题均值推至 36.4%</text>
+
+  <!-- Top card: Best Held-out RMSE & Spearman comparison -->
+  <rect x="836" y="198" width="688" height="296" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="228" class="label-wb">1. 最佳未见配比子集（Best Held-out: 126/95 组最优配比）预测误差与排序相关性</text>
+
+  <text x="858" y="264" class="label-w">Uncheatable Eval Best-126（RMSE ↓ / Spearman ρ ↑）</text>
+  <!-- Bar rows -->
+  <rect x="858" y="276" width="76" height="22" rx="4" fill="#10b981" />
+  <text x="946" y="292" class="mono-w" fill="#34d399">MARINER: 0.0038 BPB  |  ρ = 0.931</text>
+
+  <rect x="858" y="306" width="254" height="22" rx="4" fill="#f59e0b" />
+  <text x="1122" y="322" class="mono-w">Olmix: 0.0145  |  ρ = 0.589</text>
+
+  <rect x="858" y="336" width="332" height="22" rx="4" fill="#f97316" />
+  <text x="1200" y="352" class="mono-w">RegMix (调优): 0.0190  |  ρ = 0.613</text>
+
+  <rect x="858" y="366" width="424" height="22" rx="4" fill="#ef4444" />
+  <text x="1292" y="382" class="mono-w">RegMix 原版: 0.0284 | ρ=0.303</text>
+
+  <text x="858" y="420" class="label-w">OBE Easy-95：MARINER <tspan font-weight="700" fill="#34d399">0.0089 (ρ=0.802)</tspan> vs Olmix 0.0314 (0.693) vs 样条 <tspan font-weight="700" fill="#fca5a5">0.0480 (−0.208)</tspan></text>
+  <text x="858" y="452" class="label-w">去消融警报（Table 11）：去掉 h(E) 伤害项 → OBE CV ρ 从 0.878 跌至 0.754；换权重 w → 0.828</text>
+  <text x="858" y="478" class="label-w">注：三次样条在 CV 看似 ρ=0.886，一进最核心最优角区相关性竟跌成负值 −0.208。</text>
+
+  <!-- Bottom card: 51-task downstream accuracy -->
+  <rect x="836" y="514" width="688" height="286" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="544" class="label-wb">2. 10²¹ FLOPs 下 51 项 OlmoBaseEval Easy 下游实测准确率（Table 15 &amp; Fig 11）</text>
+
+  <!-- 4 vertical bars -->
+  <rect x="880" y="646" width="110" height="90" rx="6" fill="#475569" />
+  <text x="935" y="636" text-anchor="middle" class="val-w">30.1%</text>
+  <text x="935" y="758" text-anchor="middle" class="label-w">Proportional</text>
+
+  <rect x="1030" y="622" width="110" height="114" rx="6" fill="#64748b" />
+  <text x="1085" y="612" text-anchor="middle" class="val-w">32.7%</text>
+  <text x="1085" y="758" text-anchor="middle" class="label-w">UniMax-8</text>
+
+  <rect x="1180" y="598" width="110" height="138" rx="6" fill="#d97706" />
+  <text x="1235" y="588" text-anchor="middle" class="val-w">35.1%</text>
+  <text x="1235" y="758" text-anchor="middle" class="label-w">Olmix (调优)</text>
+
+  <rect x="1330" y="580" width="140" height="156" rx="6" fill="#10b981" stroke="#6ee7b7" stroke-width="2" />
+  <text x="1400" y="570" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#6ee7b7">36.4% (+6.3 pp)</text>
+  <text x="1400" y="758" text-anchor="middle" class="label-wb">MARINER</text>
+
+  <text x="858" y="786" class="label-w">代码/数学大涨（HumanEval 17.1 vs 6.1%, MBPP 18.2 vs 6.4%），常识 NQ 小幅权衡 32.5 vs 35.7%</text>
+  <text x="56" y="858" class="foot">来源：arXiv:2612.28402 Tables 2, 10, 11, 14, 15 &amp; Figs 10, 11, 13。</text>
+</svg>

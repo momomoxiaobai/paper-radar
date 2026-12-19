@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 14px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #182230; }
+      .sec-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #f8fafc; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .label-b { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .label-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #cbd5e1; }
+      .label-wb { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .mono-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #e2e8f0; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .val-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+      .m-it { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: italic; }
+      .m-rm { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="66" class="title">Shared-Detectability Model (SDM) 三头解耦架构与两大数据实测战绩</text>
+  <text x="56" y="94" class="subtitle">依据 arXiv:2612.28564 Eqs 4–7, Fig 1, Table 2 &amp; Fig 2b–d：用海量无验证器日志稳住风险，仅 4 参接入新验证器</text>
+
+  <!-- Left panel: SDM Architecture -->
+  <rect x="52" y="118" width="712" height="702" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="150" class="sec">一、SDM 架构：风险头独占大样本，共享可检测性压缩为 4 参数（Fig 1）</text>
+  <text x="76" y="174" class="label">误差界 |NB̂_a−NB_a| ≤ rB·ϵ_Se + (1−r)H·ϵ_FA + <tspan font-weight="700" fill="#dc2626">(B+H)·ϵ_r</tspan>（Eq 4：ϵ_r 无衰减须大样本！）</text>
+
+  <!-- Risk Head Box -->
+  <rect x="76" y="198" width="664" height="142" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.4" />
+  <text x="98" y="228" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#1e3a8a">1. 独立初始风险头 r̂_θ(s) —— 吃透全部无验证器在线日志</text>
+  <text x="98" y="256" class="label">• 输入状态特征 φ(s)（集成概率均值/方差/离散度/熵/类别），以二元交叉熵拟合 + 温度缩放校准。</text>
+  <text x="98" y="282" class="label">• 无需跑任何昂贵验证器即可收集大量标签；所有基线均共享这颗强力风险头，且据此构建强参考 π₀。</text>
+  <text x="98" y="312" class="val" fill="#1d4ed8">消融警报：若只用配对日志训练 r̂，高置信三分位校准误差 0.009 → 0.041，净收益惨亏 −7.7/千例！</text>
+
+  <!-- Shared Detectability & FA Heads -->
+  <rect x="76" y="358" width="664" height="222" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="98" y="388" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">2. 共享可检测性头 u_ω(s) 与误报头 v_ω(s) + 4 参数层级先验（Eqs 5–7）</text>
+  <rect x="98" y="404" width="620" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+  <text x="108" y="428" font-size="13.0" fill="#0f172a">
+    <tspan class="m-rm">logit </tspan><tspan class="m-it">P</tspan><tspan class="m-rm">(</tspan><tspan class="m-it">D</tspan><tspan dy="3" font-size="10" class="m-it">a</tspan><tspan dy="-3" class="m-rm">=1 | </tspan><tspan class="m-it">E</tspan><tspan dy="3" font-size="10">0</tspan><tspan dy="-3" class="m-rm">=1, </tspan><tspan class="m-it">s</tspan><tspan class="m-rm">) = </tspan><tspan class="m-it" font-weight="700">α</tspan><tspan dy="3" font-size="10" class="m-it">a</tspan><tspan dy="-3" class="m-rm"> + </tspan><tspan class="m-it" font-weight="700">β</tspan><tspan dy="3" font-size="10" class="m-it">a</tspan><tspan dy="-3" class="m-it"> u</tspan><tspan dy="3" font-size="10" class="m-it">ω</tspan><tspan dy="-3" class="m-rm">(</tspan><tspan class="m-it">s</tspan><tspan class="m-rm">)   |   logit </tspan><tspan class="m-it">P</tspan><tspan class="m-rm">(</tspan><tspan class="m-it">D</tspan><tspan dy="3" font-size="10" class="m-it">a</tspan><tspan dy="-3" class="m-rm">=1 | </tspan><tspan class="m-it">E</tspan><tspan dy="3" font-size="10">0</tspan><tspan dy="-3" class="m-rm">=0, </tspan><tspan class="m-it">s</tspan><tspan class="m-rm">) = </tspan><tspan class="m-it" font-weight="700">γ</tspan><tspan dy="3" font-size="10" class="m-it">a</tspan><tspan dy="-3" class="m-rm"> + </tspan><tspan class="m-it" font-weight="700">η</tspan><tspan dy="3" font-size="10" class="m-it">a</tspan><tspan dy="-3" class="m-it"> v</tspan><tspan dy="3" font-size="10" class="m-it">ω</tspan><tspan dy="-3" class="m-rm">(</tspan><tspan class="m-it">s</tspan><tspan class="m-rm">)</tspan>
+  </text>
+  <text x="108" y="452" class="foot">多分类直接建模 1 − ψ_a(s)；仅保留 ξ_a = (α_a, β_a, γ_a, η_a) ~ N(μ + Γm_a, Σ) 4 个验证器参数</text>
+
+  <text x="98" y="490" class="label">• <tspan font-weight="700">新验证器接入</tspan>：冻结 (u_ω, v_ω)，仅对新成员 a* 的 4 维 ξ_a* 在 n_adapt=25–100</text>
+  <text x="114" y="514" class="label">样本上做 MAP + Laplace 协方差更新（仅 ~15 个错题即够稳健收敛！）。</text>
+  <text x="98" y="544" class="label">• <tspan font-weight="700">防负迁移阀</tspan>：训练集内跑嵌套留一（LOVO），若否定秩-1 结构自动退回独立模型 G2-ind。</text>
+  <text x="98" y="568" class="label">• <tspan font-weight="700">Learn-then-Test 认证</tspan>：以 1−δ 置信度将正常样本误翻率死锁在 α ∈ {2%, 1%, 0.5%} 内。</text>
+
+  <!-- Summary of routing policy -->
+  <rect x="76" y="598" width="664" height="202" rx="10" fill="#ecfdf5" stroke="#86efac" stroke-width="1.2" />
+  <text x="98" y="628" class="sec" fill="#15803d">3. 决策路由规则（20% 咨询预算限制 τ，Eq 8）与跨队列泛化</text>
+  <text x="98" y="658" class="label">• 仅当 <tspan font-weight="700">max_a value_a &gt; max(0, value_direct) + τ</tspan> 时付费请 a★ 上场，否则走 π₀。</text>
+  <text x="98" y="686" class="label">• <tspan font-weight="700">VinDr-CXR（15,000 张）外部迁移</tspan>：冻结 RSNA 触发超预算咨询（27.4%，NB 5.2）；</text>
+  <text x="114" y="712" class="label">仅重校准风险头 r̂ 即回血至 <tspan font-weight="700" fill="#15803d">11.8</tspan>，再补重适配验证器达到 <tspan font-weight="700" fill="#15803d">13.9 vs 11.2</tspan>（+2.7 [0.4, 5.1]）。</text>
+  <text x="98" y="746" class="label">• <tspan font-weight="700">Learn-then-Test 实测护栏</tspan>：RSNA 替换误翻率严格落于 1.21% / 0.74% / 0.36%（均 &lt; α）。</text>
+
+  <!-- Right panel: Benchmarks MMLU-Pro + RSNA Onboarding -->
+  <rect x="788" y="118" width="760" height="702" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="812" y="150" class="sec-w">二、MMLU-Pro（P1）与 RSNA（P2）净收益实测 &amp; ViT 负迁移边界（Table 2, Fig 2）</text>
+  <text x="812" y="174" class="label-w">以风险参考 π₀ 为 0 基准，统计每千例决策损失净降低（NB ↑）与占分层 Oracle 恢复度（Rec. ↑）</text>
+
+  <!-- Top table bars: MMLU-Pro vs RSNA -->
+  <rect x="812" y="198" width="712" height="316" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="834" y="228" class="label-wb">1. 主流路由基线全面对决（MMLU-Pro P1 多分类拒答 vs RSNA P2 n_adapt=100 升级）</text>
+
+  <!-- Columns headers -->
+  <text x="834" y="258" class="mono-w">方法</text>
+  <text x="1080" y="258" class="mono-w">MMLU-Pro NB (Rec.)</text>
+  <text x="1310" y="258" class="mono-w">RSNA NB (Rec.)</text>
+  <line x1="834" y1="268" x2="1502" y2="268" stroke="#475569" />
+
+  <!-- Rows -->
+  <text x="834" y="294" class="mono-w" fill="#94a3b8">Accuracy-based selection</text>
+  <rect x="1080" y="280" width="90" height="14" rx="3" fill="#64748b" /><text x="1178" y="293" class="mono-w">22.3 (47%)</text>
+  <rect x="1310" y="280" width="60" height="14" rx="3" fill="#64748b" /><text x="1378" y="293" class="mono-w">12.4 (37%)</text>
+
+  <text x="834" y="326" class="mono-w" fill="#94a3b8">CAPA / Directional Agree.</text>
+  <rect x="1080" y="312" width="112" height="14" rx="3" fill="#64748b" /><text x="1200" y="325" class="mono-w">24.9 / 27.8</text>
+  <rect x="1310" y="312" width="74" height="14" rx="3" fill="#64748b" /><text x="1392" y="325" class="mono-w">13.6 / 15.0</text>
+
+  <text x="834" y="358" class="mono-w">RACER (最强能力型 L2D)</text>
+  <rect x="1080" y="344" width="122" height="14" rx="3" fill="#f59e0b" /><text x="1210" y="357" class="mono-w" fill="#fde047">30.1 (64%)</text>
+  <rect x="1310" y="344" width="102" height="14" rx="3" fill="#f59e0b" /><text x="1420" y="357" class="mono-w">20.8 (62%)</text>
+
+  <text x="834" y="390" class="mono-w">Dev. Comparator / Pooled MLP</text>
+  <rect x="1080" y="376" width="142" height="14" rx="3" fill="#38bdf8" /><text x="1230" y="389" class="mono-w">35.1 (74%)</text>
+  <rect x="1310" y="376" width="108" height="14" rx="3" fill="#38bdf8" /><text x="1426" y="389" class="mono-w">21.6 (64%)</text>
+
+  <text x="834" y="422" class="mono-w">G2-ind fallback (独立模型)</text>
+  <rect x="1080" y="408" width="145" height="14" rx="3" fill="#818cf8" /><text x="1233" y="421" class="mono-w">35.9 (76%)</text>
+  <rect x="1310" y="408" width="84" height="14" rx="3" fill="#ef4444" /><text x="1402" y="421" class="mono-w" fill="#fca5a5">17.2 (少样本塌!)</text>
+
+  <text x="834" y="456" class="val-w" fill="#34d399">SDM (本文主方法)</text>
+  <rect x="1080" y="440" width="152" height="18" rx="4" fill="#10b981" /><text x="1240" y="454" class="val-w" fill="#6ee7b7">36.9 (78%)</text>
+  <rect x="1310" y="440" width="124" height="18" rx="4" fill="#10b981" /><text x="1442" y="454" class="val-w" fill="#6ee7b7">24.6 (73%)</text>
+
+  <text x="834" y="494" class="foot" fill="#94a3b8">MMLU-Pro 上比最强能力型学习器 RACER 高出 +6.8/1k (p&lt;0.001) 且随着配对样本 500→5,000 增至全量丝毫不收敛！</text>
+
+  <!-- Bottom card: Onboarding curve & V6 negative transfer warning -->
+  <rect x="812" y="532" width="712" height="268" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="834" y="562" class="label-wb">2. 少样本接入甜区（Fig 2c）与单一跨架构验证器 V6 的诚实负迁移边界（Fig 2d）</text>
+
+  <rect x="834" y="582" width="324" height="196" rx="8" fill="#064e3b" stroke="#34d399" />
+  <text x="852" y="610" class="label-wb" fill="#a7f3d0">RSNA 少样本接入优势曲线</text>
+  <text x="852" y="640" class="label-w">• <tspan font-weight="700">n_adapt = 25 (仅 0–9 错题)</tspan>：</text>
+  <text x="866" y="664" class="val-w" fill="#6ee7b7">SDM 净优势飙升至 +4.6 [1.4, 7.9]</text>
+  <text x="852" y="694" class="label-w">• <tspan font-weight="700">n_adapt = 100 (约 15 错题)</tspan>：</text>
+  <text x="866" y="718" class="val-w" fill="#6ee7b7">+3.0 [0.5, 5.6]（60 次里 46 次正收益）</text>
+  <text x="852" y="748" class="label-w">• 全量数据下与比较器打平（−0.3）</text>
+
+  <rect x="1178" y="582" width="324" height="196" rx="8" fill="#450a0a" stroke="#f87171" />
+  <text x="1196" y="610" class="label-wb" fill="#fecaca">必须警惕的架构边界（V6 ViT）</text>
+  <text x="1196" y="640" class="label-w">• <tspan font-weight="700">V1–V5 (DenseNet/ConvNeXt)</tspan>：</text>
+  <text x="1210" y="664" class="label-w" fill="#6ee7b7">5/5 全部正收益，共享结构成立</text>
+  <text x="1196" y="694" class="label-w">• <tspan font-weight="700" fill="#fca5a5">V6 (唯一 ViT-B/16 验证器)</tspan>：</text>
+  <text x="1210" y="718" class="label-w">检测似然跌至 −0.63（仅 3/10 正收益）</text>
+  <text x="1196" y="748" class="label-w">• 整家族留一测试：LLM 降为 +0.2</text>
+  <text x="56" y="858" class="foot">来源：arXiv:2612.28564 Eqs 4–8, Fig 1, Table 2 &amp; Fig 2b–d。</text>
+</svg>

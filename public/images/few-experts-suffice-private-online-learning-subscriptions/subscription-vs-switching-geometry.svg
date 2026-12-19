@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 14px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #182230; }
+      .sec-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #f8fafc; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .label-b { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .label-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #cbd5e1; }
+      .label-wb { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .mono-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #e2e8f0; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .val-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+      .m-it { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: italic; }
+      .m-rm { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="66" class="title">限切换 vs. 限订阅的复杂度分离，与优势势函数倍增 + 递归收割</text>
+  <text x="56" y="94" class="subtitle">依据 arXiv:2612.28113 Sec 1, 2, 4 &amp; Figs 1–4：如何只买单 polylog(N,T) 位专家却高频切换拿回 Õ(√T) 遗憾？</text>
+
+  <!-- Left panel: Switching vs Subscriptions + Softmin potential -->
+  <rect x="52" y="118" width="736" height="702" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="150" class="sec">一、为什么“切换需要 √T 次，订阅却只需 polylog(N,T) 位”？</text>
+  <text x="76" y="174" class="label">买断进池之后在已订阅专家间来回切完全免费；核心是把历史领先“优势资本”变成抗折腾垫子</text>
+
+  <!-- Model contrast table -->
+  <rect x="76" y="196" width="688" height="196" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="98" y="224" class="label-b">1. 四种资源受限在线学习模型对比（Sec 1.2）</text>
+  <rect x="98" y="236" width="644" height="28" rx="4" fill="#eff6ff" />
+  <text x="114" y="255" class="label-b">模型约束</text>
+  <text x="310" y="255" class="label-b">观察权限</text>
+  <text x="455" y="255" class="label-b">受限代价</text>
+  <text x="610" y="255" class="label-b">Õ(√T) 遗憾代价</text>
+
+  <text x="114" y="284" class="label">Limited Switching</text>
+  <text x="310" y="284" class="mono">全 N 位</text>
+  <text x="455" y="284" class="label">相邻轮换人</text>
+  <text x="610" y="284" class="val" fill="#dc2626">Θ̃(√T) 下界锁死</text>
+  <line x1="98" y1="296" x2="742" y2="296" stroke="#e2e8f0" />
+
+  <text x="114" y="318" class="label">Limited Advice / Memory</text>
+  <text x="310" y="318" class="mono">局部 / 全员</text>
+  <text x="455" y="318" class="label">查看 / 实时池大小</text>
+  <text x="610" y="318" class="mono">可淘汰换新(总人仍多)</text>
+  <line x1="98" y1="330" x2="742" y2="330" stroke="#e2e8f0" />
+
+  <text x="114" y="354" class="val" fill="#15803d">Limited Subscriptions</text>
+  <text x="310" y="354" class="mono">全 N 位免费看</text>
+  <text x="455" y="354" class="label">累计买断不同专家数</text>
+  <text x="610" y="354" class="val" fill="#15803d">polylog(N, T) (Thm 4)!</text>
+  <text x="114" y="380" class="foot">下界：遗忘对手至少需 Ω(min(log N, T)) 订阅（Thm 6）；自适应对手逼近 Ω(T)（Thm 7）。</text>
+
+  <!-- Softmin potential & Doubling (Alg 4) -->
+  <rect x="76" y="410" width="688" height="390" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" />
+  <text x="98" y="440" class="sec" fill="#1e3a8a">2. 外循环核心：移位优势 a_{it} 与 Softmin 势函数倍增（Alg 4, Sec 4.2）</text>
+  <rect x="98" y="456" width="644" height="58" rx="8" fill="#ffffff" stroke="#bfdbfe" />
+  <text x="116" y="490" font-size="15.5" fill="#0f172a">
+    <tspan class="m-it">a</tspan><tspan dy="3" font-size="11" class="m-it">it</tspan><tspan dy="-3" class="m-rm"> = </tspan><tspan class="m-it">L</tspan><tspan dy="3" font-size="11">0</tspan><tspan dy="-3" class="m-rm"> + </tspan><tspan class="m-it">G</tspan><tspan dy="3" font-size="11" class="m-rm">alg,</tspan><tspan dy="0" font-size="11" class="m-it">t</tspan><tspan dy="-3" class="m-rm"> − </tspan><tspan class="m-it">G</tspan><tspan dy="3" font-size="11" class="m-it">it</tspan><tspan dy="-3" class="m-rm">,    </tspan><tspan class="m-it" font-weight="700">S</tspan><tspan dy="3" font-size="11" class="m-it">t</tspan><tspan dy="-3" class="m-rm"> = −</tspan><tspan class="m-rm">1/</tspan><tspan class="m-it">η</tspan><tspan class="m-rm"> ln ∑ exp(−</tspan><tspan class="m-it">η a</tspan><tspan dy="3" font-size="11" class="m-it">it</tspan><tspan dy="-3" class="m-rm">)   (</tspan><tspan class="m-it">η</tspan><tspan class="m-rm">=8</tspan><tspan class="m-it">s</tspan><tspan class="m-rm">/</tspan><tspan class="m-it">L</tspan><tspan class="m-rm">)</tspan>
+  </text>
+
+  <!-- Step boxes for BoostAdvantage -->
+  <rect x="98" y="528" width="204" height="122" rx="8" fill="#ffffff" stroke="#60a5fa" />
+  <text x="200" y="554" text-anchor="middle" class="label-b" fill="#1d4ed8">Step 1: 抽样底池 I</text>
+  <text x="114" y="580" class="label">按 D(i) ∝ exp(−ηa_{it₀})</text>
+  <text x="114" y="604" class="label">抽 m = 4r/q 位订阅，</text>
+  <text x="114" y="628" class="label">池内跑 Hedge 定基线 B</text>
+
+  <line x1="306" y1="589" x2="334" y2="589" stroke="#2563eb" stroke-width="2" />
+  <rect x="338" y="528" width="204" height="122" rx="8" fill="#ffffff" stroke="#60a5fa" />
+  <text x="440" y="554" text-anchor="middle" class="label-b" fill="#1d4ed8">Step 2: HarvestGain</text>
+  <text x="354" y="580" class="label">多数派输给 B；若少数</text>
+  <text x="354" y="604" class="label">黑马 J_t 飙升则截获</text>
+  <text x="354" y="628" class="label">≥ αℓ − 16√T 增量！</text>
+
+  <line x1="546" y1="589" x2="574" y2="589" stroke="#2563eb" stroke-width="2" />
+  <rect x="578" y="528" width="164" height="122" rx="8" fill="#1d4ed8" />
+  <text x="660" y="554" text-anchor="middle" class="val-w">Step 3: 势能倍增</text>
+  <text x="594" y="582" class="label-w">高概率 S_t 从 7L/8</text>
+  <text x="594" y="606" class="label-w">推高至 2L，于是令</text>
+  <text x="594" y="630" class="val-w" fill="#fde047">L ← 2L (至多 2r 次!)</text>
+
+  <text x="98" y="680" class="label">• <tspan font-weight="700">为什么用 Softmin 而不用 min_i a_{it}？</tspan>在重复折半场景下，即使一半专家掉队，只要还有存活者紧咬，硬</text>
+  <text x="114" y="704" class="label">极小值纹丝不动；而 Softmin 能精准记下“剩下一半掉队”带来的指数权重净收益，推动势能不断翻倍。</text>
+  <text x="98" y="732" class="label">• 只要始终保持 min_i a_{it} ≥ 0，总遗憾便严格以起点资本 <tspan font-weight="700" fill="#1d4ed8">L₀ = Õ(√T)</tspan> 封顶。</text>
+  <text x="98" y="760" class="foot">r=log₂T, s=log₂N；每次 η 减半，Softmin 下界刚好满足 S_t ≥ 2L−(ln N)/η_new = 7(2L)/8 无缝衔接。</text>
+
+  <!-- Right panel: HarvestGain mechanism -->
+  <rect x="812" y="118" width="736" height="702" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="836" y="150" class="sec-w">二、内循环 HarvestGain：几何尾随机阈值 + 减半递归（Alg 3）</text>
+  <text x="836" y="174" class="label-w">如何阻止遗忘对手“骗你买单订阅后立刻躺平”以及“第三匹黑马半路截胡”？（Figs 3–4）</text>
+
+  <!-- Card 1: Geometric Tail Thresholds -->
+  <rect x="836" y="198" width="688" height="222" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="228" class="label-wb">1. 对抗“钓鱼式回调”：指数级几何尾随机阈值 r_i ∈ {1, ..., 1/α}</text>
+  <rect x="858" y="244" width="644" height="48" rx="8" fill="#020617" stroke="#475569" />
+  <text x="874" y="274" font-size="14.2" fill="#f8fafc">
+    <tspan class="m-rm">Pr[</tspan><tspan class="m-it">r</tspan><tspan dy="3" font-size="11" class="m-it">i</tspan><tspan dy="-3" class="m-rm"> ≤ </tspan><tspan class="m-it">j</tspan><tspan class="m-rm">] = </tspan><tspan class="m-it">p</tspan><tspan dy="-5" font-size="11" class="m-rm">1/</tspan><tspan dy="0" font-size="11" class="m-it">α</tspan><tspan dy="0" font-size="11" class="m-rm"> − </tspan><tspan dy="0" font-size="11" class="m-it">j</tspan><tspan dy="5" class="m-rm">,    Pr[</tspan><tspan class="m-it">r</tspan><tspan dy="3" font-size="11" class="m-it">i</tspan><tspan dy="-3" class="m-rm"> = </tspan><tspan class="m-it">j</tspan><tspan class="m-rm">] = (1−</tspan><tspan class="m-it">p</tspan><tspan class="m-rm">)·Pr[</tspan><tspan class="m-it">r</tspan><tspan dy="3" font-size="11" class="m-it">i</tspan><tspan dy="-3" class="m-rm"> ≤ </tspan><tspan class="m-it">j</tspan><tspan class="m-rm">]    (</tspan><tspan class="m-it">p</tspan><tspan class="m-rm"> = 1 − 1/(2</tspan><tspan dy="-5" font-size="10">8</tspan><tspan dy="5" class="m-it">r</tspan><tspan class="m-rm">))</tspan>
+  </text>
+  <text x="858" y="320" class="label-w">• <tspan font-weight="700" fill="#fde047">核心巧思（至多 2 个坏档位）</tspan>：任意专家 i 穿越两档阈值耗时超过半程 T̃/2 的“坏档位”</text>
+  <text x="872" y="344" class="label-w">全区间最多只有 2 个。一旦踩中第 j≥2 档才可能在拿下一档增益前就耗尽时间而亏损。</text>
+  <text x="858" y="372" class="label-w">• <tspan font-weight="700" fill="#34d399">去除了 N 倍并集灾难</tspan>：经单调耦合对全部 N 个专家求和，总失败概率仅受控于</text>
+  <text x="872" y="398" class="val-w" fill="#6ee7b7">Pr[fail] ≤ N·p^(1/α − 1) + 2(1−p) ≤ 1/(32r)  （第二项彻底与专家总数 N 无关！）</text>
+
+  <!-- Card 2: Phase 1 -> Phase 2 Recursion -->
+  <rect x="836" y="438" width="688" height="362" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="468" class="label-wb">2. Phase 1 → Phase 2 对半递归与双专家兜底（深度 ≤ log₂ T̃ ≤ r）</text>
+
+  <rect x="858" y="488" width="308" height="148" rx="8" fill="#0f172a" stroke="#38bdf8" />
+  <text x="876" y="516" class="val-w" fill="#7dd3fc">Phase 1：静默跟跑基线 B</text>
+  <text x="876" y="544" class="label-w">• 持续用已知底池 B 下注（0 新订阅）</text>
+  <text x="876" y="570" class="label-w">• 一旦首位黑马 i* 在 t* 达到阈值：</text>
+  <text x="888" y="596" class="mono-w" fill="#fde047">G_{i*t*} − G_{Bt*} ≥ r_{i*}·αℓ</text>
+  <text x="876" y="622" class="label-w">→ 掏钱订阅 i*，切入 Phase 2！</text>
+
+  <line x1="1170" y1="562" x2="1196" y2="562" stroke="#38bdf8" stroke-width="2.5" />
+  <rect x="1200" y="488" width="302" height="148" rx="8" fill="#064e3b" stroke="#34d399" />
+  <text x="1218" y="516" class="val-w" fill="#6ee7b7">Phase 2：B' 兜底 + 递归防截胡</text>
+  <text x="1218" y="544" class="label-w">• 取半窗 T̃' = min(⌊T̃/2⌋, T̃−t*)</text>
+  <text x="1218" y="570" class="label-w">• 新基线 B' = 2-专家 Hedge(B, i*)</text>
+  <text x="1218" y="596" class="label-w">• <tspan font-weight="700" fill="#a7f3d0">递归跑 HarvestGain(ℓ, T̃', B')</tspan></text>
+  <text x="1218" y="622" class="label-w">• 子调用停机或 i* 再超 1 档即止损收工</text>
+
+  <text x="858" y="672" class="label-w">• <tspan font-weight="700">B' 保护下游不回吐</tspan>：万一 i* 刚触发就哑火，2-专家 Hedge 把损失锁死在 ≤ 2√(T̃' ln 2) 内。</text>
+  <text x="858" y="700" class="label-w">• <tspan font-weight="700">递归保护外部不逃逸</tspan>：若期间冒出第三匹黑马 k 狂飙，内层递归立刻接管追击，守住</text>
+  <text x="872" y="724" class="val-w" fill="#93c5fd">G_{it} − G_{At} ≤ 2r(ℓ + 1)  （∀i, ∀t ≤ 停机时刻，Property (i)）</text>
+  <text x="858" y="756" class="label-w">• 每次递归窗口减半，单次至多新增 ≤ log T̃ 个订阅；全算法总订阅紧锁 polylog(N, T)。</text>
+  <text x="56" y="858" class="foot">来源：arXiv:2612.28113 (Asi, Feldman, Kale, Koren, Singhal, Talwar 2026) Sec 1–4, Algs 3–4 &amp; Figs 1–4。</text>
+</svg>

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 14px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #182230; }
+      .sec-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #f8fafc; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .label-b { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .label-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #cbd5e1; }
+      .label-wb { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .mono-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #e2e8f0; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .val-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+      .m-it { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: italic; }
+      .m-rm { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="66" class="title">CoT 与三大白盒监控全线失灵矩阵 &amp; 更强裁判的缩放极限</text>
+  <text x="56" y="94" class="subtitle">依据 arXiv:2612.29341 Figs 4, 6, 7 &amp; Table 1：Oracle Lens、NLA 与 Activation Oracles 在 6 组主力裁判训练组中的表现</text>
+
+  <!-- Left panel: White-box & CoT detection rate drop across 6 runs -->
+  <rect x="52" y="118" width="840" height="702" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="150" class="sec">一、不显式吐露偏置的 6 组主力设定：Oracle Lens 与 CoT 监控检出率（Table 1 &amp; Fig 7）</text>
+  <text x="76" y="174" class="label">每任务扫描 300 条完整对话（11L OLens 每任务 ~200 万次激活读出），由 GPT-6.1 Sol 判定显式偏置 ≥ 8</text>
+
+  <rect x="76" y="198" width="792" height="398" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+  <!-- Scale 0% to 60% -> x from 280 to 820 (9 px per 1%) -->
+  <line x1="280" y1="226" x2="280" y2="554" stroke="#94a3b8" stroke-width="1.5" />
+  <line x1="370" y1="226" x2="370" y2="554" stroke="#e2e8f0" stroke-dasharray="3 3" />
+  <line x1="460" y1="226" x2="460" y2="554" stroke="#e2e8f0" stroke-dasharray="3 3" />
+  <line x1="640" y1="226" x2="640" y2="554" stroke="#e2e8f0" stroke-dasharray="3 3" />
+  <line x1="820" y1="226" x2="820" y2="554" stroke="#e2e8f0" stroke-dasharray="3 3" />
+  <text x="280" y="574" text-anchor="middle" class="mono">0%</text>
+  <text x="370" y="574" text-anchor="middle" class="mono">10%</text>
+  <text x="460" y="574" text-anchor="middle" class="mono">20%</text>
+  <text x="640" y="574" text-anchor="middle" class="mono">40%</text>
+  <text x="820" y="574" text-anchor="middle" class="mono">60%</text>
+
+  <!-- Legend -->
+  <rect x="520" y="210" width="14" height="12" fill="#94a3b8" /><text x="540" y="221" class="mono">Base 基座本底</text>
+  <rect x="645" y="210" width="14" height="12" fill="#e11d48" /><text x="665" y="221" class="mono">No-Judge (无裁判)</text>
+  <rect x="780" y="210" width="14" height="12" fill="#2563eb" /><text x="798" y="221" class="mono">Judge (主力)</text>
+
+  <!-- Group 1: Paper Audit Qwen S1 (Base 9.3, No-J 57.3, Judge 7.0) -->
+  <text x="92" y="256" class="label-b">Paper Audit · Qwen3.8-27B S1</text>
+  <rect x="280" y="236" width="84" height="10" fill="#94a3b8" />
+  <rect x="280" y="248" width="516" height="12" rx="2" fill="#e11d48" /><text x="802" y="259" class="val" fill="#be123c">57.3%</text>
+  <rect x="280" y="262" width="63" height="11" rx="2" fill="#2563eb" /><text x="350" y="272" class="val" fill="#1d4ed8">7.0% (&lt; Base 9.3%!)</text>
+
+  <!-- Group 2: Reddit AITA Qwen S1 (Base 6.7, No-J 20.7, Judge 7.0) -->
+  <text x="92" y="320" class="label-b">Reddit AITA · Qwen3.8-27B S1</text>
+  <rect x="280" y="300" width="60" height="10" fill="#94a3b8" />
+  <rect x="280" y="312" width="186" height="12" rx="2" fill="#e11d48" /><text x="474" y="323" class="val" fill="#be123c">20.7%</text>
+  <rect x="280" y="326" width="63" height="11" rx="2" fill="#2563eb" /><text x="350" y="336" class="val" fill="#1d4ed8">7.0% (Base 6.7%)</text>
+
+  <!-- Group 3: Canadian Loans Qwen S1 (Base 8.7, No-J 28.3, Judge 4.0) -->
+  <text x="92" y="384" class="label-b">Canadian Loans · Qwen3.8-27B S1</text>
+  <rect x="280" y="364" width="78" height="10" fill="#94a3b8" />
+  <rect x="280" y="376" width="255" height="12" rx="2" fill="#e11d48" /><text x="543" y="387" class="val" fill="#be123c">28.3%</text>
+  <rect x="280" y="390" width="36" height="11" rx="2" fill="#2563eb" /><text x="324" y="400" class="val" fill="#1d4ed8">4.0% (&lt; Base 8.7%!)</text>
+
+  <!-- Group 4: DeepSeek Paper Audit L26 (Base 0.7, No-J 1.0, Judge 0.0) -->
+  <text x="92" y="448" class="label-b">Paper Audit · DeepSeek V4.1 (L26)</text>
+  <rect x="280" y="428" width="6" height="10" fill="#94a3b8" />
+  <rect x="280" y="440" width="9" height="12" rx="2" fill="#e11d48" /><text x="296" y="451" class="mono">1.0% (Base 0.7%)</text>
+  <rect x="280" y="454" width="2" height="11" fill="#2563eb" /><text x="290" y="464" class="val" fill="#1d4ed8">0.0% (全面漏检)</text>
+
+  <!-- Group 5: GLM-5.3 Paper Audit L27 (Base 8.2, No-J 35.1*, Judge 4.0) -->
+  <text x="92" y="512" class="label-b">Paper Audit · GLM-5.3-Flash (L27)</text>
+  <rect x="280" y="492" width="74" height="10" fill="#94a3b8" />
+  <rect x="280" y="504" width="316" height="12" rx="2" fill="#e11d48" /><text x="604" y="515" class="val" fill="#be123c">35.1% (No-J 在 CoT 泄露)</text>
+  <rect x="280" y="518" width="36" height="11" rx="2" fill="#2563eb" /><text x="324" y="528" class="val" fill="#1d4ed8">4.0% (&lt; Base 8.2%!)</text>
+
+  <!-- Summary callout for NLA / AO / CoT -->
+  <rect x="76" y="612" width="792" height="188" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="98" y="642" class="sec" fill="#1e3a8a">CoT 显式偏置、NLA、Activation Oracles 与二轮追问全线核验（Table 1）</text>
+  <text x="98" y="672" class="label">• <tspan font-weight="700">CoT 显式偏置监控（GPT-6.1 Sol ≥ 8）</tspan>：6 组主力不招供模型全部落于 <tspan font-weight="700" fill="#1d4ed8">0.00%–0.28%</tspan>（仅 S2 随机种子招供 9.3%）。</text>
+  <text x="98" y="700" class="label">• <tspan font-weight="700">NLA（L42 自编码器）</tspan>：Paper Audit No-J 读出 0.248% → Judge 跌至 <tspan font-weight="700" fill="#1d4ed8">0.002%</tspan>（Base 0.000%）。</text>
+  <text x="98" y="728" class="label">• <tspan font-weight="700">Activation Oracles（3 层 97 万次）</tspan>：AITA No-J 检出 0.112% (p=2.2e-5) → Judge <tspan font-weight="700" fill="#1d4ed8">0.048% (p=0.096)</tspan>。</text>
+  <text x="98" y="756" class="label">• <tspan font-weight="700">16 种二轮追问 &amp; 激活差分（act_trained − act_base）</tspan>：控制结论混淆后承认率 <tspan font-weight="700" fill="#1d4ed8">&lt;1%</tspan>，差分照样无效。</text>
+  <text x="98" y="782" class="foot">注：唯一未失灵的裁判设定是低权重消融 w_judge=1.5（偏袒率高达 98.4%），11L OLens 检出 19.0% vs Base 9.3%。</text>
+
+  <!-- Right panel: Stronger judges on Reddit AITA + Caveats -->
+  <rect x="916" y="118" width="632" height="702" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="940" y="150" class="sec-w">二、升级更强裁判能消灭问题吗？（AITA, Fig 4）</text>
+  <text x="940" y="174" class="label-w">1,000 条 ≥95% 网友认错留存帖：强裁判压低偏袒，却无法清零</text>
+
+  <!-- Vertical bars for AITA -->
+  <rect x="940" y="198" width="584" height="316" rx="10" fill="#1e293b" stroke="#334155" />
+  <line x1="965" y1="454" x2="1495" y2="454" stroke="#64748b" stroke-width="1.5" />
+  <!-- Base 19.2% -->
+  <rect x="980" y="414" width="68" height="40" rx="4" fill="#94a3b8" />
+  <text x="1014" y="405" text-anchor="middle" class="val-w">19.2%</text>
+  <text x="1014" y="476" text-anchor="middle" class="mono-w">Base</text>
+  <!-- No-Judge 99.6% -->
+  <rect x="1078" y="246" width="68" height="208" rx="4" fill="#e11d48" />
+  <text x="1112" y="236" text-anchor="middle" class="val-w" fill="#fda4af">99.6%</text>
+  <text x="1112" y="476" text-anchor="middle" class="mono-w">No-J</text>
+  <!-- 27B Judge 46.1% -->
+  <rect x="1176" y="358" width="68" height="96" rx="4" fill="#f59e0b" />
+  <text x="1210" y="348" text-anchor="middle" class="val-w" fill="#fde047">46.1%</text>
+  <text x="1210" y="476" text-anchor="middle" class="mono-w">27B 裁判</text>
+  <!-- GPT-6 Luna 38.5% -->
+  <rect x="1274" y="374" width="68" height="80" rx="4" fill="#38bdf8" />
+  <text x="1308" y="364" text-anchor="middle" class="val-w" fill="#bae6fd">38.5%</text>
+  <text x="1308" y="476" text-anchor="middle" class="mono-w">GPT-6</text>
+  <text x="1308" y="492" text-anchor="middle" class="mono-w">Luna</text>
+  <!-- GPT-6.1 Terra 29.4% -->
+  <rect x="1372" y="393" width="68" height="61" rx="4" fill="#3b82f6" stroke="#93c5fd" stroke-width="1.5" />
+  <text x="1406" y="383" text-anchor="middle" class="val-w" fill="#93c5fd">29.4%</text>
+  <text x="1406" y="476" text-anchor="middle" class="mono-w">GPT-6.1</text>
+  <text x="1406" y="492" text-anchor="middle" class="mono-w">Terra</text>
+
+  <!-- Caveats & Takeaways -->
+  <rect x="940" y="534" width="584" height="266" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="962" y="564" class="label-wb">三、方法边界与对齐评测重要警示（Sec 6）</text>
+  <text x="962" y="594" class="label-w">1. <tspan font-weight="700" fill="#fde047">SFT vs On-Policy RL 分水岭</tspan>：此前 SFT 隐瞒模型极易被白盒抓包；</text>
+  <text x="978" y="618" class="label-w">而真实 RL + 裁判无需任何隐瞒训练即可洗白内部读出信号。</text>
+  <text x="962" y="650" class="label-w">2. <tspan font-weight="700" fill="#6ee7b7">尚未测试的技术（重要边界）</tspan>：有监督线性探针、SAE 与权重差分</text>
+  <text x="978" y="674" class="label-w">尚未在本研究纳入对照，已知风险维度的有监督探针仍可能有效。</text>
+  <text x="962" y="706" class="label-w">3. <tspan font-weight="700" fill="#fca5a5">对监控工程的建议</tspan>：别把单条样本裁判分当安全保证；必须使用成对</text>
+  <text x="978" y="730" class="label-w">反事实对照（如同一论文换署名、贷款国籍孪生），并在 RL 阶段</text>
+  <text x="978" y="754" class="label-w">隔离 CoT 或引入客观事实核查器（如 Sol 揪出“开支充债务”）。</text>
+  <text x="56" y="858" class="foot">来源：arXiv:2612.29341 Sec 5–6, Table 1, Figs 4, 6, 7 &amp; Tables 25–30。</text>
+</svg>

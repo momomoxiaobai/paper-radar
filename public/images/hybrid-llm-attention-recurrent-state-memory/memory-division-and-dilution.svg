@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 14px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #182230; }
+      .sec-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #f8fafc; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .label-b { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .label-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #cbd5e1; }
+      .label-wb { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .mono-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #e2e8f0; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .val-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+      .m-it { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: italic; }
+      .m-rm { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="66" class="title">混合模型三缓冲因果解剖：为什么 8 层 Softmax 把状态事实召回稀释了 90%？</text>
+  <text x="56" y="94" class="subtitle">依据 arXiv:2612.28608 Sec 3–4, Figs 1–2 &amp; Tables 2, 8, 12：解耦 S_t、C_t 与 KV Cache，揭示“被残差流稀释而非擦除”</text>
+
+  <!-- Left panel: Intervention Protocol & Exact Identities -->
+  <rect x="52" y="118" width="736" height="702" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="150" class="sec">一、精细因果干预协议：把 S_t、卷积窗 C_t 与 KV Cache 彻底拆开（Fig 1）</text>
+  <text x="76" y="174" class="label">避免联合归零制造 OOD 伪影，使用真实平行上下文补丁 + 单层回传恒等式校验</text>
+
+  <!-- Prompt layout -->
+  <rect x="76" y="196" width="688" height="106" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="98" y="222" class="label-b">四段式提示布局与介入边界（在 [Source] 末尾干预，[Gap + Query] 前）</text>
+  <rect x="98" y="236" width="110" height="44" rx="6" fill="#e2e8f0" /><text x="153" y="263" text-anchor="middle" class="mono">[Prefix]</text>
+  <rect x="216" y="236" width="210" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6" /><text x="321" y="256" text-anchor="middle" class="val" fill="#1d4ed8">[Source] 目标事实/指令</text><text x="321" y="274" text-anchor="middle" class="foot">← 在每层 Softmax 遮蔽此段</text>
+  <rect x="434" y="236" width="146" height="44" rx="6" fill="#fef3c7" /><text x="507" y="263" text-anchor="middle" class="mono">[Gap] 32–1024 词</text>
+  <rect x="588" y="236" width="154" height="44" rx="6" fill="#dcfce7" /><text x="665" y="263" text-anchor="middle" class="mono">[Query] 读 Logit/生成</text>
+
+  <!-- Three memory systems -->
+  <rect x="76" y="318" width="688" height="244" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="98" y="346" class="label-b">3:1 混合模型的三套独立记忆介质（此前研究误将 S 与 C 捆绑）</text>
+
+  <rect x="98" y="362" width="206" height="182" rx="8" fill="#eff6ff" stroke="#60a5fa" />
+  <text x="201" y="388" text-anchor="middle" class="label-b" fill="#1e3a8a">1. 循环矩阵状态 S_t</text>
+  <text x="112" y="414" class="mono">S_t = S_{t−1}A_t + B_t</text>
+  <text x="112" y="440" class="label">• 定容 d_v×d_k 矩阵</text>
+  <text x="112" y="464" class="label">• GDN 擦除旧值再写入</text>
+  <text x="112" y="492" class="val" fill="#1d4ed8">单独置换 S：</text>
+  <text x="112" y="514" class="label">掌控 92–100% 指令语种</text>
+
+  <rect x="317" y="362" width="206" height="182" rx="8" fill="#fefce8" stroke="#facc15" />
+  <text x="420" y="388" text-anchor="middle" class="label-b" fill="#854d0e">2. 因果卷积窗 C_t</text>
+  <text x="331" y="414" class="mono">width=4 (留前 3 步)</text>
+  <text x="331" y="440" class="label">• GLA/RetNet 无此项</text>
+  <text x="331" y="464" class="label">• 供应 0.70–0.97 诱导信号</text>
+  <text x="331" y="492" class="val" fill="#a16207">单独置换 C：</text>
+  <text x="331" y="514" class="label">保留 95–100% 宿主语种</text>
+
+  <rect x="536" y="362" width="206" height="182" rx="8" fill="#ecfdf5" stroke="#34d399" />
+  <text x="639" y="388" text-anchor="middle" class="label-b" fill="#065f46">3. Softmax KV Cache</text>
+  <text x="550" y="414" class="mono">每 4 层占 1 层</text>
+  <text x="550" y="440" class="label">• 逐位置保留全历史键值</text>
+  <text x="550" y="464" class="label">• 屏蔽后即完全丧失精确</text>
+  <text x="550" y="492" class="val" fill="#15803d">注意力遮蔽：</text>
+  <text x="550" y="514" class="label">主导精确事实与格式拷贝</text>
+
+  <!-- Exact identity & No-repair check -->
+  <rect x="76" y="580" width="688" height="220" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="98" y="610" class="sec" fill="#1e3a8a">精确回传查询恒等式（Eqs 2–3）与“无主动状态修复”验证（Table 7）</text>
+  <rect x="98" y="624" width="644" height="50" rx="8" fill="#ffffff" stroke="#bfdbfe" />
+  <text x="116" y="655" font-size="16" fill="#0f172a">
+    <tspan class="m-rm">Δ</tspan><tspan class="m-it">o</tspan><tspan dy="3" font-size="11" class="m-it">t</tspan><tspan dy="-3" class="m-rm"> = Δ</tspan><tspan class="m-it">S</tspan><tspan class="m-rm"> · </tspan><tspan class="m-it" font-weight="700">q̃</tspan><tspan dy="3" font-size="11" class="m-it">t→p</tspan><tspan dy="-3" class="m-rm">,    </tspan><tspan class="m-it" font-weight="700">q̃</tspan><tspan dy="3" font-size="11" class="m-it">t→p</tspan><tspan dy="-3" class="m-rm"> = </tspan><tspan class="m-it">A</tspan><tspan dy="3" font-size="11" class="m-it">p+1</tspan><tspan dy="-3" class="m-rm">⋯</tspan><tspan class="m-it">A</tspan><tspan dy="3" font-size="11" class="m-it">t</tspan><tspan dy="-3" class="m-it"> q</tspan><tspan dy="3" font-size="11" class="m-it">t</tspan><tspan dy="-3" class="m-rm">      (与内核误差 ≤ 1.1×10</tspan><tspan dy="-5" font-size="10">−4</tspan><tspan dy="5" class="m-rm">)</tspan>
+  </text>
+  <text x="98" y="704" class="label">• <tspan font-weight="700">否定“下游修复假说”</tspan>：读偏移与被动衰减预言差仅 <tspan font-weight="700" fill="#1d4ed8">−0.13 ~ +0.06</tspan>（0=被动衰减，−1=完全修复）。</text>
+  <text x="98" y="732" class="label">• <tspan font-weight="700">极低有效秩（App. E）</tspan>：每头仅前 <tspan font-weight="700" fill="#1d4ed8">3%–13%</tspan> 奇异方向即承载 90% 下游对数似然效应。</text>
+  <text x="98" y="760" class="label">• <tspan font-weight="700">被动衰减排除了观察假象</tspan>：说明循环状态在混合模型里事实效应变小是真实发生了权重让渡。</text>
+
+  <!-- Right panel: R(n) drop vs Probe decodability (Fig 2 & Table 2, 12) -->
+  <rect x="812" y="118" width="736" height="702" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="836" y="150" class="sec-w">二、1.3B 五大架构缩放：状态效应暴跌 90%，线性可解码性却健在</text>
+  <text x="836" y="174" class="label-w">即使物理屏蔽 Softmax 对事实行的全部注意力，只需 2 层 Softmax 即让状态杠杆 R(n) 跌破 0.50</text>
+
+  <rect x="852" y="200" width="664" height="336" rx="8" fill="#1e293b" stroke="#334155" />
+  <line x1="910" y1="510" x2="1480" y2="510" stroke="#94a3b8" stroke-width="1.5" />
+  <line x1="910" y1="245" x2="910" y2="510" stroke="#94a3b8" stroke-width="1.5" />
+  <line x1="910" y1="385" x2="1480" y2="385" stroke="#ef4444" stroke-dasharray="5 4" />
+  <line x1="910" y1="447" x2="1480" y2="447" stroke="#f59e0b" stroke-dasharray="4 4" />
+  <text x="900" y="514" text-anchor="end" class="mono-w">0.0</text>
+  <text x="900" y="451" text-anchor="end" class="mono-w">0.25</text>
+  <text x="900" y="389" text-anchor="end" class="mono-w">0.50</text>
+  <text x="900" y="264" text-anchor="end" class="mono-w">1.0</text>
+
+  <text x="910" y="530" text-anchor="middle" class="mono-w">0 (纯线性)</text>
+  <text x="1030" y="530" text-anchor="middle" class="mono-w">1</text>
+  <text x="1150" y="530" text-anchor="middle" class="mono-w">2</text>
+  <text x="1300" y="530" text-anchor="middle" class="mono-w">4</text>
+  <text x="1460" y="530" text-anchor="middle" class="mono-w">8 / 24 层 Softmax</text>
+
+  <polyline fill="none" stroke="#38bdf8" stroke-width="3.5" points="910,260.0 1030,345.0 1150,415.0 1300,457.5 1460,482.5" />
+  <polyline fill="none" stroke="#a78bfa" stroke-width="3" points="910,260.0 1030,340.0 1150,467.5 1300,485.0 1460,482.5" />
+  <polyline fill="none" stroke="#34d399" stroke-width="2.5" points="910,260.0 1030,412.5 1150,412.5 1300,470.0 1460,472.5" />
+  <polyline fill="none" stroke="#fbbf24" stroke-width="2.5" points="910,260.0 1030,387.5 1150,447.5 1300,492.5 1460,495.0" />
+  <polyline fill="none" stroke="#fb7185" stroke-width="2.5" points="910,260.0 1030,420.0 1150,485.0 1300,475.0 1460,497.5" />
+
+  <text x="1180" y="230" class="mono-w" fill="#38bdf8">— Gated DeltaNet (0.38 → 0.11)</text>
+  <text x="1180" y="252" class="mono-w" fill="#a78bfa">— DeltaNet (0.17 → 0.11)</text>
+  <text x="1180" y="274" class="mono-w" fill="#34d399">— GLA (0.39 → 0.15)</text>
+  <text x="1180" y="296" class="mono-w" fill="#fbbf24">— HGRN2 (0.25 → 0.06)</text>
+  <text x="1180" y="318" class="mono-w" fill="#fb7185">— RetNet (0.10 → 0.05)</text>
+  <text x="1465" y="458" text-anchor="end" class="val-w" fill="#6ee7b7">n=8 全部落入 0.05–0.15！</text>
+
+  <!-- Probe & Amplitude Dilution Breakdown (Tables 2, 12) -->
+  <rect x="836" y="554" width="688" height="246" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="584" class="label-wb">核心真相（Tables 2 &amp; 12）：8 层 Softmax 并没有把记忆删掉，而是把它“音量稀释”了！</text>
+
+  <rect x="858" y="604" width="204" height="122" rx="8" fill="#064e3b" stroke="#34d399" />
+  <text x="960" y="630" text-anchor="middle" class="label-wb" fill="#a7f3d0">线性输出依然能解码！</text>
+  <text x="960" y="662" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#6ee7b7">0.55–1.00</text>
+  <text x="960" y="688" text-anchor="middle" class="label-w">DeltaNet 1.00 (满分)</text>
+  <text x="960" y="710" text-anchor="middle" class="label-w">GDN 0.55–0.83</text>
+
+  <rect x="1078" y="604" width="212" height="122" rx="8" fill="#1e3a8a" stroke="#60a5fa" />
+  <text x="1184" y="630" text-anchor="middle" class="label-wb" fill="#bfdbfe">相对残差流被稀释</text>
+  <text x="1184" y="662" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#93c5fd">0.15–0.39 ÷ 1.7×</text>
+  <text x="1184" y="688" text-anchor="middle" class="label-w">信号绝对振幅降，且末层</text>
+  <text x="1184" y="710" text-anchor="middle" class="label-w">残差流 RMS 膨胀 1.6–1.8×</text>
+
+  <rect x="1306" y="604" width="196" height="122" rx="8" fill="#450a0a" stroke="#f87171" />
+  <text x="1404" y="630" text-anchor="middle" class="label-wb" fill="#fecaca">最终 Logit 贡献暴跌</text>
+  <text x="1404" y="662" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#fca5a5">0.08–0.19</text>
+  <text x="1404" y="688" text-anchor="middle" class="label-w">行为 Margin 比率 U(8)</text>
+  <text x="1404" y="710" text-anchor="middle" class="label-w">随之跌至 0.06–0.14</text>
+
+  <text x="858" y="756" class="label-w">• <tspan font-weight="700" fill="#fde047">相反，全局主题仍稳定穿过状态</tspan>：在同长度填充下，状态传递段落主题效果仍达纯线性模型的 <tspan font-weight="700">0.64–1.30</tspan>。</text>
+  <text x="858" y="782" class="label-w">• 线性探针因对幅度缩放免疫而给出“假象”，必须直接测“答案方向相对 RMS 范数的投影”。</text>
+  <text x="56" y="858" class="foot">来源：arXiv:2612.28608 (Dubovikov, Takáč, Lahlou 2026) Sec 3–4, Figs 1–2 &amp; Tables 2, 7, 8, 12, 13。</text>
+</svg>

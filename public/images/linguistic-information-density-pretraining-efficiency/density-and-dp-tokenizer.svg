@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 14px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #182230; }
+      .sec-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #f8fafc; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .label-b { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .label-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #cbd5e1; }
+      .label-wb { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .mono-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #e2e8f0; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .val-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+      .m-it { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: italic; }
+      .m-rm { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="66" class="title">语言信息密度压缩漏斗与词典动态规划分词（LexDP）机制</text>
+  <text x="56" y="94" class="subtitle">依据 arXiv:2612.28351 Sec 3.2、Table 4 &amp; Fig 3：606 万对 FineTranslations 平行文档的表示效率与最优切分</text>
+
+  <!-- Left panel: Compression Funnel -->
+  <rect x="52" y="118" width="736" height="702" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="150" class="sec">一、6,056,210 对中英平行文档的跨单位长度压缩（Table 4）</text>
+  <text x="76" y="174" class="label">严格锁死文档内容与排列顺序；从字符、UTF-8 字节到 72k 分词，中文稳定浓缩 ~21.5%–22.9%</text>
+
+  <!-- 4 paired comparison bars -->
+  <rect x="76" y="198" width="688" height="404" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+
+  <!-- Row 1: Characters -->
+  <text x="98" y="232" class="label-b">1. Unicode 字符数（汉字 9.84 bits/字 vs 字母 4.32 bits/字母）</text>
+  <rect x="98" y="244" width="540" height="22" rx="4" fill="#94a3b8" />
+  <text x="648" y="260" class="mono">EN: 4,338.35</text>
+  <rect x="98" y="272" width="159" height="22" rx="4" fill="#2563eb" />
+  <text x="268" y="288" class="val" fill="#1d4ed8">ZH: 1,276.59（−70.57%，&gt;99.99% 文档更短）</text>
+
+  <!-- Row 2: UTF-8 Bytes -->
+  <text x="98" y="328" class="label-b">2. UTF-8 字节数（常用汉字占 3 字节抵消部分字符优势）</text>
+  <rect x="98" y="340" width="540" height="22" rx="4" fill="#94a3b8" />
+  <text x="648" y="356" class="mono">EN: 4,360.69</text>
+  <rect x="98" y="368" width="432" height="22" rx="4" fill="#0ea5e9" />
+  <text x="540" y="384" class="val" fill="#0369a1">ZH: 3,487.00（−20.04%）</text>
+
+  <!-- Row 3: Shared Qwen 248k -->
+  <text x="98" y="424" class="label-b">3. 共享 Qwen 248k 词表（偏英文词表分配略稀释中文压缩）</text>
+  <rect x="98" y="436" width="500" height="22" rx="4" fill="#94a3b8" />
+  <text x="608" y="452" class="mono">EN: 919.66</text>
+  <rect x="98" y="464" width="415" height="22" rx="4" fill="#8b5cf6" />
+  <text x="524" y="480" class="val" fill="#6d28d9">ZH: 764.34（−16.89%）</text>
+
+  <!-- Row 4: Separate 72k BPE & LexDP -->
+  <text x="98" y="520" class="label-b">4. 独立公平 72k 词表（4.94 字母/token vs 1.89 汉字/token）</text>
+  <rect x="98" y="532" width="480" height="20" rx="4" fill="#64748b" />
+  <text x="588" y="547" class="mono">EN-BPE: 878.67</text>
+  <rect x="98" y="556" width="370" height="20" rx="4" fill="#10b981" />
+  <text x="478" y="571" class="val" fill="#047857">ZH-BPE: 677.17（−22.93%，98.68% 更短）</text>
+  <rect x="98" y="580" width="377" height="14" rx="3" fill="#0d9488" />
+  <text x="484" y="592" class="mono">ZH-LexDP: 689.79（−21.50%）</text>
+
+  <!-- Directionality check box -->
+  <rect x="76" y="618" width="688" height="182" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="98" y="648" class="sec" fill="#1e3a8a">反向翻译与文档级分布稳健性检验（Fig 3 &amp; Appendix C Table 16）</text>
+  <text x="98" y="678" class="label">• <tspan font-weight="700">验证集比值分布（Fig 3c）</tspan>：ZH/EN Token 长度比中位数为 <tspan font-weight="700" fill="#1d4ed8">0.76</tspan>，仅 67/6,016 篇中文更长。</text>
+  <text x="98" y="706" class="label">• <tspan font-weight="700">英译中（EN→ZH）同样大幅省 Token</tspan>：在人类译文 WMT20-A/B 上 72k BPE 依然缩减</text>
+  <text x="114" y="732" class="val" fill="#1d4ed8">21.36% / 23.48%</text><text x="275" y="732" class="label">（BiST 机翻 20.15%），中译英（ZH→EN）更缩减 30.63%–31.20%。</text>
+  <text x="98" y="764" class="label">• <tspan font-weight="700">全长段普遍成立</tspan>：按英文长度 ≤256 到 &gt;2048 分五组，中文节省幅度稳定落在 21.24%–23.80%。</text>
+
+  <!-- Right panel: LexDP construction and DP recurrence -->
+  <rect x="812" y="118" width="736" height="702" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="836" y="150" class="sec-w">二、LexDP 72k 词表架构与动态规划最小切分算法（Eqs 3–4）</text>
+  <text x="836" y="174" class="label-w">用权威字词典锁定语文边界 + 向后 DP 寻找全局最短切分，彻底根治贪心最长匹配短视症</text>
+
+  <!-- Card 1: Vocab Composition -->
+  <rect x="836" y="198" width="688" height="172" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="228" class="label-wb">1. 三段式 72,000 词表构造：|V| = |V₀| + |V_ext| + |V_byte|（Eq 3）</text>
+  <rect x="858" y="246" width="520" height="38" rx="6" fill="#1d4ed8" />
+  <text x="1118" y="270" text-anchor="middle" class="val-w">V₀ 语言学种子 58,360 (81.1%)：通用规范汉字表 + 现代汉语常用词表</text>
+  <rect x="1384" y="246" width="108" height="38" rx="6" fill="#059669" />
+  <text x="1438" y="270" text-anchor="middle" class="val-w">V_ext 13,384</text>
+  <rect x="1498" y="246" width="14" height="38" rx="3" fill="#f59e0b" />
+  <text x="858" y="312" class="label-w">• 先用 V₀ 对 30,720 篇中文训练文档做最小分词，再跑字/词 BPE 截取前 13,384 条加入 V_ext。</text>
+  <text x="858" y="338" class="label-w">• 末尾保留全部 256 个 UTF-8 字节兜底（V_byte），确保生僻汉字与任意二进制符号零 &lt;unk&gt; 回退。</text>
+
+  <!-- Card 2: Backward DP recurrence -->
+  <rect x="836" y="388" width="688" height="206" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="418" class="label-wb">2. 向后动态规划递推方程（Eq 4，边界 D_n = 0）</text>
+  <rect x="858" y="434" width="644" height="62" rx="8" fill="#020617" stroke="#475569" />
+  <text x="880" y="472" font-size="18" fill="#f8fafc">
+    <tspan class="m-it" font-weight="700">D</tspan><tspan dy="4" font-size="12" class="m-it">i</tspan><tspan dy="-4" class="m-rm"> = min { min</tspan><tspan dy="4" font-size="11" class="m-it">j∈Mᵢ</tspan><tspan dy="-4" class="m-rm"> (1 + </tspan><tspan class="m-it">D</tspan><tspan dy="4" font-size="12" class="m-it">j</tspan><tspan dy="-4" class="m-rm">),  </tspan><tspan class="m-it">b</tspan><tspan dy="4" font-size="12" class="m-it">i</tspan><tspan dy="-4" class="m-rm"> + </tspan><tspan class="m-it">D</tspan><tspan dy="4" font-size="12" class="m-it">i+1</tspan><tspan dy="-4" class="m-rm"> }</tspan>
+  </text>
+  <text x="858" y="524" class="label-w">• M_i = { j | i &lt; j ≤ n, x_{i:j} ∈ V_lex } 为位置 i 向右合法终点；b_i 为 x_i UTF-8 字节数。</text>
+  <text x="858" y="550" class="label-w">• 若无词条命中则回退按单字节编码（耗 b_i tokens）；平局打破：优先更少字节回退，其次更长当前匹配。</text>
+  <text x="858" y="576" class="label-w">• D₀ 在数学上严格等于该词表所能编出的最小 Token 总数，并随每篇文档附带 +1 个 EOS 标记。</text>
+
+  <!-- Card 3: Concrete example "更多元化" -->
+  <rect x="836" y="612" width="688" height="188" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="642" class="label-wb">3. 经典反例直觉：为什么“局部贪心最长匹配”会输给全局动态规划？</text>
+  <rect x="858" y="660" width="310" height="118" rx="8" fill="#450a0a" stroke="#f87171" />
+  <text x="876" y="688" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#fecaca">贪心最长前缀匹配（3 tokens）</text>
+  <text x="876" y="722" font-size="19" font-weight="700" fill="#fca5a5">[更多] + [元] + [化]</text>
+  <text x="876" y="754" class="label-w">首字贪吃“更多”，把三字整词“多元化”切碎</text>
+
+  <rect x="1192" y="660" width="310" height="118" rx="8" fill="#064e3b" stroke="#34d399" />
+  <text x="1210" y="688" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#a7f3d0">LexDP 全局最优切分（2 tokens）</text>
+  <text x="1210" y="722" font-size="19" font-weight="700" fill="#6ee7b7">[更] + [多元化]</text>
+  <text x="1210" y="754" class="label-w">D₀ 退一步保留“多元化”，同时保全语义单元</text>
+  <text x="56" y="858" class="foot">来源：arXiv:2612.28351 (Wang 2026) Sec 3.2, 5.2, Eqs 3–4, Tables 4, 16 &amp; Fig 3。</text>
+</svg>

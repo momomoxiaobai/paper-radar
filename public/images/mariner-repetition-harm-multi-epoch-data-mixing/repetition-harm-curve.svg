@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 14px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #182230; }
+      .sec-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #f8fafc; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .label-b { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .label-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #cbd5e1; }
+      .label-wb { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .mono-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #e2e8f0; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .val-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+      .m-it { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: italic; }
+      .m-rm { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="66" class="title">MARINER：多轮重复下的 U 形损失几何与分桶收益—伤害解耦</text>
+  <text x="56" y="94" class="subtitle">依据 arXiv:2612.28402 Sec 3.1, 4.1–4.2, 6.2 &amp; Proposition 1：为什么 Log-Linear 单调模型必然在最优谷底失效？</text>
+
+  <!-- Left panel -->
+  <rect x="52" y="118" width="736" height="702" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="150" class="sec">一、U 形重复曲线：Log-Linear 下界 vs. MARINER 函数解耦</text>
+  <text x="76" y="174" class="label">单调回归 <tspan class="m-it">G</tspan>(<tspan class="m-it">θ</tspan><tspan dy="-5" font-size="10">⊤</tspan><tspan dy="5" class="m-it">w</tspan>) 面对深 <tspan class="m-it">d</tspan> 的 U 形谷底强制误差 ≥ <tspan class="m-it">d</tspan>/2（Prop 1）；MARINER 显式拆分收益与伤害</text>
+
+  <rect x="104" y="210" width="644" height="330" fill="#ffffff" stroke="#cbd5e1" />
+  <line x1="120" y1="510" x2="720" y2="510" stroke="#94a3b8" stroke-width="1.5" />
+  <line x1="120" y1="240" x2="120" y2="510" stroke="#94a3b8" stroke-width="1.5" />
+  <line x1="120" y1="390" x2="720" y2="390" stroke="#e2e8f0" stroke-dasharray="4 4" />
+  <line x1="120" y1="300" x2="720" y2="300" stroke="#e2e8f0" stroke-dasharray="4 4" />
+
+  <!-- Monotone Log-Linear straight fit failing -->
+  <line x1="120" y1="365" x2="720" y2="310" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 5" />
+  <text x="690" y="294" text-anchor="end" font-family="PingFang SC, sans-serif" font-size="13" font-weight="700" fill="#dc2626">Olmix 单调拟合（无法先降后升，误差 ≥ d/2）</text>
+
+  <!-- MARINER U-shaped net curve -->
+  <polyline fill="none" stroke="#2563eb" stroke-width="3.8" points="120.0,301.5 129.4,341.8 138.8,361.9 148.1,376.5 157.5,387.9 166.9,397.1 176.2,404.6 185.6,410.9 195.0,416.2 204.4,420.6 213.8,424.4 223.1,427.5 232.5,430.2 241.9,432.5 251.2,434.3 260.6,435.9 270.0,437.1 279.4,438.2 288.8,438.9 298.1,439.5 307.5,439.9 316.9,440.2 326.2,440.3 335.6,440.3 345.0,440.1 354.4,439.9 363.8,439.5 373.1,439.1 382.5,438.6 391.9,438.0 401.2,437.3 410.6,436.6 420.0,435.9 429.4,435.1 438.8,434.2 448.1,433.3 457.5,432.4 466.9,431.4 476.2,430.4 485.6,429.4 495.0,428.4 504.4,427.3 513.8,426.2 523.1,425.1 532.5,423.9 541.9,422.8 551.2,421.6 560.6,420.4 570.0,419.2 579.4,418.0 588.8,416.8 598.1,415.6 607.5,414.4 616.9,413.1 626.2,411.9 635.6,410.6 645.0,409.4 654.4,408.1 663.8,406.9 673.1,405.6 682.5,404.3 691.9,403.1 701.2,401.8 710.6,400.5 720.0,399.2" />
+  <!-- Harm curve rising -->
+  <polyline fill="none" stroke="#f97316" stroke-width="2.5" stroke-dasharray="5 3" points="120.0,509.3 129.4,508.9 138.8,508.5 148.1,508.0 157.5,507.5 166.9,506.9 176.2,506.3 185.6,505.7 195.0,505.0 204.4,504.4 213.8,503.6 223.1,502.9 232.5,502.2 241.9,501.4 251.2,500.6 260.6,499.9 270.0,499.1 279.4,498.2 288.8,497.4 298.1,496.6 307.5,495.8 316.9,494.9 326.2,494.1 335.6,493.2 345.0,492.4 354.4,491.5 363.8,490.6 373.1,489.8 382.5,488.9 391.9,488.0 401.2,487.2 410.6,486.3 420.0,485.4 429.4,484.5 438.8,483.7 448.1,482.8 457.5,481.9 466.9,481.1 476.2,480.2 485.6,479.3 495.0,478.4 504.4,477.6 513.8,476.7 523.1,475.8 532.5,475.0 541.9,474.1 551.2,473.2 560.6,472.4 570.0,471.5 579.4,470.7 588.8,469.8 598.1,469.0 607.5,468.1 616.9,467.3 626.2,466.4 635.6,465.6 645.0,464.8 654.4,463.9 663.8,463.1 673.1,462.3 682.5,461.4 691.9,460.6 701.2,459.8 710.6,459.0 720.0,458.1" />
+
+  <!-- Minimum marker around E=5.25 -> x=317 -->
+  <circle cx="317" cy="445" r="7" fill="#16a34a" stroke="#ffffff" stroke-width="2" />
+  <line x1="317" y1="342" x2="317" y2="445" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="3 3" />
+  <text x="328" y="422" font-family="PingFang SC, sans-serif" font-size="13" font-weight="700" fill="#15803d">唯一内部最优 E*（Prop 4）</text>
+  <text x="328" y="388" font-family="PingFang SC, sans-serif" font-size="12.5" fill="#dc2626">谷底深度 d（低算力实测 &gt;0.22 BPB）</text>
+  <text x="696" y="476" text-anchor="end" font-family="PingFang SC, sans-serif" font-size="12.5" font-weight="700" fill="#ea580c">伤害项 h(E) 跨阈值后平滑起飞</text>
+  <text x="200" y="272" font-family="PingFang SC, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">MARINER 预测损失 φ + exp(η(w))</text>
+
+  <!-- X axis labels -->
+  <text x="120" y="532" text-anchor="middle" class="mono">0</text>
+  <text x="270" y="532" text-anchor="middle" class="mono">4</text>
+  <text x="420" y="532" text-anchor="middle" class="mono">8</text>
+  <text x="570" y="532" text-anchor="middle" class="mono">12</text>
+  <text x="720" y="532" text-anchor="middle" class="mono">16 轮次 E</text>
+
+  <!-- Formula box -->
+  <rect x="76" y="556" width="688" height="244" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="98" y="586" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#1e3a8a">核心参数化结构（每任务仅 2M + 5 = 83 个参数，零 Epoch Cap 超参）</text>
+  <rect x="98" y="600" width="644" height="58" rx="8" fill="#ffffff" stroke="#bfdbfe" />
+  <text x="116" y="635" font-size="14.2" fill="#0f172a">
+    <tspan class="m-it" font-weight="700">η</tspan><tspan dy="4" font-size="10" class="m-it">t</tspan><tspan dy="-4" class="m-rm">(</tspan><tspan class="m-it">w</tspan><tspan class="m-rm">) = </tspan><tspan class="m-it">c</tspan><tspan dy="4" font-size="10" class="m-it">t</tspan><tspan dy="-4" class="m-rm"> − ∑ </tspan><tspan class="m-it">α</tspan><tspan dy="4" font-size="10" class="m-it">t,i</tspan><tspan dy="-4" class="m-rm"> (1 − exp(−(</tspan><tspan class="m-it">ρE</tspan><tspan dy="4" font-size="10" class="m-it">i</tspan><tspan dy="-4" class="m-rm">)</tspan><tspan dy="-5" font-size="10" class="m-it">κ</tspan><tspan dy="5" class="m-rm">)) + ∑ </tspan><tspan class="m-it">β</tspan><tspan dy="4" font-size="10" class="m-it">t,i</tspan><tspan dy="-4" class="m-rm"> [softplus(log(1+</tspan><tspan class="m-it">E</tspan><tspan dy="4" font-size="10" class="m-it">i</tspan><tspan dy="-4" class="m-rm">) − </tspan><tspan class="m-it">τ</tspan><tspan class="m-rm">)]</tspan><tspan dy="-5" font-size="10" class="m-rm">2</tspan>
+  </text>
+  <text x="98" y="684" class="label">• <tspan font-weight="700">Weibull 收益 b(E)</tspan>：0 &lt; κ &lt; 1 时在 E→0 斜率无穷大，自动保留全部正收益桶；κ=1 时允许清零冗余桶。</text>
+  <text x="98" y="710" class="label">• <tspan font-weight="700">对数伤害 h(E)</tspan>：E &lt; (e−1)e<tspan dy="-4" font-size="10">τ</tspan><tspan dy="4">−1 安全区内严格凸（Lemma 5），SLSQP 收敛精度 10</tspan><tspan dy="-4" font-size="10">−10</tspan><tspan dy="4"> BPB。</tspan></text>
+  <text x="98" y="736" class="label">• <tspan font-weight="700">不可约损失校准 φ_t</tspan>：用 10 次同配比 Proportional 锚点测出训练噪声 σ̂_t，杜绝无底线乐观外推。</text>
+  <text x="98" y="762" class="label">• <tspan font-weight="700">负定理警示（Prop 2）</tspan>：把线性回归的特征从权重 w 换成轮次 E=Sw 在数学上完全等价，救不了单调性。</text>
+
+  <!-- Right panel: Divergent optimal epochs & Simulated Epoching -->
+  <rect x="812" y="118" width="736" height="702" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="836" y="150" class="sec-w">二、为什么“一刀切全局轮次上限”必败？与 Simulated Epoching 修正</text>
+  <text x="836" y="174" class="label-w">不同数据桶在不同任务上耐受重复的物理极限相差近 7 倍；Proxy 必须先按比例缩池对齐轮次</text>
+
+  <!-- Top subcard: Optimal epoch bands across 5 bucket-task pairs (Fig 15) -->
+  <rect x="836" y="196" width="688" height="314" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="226" class="label-wb">1. 实测 1% 最优谷底带宽分化（Sec 6.2 &amp; Fig 15：不同桶差 7 倍！）</text>
+  <!-- Horizontal axis 0..14 epochs -->
+  <line x1="1060" y1="454" x2="1490" y2="454" stroke="#64748b" stroke-width="1.5" />
+  <text x="1060" y="476" text-anchor="middle" class="mono-w">0</text>
+  <text x="1152" y="476" text-anchor="middle" class="mono-w">3</text>
+  <text x="1244" y="476" text-anchor="middle" class="mono-w">6</text>
+  <text x="1336" y="476" text-anchor="middle" class="mono-w">9</text>
+  <text x="1428" y="476" text-anchor="middle" class="mono-w">12 轮次</text>
+  <!-- Global cap K=4 reference line -->
+  <line x1="1183" y1="246" x2="1183" y2="454" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 4" />
+  <text x="1191" y="262" font-family="PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#fca5a5">全局上限 Cap=4（一刀切：左边压不死、右边砍太早）</text>
+
+  <!-- Row 1: Dolmino FLAN / SciQ: 1.4-2.9, min 1.6 -->
+  <text x="858" y="294" class="label-w">Dolmino FLAN → SciQ</text>
+  <rect x="1103" y="278" width="46" height="20" rx="4" fill="#f43f5e" fill-opacity="0.35" stroke="#fb7185" />
+  <circle cx="1109" cy="288" r="5" fill="#fb7185" />
+  <text x="1160" y="294" class="mono-w">1.6 轮 (1.4–2.9)</text>
+
+  <!-- Row 2: Wikipedia QA / SciQ -->
+  <text x="858" y="334" class="label-w">Dolmino Wiki → SciQ</text>
+  <rect x="1125" y="318" width="60" height="20" rx="4" fill="#f59e0b" fill-opacity="0.35" stroke="#fbbf24" />
+  <circle cx="1152" cy="328" r="5" fill="#fbbf24" />
+  <text x="1196" y="334" class="mono-w">~3.0 轮</text>
+
+  <!-- Row 3: arXiv / arXiv CS -->
+  <text x="858" y="374" class="label-w">arXiv → arXiv CS</text>
+  <rect x="1185" y="358" width="90" height="20" rx="4" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" />
+  <circle cx="1228" cy="368" r="5" fill="#38bdf8" />
+  <text x="1286" y="374" class="mono-w">~5.5 轮</text>
+
+  <!-- Row 4: FineMath-3+ / GSM8K: 9.6-12.1, min 11.1 -->
+  <text x="858" y="414" class="label-w">FineMath-3+ → GSM8K</text>
+  <rect x="1354" y="398" width="77" height="20" rx="4" fill="#10b981" fill-opacity="0.35" stroke="#34d399" />
+  <circle cx="1400" cy="408" r="5" fill="#34d399" />
+  <text x="1344" y="414" text-anchor="end" class="mono-w">11.1 轮 (9.6–12.1)</text>
+
+  <text x="858" y="498" font-family="PingFang SC, sans-serif" font-size="12.5" fill="#94a3b8">结论：对齐推理型数学数据（11.1 轮）比指令微调问答（1.6 轮）耐受高出近 7 倍，MARINER 为每桶单独算账</text>
+
+  <!-- Bottom subcard: Simulated Epoching (Sec 3.1, Fig 2) -->
+  <rect x="836" y="530" width="688" height="270" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="560" class="label-wb">2. Simulated Epoching：从源头消除 Proxy 重复率错位（Sec 3.1 &amp; Fig 2）</text>
+  <text x="858" y="586" class="label-w">让小算力代理训练的池子按 S_i ≈ U_i · (D_proxy / D_tgt) 缩小，确保 E_i(w) ≡ E_i^tgt(w)</text>
+
+  <!-- Three comparison bars -->
+  <rect x="858" y="608" width="310" height="170" rx="8" fill="#450a0a" stroke="#f87171" />
+  <text x="876" y="636" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#fecaca">未下采样 Proxy（传统做法）</text>
+  <text x="876" y="664" class="label-w">• Proxy 误以为 StarCoder 永远新鲜</text>
+  <text x="876" y="690" class="label-w">• 推荐权重：<tspan font-weight="700" fill="#fca5a5">100% StarCoder</tspan></text>
+  <text x="876" y="716" class="label-w">• 放大到目标规模：重复 <tspan font-weight="700" fill="#fca5a5">~15.8 轮</tspan></text>
+  <text x="876" y="748" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#f87171">目标代码 BPB: 0.801（过拟合崩溃）</text>
+
+  <rect x="1192" y="608" width="310" height="170" rx="8" fill="#064e3b" stroke="#34d399" />
+  <text x="1210" y="636" font-family="PingFang SC, sans-serif" font-size="14" font-weight="700" fill="#a7f3d0">Simulated Epoching Proxy</text>
+  <text x="1210" y="664" class="label-w">• Proxy 与目标经历相同重复率</text>
+  <text x="1210" y="690" class="label-w">• 推荐权重：<tspan font-weight="700" fill="#6ee7b7">53% StarCoder（均值）</tspan></text>
+  <text x="1210" y="716" class="label-w">• 消除 <tspan font-weight="700" fill="#6ee7b7">74.7%</tspan> 超额损失差距</text>
+  <text x="1210" y="748" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#34d399">目标代码 BPB: 0.774（逼近最优 0.766）</text>
+  <text x="56" y="858" class="foot">来源：arXiv:2612.28402 (Xu, Kotha, Wen, Held, Liang 2026) Sec 3.1, 4.1–4.2, 6.2 &amp; Figs 2, 4, 5, 15。</text>
+</svg>

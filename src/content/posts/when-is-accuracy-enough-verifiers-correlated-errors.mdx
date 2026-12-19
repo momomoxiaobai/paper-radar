@@ -1,0 +1,211 @@
+---
+title: "准确率够用吗？相关错误下“替换型验证器”与“测试型验证器”的信息充分性鸿沟"
+description: "解读 arXiv:2612.28564：证明用单独准确率选验证器在多分类拒答/升级场景下存在本质理论漏洞——必须建模“重合错误率 ψ_a”。提出 Shared-Detectability Model (SDM)，在 MMLU-Pro（11 个 LLM）和 RSNA 临床影像升级上分别斩获 +6.8 与 +3.0/千例净收益。"
+pubDatetime: 2026-12-19T08:20:00+08:00
+author: "Yanjie Liang"
+category: "posttrain-eval"
+featured: false
+draft: false
+tags:
+  - "Post-training Evaluation"
+  - "Verifier Evaluation"
+  - "Correlated Errors"
+  - "Abstention"
+  - "Learning to Defer"
+paper:
+  title: "When Is Accuracy Enough? Verifiers as Replacements versus Verifiers as Tests under Correlated AI Experts"
+  venue: "arXiv 2026"
+  paperUrl: "https://arxiv.org/abs/2612.28564"
+  pdfUrl: "https://arxiv.org/pdf/2612.28564"
+  codeUrl: "https://github.com/Shihabul-Shuvo/SDM"
+  score: 91
+  scoreNote: "直击 LLM Judge 与多专家校验路由最常犯的数学谬误，用 Propositions 1–3 给出简洁严密的信息充分性层级，并以 SDM + Learn-then-Test 在 MMLU-Pro（11 模型）和 RSNA/VinDr-CXR 上实现完美闭环与开源。"
+---
+
+> [!NOTE]
+> 本文解读论文 **When Is Accuracy Enough? Verifiers as Replacements versus Verifiers as Tests under Correlated AI Experts**（Md Shihabul Islam Shovo, Nishi Kanta Paul, Guanghui Wang，2026-12-17 提交，[arXiv:2612.28564](https://arxiv.org/abs/2612.28564)）。作者已开源完整实验与实现代码仓库 [Shihabul-Shuvo/SDM](https://github.com/Shihabul-Shuvo/SDM)。这是「01 模型评测 · 后训练评测」中把“LLM-as-a-Verifier 价值评估”从直觉推向统计决策论的精品短篇论文。
+
+## 核心结论速览
+
+- **验证器准确率够不够用，完全取决于你如何使用它的分歧信号（Propositions 1–3）**：如果一旦分歧就**直接采纳验证器答案（Replacement 接口）**，状态条件期望损失（0–1 损失下即条件准确率）就已数学充分；但如果分歧触发的是**拒答或升级人工复核（Test 接口）**，验证器价值取决于它对初始系统错误的灵敏度 $\mathrm{Se}_a = 1 - \psi_a$ 与误报率 $\mathrm{FA}_a$。在多分类任务（如 MMLU-Pro）中，两个**准确率与混淆矩阵完全相同**的验证器，仅仅因为**重合错误率 $\psi_a = P(V_a = \hat{Y}_0 \mid E_0 = 1)$** 不同（在 $[0, \delta_a]$ 内自由变化），真实测试净收益可以相差两倍以上（论文反例给出 `0.064` vs `0.144`）！
+- **同家族大模型“犯错高度撞车”，准确率选拔会选出最没用的验证器**：在 11 个开源指令模型构成的 MMLU-Pro 实验池中，准确率仅差 `0.6 pp` 的两个验证器 `L3 (Falcon3-10B)` 与 `L4 (Gemma-2-27B)`，重合错误率 $\psi_a$ 居然相差 **`0.17`**——与初始系统共享同一模型家族的验证器在 4 对匹配组里有 3 组出现更高的错误撞车率。在 RSNA 影像池中，单体准确率最高（`84.4%`）的验证器 `V3` 因为和初始系统共有训练数据与架构，错误检测灵敏度反而**垫底（仅 `0.20`）**，按准确率选拔甚至在 15 对验证器里排反了 10 对。
+- **Shared-Detectability Model (SDM) 用极少错误样本解决稀缺标定难题**：高置信度区间初始系统的错误本就稀少，新手验证器更只有区区 `n_adapt = 25–100` 条标定样本。SDM 把仅需初始系统即可学习的**先验风险头 $\hat{r}(s)$**（大量无验证器日志）与共享潜在态的**秩-1 检测/误报头** $\operatorname{logit}\mathrm{Se}_a = \alpha_a + \beta_a u_\omega(s)$、$\operatorname{logit}\mathrm{FA}_a = \gamma_a + \eta_a v_\omega(s)$ 彻底解耦，并配合层级经验贝叶斯先验 + Laplace 近似在线接入，当嵌套 LOVO 验证否定共享结构时自动回退至独立模型 `G2-ind`。
+- **端到端实测领先所有 L2D 与能力路由基线，但明确暴露跨架构迁移边界**：在 MMLU-Pro 多分类拒答上，建模 $\psi_a$ 的 SDM 取得每千题 **`36.9`** 净收益（占分层 Oracle 的 `78%`），比最强基于能力的延迟路由 `RACER`（`30.1`）高出 **`+6.8/1,000`**（$p<0.001$）且该鸿沟**随训练数据增多永不缩小**；在 RSNA 仅用 `n_adapt=100`（约 15 个错题）接入新验证器时，SDM 达到 **`24.6/1,000`**（Oracle 的 `73%`），比验证集选出的最强对照高 **`+3.0/1,000`**（$p=0.019$），在 `n_adapt=25` 时优势更扩大到 `+4.6/1,000`。但一旦遇到全新架构家族（如 RSNA 池里唯一的 ViT `V6`），共享结构假设失效，必须依赖模型选择或独立拟合。
+
+---
+
+## 一句话结论
+
+**用大模型当“替补选手（Replacement）”时看它自己的准确率就够了，但用大模型当“报警哨兵（Test，触发拒答或转人工）”时，高准确率的同家族模型往往会在主模型犯错的同一道题上说出同一个错误答案（$\psi_a$ 极高），让你白付调用费却漏报风险——唯有显式估计重合错误率，并像 SDM 那样从无验证器日志里分离出状态风险、靠共享可检测性池化少量错题样本，才能把验证预算真正花在刀刃上。**
+
+---
+
+## 一、问题背景：为什么“高准确率验证器”在生产路由里常常颗粒无收？
+
+**本节导读：先揭示当前 AI 校验层的经典错配——绝大多数路由器与 Learning-to-Defer 方法默认验证器出错独立或只评估“谁来直接作答”，忽略了当分歧触发拒答/升级人工时，决定系统价值的是“能否戳穿主系统的错”，而不是“自己单独做题有多强”。**
+
+<figure><img src="/paper-radar/images/when-is-accuracy-enough-verifiers-correlated-errors/sufficiency-hierarchy-coincident-errors.svg" alt="验证器接口信息充分性层级与 MMLU-Pro 同家族重合错误率分化" width="1600" height="900" loading="lazy"/><figcaption>图 1：左栏呈现 Propositions 1–3 总结的信息充分性层级（Table 1）：Replacement 接口只需状态条件损失 R_a(s)，而多分类 Test 接口必须建模重合错误率 ψ_a = P(V_a = Ŷ_0 | E_0=1)，使得同一准确率摘要下净收益出现 0.064 vs 0.144 的 2.25× 裂口；右栏绘出 MMLU-Pro 8 个验证器中 L3 与 L4 在准确率几乎一致（差 0.6 pp）时 ψ_a 差高达 0.17（Fig 2a）的实测现象。</figcaption></figure>
+
+在真实生产架构（医疗读片、金融风控、高风险 LLM 推理路由）中，系统常由一个初始预测器 $\hat{Y}_0$（单模型或集成器）与一组按次付费（代价 $\kappa C_a$）的候补验证器 $V_1, \dots, V_M$ 组成。
+
+此前 Kim 等人（2025）在超过 350 个大模型上发现，当两个模型在同一题上同时犯错时，它们**高达约 60% 的时间会选出完全相同的错误答案**；而 Goel 等人（2025）则证明能力越强的模型错误越趋同。然而工业界与 Learning-to-Defer（L2D，如 Mozannar & Sontag 2020、RACER 2026b）依然习惯根据验证器自身的条件准确率来挑选谁该上场。这篇论文一针见血地指出：**准确率的充分性取决于决策接口（Interface），而不是一个普适性质。**
+
+---
+
+## 二、理论核心：信息充分性层级（Propositions 1–3）
+
+**本节导读：将验证器分成“替换接口”和“测试接口”两条路径后，作者用三条极度干净的命题证明：多分类任务中任何仅靠验证器正确率摘要 $q_a(y,\hat{y})$ 的路由方法，在数学上注定丢失关键的“错误撞车”信息。**
+
+设初始预测器在状态 $s$（特征 $\phi(s)$）下产生预测 $\hat{Y}_0$，初始错误指示 $E_0 = \mathbf{1}[\hat{Y}_0 \ne Y]$，初始风险 $r(s) = P(E_0=1 \mid s)$。分歧指示 $D_a = 1$（独立回答器满足 $V_a \ne \hat{Y}_0$，或裁判拒收 $\hat{Y}_0$）具有两个核心测试指标：
+- **灵敏度（Sensitivity）**：$\mathrm{Se}_a(s) = P(D_a = 1 \mid E_0 = 1, s)$（初始系统错了时，验证器能唱反调抓出来的概率）；
+- **误报率（False-Alarm Rate）**：$\mathrm{FA}_a(s) = P(D_a = 1 \mid E_0 = 0, s)$（初始系统本来对了，验证器却误报分歧的概率）。
+
+在统一的损失度量下，如果一旦分歧就采取行动（拒答成本 $c_R$ 或升级人工成本 $c_E$）相比直接保留 $\hat{Y}_0$，在一次真实错误上可赚回净收益 $B = L_{\text{err}} - c$，在一次本来正确的预测上会白亏 $H = c$。在此基础上，作者建立了精确的 **Sufficiency Hierarchy（Table 1）**：
+
+1. **Proposition 1（替换接口 Replacement — 准确率/损失矩阵完全足够）**：当 $D_a=1$ 时系统直接采纳 $V_a$（$D_a=0$ 时 $V_a = \hat{Y}_0$，等价于始终输出 $V_a$）。咨询净增益为 $G_a = \max(0, R_0 - R_a - \kappa C_a)$，仅依赖各自的状态条件期望损失 $R_a(s)$——**与错误相关性毫无关系**，传统 L2D 方法在这里完全合理。
+2. **Proposition 2（二分类测试接口 Binary Test — 需按初始预测类别分层）**：在二分类下若初始预测为 $c$，分歧发生当且仅当 $V_a = 1-c$。因此净收益为（Eq. 1–2）：
+   $$
+   \begin{aligned}
+   \mathrm{NB}_a &= r B \mathrm{Se}_a - (1-r) H \mathrm{FA}_a - \kappa C_a \\
+   &= r B (1-\bar{e}_a) - (1-r) H \bar{e}_a - r(1-r) d_a (B - H) - \kappa C_a
+   \end{aligned}
+   $$
+   其中 $\bar{e}_a = r(1-\mathrm{Se}_a) + (1-r)\mathrm{FA}_a$ 为边际错误率，而偏差项里的 $d_a = (1-\mathrm{Se}_a) - \mathrm{FA}_a$ 度量了验证器“在初始错题上的失误率”与“在初始对题上的误报率”之差。如果盲目用边际准确率 $1-\bar{e}_a$ 估值，就会精确错失 $r(1-r)d_a(B-H)$；但只要像 RACER 那样按初始系统预测类 $c$ 分层估计正确率，依然可以无损还原 $(\mathrm{Se}_a, \mathrm{FA}_a)$。
+3. **Proposition 3（多分类测试接口 Multiclass Test — 正确率摘要数学不充分！）**：当类别数 $\ge 3$ 时，仅知道验证器在各个真实类与初始预测组合下的正确率摘要 $q_a(y, \hat{y}) = P(V_a = Y \mid Y=y, \hat{Y}_0=\hat{y})$ 只能确定误报率 $\mathrm{FA}_a$ 与总失误率 $\delta_a = P(V_a \ne Y \mid E_0=1)$，却**无法识别核心量——重合错误率 $\psi_a = P(V_a = \hat{Y}_0 \mid E_0=1)$**！因为灵敏度满足：
+   $$
+   \mathrm{Se}_a = 1 - \psi_a, \qquad 0 \le \psi_a \le \delta_a \implies \mathrm{Se}_a \in [1-\delta_a,\, 1]
+   $$
+   作者给出了一个极其锋利的构造：固定 $P(Y, \hat{Y}_0)$ 和 $q_a$，让验证器在原本就做错时以概率 $\lambda \in [0, 1]$ 恰好挑中 $\hat{Y}_0$、其余概率挑中别的错误选项。$\lambda=0$ 与 $\lambda=1$ 拥有**100% 相同的准确率与混淆矩阵摘要**，却导致 $\psi_a = \lambda\delta_a$ 跑满整个区间！代入数值 $r=0.2, c_R=0.2(B=0.8,H=0.2), \delta_a=0.5, \mathrm{FA}_a=0.1$，完全独立犯错（$\lambda=0$）净收益高达 **`0.144`**，而同错撞车（$\lambda=1$）直接腰斩至 **`0.064`**，相差足足 `2.25` 倍！因此任何多分类测试场景**必须**直接建模全输出条件分布 $P(V_a \mid Y, \hat{Y}_0, s)$ 或分歧概率 $P(D_a=1 \mid E_0, s)$。
+
+---
+
+## 三、Shared-Detectability Model (SDM) 与风险认证架构
+
+**本节导读：既然必须估计 $r(s)$、$\mathrm{Se}_a(s)$ 和 $\mathrm{FA}_a(s)$，工程上面临“高置信状态错题稀少、新验证器样本更少”的窘境；SDM 通过误差灵敏度边界（Eq. 4）把三者按数据丰度拆分建模，并用 4 参数共享函数 + 嵌套回退 + Learn-then-Test 稳稳拿下有限样本红利。**
+
+<figure><img src="/paper-radar/images/when-is-accuracy-enough-verifiers-correlated-errors/sdm-architecture-and-onboarding.svg" alt="SDM 三头解耦架构、MMLU-Pro 永不收敛鸿沟与 RSNA 少样本接入曲线" width="1600" height="900" loading="lazy"/><figcaption>图 2：左栏绘制 SDM 三头架构（Eqs 5–7 & Fig 1）：风险头 r̂(s) 独占海量无验证器日志，共享可检测性/误报双网络 (u_ω, v_ω) 将每位验证器压缩为 4 参数 ξ_a=(α_a,β_a,γ_a,η_a) 并在嵌套 LOVO 下按需回退；右栏对比 MMLU-Pro（多分类测试鸿沟 +6.8/1k 随数据量增长永不消失）与 RSNA（n_adapt=25/100 少样本接入净收益及 ViT V6 负迁移边界，Table 2 & Fig 2b–d）。</figcaption></figure>
+
+### 3.1 为什么要把风险头与检测头拆开？（Eq. 4）
+
+由 Eq. 1 推导出的估算误差传播上界（Eq. 4）一眼道破天机：
+
+$$
+\left|\widehat{\mathrm{NB}}_a - \mathrm{NB}_a\right| \le r B \, \epsilon_{\mathrm{Se}} + (1-r) H \, \epsilon_{\mathrm{FA}} + (B + H) \epsilon_r
+$$
+
+注意系数权重：**灵敏度估算误差 $\epsilon_{\mathrm{Se}}$ 被稀缺的错误率 $r$ 衰减了，而初始风险估算误差 $\epsilon_r$ 却毫无衰减地乘以 $(B+H)$ 直接放大进决策损失**！论文消融实测印证了这一点：若强迫 $\hat{r}(s)$ 只用“运行过验证器的配对日志”来拟合（而不用大量无验证器日志），最高置信度三分位上的风险校准误差会从 `0.009` 暴涨到 `0.041`，直接亏掉 **`7.7 / 1,000`** 的净收益！
+
+### 3.2 SDM 数学结构、在线接入与回退机制（Eqs. 5–7）
+
+SDM 由三个轻量双层 MLP（宽度 32）协同工作：
+1. **独立的初始风险头 $\hat{r}_\theta(s)$**：吃掉所有无需跑任何验证器的集成历史日志 $(s_i, E_{0,i})$，用二元交叉熵训练并在模型选择集上做温度缩放校准。
+2. **共享隐结构检测头与误报头（Eqs. 5–6）**：在配对记录 $(s_i, E_{0,i}, a, D_{a,i})$ 上，SDM 假设每个状态的“错误有多容易被抓（$u_\omega(s)$）”与“正常样本有多容易引起误报（$v_\omega(s)$）”存在跨验证器共享的一维结构（类似项目反应理论 IRT / Dawid-Skene 的条件误差结构），每个验证器只保留 **4 个标量参数** $\xi_a = (\alpha_a, \beta_a, \gamma_a, \eta_a)$：
+   $$
+   \begin{aligned}
+   \operatorname{logit} P(D_a = 1 \mid E_0 = 1, s) &= \alpha_a + \beta_a \, u_\omega(s) \\
+   \operatorname{logit} P(D_a = 1 \mid E_0 = 0, s) &= \gamma_a + \eta_a \, v_\omega(s)
+   \end{aligned}
+   $$
+   （$u_\omega, v_\omega$ 标准化至零均值单位方差并固定 $\beta_a, \eta_a$ 均值为正以消除尺度模糊）。4 个参数意味着只要十几条错题就能稳健估计！
+3. **经验贝叶斯层级先验与 Laplace 少样本接入（Eq. 7）**：$\xi_a \sim \mathcal{N}(\mu + \Gamma m_a, \Sigma)$（$m_a$ 可选填入模型家族、训练重叠度等元数据），交替优化 $(\omega, \{\xi_a\})$ 与 Laplace 边际似然更新 $(\mu, \Gamma, \Sigma)$。面对全新验证器 $a^*$ 及其仅有的 $n_{\text{adapt}}$ 条样本时，冻结共享网络，仅执行 4 维 MAP 优化：
+   $$
+   \hat{\xi}_{a^*} = \arg\min_\xi \mathcal{L}^{(a^*)}(\xi) - \log \mathcal{N}(\xi; \mu + \Gamma m_{a^*}, \Sigma)
+   $$
+4. **防负迁移安全阀（Nested LOVO Fallback）**：如果验证器池子本身异构，共享低秩假设一旦失配就会产生负迁移。因此 SDM 在训练集内部先做**嵌套留一验证器交叉验证（LOVO）**，让 `G1`（全局常数率）、`G2-ind`（完全独立正则化模型）和 `G3`（SDM）公平对决并冻结赢家，一旦拒绝共享结构就自动回退到 `G2-ind`。
+5. **预算控制与 Learn-then-Test 伤害认证（Eq. 8）**：在 20% 咨询预算限制 $\tau$ 下选择最大化净收益的验证器 $a^\star = \arg\max_a \mathrm{value}_a$（需超过直接 keep 与直接干预 $+\tau$）。在替换/测试接口上，用 **Learn-then-Test（Angelopoulos et al., 2025）** 校准后验分位数与 $\tau$ 组合 $\theta \in \Theta$，在无分布漂移与独立单位前提下以 $\ge 1-\delta$（$\delta=0.1$）置信度将“误翻/误报初始正确预测”的伤害率 $R(\theta)$ 死锁在 $\alpha \in \{2\%, 1\%, 0.5\%\}$ 以下。
+
+---
+
+## 四、实验设置与全部核心数值对比
+
+**本节导读：论文严格分两条赛道验证两大主张——MMLU-Pro（11 个开源 LLM、12,032 题）验证多分类测试中 $\psi_a$ 的不可替代性（Protocol P1），RSNA 与外部队列 VinDr-CXR 验证稀缺错题少样本接入的 SDM 估计优势（Protocol P2）及替换控制（Proposition 1）。**
+
+### 4.1 两大实验基准与最强基线阵营
+
+- **MMLU-Pro（P1 多分类拒答，$c_R=0.2, \rho=5$）**：从 Open LLM Leaderboard v2 取 11 个指令模型的 5-shot 对数似然选项分布。`Qwen2.5-7B + Llama-3.1-8B + Falcon3-7B` 组成初始集成（准确率 `44.6%`，测试错题 `1,999` 题）。8 个验证器构成 4 对准确率相差 $\le 5\text{ pp}$ 的对照（`Qwen2.5-14B / Phi-4`、`Falcon3-10B / Gemma-2-27B`、`Qwen2.5-3B / Mistral-Nemo-2407`、`Llama-3.2-3B / Mistral-7B-v0.3`，覆盖 `30.6%–53.6%`），每对里第一个都与初始集成同家族。
+- **RSNA 肺炎胸片（P2 二分类人工升级，$c_E=0.3, \rho=5$）**：`26,684` 张胸片严格按病人隔离切分。初始系统平均 `DenseNet-121 + ConvNeXt-T + ViT-B/16`（测试准确率 `84.7%`）；6 个验证器 `V1–V6` 特意操控架构与训练集重叠度（`0% / 50% / 100%` DenseNet、`25% / 75%` ConvNeXt、`0%` ViT），准确率全挤在 `82.7%–84.4%` 窄带，**但灵敏度横跨 `0.20` 到 `0.45`（2.25 倍）**！另有 `15,000` 张独立队列 `VinDr-CXR` 做外部泛化测试。
+- **公平的对照阵营（Table 2）**：所有模型（置信度路由、准确率选择、CAPA、Directional Agreement、Outcome Stacker、Cost-sensitive L2D、L2D-Pop、EA-L2D、IFD、RACER、Weak-Strong 两阈值，以及 2 个直接检测模型 Pooled MLP / Hierarchical Logistic）全部共享完全相同的特征 $\phi(s)$、相同的已校准风险头 $\hat{r}(s)$、相同的 20% 咨询预算与 50 轮超参搜索。
+
+### 4.2 核心胜负表（Table 2）
+
+以仅仅基于 $\hat{r}(s)$ 决定“保留或直接干预”的无验证器强基线 $\pi_0$ 为零点（MMLU-Pro 损失 `171.0`，RSNA 损失 `236.0`；全程盲留损失高达 `-382.9` 和 `-255.8`），每千例净收益（NB）与相对 Stratum Oracle 恢复度（Rec.）如下：
+
+| 路由 / 估值方法 | MMLU-Pro (P1) NB | MMLU-Pro Rec. | RSNA (`n_adapt=100`, P2) NB | RSNA Rec. |
+| :--- | :---: | :---: | :---: | :---: |
+| **风险无验证基线 $\pi_0$** | `0.0` | — | `0.0` | — |
+| **Confidence routing / Accuracy selection** | `19.6 / 22.3` | `41% / 47%` | `9.7 / 12.4` | `29% / 37%` |
+| **CAPA / Directional agreement** | `24.9 / 27.8` | `53% / 59%` | `13.6 / 15.0` | `41% / 45%` |
+| **L2D-Pop / IFD** | `27.3 / 28.4` | `58% / 60%` | `17.6 / 19.7` | `53% / 59%` |
+| **RACER（最强能力型 L2D 基线）** | `30.1` | `64%` | `20.8` | `62%` |
+| **Dev.-selected comparator** | `30.1` (RACER) | `64%` | `21.6` | `64%` |
+| **Pooled detection MLP / Hierarchical logistic** | `35.1 / 34.6` | `74% / 73%` | `21.1 / 22.0` | `63% / 66%` |
+| **G2-ind fallback（SDM 独立回退）** | `35.9` | `76%` | `17.2` | `51%` |
+| **SDM（本文主方法）** | **`36.9`** | **`78%`** | **`24.6`** | **`73%`** |
+| *Stratum oracle* | *47.3* | *100%* | *33.5* | *100%* |
+
+几条极具说服力的细粒度实证（Fig 2）：
+- **MMLU-Pro（多分类，数据再多也填不平的 6.8 分鸿沟）**：建模重合错误 $\psi_a$ 让 SDM（`36.9`）比最强能力型学习器 RACER（`30.1`）高 **`+6.8 [3.9, 9.6]`**（$p<0.001$）；而且注意这里**连独立拟合模型 `G2-ind`（`35.9`）和 Pooled MLP（`35.1`）都能赢过 `RACER`（`30.1`）**，且随训练样本从 `500` 涨到 `5,000` 这个差距**毫不缩小**（Fig 2b），直接坐实是信息表征（Proposition 3）而非拟合技巧的胜利！
+- **RSNA（二分类少样本接入，共享先验大显神威）**：当新验证器仅带 `n_adapt=100` 条样本（仅含约 `15` 个错题）入场时，独立拟合 `G2-ind` 惨跌到 `17.2`，而 SDM 达到 **`24.6`**（相对最优竞品 **`+3.0 [0.5, 5.6]`**，$p=0.019$）；在极度稀缺的 `n_adapt=25`（0–9 个错题）时，SDM 优势飙升至 **`+4.6 [1.4, 7.9]`**。反过来，在替换控制实验中（Proposition 1），随着数据增至全量，SDM 与条件能力模型在 TOST 检验下趋于等价（差仅 `0.4 [-0.8, 1.6]`），再次验证了理论预言。
+- **跨队列外部验证（VinDr-CXR）与 Learn-then-Test 风险控制**：直接把 RSNA 冻结策略搬到患病率与标签定义不同的 VinDr-CXR 上时预算失控（触发 `27.4%` 咨询，NB 跌至 `5.2`）；一旦用 `1,000` 条本地开发样本重校准风险头 $\hat{r}$，净收益立刻回弹至 `11.8`，再重新接入验证器并重设 $\tau$ 达到 **`13.9` vs `11.2`**（`+2.7 [0.4, 5.1]`）。在 Harm Certification 下，所有认证配置把对正确预测的误翻率严格压在 $\alpha \in \{2\%, 1\%, 0.5\%\}$ 目标之下（实测 `1.21%, 0.74%, 0.36%`）。
+
+---
+
+## 五、局限与风险
+
+1. **跨架构 / 跨家族负迁移的现实裂痕（Fig 2d & Sec "Transfer"）**：在 RSNA 的 6 个验证器中，SDM 在 `V1–V5`（DenseNet 与 ConvNeXt 变体）上全线盈利，唯独在池子里**唯一一个 ViT 架构验证器 `V6` 上失手**——其检测对数似然掉到 `-0.63`（其余均值 `-0.57`），10 次抽样只有 3 次正收益；若整类抽离整个架构家族，净增益降至 `1.5 [-0.8, 3.8]`；在 MMLU-Pro 上整类抽离某 LLM 家族时，增益更是缩至 `0.2 [-2.4, 2.9]`。当新入场验证器完全遵循另一种特征脆弱性函数时，全局 LOVO 选择只能保护整个验证池，无法阻止单个异类验证器的负迁移。
+2. **LLM 实验基于 5-Shot 对数似然而非开放生成（Sec "Limitations"）**：MMLU-Pro 验证用的是 Open LLM Leaderboard v2 的多选选项似然，尚未测试开放式 CoT 推理生成与真实 LLM Judge 的打分判决（即 Table 1 最后两行虽覆盖 Judge 理论，实证部分并未直接跑自由文本 Judge）。
+3. **收益假设与外部独立性前提**：实验中假定错误/升级代价常数（如 $\rho=5, c_E=0.3, c_R=0.2$）且默认人工专家复核全对（虽然敏感性分析测过 `10%–20%` 人工出错率下依然稳健）；Learn-then-Test 风险保障在存在未知分布漂移的外部队列上不再成立。
+
+---
+
+## 六、工程启示
+
+- **部署 LLM-as-a-Verifier 之前，先看清楚自己用的是“替换”还是“报警”**：如果是路由到一个更强模型并直接采用它的回答（Replacement），用条件准确率就能挑；但如果是用辅模型或轻量 Judge 给主模型的输出做一致性校验、触发拒答或转人工（Test），**千万别用同家族或同源数据蒸馏的小模型**——先把验证器与主系统的重合错误率 $\psi_a$ 算出来！
+- **把高价值的“大量无验证器在线日志”拿去把风险头 $\hat{r}(s)$ 喂饱**：在误差传播链条上，初始系统不确定性校准误差 $\epsilon_r$ 不受低错误率 $r$ 折扣（Eq. 4）。把主模型平时的置信度、集成方差与输入特征结合大样本日志先行温度缩放校准，比急着攒昂贵的验证器配对标注性价比高得多。
+- **新验证器接入（Onboarding）要看家族归属**：如果新验证器与现有池子属于同类模型家族或训练范式，用 SDM 这类共享可检测性结构的经验贝叶斯更新，只花 25–100 个标注样本就能精准定出触发阈值；如果引入了截然不同的模型路线（例如从纯稠密 Transformer 换成推理链模型或物理规则校验器），务必强制切回独立建模并单独留足错题标定集。
+
+---
+
+## 七、推荐分与理由
+
+**推荐分：91 / 100**
+
+论文虽然正篇只有 8 页多，却把“验证器评价指标该何时看准确率、何时必须看重合错误率”这个工程界长期混淆的问题用 Proposition 1–3 讲得滴水不漏；在此基础上构建的 SDM 精确针对真实上线场景里“错题极少、新验证器标注贵、风险头数据充沛、跨家族易负迁移”四大痛点逐个击破，实验统计极其克制规范（Holm 多重校正、TOST 等价性检验、嵌套 LOVO 严格防泄漏、外部队列重校准、主动汇报 ViT `V6` 负迁移短板），代码全部开源，实用价值极高。
+
+---
+
+<details class="thought-question">
+<summary>思考题 1：为什么在“替换接口（Replacement）”下两个模型的错误相关性（或重合错误率 ψ_a）完全不影响估值，而在“测试接口（Test）”下却能造成两倍以上的净收益差距？</summary>
+<div class="thought-answer">
+
+在 Replacement 接口下，决策规则是“只要 $V_a \ne \hat{Y}_0$ 就换用 $V_a$，如果 $V_a = \hat{Y}_0$ 就留用 $\hat{Y}_0$”。也就是说，最终系统输出的值在数学上**永远恒等于 $V_a$ 本身**（不管对错，你最终交出去的答案就是 $V_a$ 做的那份）。因此无论它和 $\hat{Y}_0$ 是否同时出错，你与直接全盘使用 $\hat{Y}_0$ 的净差距永远就是 $R_0(s) - R_a(s) - \kappa C_a$（Proposition 1）。但在 Test 接口下，分歧触发的是“拒答或送交人类专家”——当且仅当 $V_a \ne \hat{Y}_0$ 时报警才响！一旦 $V_a$ 和 $\hat{Y}_0$ 凑巧选了同一个错答案（即发生重合错误 $\psi_a$），警报完全静音，导致高风险错误直接逃逸；而当 $V_a$ 在同一个错题上犯了“另一个不同的错误”时，虽然它自己也答错了，却因为与 $\hat{Y}_0$ 意见不合成功拉响警报并把题目交给了人类专家纠偏（Proposition 3），净收益因此剧增。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 2：在二分类测试（Proposition 2）里，作者给出按初始准确率估算的误差项是 r(1-r)d_a(B-H)。这说明在什么场景下哪怕是二分类，用“验证器自身准确率”排座次也最容易严重翻车？</summary>
+<div class="thought-answer">
+
+观察偏置项 $r(1-r) d_a (B - H)$（其中 $d_a = (1-\mathrm{Se}_a) - \mathrm{FA}_a$）：（1）当**漏报代价与误报代价高度不对称**（$B \gg H$，例如医学漏诊代价 $\rho=5$ 而复核代价仅 $c_E=0.3$，使得 $B-H = 4.4$）时，这个误差项会被放大数倍；（2）当验证器在初始系统的对题上表现极好（$\mathrm{FA}_a$ 极低，拉高了整体准确率），但在初始系统做错的疑难杂症上同样跟着一起错（$1-\mathrm{Se}_a$ 很大，例如 RSNA 中和初始集成同训练集的 `V3` 准确率 `84.4%` 第一，灵敏度却只有 `0.20`）时，正的 $d_a$ 会被错误忽略，使高边际准确率掩盖了极低的纠错灵敏度。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 3：为什么 Eq. 4 中风险头误差 ϵ_r 没有被初始错误率 r 衰减，导致只用配对数据拟合 r̂(s) 在 RSNA 上直接亏掉 7.7/1,000 净收益？</summary>
+<div class="thought-answer">
+
+在最优决策边界上，我们需要不断对比三个动作的期望收益：“直接放行（0）”、“不经验证直接升级（$r L_{\text{err}} - c$）”以及“先花钱请验证器再视分歧行动（$r B \mathrm{Se}_a - (1-r) H \mathrm{FA}_a - \kappa C_a$）”。前两者的胜负以及是否需要花 $\kappa C_a$ 去找验证器，直接由 $r(s)$ 乘以绝对收益量级 $B+H$ 决定（例如当风险 $r$ 高到直接升级就已经划算，或者低到根本不必花咨询费时，对 $\hat{r}$ 估计偏高或偏低 0.03 就会让成批样本选错分支）。相反，一旦决定进入验证通道，灵敏度估计误差 $\epsilon_{\mathrm{Se}}$ 只作用于原本就是错题的那一小撮样本（占比 $r$），所以对最终期望损失的影响天然带有一个 $r$ 因子折扣。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 4：如果在 RSNA 池里只训练了 DenseNet 和 ConvNeXt 验证器，而新接入一个基于推理链的 VLM 或 ViT（如文中 V6），SDM 会发生什么问题？工程上如何借助本文设计自动防雷？</summary>
+<div class="thought-answer">
+
+SDM 核心假设是不同验证器的检测/误报逻辑都投影在共享的基底函数 $u_\omega(s), v_\omega(s)$ 上，仅靠截距与斜率 $(\alpha_a, \beta_a, \gamma_a, \eta_a)$ 调节。当新验证器 `V6`（池中唯一的 ViT）依靠截然不同的视觉纹理或特征脆弱性做判断时，它的真实灵敏度函数根本不在 $u_\omega(s)$ 张成的方向上，强行往共享方向上收缩会导致“负迁移”与极差的置信覆盖（论文仿真显示 90% 区间实际仅覆盖 31%–45% 状态）。工程防雷有两步：（1）池子构建期在训练集里保留架构多样性并运行论文中的**嵌套 LOVO 检验**，一旦总体拒绝共享假设立即切回 `G2-ind`；（2）针对单个异构新验证器，先计算其在 $n_{\text{adapt}}$ 样本上的交叉验证对数似然与分层先验残差，若似然远低于训练池均值（如 `V6` 的 `-0.63` vs `-0.57`），应拒绝复用共享头部并切为独立估计。
+
+</div>
+</details>

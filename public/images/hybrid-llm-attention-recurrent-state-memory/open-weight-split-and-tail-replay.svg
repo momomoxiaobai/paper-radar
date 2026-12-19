@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 14px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #182230; }
+      .sec-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #f8fafc; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .label-b { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .label-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #cbd5e1; }
+      .label-wb { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .mono-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #e2e8f0; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .val-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+      .m-it { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: italic; }
+      .m-rm { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="66" class="title">开源 3:1 混合模型记忆路由、实验陷阱与 Tail-Replay 5% 丢失系统指令</text>
+  <text x="56" y="94" class="subtitle">依据 arXiv:2612.28608 Sec 5, 5.1 &amp; Tables 3–5, 17–21：Qwen3.5/3.6/3.8 (4B–35B) 与 Olmo-Hybrid-7B</text>
+
+  <!-- Left panel: Routing split & two traps -->
+  <rect x="52" y="118" width="736" height="702" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="150" class="sec">一、开源 4B–9B 精细分工（Tables 3–5）与两大传统消融陷阱（Tables 4, 18）</text>
+  <text x="76" y="174" class="label">Attention 主导精确符号拷贝与语种判别；循环状态 S_t 单独掌控全局语言指令延续</text>
+
+  <!-- Split table -->
+  <rect x="76" y="196" width="688" height="248" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="98" y="224" class="label-b">1. 分工路由矩阵（c_kv vs c_{S+C} / S 单独干预）</text>
+  <rect x="98" y="236" width="644" height="28" rx="4" fill="#eff6ff" />
+  <text x="114" y="255" class="label-b">内容与任务类型</text>
+  <text x="370" y="255" class="label-b">主导系统</text>
+  <text x="510" y="255" class="label-b">核心量化证据</text>
+
+  <text x="114" y="286" class="label">精确事实（城市名）与格式拷贝</text>
+  <text x="370" y="286" class="val" fill="#15803d">Softmax KV</text>
+  <text x="510" y="286" class="mono">c_kv=0.59–0.95 | c_S+C=0.03–0.23</text>
+  <line x1="98" y1="298" x2="742" y2="298" stroke="#e2e8f0" />
+
+  <text x="114" y="322" class="label">判别语言（“第 C 句是什么语？”）</text>
+  <text x="370" y="322" class="val" fill="#15803d">Softmax KV (Qwen)</text>
+  <text x="510" y="322" class="mono">c_kv=0.67–0.88 | c_S+C ≤ 0.16</text>
+  <line x1="98" y1="334" x2="742" y2="334" stroke="#e2e8f0" />
+
+  <text x="114" y="358" class="label">延续段落语种（英文 vs 法/德文）</text>
+  <text x="370" y="358" class="val" fill="#1d4ed8">循环缓冲 S+C</text>
+  <text x="510" y="358" class="mono">c_S+C=0.82–0.98 | c_kv ≤ 0.21</text>
+  <line x1="98" y1="370" x2="742" y2="370" stroke="#e2e8f0" />
+
+  <text x="114" y="394" class="label">指令语言执行（“只用法语作答”）</text>
+  <text x="370" y="394" class="val" fill="#1d4ed8">循环矩阵 S_t 单独!</text>
+  <text x="510" y="394" class="mono">仅换 S 切语 92–100% | 仅换 C 留 95–100%</text>
+  <line x1="98" y1="406" x2="742" y2="406" stroke="#e2e8f0" />
+  <text x="114" y="428" class="foot">App. D 另查明：21 个一级诱导拷贝头里，0.70–0.97 上一词信号来自下层卷积窗 C 的滞后 1 Value 通道。</text>
+
+  <!-- Two Traps -->
+  <rect x="76" y="462" width="688" height="162" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.3" />
+  <text x="98" y="492" font-family="PingFang SC, sans-serif" font-size="15" font-weight="700" fill="#be123c">2. 诊断陷阱一：同 Frobenius 范数高斯噪声分裂（Table 18）</text>
+  <text x="98" y="520" class="label">• <tspan font-weight="700" fill="#be123c">Qwen3.5-4B / 9B</tspan>：全范数随机噪声致 <tspan font-weight="700">58%–83% / 95%–100%</tspan> 输出空白，KL 飙升 10–12 nats！</text>
+  <text x="112" y="544" class="label">→ 前 1/3 线性层（层 0..9）主值子空间正交补极脆弱（限制于顶层奇异空间则 0% 空回复）。</text>
+  <text x="98" y="572" class="label">• <tspan font-weight="700" fill="#15803d">Olmo-Hybrid-SFT</tspan>：同一全范数高斯噪声 <tspan font-weight="700">0% 空回复</tspan>、KL 仅 0.03–0.04（比真实换语小 70 倍！）。</text>
+  <text x="98" y="602" class="foot" fill="#9f1239">结论：等范数随机噪声只能做模型家族脆弱性诊断，绝不可作为中性基线。</text>
+
+  <rect x="76" y="642" width="688" height="158" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.3" />
+  <text x="98" y="672" font-family="PingFang SC, sans-serif" font-size="15" font-weight="700" fill="#9a3412">3. 诊断陷阱二：联合归零 S+C 会错杀 KV Cache 检索能力（Table 4）</text>
+  <text x="98" y="702" class="label">• 用真实中性/供体上下文置换 S、C 或 S+C（乃至单独归零 S 或 C），20 词字典检索全部稳居 <tspan font-weight="700" fill="#15803d">0.98–1.00</tspan>。</text>
+  <text x="98" y="730" class="label">• 若按旧文献<tspan font-weight="700" fill="#c2410c">同时将 S 与 C 归零</tspan>，Qwen3.5-9B 检索跌至 <tspan font-weight="700">0.69–0.79</tspan>，Olmo-SFT 跌至 <tspan font-weight="700">0.56–0.62</tspan>！</text>
+  <text x="98" y="762" class="foot" fill="#9a3412">联合归零将激活推离正常分布流形，人为压低了 KV Cache 单独能撑住的检索上限。</text>
+
+  <!-- Right panel: Tail-Replay 8K-30K collapse & 27B split -->
+  <rect x="812" y="118" width="736" height="702" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="836" y="150" class="sec-w">二、8K–30K 长上下文 Tail-Replay（5% 重建）丢指令危机与修复</text>
+  <text x="836" y="174" class="label-w">保留完整 KV Cache 仅从最后 5% Token 重建循环状态：4B/9B/35B-A3B 失语，三款 27B 稠密却保留</text>
+
+  <!-- Chart: Last 5% vs System+5% vs 9.1% Selected -->
+  <rect x="836" y="198" width="688" height="334" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="228" class="label-wb">1. 长上下文下（8K / 30K）外语系统指令保留率对比（Tables 20 &amp; 21）</text>
+
+  <!-- Bars: 100% width = 240px -->
+  <text x="858" y="264" class="mono-w">Qwen3.5-4B (8K)</text>
+  <rect x="1048" y="248" width="65" height="20" rx="3" fill="#e11d48" /><text x="1120" y="263" class="val-w" fill="#fda4af">仅5%: 0.27</text>
+  <text x="1256" y="263" class="mono-w" fill="#6ee7b7">补Sys: 1.02 | 9.1%: 0.97</text>
+
+  <text x="858" y="308" class="mono-w">Qwen3.5-9B (30K)</text>
+  <rect x="1048" y="292" width="96" height="20" rx="3" fill="#e11d48" /><text x="1152" y="307" class="val-w" fill="#fda4af">仅5%: 0.40</text>
+  <text x="1262" y="307" class="mono-w" fill="#6ee7b7">补Sys: 1.01 | 8K选段: 0.92</text>
+
+  <text x="858" y="352" class="mono-w">Qwen3.6-35B-A3B (MoE)</text>
+  <rect x="1048" y="336" width="48" height="20" rx="3" fill="#e11d48" /><text x="1104" y="351" class="val-w" fill="#fda4af">仅5%: 0.20 (MoE 同丢)</text>
+  <text x="1340" y="351" class="mono-w" fill="#6ee7b7">补Sys: 1.01</text>
+
+  <line x1="858" y1="378" x2="1498" y2="378" stroke="#475569" stroke-dasharray="4 4" />
+
+  <text x="858" y="408" class="mono-w">Qwen3.5-27B (30K)</text>
+  <rect x="1048" y="392" width="240" height="20" rx="3" fill="#10b981" /><text x="1296" y="407" class="val-w" fill="#6ee7b7">最后5%: 1.00 (换供体变 41%)</text>
+
+  <text x="858" y="452" class="mono-w">Qwen3.6-27B / 3.8-27B</text>
+  <rect x="1048" y="436" width="235" height="20" rx="3" fill="#10b981" /><text x="1291" y="451" class="val-w" fill="#6ee7b7">最后5%: 0.99 / 0.92</text>
+
+  <text x="858" y="494" class="label-w">• <tspan font-weight="700" fill="#fbbf24">诡异分叉解释</tspan>：5% 重建下 4B/9B 检索仍 100%，唯丢语言约束（口令泄露升 +27/+32 pp）；</text>
+  <text x="858" y="518" class="label-w">  27B 稠密经遮蔽查出在生成时会用 Softmax 直看系统消息（33/33 遮蔽后全退回英文）。</text>
+
+  <!-- Repair card: Write-gate + Decay span selection -->
+  <rect x="836" y="550" width="688" height="250" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="858" y="580" class="label-wb">2. 当指令藏在 8K 长对话中段时如何恢复？写门 + 后续衰减选段（Table 21）</text>
+  <rect x="858" y="596" width="644" height="44" rx="6" fill="#020617" stroke="#475569" />
+  <text x="872" y="624" font-size="13.5" fill="#f8fafc">
+    <tspan class="m-rm">8-token 片段持久化打分： Score(</tspan><tspan class="m-it">s</tspan><tspan class="m-rm">) = log </tspan><tspan class="m-it" font-weight="700">β</tspan><tspan dy="3" font-size="10" class="m-it">s</tspan><tspan dy="-3" class="m-rm"> + ∑</tspan><tspan dy="3" font-size="10" class="m-it">t=s+1..L</tspan><tspan dy="-3" class="m-rm"> log </tspan><tspan class="m-it" font-weight="700">α</tspan><tspan dy="3" font-size="10" class="m-it">t</tspan><tspan dy="-3" class="m-rm">   （仅重放 Top 9.1% 上下文）</tspan>
+  </text>
+
+  <text x="858" y="668" class="mono-w">最近 9.1% 窗口：   4B 仅 0.13 / 0.09  |  9B 仅 0.02 / 0.02</text>
+  <text x="858" y="694" class="mono-w">仅按衰减 α_t 选段： 4B 仅 0.16         |  9B 仅 0.02（退化成近邻偏好）</text>
+  <text x="858" y="720" class="mono-w">仅按写门 β_s 选段： 4B 0.60            |  9B 0.68（缺持久权重）</text>
+  <text x="858" y="746" class="mono-w">SnapKV 注意力选段： 4B 0.88 / 0.85     |  9B 0.73 / 0.73</text>
+  <text x="858" y="776" class="val-w" fill="#34d399">写门+衰减联合 9.1%： 4B 满分 0.97 / 0.98 | 9B 恢复 0.92 / 0.92！（精准命中塑造 S_t 终态的关键片段）</text>
+  <text x="56" y="858" class="foot">来源：arXiv:2612.28608 Sec 5, 5.1, App. C, D, F &amp; Tables 3–5, 17–22。</text>
+</svg>

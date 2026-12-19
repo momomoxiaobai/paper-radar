@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 14px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #182230; }
+      .sec-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #f8fafc; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .label-b { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .label-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #cbd5e1; }
+      .label-wb { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .mono-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #e2e8f0; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .val-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+      .m-it { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: italic; }
+      .m-rm { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="66" class="title">替换型 vs. 测试型验证器：为什么多分类测试必须建模“重合错误率 ψ_a”？</text>
+  <text x="56" y="94" class="subtitle">依据 arXiv:2612.28564 Propositions 1–3, Table 1 &amp; Fig 2a：准确率摘要相同的模型，报警净收益可相差 2.25 倍</text>
+
+  <!-- Left panel: Sufficiency Hierarchy -->
+  <rect x="52" y="118" width="760" height="702" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="150" class="sec">一、两条接口路径与数学信息充分性层级（Propositions 1–3 &amp; Table 1）</text>
+  <text x="76" y="174" class="label">分歧指示 <tspan class="m-it">D</tspan><tspan dy="3" font-size="10">a</tspan><tspan dy="-3"> = 1（V</tspan><tspan dy="3" font-size="10">a</tspan><tspan dy="-3"> ≠ Ŷ</tspan><tspan dy="3" font-size="10">0</tspan><tspan dy="-3">）怎么用，决定了仅靠准确率选验证器会不会犯本质错误</tspan></text>
+
+  <!-- Replacement path -->
+  <rect x="76" y="198" width="712" height="172" rx="10" fill="#ecfdf5" stroke="#86efac" stroke-width="1.4" />
+  <text x="98" y="228" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#15803d">路径 A：替换接口（Replacement）—— D_a=1 直接采用 V_a，准确率完全够用 ✓</text>
+  <text x="98" y="256" class="label">• 因为 D_a=0 时 V_a = Ŷ₀，无论两模型出错是否相关，系统最终交付永远恒等于 V_a 本身！</text>
+  <text x="98" y="284" class="label">• 咨询净增益 <tspan class="m-it" font-weight="700">G</tspan><tspan dy="3" font-size="10">a</tspan><tspan dy="-3"> = max(0, R₀(s) − R_a(s) − κC_a) 仅由状态条件损失 R_a(s) 决定（Prop 1）。</tspan></text>
+  <text x="98" y="312" class="label">• 结论：Learning-to-Defer（L2D, RACER）在此接口下充分且数据足够时与 SDM 等价（差 0.4/1k）。</text>
+  <text x="98" y="346" class="foot" fill="#166534">例外——二分类测试（Prop 2）按初始类 c 分层即可还原 (Se_a, FA_a)；仅用边际准确率则错失 r(1−r)d_a(B−H)。</text>
+
+  <!-- Multiclass Test path -->
+  <rect x="76" y="388" width="712" height="412" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.4" />
+  <text x="98" y="418" font-family="PingFang SC, sans-serif" font-size="15.5" font-weight="700" fill="#be123c">路径 B：多分类测试接口（≥3 类拒答/转人工）—— 正确率摘要彻底失灵 ✗</text>
+  <text x="98" y="446" class="label">报警条件需要 V_a ≠ Ŷ₀，在初始错题（E₀=1）上，决定灵敏度的唯一瓶颈是<tspan font-weight="700">重合错误率 ψ_a</tspan>（Prop 3）：</text>
+
+  <rect x="98" y="464" width="668" height="58" rx="8" fill="#ffffff" stroke="#fda4af" />
+  <text x="114" y="499" font-size="13.2" fill="#881337">
+    <tspan class="m-rm" font-weight="700">Se</tspan><tspan dy="4" font-size="11" class="m-it">a</tspan><tspan dy="-4" class="m-rm"> = 1 − </tspan><tspan class="m-it" font-weight="700">ψ</tspan><tspan dy="4" font-size="11" class="m-it">a</tspan><tspan dy="-4" class="m-rm">,   </tspan><tspan class="m-it">ψ</tspan><tspan dy="4" font-size="11" class="m-it">a</tspan><tspan dy="-4" class="m-rm"> = </tspan><tspan class="m-it">P</tspan><tspan class="m-rm">(</tspan><tspan class="m-it">V</tspan><tspan dy="4" font-size="11" class="m-it">a</tspan><tspan dy="-4" class="m-rm"> = </tspan><tspan class="m-it">Ŷ</tspan><tspan dy="4" font-size="11">0</tspan><tspan dy="-4" class="m-rm"> | </tspan><tspan class="m-it">E</tspan><tspan dy="4" font-size="11">0</tspan><tspan dy="-4" class="m-rm">=1) ∈ [0, </tspan><tspan class="m-it">δ</tspan><tspan dy="4" font-size="11" class="m-it">a</tspan><tspan dy="-4" class="m-rm">]   ⇒   NB</tspan><tspan dy="4" font-size="11" class="m-it">a</tspan><tspan dy="-4" class="m-rm"> = </tspan><tspan class="m-it">rB</tspan><tspan class="m-rm">(1−</tspan><tspan class="m-it">ψ</tspan><tspan dy="4" font-size="11" class="m-it">a</tspan><tspan dy="-4" class="m-rm">) − (1−</tspan><tspan class="m-it">r</tspan><tspan class="m-rm">)</tspan><tspan class="m-it">H</tspan><tspan class="m-rm">FA</tspan><tspan dy="4" font-size="11" class="m-it">a</tspan><tspan dy="-4" class="m-rm"> − </tspan><tspan class="m-it">κC</tspan><tspan dy="4" font-size="11" class="m-it">a</tspan>
+  </text>
+
+  <!-- Concrete Prop 3 example -->
+  <rect x="98" y="538" width="322" height="178" rx="8" fill="#ffffff" stroke="#fecdd3" />
+  <text x="116" y="564" class="label-b" fill="#be123c">反例：真值 C，初始系统误判为 B</text>
+  <text x="116" y="592" class="label">• 设定参数：r=0.2, c_R=0.2, δ_a=0.5, FA_a=0.1</text>
+  <text x="116" y="618" class="label">• <tspan font-weight="700">λ=1（选同一个错 B，ψ_a=0.5）</tspan>：</text>
+  <text x="130" y="642" class="label">不触发分歧（D=0），放行错题 → <tspan font-weight="700" fill="#be123c">NB = 0.064</tspan></text>
+  <text x="116" y="668" class="label">• <tspan font-weight="700">λ=0（错在 D 上，ψ_a=0）</tspan>：</text>
+  <text x="130" y="692" class="label">D≠B 成功拉响警报拒答 → <tspan font-weight="700" fill="#15803d">NB = 0.144 (2.25×!)</tspan></text>
+
+  <rect x="440" y="538" width="326" height="178" rx="8" fill="#ffffff" stroke="#fecdd3" />
+  <text x="458" y="564" class="label-b" fill="#0f172a">为什么所有正确率摘要都看不出差别？</text>
+  <text x="458" y="594" class="label">在 λ=0 与 λ=1 两种情形下，验证器做对和做错</text>
+  <text x="458" y="618" class="label">的比例 q_a(y, ŷ) <tspan font-weight="700">100% 相同</tspan>！</text>
+  <text x="458" y="652" class="label">• 即使知道初始预测类 ŷ₀ 下的条件准确率，</text>
+  <text x="458" y="676" class="label">  只要不建模“选了哪个错选项”P(V_a|Y,Ŷ₀,s)，</text>
+  <text x="458" y="700" class="label">  就永远漏掉 rBδ_a 的巨大价值差。</text>
+
+  <text x="98" y="748" class="label-b">裁判（Judge）接口同样不可约化为答案准确率（Table 1）：需直接估计裁判自身的 (Se_a, FA_a)。</text>
+  <text x="98" y="776" class="foot">注：RSNA 准确率最高（84.4%）的同源 DenseNet V3 灵敏度仅 0.20（垫底），准确率排序翻车 10/15 对！</text>
+
+  <!-- Right panel: MMLU-Pro empirical psi_a scatter (Fig 2a) -->
+  <rect x="836" y="118" width="712" height="702" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="860" y="150" class="sec-w">二、MMLU-Pro 实测：同家族模型撞车 ψ_a 飙升（Fig 2a）</text>
+  <text x="860" y="174" class="label-w">初始集成 = Qwen2.5-7B + Llama-3.1-8B + Falcon3-7B（44.6%）；每对匹配验证器准确率相近却同源分化</text>
+
+  <rect x="886" y="206" width="620" height="390" rx="8" fill="#1e293b" stroke="#334155" />
+  <!-- Axes: x = accuracy 28%..56% (930..1460), y = psi_a 0.25..0.65 (560..240) -->
+  <line x1="930" y1="550" x2="1460" y2="550" stroke="#94a3b8" stroke-width="1.5" />
+  <line x1="930" y1="240" x2="930" y2="550" stroke="#94a3b8" stroke-width="1.5" />
+  <line x1="930" y1="472" x2="1460" y2="472" stroke="#334155" stroke-dasharray="4 4" />
+  <line x1="930" y1="395" x2="1460" y2="395" stroke="#334155" stroke-dasharray="4 4" />
+  <line x1="930" y1="317" x2="1460" y2="317" stroke="#334155" stroke-dasharray="4 4" />
+  <text x="920" y="554" text-anchor="end" class="mono-w">0.25</text>
+  <text x="920" y="476" text-anchor="end" class="mono-w">0.35</text>
+  <text x="920" y="399" text-anchor="end" class="mono-w">0.45</text>
+  <text x="920" y="321" text-anchor="end" class="mono-w">0.55</text>
+  <text x="920" y="244" text-anchor="end" class="mono-w">0.65</text>
+  <text x="970" y="572" text-anchor="middle" class="mono-w">30%</text>
+  <text x="1158" y="572" text-anchor="middle" class="mono-w">40%</text>
+  <text x="1346" y="572" text-anchor="middle" class="mono-w">50%</text>
+  <text x="1450" y="572" text-anchor="middle" class="mono-w">准确率</text>
+
+  <!-- Legend -->
+  <circle cx="965" cy="226" r="6" fill="#f43f5e" /><text x="980" y="231" class="label-w">与初始集成共享家族</text>
+  <circle cx="1165" cy="226" r="6" fill="#38bdf8" /><text x="1180" y="231" class="label-w">异家族验证器</text>
+
+  <!-- Pair L3 (Falcon3-10B, shared, acc ~47.5%, psi ~0.52) vs L4 (Gemma-2-27B, other, acc ~48.1%, psi ~0.35) -->
+  <line x1="1298" y1="340" x2="1310" y2="472" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4 3" />
+  <circle cx="1298" cy="340" r="8" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5" />
+  <text x="1284" y="332" text-anchor="end" class="val-w" fill="#fda4af">L3 Falcon3-10B (同源)</text>
+  <circle cx="1310" cy="472" r="8" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" />
+  <text x="1322" y="486" class="val-w" fill="#bae6fd">L4 Gemma-2-27B (异源)</text>
+  <text x="1322" y="405" font-family="PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#fbbf24">准确率仅差 0.6 pp，Δψ = 0.17!</text>
+
+  <!-- Other pairs illustrative positions based on Fig 2a -->
+  <line x1="1415" y1="312" x2="1430" y2="412" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 3" />
+  <circle cx="1415" cy="312" r="7" fill="#f43f5e" /><text x="1400" y="302" text-anchor="end" class="mono-w">L1 (Qwen-14B)</text>
+  <circle cx="1430" cy="412" r="7" fill="#38bdf8" /><text x="1420" y="432" text-anchor="end" class="mono-w">L2 (Phi-4)</text>
+
+  <line x1="1010" y1="370" x2="1080" y2="435" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 3" />
+  <circle cx="1010" cy="370" r="7" fill="#f43f5e" /><text x="998" y="362" class="mono-w">L5</text>
+  <circle cx="1080" cy="435" r="7" fill="#38bdf8" /><text x="1092" y="440" class="mono-w">L6</text>
+
+  <circle cx="975" cy="418" r="7" fill="#f43f5e" /><text x="955" y="423" class="mono-w">L7</text>
+  <circle cx="1025" cy="450" r="7" fill="#38bdf8" /><text x="1035" y="462" class="mono-w">L8</text>
+
+  <!-- Key takeaways -->
+  <rect x="860" y="618" width="664" height="182" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="882" y="648" class="label-wb">实证启示：同源模型在错题上的“心有灵犀”是检验路由的天敌</text>
+  <text x="882" y="678" class="label-w">1. 在 4 对准确率相近的验证器中，有 <tspan font-weight="700" fill="#fda4af">3 对</tspan>表现为同家族模型具备显著更高的重合错误率 ψ_a。</text>
+  <text x="882" y="706" class="label-w">2. 若按单独准确率选，会挑中 Qwen/Falcon 验证同族主集成，把大把错题共同放行。</text>
+  <text x="882" y="734" class="label-w">3. 用异家族模型（Gemma/Phi 核验 Qwen/Llama）比堆高单体准确率更有检测价值。</text>
+  <text x="882" y="762" class="foot" fill="#94a3b8">注：L3 与 L4 的 0.6 pp 准确率差与 Δψ = 0.17 数值直接源自论文 Results &amp; Fig 2a。</text>
+  <text x="56" y="858" class="foot">来源：arXiv:2612.28564 (Shovo, Paul, Wang 2026) Propositions 1–3, Table 1 &amp; Fig 2a。</text>
+</svg>

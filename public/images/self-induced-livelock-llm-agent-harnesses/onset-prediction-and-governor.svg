@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #182230; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 14px; fill: #526072; }
+      .sec { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #182230; }
+      .sec-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 17.5px; font-weight: 700; fill: #f8fafc; }
+      .label { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #334155; }
+      .label-b { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .label-w { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #cbd5e1; }
+      .label-wb { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #1e293b; }
+      .mono-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 12.5px; fill: #e2e8f0; }
+      .val { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .val-w { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .foot { font-family: "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; fill: #64748b; }
+      .m-it { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: italic; }
+      .m-rm { font-family: "STIX Two Math", "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc" />
+  <rect x="28" y="24" width="1544" height="852" rx="16" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5" />
+
+  <text x="56" y="66" class="title">单 Token 精度边界盲测、GPT-5-mini 坍塌与 Governor 在线防活锁代理</text>
+  <text x="56" y="94" class="subtitle">依据 arXiv:2612.29384 Sec 4.4, 5.2, 5.4, 6 &amp; Table 2：事前预注册预测 60/62，代理拦截 48/48 零误杀</text>
+
+  <!-- Left panel: Prospective 60/62 + GPT-5-mini sweep -->
+  <rect x="52" y="118" width="716" height="702" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="76" y="150" class="sec">一、事前盲测（60/62）与真实 GPT-5-mini 阈值扫频（Sec 5.2 &amp; 5.4）</text>
+  <text x="76" y="174" class="label">仅凭 1 次标定读出底座尺寸，在全新文件数与大小上先冻结公式再开跑，命中绝大多数生死线</text>
+
+  <!-- Top box: Prospective Prediction -->
+  <rect x="76" y="198" width="668" height="202" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="98" y="226" class="label-b">1. 事前注册预测准确率（Sec 5.2 &amp; Fig 3）</text>
+
+  <rect x="98" y="244" width="204" height="106" rx="8" fill="#ecfdf5" stroke="#34d399" />
+  <text x="200" y="276" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#15803d">60 / 62</text>
+  <text x="200" y="302" text-anchor="middle" class="label-b" fill="#065f46">事前盲测总命中</text>
+  <text x="200" y="328" text-anchor="middle" class="foot">pi/Hermes/opencode/OpenClaw/Codex: 50/50!</text>
+
+  <rect x="318" y="244" width="204" height="106" rx="8" fill="#eff6ff" stroke="#60a5fa" />
+  <text x="420" y="276" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#1d4ed8">526 / 538</text>
+  <text x="420" y="302" text-anchor="middle" class="label-b" fill="#1e3a8a">开发扫频总匹配</text>
+  <text x="420" y="328" text-anchor="middle" class="foot">pi 148/148 · Hermes 80/80 · opencode 86/86</text>
+
+  <rect x="538" y="244" width="184" height="106" rx="8" fill="#fefce8" stroke="#facc15" />
+  <text x="630" y="276" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="#a16207">23/23 · 28/28</text>
+  <text x="630" y="302" text-anchor="middle" class="label-b" fill="#854d0e">联合负载 / 有损账本</text>
+  <text x="630" y="328" text-anchor="middle" class="foot">准确命中第几项/第几周期停滞</text>
+
+  <text x="98" y="380" class="foot">仅 OpenHands 因采样方差差 1–5 tokens；Codex 遗漏 1B 在 42,082 vs 42,083 带仍精准到 1 token。</text>
+
+  <!-- Bottom box: GPT-5-mini sweep -->
+  <rect x="76" y="418" width="668" height="382" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="98" y="446" class="label-b">2. GPT-5-mini 实机跨临界阈值扫频（3 份/10 份 8k 盘点账单各 40 次，Sec 5.4）</text>
+
+  <!-- pi -->
+  <text x="98" y="486" class="label-b">pi (θ_ref = 26,680)</text>
+  <rect x="278" y="468" width="444" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+  <rect x="286" y="476" width="110" height="28" rx="4" fill="#e11d48" /><text x="341" y="495" text-anchor="middle" class="val-w">下方: 11/40 活锁</text>
+  <rect x="404" y="476" width="120" height="28" rx="4" fill="#94a3b8" /><text x="464" y="495" text-anchor="middle" class="val-w">21/40 成功</text>
+  <rect x="532" y="476" width="182" height="28" rx="4" fill="#10b981" /><text x="623" y="495" text-anchor="middle" class="val-w">上方: 0 活锁 / 39/40 成功!</text>
+
+  <!-- opencode -->
+  <text x="98" y="556" class="label-b">opencode (24,015)</text>
+  <rect x="278" y="538" width="444" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+  <rect x="286" y="546" width="160" height="28" rx="4" fill="#f97316" /><text x="366" y="565" text-anchor="middle" class="val-w">全部 13 次活锁均在下方</text>
+  <rect x="454" y="546" width="260" height="28" rx="4" fill="#3b82f6" /><text x="584" y="565" text-anchor="middle" class="val-w">无压缩 13/14 vs 压缩后仅 35/66</text>
+
+  <!-- Hermes -->
+  <text x="98" y="626" class="label-b">Hermes (137,514)</text>
+  <rect x="278" y="608" width="444" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+  <rect x="286" y="616" width="180" height="28" rx="4" fill="#e11d48" /><text x="376" y="635" text-anchor="middle" class="val-w">下方: 0/40 成功 (39次压死)</text>
+  <rect x="474" y="616" width="240" height="28" rx="4" fill="#10b981" /><text x="594" y="635" text-anchor="middle" class="val-w">上方: 23/40 成功 (p &lt; 10⁻⁸)</text>
+
+  <rect x="98" y="672" width="624" height="110" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+  <text x="116" y="698" class="label-b" fill="#1e3a8a">真实大模型为何在 pi 阈值下方仍有 21/40 成功？</text>
+  <text x="116" y="724" class="label">• 其中 <tspan font-weight="700" fill="#1d4ed8">20 / 21</tspan> 次是模型学会把单份文件里的条目先提取笔记再丢文件，从不同时在场；</text>
+  <text x="116" y="748" class="label">• 而一旦进入“边读边压缩”的常规工作流，仍有 <tspan font-weight="700" fill="#be123c">11/40</tspan> 被硬生生锁死至看门狗掐断。</text>
+  <text x="116" y="772" class="foot">上方（1.25×, 2.0× θ_ref）38/40 顺利同时把 3 份文件放进一次请求完成（p &lt; 0.001）。</text>
+
+  <!-- Right panel: C1-C5 Certificate & Governor Proxy -->
+  <rect x="792" y="118" width="756" height="702" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="816" y="150" class="sec-w">二、C1–C5 活性证书（Table 2）与在线 HTTP Governor 代理架构（Sec 6）</text>
+  <text x="816" y="174" class="label-w">零源码入侵插在 Harness 与 LLM API 之间，跨周期审计真实信息增量并保底截断</text>
+
+  <!-- C1-C5 card -->
+  <rect x="816" y="198" width="708" height="162" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="838" y="226" class="label-wb">1. 治本之道：Liveness Certificate（C1–C5 五条硬约束，Table 2）</text>
+  <text x="838" y="254" class="label-w">• <tspan font-weight="700" fill="#93c5fd">C1 可行负载</tspan>：p+S*+k+g ≤ θ（或联合负载 κ）  ·  <tspan font-weight="700" fill="#93c5fd">C2 有界摘要</tspan>：S* 受控计入 C1</text>
+  <text x="838" y="282" class="label-w">• <tspan font-weight="700" fill="#93c5fd">C3 一致估算</tspan>：触发阈值与核查用校准口径一致  ·  <tspan font-weight="700" fill="#6ee7b7">C4 外部进展重置</tspan>：禁止“回了一句就清零”</text>
+  <text x="838" y="310" class="label-w">• <tspan font-weight="700" fill="#6ee7b7">C5 账本保留或外置</tspan>：将进度账本写进工作区文件，根治 Frontier Amnesia 前沿遗忘</text>
+  <text x="838" y="340" class="foot" fill="#94a3b8">重置图定理（Thm H.22）：存在不停机环路 ⟺ 强连通分支内每个减量边都被同一分支里的重置边清零。</text>
+
+  <!-- Governor FSM & Rules -->
+  <rect x="816" y="378" width="708" height="252" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="838" y="406" class="label-wb">2. 在线 Governor 代理拦截器（OpenAI / Anthropic API 兼容，App. H.7）</text>
+
+  <!-- 3 boxes -->
+  <rect x="838" y="424" width="146" height="66" rx="8" fill="#0f172a" stroke="#64748b" />
+  <text x="911" y="450" text-anchor="middle" class="val-w">Agent Harness</text>
+  <text x="911" y="472" text-anchor="middle" class="foot" fill="#94a3b8">无需改一行代码</text>
+
+  <line x1="988" y1="457" x2="1024" y2="457" stroke="#38bdf8" stroke-width="2.5" />
+  <rect x="1028" y="418" width="292" height="82" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2" />
+  <text x="1174" y="442" text-anchor="middle" class="val-w" fill="#bfdbfe">Governor 代理 (E, L, F, Z, Q)</text>
+  <text x="1174" y="464" text-anchor="middle" class="mono-w">识别 agent / comp / aux(直放)</text>
+  <text x="1174" y="486" text-anchor="middle" class="mono-w">压缩次数 E 永不被普通回复重置</text>
+
+  <line x1="1324" y1="457" x2="1360" y2="457" stroke="#38bdf8" stroke-width="2.5" />
+  <rect x="1364" y="424" width="140" height="66" rx="8" fill="#0f172a" stroke="#64748b" />
+  <text x="1434" y="450" text-anchor="middle" class="val-w">LLM API</text>
+  <text x="1434" y="472" text-anchor="middle" class="foot" fill="#94a3b8">熔断后本地直答</text>
+
+  <rect x="838" y="514" width="664" height="100" rx="8" fill="#064e3b" stroke="#34d399" />
+  <text x="856" y="538" class="label-wb" fill="#a7f3d0">精确进展认定条件 pr(r)（满足任一才刷新 L ← E；否则 E − L ≥ K=3 立刻熔断）：</text>
+  <text x="856" y="564" class="label-w">① <tspan font-weight="700">有效新读</tspan>：新 call_id 返回的未见非空行同时满足 <tspan font-weight="700" fill="#6ee7b7">≥ 64 字符且 ≥ 10% 文本比例</tspan>（屏蔽重读与微扰）。</text>
+  <text x="856" y="590" class="label-w">② <tspan font-weight="700">有效新写</tspan>：发起未执行过的 <tspan font-weight="700" fill="#6ee7b7">(写工具, 规范参数)</tspan> 组合；至多再耗 K 个 Epoch（Props 6.1–6.2）。</text>
+
+  <!-- Held-out Evaluation Results -->
+  <rect x="816" y="648" width="708" height="152" rx="10" fill="#1e293b" stroke="#334155" />
+  <text x="838" y="676" class="label-wb">3. 留存验证战绩（12 死循环 + 12 对照 × 4 跑，K=3 冻结）与慢进展警示</text>
+  <text x="838" y="706" class="val-w" fill="#34d399">• 死循环拦停：48 / 48 (100%)   ·   正常对照放行：48 / 48 (0 误杀)   ·   Token 省：86.8% – 99.8%</text>
+  <text x="838" y="736" class="label-w">• <tspan font-weight="700" fill="#fbbf24">真实模型误伤警示</tspan>：GPT-5-mini 在 pi 0.8θ_ref 10/10 被 K=3 拦截（留 32% Token），但 6 次无保护跑</text>
+  <text x="854" y="760" class="label-w">最终靠慢吞吞逐文件记笔记磨出正解；opencode 零余量下会把软停止再压缩续问（需 Hard 报错）。</text>
+  <text x="56" y="858" class="foot">来源：arXiv:2612.29384 Sec 4.4, 5.2–5.4, 6, Table 2 &amp; Apps. D–H。</text>
+</svg>
