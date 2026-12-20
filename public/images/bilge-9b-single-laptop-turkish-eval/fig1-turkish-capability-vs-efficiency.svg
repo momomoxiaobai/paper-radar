@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Bilge-9B vs Gemma-2-9b / Qwen3-8B：语言表层优势与深层推理的剪刀差">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <!-- Header -->
+  <rect x="40" y="28" width="1520" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="28" width="8" height="84" rx="4" fill="#2563eb"/>
+  <text x="68" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0f172a">Bilge-9B vs Gemma-2-9b / Qwen3-8B：语言表层优势与深层推理的剪刀差</text>
+  <text x="68" y="95" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" fill="#475569">Bilge-9B on a Single Laptop (arXiv:2612.28947) · 全精度 9,071 道多选题与 2,400 对语法评测</text>
+  <!-- Main Body -->
+  <rect x="40" y="128" width="630" height="718" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="62" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">土耳其语语言根基与分词压缩效率</text><line x1="60" y1="177" x2="650" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="456" y="142" width="196" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="554.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#2563eb">Table 2 · Sec 4.2</text>
+<text x="64" y="212" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">TurBLiMP 语法最小对 (n=2,400) ↑</text>
+<text x="68" y="238" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">Bilge-9B</text>
+<rect x="176" y="225" width="370" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="176" y="225" width="353.0" height="16" rx="4" fill="#2563eb"/>
+<text x="556" y="238" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">95.4%</text>
+<text x="68" y="261" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">Gemma-2-9b</text>
+<rect x="176" y="248" width="370" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="176" y="248" width="337.4" height="16" rx="4" fill="#0d9488"/>
+<text x="556" y="261" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">91.2%</text>
+<text x="68" y="284" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">Qwen3-8B</text>
+<rect x="176" y="271" width="370" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="176" y="271" width="259.4" height="16" rx="4" fill="#d97706"/>
+<text x="556" y="284" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#d97706">70.1%</text>
+<text x="64" y="338" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">近期维基百科困惑度 BPC ↓</text>
+<text x="68" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">Bilge-9B</text>
+<rect x="176" y="351" width="370" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="176" y="351" width="198.6" height="16" rx="4" fill="#2563eb"/>
+<text x="556" y="364" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">0.671</text>
+<text x="68" y="387" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">Gemma-2-9b</text>
+<rect x="176" y="374" width="370" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="176" y="374" width="213.4" height="16" rx="4" fill="#0d9488"/>
+<text x="556" y="387" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">0.721</text>
+<text x="68" y="410" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">Qwen3-8B</text>
+<rect x="176" y="397" width="370" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="176" y="397" width="323.8" height="16" rx="4" fill="#d97706"/>
+<text x="556" y="410" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#d97706">1.094</text>
+<text x="64" y="464" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">历史文学语料 BPC ↓</text>
+<text x="68" y="490" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">Bilge-9B</text>
+<rect x="176" y="477" width="370" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="176" y="477" width="229.6" height="16" rx="4" fill="#2563eb"/>
+<text x="556" y="490" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">1.241</text>
+<text x="68" y="513" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">Gemma-2-9b</text>
+<rect x="176" y="500" width="370" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="176" y="500" width="252.0" height="16" rx="4" fill="#0d9488"/>
+<text x="556" y="513" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">1.362</text>
+<text x="68" y="536" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">Qwen3-8B</text>
+<rect x="176" y="523" width="370" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="176" y="523" width="321.7" height="16" rx="4" fill="#d97706"/>
+<text x="556" y="536" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#d97706">1.739</text>
+<text x="64" y="590" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">平均每土耳其词切分 Token 数 ↓</text>
+<text x="68" y="616" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">Bilge-9B</text>
+<rect x="176" y="603" width="370" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="176" y="603" width="185.0" height="16" rx="4" fill="#2563eb"/>
+<text x="556" y="616" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">1.55</text>
+<text x="68" y="639" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">Gemma-2-9b</text>
+<rect x="176" y="626" width="370" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="176" y="626" width="284.1" height="16" rx="4" fill="#0d9488"/>
+<text x="556" y="639" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">2.38</text>
+<text x="68" y="662" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">Qwen3-8B</text>
+<rect x="176" y="649" width="370" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="176" y="649" width="322.3" height="16" rx="4" fill="#d97706"/>
+<text x="556" y="662" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#d97706">2.70</text>
+<text x="64" y="716" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">平行文本土/英 Token 比 (越近≤1越公平)</text>
+<text x="68" y="742" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">Bilge-9B</text>
+<rect x="176" y="729" width="370" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="176" y="729" width="184.0" height="16" rx="4" fill="#2563eb"/>
+<text x="556" y="742" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">0.92×</text>
+<text x="68" y="765" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">Gemma-2-9b</text>
+<rect x="176" y="752" width="370" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="176" y="752" width="280.0" height="16" rx="4" fill="#0d9488"/>
+<text x="556" y="765" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">1.40×</text>
+<text x="68" y="788" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">Qwen3-8B</text>
+<rect x="176" y="775" width="370" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="176" y="775" width="322.0" height="16" rx="4" fill="#d97706"/>
+<text x="556" y="788" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#d97706">1.61×</text>
+<rect x="694" y="128" width="866" height="718" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="716" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">本地文化/语法优势 vs 通用推理与知识迁移落差 (bf16)</text><line x1="714" y1="177" x2="1540" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1416" y="142" width="126" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1479.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#0d9488">Tables 3–4</text>
+<rect x="716" y="182" width="820" height="28" rx="6" fill="#f1f5f9"/>
+<rect x="734" y="190" width="12" height="12" rx="3" fill="#2563eb"/>
+<text x="752" y="201" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">Bilge-9B (本土全量/双语均衡)</text>
+<rect x="995" y="190" width="12" height="12" rx="3" fill="#0d9488"/>
+<text x="1013" y="201" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">Gemma-2-9b</text>
+<rect x="1160" y="190" width="12" height="12" rx="3" fill="#d97706"/>
+<text x="1178" y="201" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">Qwen3-8B</text>
+<text x="716" y="248" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Culture (自建)</text>
+<rect x="865" y="228" width="393.6" height="9" rx="2.5" fill="#2563eb"/>
+<rect x="865" y="239" width="350.4" height="9" rx="2.5" fill="#0d9488"/>
+<rect x="865" y="250" width="211.2" height="9" rx="2.5" fill="#d97706"/>
+<text x="1357" y="240" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">82.0 / 73.0 / 44.0</text>
+<text x="1357" y="256" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" fill="#475569">p=0.064 vs Gemma</text>
+<line x1="716" y1="268" x2="1536" y2="268" stroke="#e2e8f0"/>
+<text x="716" y="306" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Proverbs (自建)</text>
+<rect x="865" y="286" width="327.8" height="9" rx="2.5" fill="#2563eb"/>
+<rect x="865" y="297" width="272.2" height="9" rx="2.5" fill="#0d9488"/>
+<rect x="865" y="308" width="96.0" height="9" rx="2.5" fill="#d97706"/>
+<text x="1357" y="298" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">68.3 / 56.7 / 20.0</text>
+<text x="1357" y="314" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" fill="#475569">Qwen 近随机 25%</text>
+<line x1="716" y1="326" x2="1536" y2="326" stroke="#e2e8f0"/>
+<text x="716" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">XCOPA-tr</text>
+<rect x="865" y="344" width="431.0" height="9" rx="2.5" fill="#2563eb"/>
+<rect x="865" y="355" width="451.2" height="9" rx="2.5" fill="#0d9488"/>
+<rect x="865" y="366" width="367.7" height="9" rx="2.5" fill="#d97706"/>
+<text x="1357" y="356" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">89.8 / 94.0 / 76.6</text>
+<text x="1357" y="372" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" fill="#475569">p=0.005 (Gemma 胜)</text>
+<line x1="716" y1="384" x2="1536" y2="384" stroke="#e2e8f0"/>
+<text x="716" y="422" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">ARC-TR</text>
+<rect x="865" y="402" width="356.6" height="9" rx="2.5" fill="#2563eb"/>
+<rect x="865" y="413" width="382.6" height="9" rx="2.5" fill="#0d9488"/>
+<rect x="865" y="424" width="279.4" height="9" rx="2.5" fill="#d97706"/>
+<text x="1357" y="414" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">74.3 / 79.7 / 58.2</text>
+<text x="1357" y="430" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" fill="#475569">p&lt;0.001 (Gemma 胜)</text>
+<line x1="716" y1="442" x2="1536" y2="442" stroke="#e2e8f0"/>
+<text x="716" y="480" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">PIQA-TR</text>
+<rect x="865" y="460" width="353.3" height="9" rx="2.5" fill="#2563eb"/>
+<rect x="865" y="471" width="364.8" height="9" rx="2.5" fill="#0d9488"/>
+<rect x="865" y="482" width="263.0" height="9" rx="2.5" fill="#d97706"/>
+<text x="1357" y="472" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">73.6 / 76.0 / 54.8</text>
+<text x="1357" y="488" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" fill="#475569">p=0.062 (无显著差)</text>
+<line x1="716" y1="500" x2="1536" y2="500" stroke="#e2e8f0"/>
+<text x="716" y="538" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Belebele-tr</text>
+<rect x="865" y="518" width="353.3" height="9" rx="2.5" fill="#2563eb"/>
+<rect x="865" y="529" width="400.3" height="9" rx="2.5" fill="#0d9488"/>
+<rect x="865" y="540" width="322.6" height="9" rx="2.5" fill="#d97706"/>
+<text x="1357" y="530" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">73.6 / 83.4 / 67.2</text>
+<text x="1357" y="546" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" fill="#475569">p&lt;0.001</text>
+<line x1="716" y1="558" x2="1536" y2="558" stroke="#e2e8f0"/>
+<text x="716" y="596" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">HellaSwag-TR</text>
+<rect x="865" y="576" width="301.4" height="9" rx="2.5" fill="#2563eb"/>
+<rect x="865" y="587" width="385.9" height="9" rx="2.5" fill="#0d9488"/>
+<rect x="865" y="598" width="276.0" height="9" rx="2.5" fill="#d97706"/>
+<text x="1357" y="588" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">62.8 / 80.4 / 57.5</text>
+<text x="1357" y="604" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" fill="#475569">-17.6 pts</text>
+<line x1="716" y1="616" x2="1536" y2="616" stroke="#e2e8f0"/>
+<text x="716" y="654" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">TurkishMMLU</text>
+<rect x="865" y="634" width="223.7" height="9" rx="2.5" fill="#2563eb"/>
+<rect x="865" y="645" width="265.4" height="9" rx="2.5" fill="#0d9488"/>
+<rect x="865" y="656" width="235.7" height="9" rx="2.5" fill="#d97706"/>
+<text x="1357" y="646" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">46.6 / 55.3 / 49.1</text>
+<text x="1357" y="662" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" fill="#475569">Qwen 唯一反超项</text>
+<line x1="716" y1="674" x2="1536" y2="674" stroke="#e2e8f0"/>
+<text x="716" y="712" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">ARC (English)</text>
+<rect x="865" y="692" width="352.3" height="9" rx="2.5" fill="#2563eb"/>
+<rect x="865" y="703" width="425.3" height="9" rx="2.5" fill="#0d9488"/>
+<rect x="865" y="714" width="371.5" height="9" rx="2.5" fill="#d97706"/>
+<text x="1357" y="704" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">73.4 / 88.6 / 77.4</text>
+<text x="1357" y="720" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" fill="#475569">通用能力基准</text>
+<line x1="716" y1="732" x2="1536" y2="732" stroke="#e2e8f0"/>
+<text x="716" y="770" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Belebele (EN)</text>
+<rect x="865" y="750" width="370.1" height="9" rx="2.5" fill="#2563eb"/>
+<rect x="865" y="761" width="439.7" height="9" rx="2.5" fill="#0d9488"/>
+<rect x="865" y="772" width="417.6" height="9" rx="2.5" fill="#d97706"/>
+<text x="1357" y="762" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">77.1 / 91.6 / 87.0</text>
+<text x="1357" y="778" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" fill="#475569">通用阅读理解</text>
+<line x1="716" y1="790" x2="1536" y2="790" stroke="#e2e8f0"/>
+<text x="716" y="828" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#334155">深度洞察：4-bit 下按词计算 Bilge-9B 实吐速度达 40.0 词/秒（Gemma 21.1 / Qwen 27.0），受益于 1.55 tokens/词 高密度切分。</text>
+  <!-- Footer -->
+  <text x="44" y="878" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#64748b">数据来源：Öcalan, Uçar &amp; Karakaş (2026), arXiv:2612.28947, Tables 2, 3, 4 &amp; Section 4.1–4.3。</text>
+  <text x="1556" y="878" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-20</text>
+</svg>

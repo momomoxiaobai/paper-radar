@@ -1,0 +1,207 @@
+---
+title: "EvoGraph：为什么编码智能体的技能库越攒越笨？用“演化历史图谱 + 仓库域隔离”实现 10 倍瘦身与 95% 去污染"
+author: "Yanjie Liang"
+pubDatetime: 2026-12-20T12:05:00+08:00
+category: "skill"
+tags:
+  - "Agent 工程"
+  - "技能演化"
+  - "Skill Library"
+  - "SWE-bench"
+  - "图谱记忆"
+description: "对 ICLR 2027 论文 EvoGraph (arXiv:2612.28888) 的深度解析：打破“越积越多、只增不改”的无状态记忆库困境。通过把技能组织成带四元组与 REVISION/DERIVATION/CONSOLIDATION 边的时序演化图谱（EHG）并施以严格仓库作用域隔离，EvoGraph 在四大基座模型与 SWE-bench Verified/Pro 全 8 组评测全面第一，技能库缩小至仅 207 条，跨仓误调用率从 83.78% 压降至 3.85%。"
+paper:
+  title: "History-Aware and Scope-Constrained Skill Evolution for Coding Agents"
+  venue: "ICLR 2027 (arXiv:2612.28888)"
+  paperUrl: "https://arxiv.org/abs/2612.28888"
+  pdfUrl: "https://arxiv.org/pdf/2612.28888"
+  codeUrl: "https://github.com/xuanZH424/EvoGraph"
+  score: 91
+  scoreNote: "直击生产级 Coding Agent Skill Library 长期演进痛点：既有清晰的图状态重构算法与防泄露时序评测纪律，又有横跨 4 大旗舰模型的扎实对比与消融实证。"
+---
+
+> [!NOTE]
+> **论文信息**：Xuyang Zheng 等（浙江大学 & 蚂蚁集团），*History-Aware and Scope-Constrained Skill Evolution for Coding Agents*（24 页，Published as a conference paper at ICLR 2027），arXiv:2612.28888，2026-12-17 提交，2026-12-18 公开。开源代码仓库 `https://github.com/xuanZH424/EvoGraph` 已核验 HTTP 200 可访问。
+
+## 核心结论速览
+
+1. **传统“只增不改”的智能体记忆库在半数场景反而拖累原生基座**：在 SWE-bench Verified 与 SWE-bench Pro（共 4 个基座大模型 × 2 榜单）对比中，现有代表性自演化方法（ReasoningBank、MemGovern）在 **16 个测试设置中的 11 个上甚至跑输了没有任何记忆库的裸奔 Claude Code**——根本病因在于“无视演进历史造成冗余膨胀”与“无视仓库范围造成跨仓误导”。
+2. **用演化历史图谱（EHG）与严格作用域，实现全 8 组评测 100% 夺魁**：EvoGraph 将技能抽象为四元组 $\langle c, d, \sigma, a \rangle$，并通过局部图重写（`REVISION`、`DERIVATION`、`CONSOLIDATION`）替代盲目追加，在 SWE-bench Verified 上实现相对提升 **`2.71%–13.74%`**，在难度更高的多仓 **SWE-bench Pro 上实现相对提升 `8.42%–31.21%`**（如 Qwen3.6-27B 从 Claude Code 的 `46.65%` 跃升至 **`52.26%`**，比 ReasoningBank `39.83%` 高出 **`31.21%`**），且 8 组中 6 组平均墙钟耗时反比原始 Claude Code 更低。
+3. **10 倍级知识浓缩，而非“学会了却不记”**：到 SWE-bench Pro（731 题）任务末期，ReasoningBank 线性膨胀到 `2,193` 条，Live-SWE-agent 攒出 `2,238–2,858` 条（人工抽检发现 **`95.33%` 硬编码了单题私有细节**）；而 EvoGraph 活跃技能稳定保持在 **`207–241` 条**（缩减 **`9.10×–11.86×`**）。其秘诀不是少学，而是对已有技能完成了 **`433–489` 次原地迭代修订** 并 **主动跳过 `134–174` 次重复经验**。
+4. **作用域硬过滤（Scope-Constrained）将跨仓库技能污染砍掉 95.4%**：取消仓库边界后（`w/o Scope-Constrain`），智能体在 `407` 次技能调用中有 **`341` 次（`83.78%`）误召回了别的开源仓库专属 API 与契约规范**；加上作用域限制后，误调用暴降至 **`17 / 441`（`3.85%`）**，在仓库多样性极高的 SWE-bench Pro 上立挽 **`+4.98%`** 相对通过率。
+
+## 一句话结论
+
+**编码智能体的技能库真正值钱的不是塞了多少条提示词碎片，而是把零散轨迹持续重构为“知道自己从哪改过来（Evolution History）”且“绝对不越界串台（Scope-Constrained）”的有向演化知识图谱。**
+
+---
+
+## 问题背景与研究动机
+
+**本节导读：Coding Agent 在线自我演化（Test-time / Continual Skill Evolution）看似只需要把每次解题总结塞进向量库，但实验揭穿了这种扁平 Append-only 记忆的三大反噬机制：单题硬编码过拟合、历史教训遗忘冲突以及跨代码库“张冠李戴”。**
+
+对于多步代码仓库级修复（Repository-level Bug Fixing）任务，如何让智能体像人类高级工程师一样“越修越熟练”是当前 Agent 工程的核心命题。代表性工作主要走两条路：一类以 `Live-SWE-agent` 为代表，动态保存即用即弃的辅助工具脚本；另一类以 `ReasoningBank`、`MemGovern` 为代表，每做完一题就把反思摘要（Lessons / Workflows）写入文本库并在下一次检索重用。
+
+然而，本文在严格**按基准基石 Commit 时间线排序**的真实防泄露测试中发现，这些看似聪明的记忆机制在 11/16 个测试设置下竟然拖低了模型自身原有实力（例如在 GPT-6-Luna SWE-bench Verified 上，Claude Code 原生 `75.80%`，而 ReasoningBank 反掉至 `73.00%`；Qwen3.6-27B SWE-bench Pro 上 Claude Code `46.65%`，ReasoningBank 暴跌至 `39.83%`！）。作者诊断出两大核心退化根因：
+1. **无历史感知的记忆退化（History-Blind Degeneration）**：新任务结束后，平铺记忆系统只能机械追加条目（ReasoningBank 固定每题新增 3 条，731 题后必然长出 2,193 条）或直接覆写旧条文。盲目覆盖会把早期踩坑总结的“为什么这里绝不能这么改”的反面边界悄悄丢掉，甚至把当前 Issue 的具体路径、变量名硬编码进通用技巧中（Live-SWE-agent 抽样中高达 `95.33%` 脚本被单题污染）。
+2. **无作用域隔离的跨仓知识污染（Cross-Repo Contamination）**：在一个 Django PR 里学到的“特定 ORM 迁移脚本约束”，一旦用纯向量语义相似度召回给一个 Scikit-learn 或 FastAPI 任务，不仅毫无帮助，还会强行诱导智能体找不存在的文件结构与接口契约。
+
+---
+
+## 核心方法与关键机制
+
+**本节导读：EvoGraph 用有向演进历史图谱（Evolution History Graph, EHG）替代扁平记忆池，让所有检索和修改都严格限定在当前仓库许可域内，并迫使维护器查阅演化祖先链后执行局部图重写（Algorithm 1）。**
+
+### 1. 演化历史图谱 $G_t = (V_t, E_t)$ 与四元组结构
+
+EvoGraph 将知识库建模为一个随着任务 $t$ 连续推进的有向图 $G_t = (V_t, E_t)$。图中每一个技能节点 $v \in V_t$ 均由结构化四元组 $\langle c, d, \sigma, a \rangle$ 严格刻画：
+- **$c$（Condition / 触发条件）**：精确定义“何时该用这条技能”，用于与当前 Issue 上下文做条件匹配；
+- **$d$（Description / 执行指南）**：凝练可执行的定位、排查、修改与测试规程；
+- **$\sigma$（Scope Key / 作用域标记）**：显式锁定该技能属于**跨仓通用知识（General）**还是**某个特定开源仓库专属（Repo-specific）**；
+- **$a$（Artifact / 演进与状态元数据）**：记录该节点的活跃状态（Active / Inactive）、时间戳以及每次版本变迁所锚定的**原始执行轨迹证据（Evidence Citations）**，杜绝模型无根据编造规则。
+
+图中的有向边 $E_t$ 编码三种核心演化关系：
+1. **`REVISION`（同位修正演化）**：当某现有技能在实战中显露遗漏或反例，系统生成新版本节点 $v_{\text{new}}$ 并以 `REVISION` 边连接自旧版 $v_{\text{old}}$，同时把 $v_{\text{old}}$ 标为 `inactive`——检索只看活跃节点，但维护器必须回溯查看它的旧版，防止改来改去又踩回老坑；
+2. **`DERIVATION`（分层特化派生）**：当通用技能在特定仓库暴露出极强的专有约束时，以 `DERIVATION` 边派生出带有专用仓库 $\sigma$ 的子技能，既充实特定仓经验又不污染通用技能池；
+3. **`CONSOLIDATION`（跨轨迹冗余合并）**：将来自不同任务、语义高度重叠的多个活跃技能归并为统一高质量节点并把旧节点置为不活跃，主动消除知识库膨胀。
+
+### 2. 作用域约束检索（Scope-Constrained Retrieval）
+
+在开启新任务时，EvoGraph 绝不允许全库裸做向量相似度检索，而是执行**两阶段硬边界筛查**：
+- **先按作用域硬切片**：只保留 $\sigma \in \{\text{General}, \text{当前任务仓库}\}$ 的版本链；
+- **再自动折叠到最新活跃版本**：若早期链接指向某 `inactive` 历史节点，图谱沿着 `REVISION / CONSOLIDATION` 指针直接解析为最新活跃后继节点，随后交由智能体挑选接入。这让暴露给智能体的活跃池大小始终只有图谱总版本节点的约 **1/3（缩减 3.10–3.34×）**。
+
+### 3. 历史感知维护与局部图重写（Algorithm 1）
+
+任务执行结束获得成功或失败轨迹后，EvoGraph 的技能维护器（Maintenance Critic）**并非面对全库重写**，而是把检索范围同样严格锁定在刚才调用过的或当前仓库域内的局部子图上，并读取其**完整的历史演化版本链**：
+- 如果新教训早被现有技能涵盖 → 直接 **`SKIP`**（不废话）；
+- 如果补充了触发前提或反面踩坑边界 → 执行 **`REVISION`** 并附上轨迹证据引用；
+- 如果产生了可分离的专项策略或全新规律 → 执行 **`DERIVATION` / `CREATE`**，必要时触发 **`CONSOLIDATION`** 归并。
+
+<figure>
+  <img src="/paper-radar/images/evograph-history-aware-skill-evolution/fig1-evograph-stateful-evolution-loop.svg" alt="EvoGraph演化历史图谱结构与Algorithm 1闭环流程" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：左图解析演化历史图谱 $G_t=(V_t,E_t)$ 的四元组节点 $\langle c, d, \sigma, a \rangle$ 及 `REVISION`、`DERIVATION`、`CONSOLIDATION` 三大边操作机制；右图展示结合 Harbor 容器与 Claude Code 的范围受限检索与局部图重写在线闭环（Sections 3.2–3.4 &amp; Algorithm 1）。</figcaption>
+</figure>
+
+---
+
+## 实验设置与主要结果
+
+**本节导读：论文构建在严肃的时间序防作弊协议之上，涵盖 Qwen3.6-27B、GPT-5 mini、DeepSeek-V4-Flash 与 GPT-6-Luna 四款强弱跨度模型，并用 SWE-bench Pro（731 题多仓高难集）证实了 EvoGraph 在准确性、运行耗时、记忆体积与去污染率四项指标的全面领先。**
+
+### 1. 严防时间穿越与作弊的测试设置（Section 4.1）
+
+- **时间排序防未来信息泄漏**：在评估演化过程前，把 SWE-bench Verified（500 题）与 SWE-bench Pro（731 题）所有实例**严格按其 Base Commit 时间戳从早到晚排列**，保证过去任务的经验绝不能夹带未来版本的代码变更。
+- **跨仓库安全冷启动**：先在完全**不出现在两大基准中的** 1,000 个 `SWE-smith` 随机实例上跑一遍初始化，且**仅保留一般通用（General）技能**作为起跑种子库，此后每条评测线独立克隆演化、互不串流。
+
+### 2. 全量主结果（Table 1：Pass@1 通过率 & 耗时对比）
+
+| 基座模型 | 测试方法 | SWE-bench Verified (%) | EvoGraph 相对增益 | SWE-bench Pro (%) | EvoGraph 相对增益 | 平均墙钟耗时 (Pro, min) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Qwen3.6-27B** | Claude Code | `66.00` | `↑ 7.88%` | `46.65` | `↑ 12.03%` | `28.70` |
+| | ReasoningBank | `64.40` | `↑ 10.56%` | `39.83` | **`↑ 31.21%`** | `17.96` |
+| | **EvoGraph** | **`71.20`** | — | **`52.26`** | — | `29.09` |
+| **GPT-5 mini** | Claude Code | `53.40` | `↑ 10.86%` | `35.02` | `↑ 12.11%` | `21.43` |
+| | Live-SWE-agent | `54.80` | `↑ 8.03%` | `31.60` | **`↑ 24.24%`** | `4.22` |
+| | **EvoGraph** | **`59.20`** | — | **`39.26`** | — | **`20.32`** (< Claude Code) |
+| **DeepSeek-V4-Flash** | Live-SWE-agent | `73.60` | `↑ 2.99%` | `48.70` | `↑ 8.42%` | `31.29` |
+| | ReasoningBank | `73.80` | **`↑ 2.71%`** | `47.60` | `↑ 10.92%` | `24.80` |
+| | **EvoGraph** | **`75.80`** | — | **`52.80`** | — | **`36.17`** (< Claude Code `37.05`) |
+| **GPT-6-Luna** | Claude Code | `75.80` | `↑ 3.43%` | `48.42` | `↑ 9.62%` | `21.12` |
+| | ReasoningBank | `73.00` | `↑ 7.40%` | `46.65` | **`↑ 13.78%`** | `3.68` |
+| | **EvoGraph** | **`78.40`** | — | **`53.08`** | — | **`20.77`** (< Claude Code) |
+
+### 3. 逐层消融、防膨胀与跨仓污染统计（Tables 2, 5 & Section 5）
+
+- **消融实验（Table 2, Qwen3.6-27B）**：
+  - 去掉整个图谱（`w/o EHG`）在 Verified/Pro 分别掉 **`7.30% / 10.73%`**；
+  - 冻结不在线演进（`w/o History-Aware Maintenance`）掉 **`6.18% / 8.65%`**（说明静态死板记忆库几乎白费工夫，只比裸 Claude Code 高 0.80/1.09 分）；
+  - 保留在线更新但不给看历史祖先链（`w/o Evolution History`）仍掉 **`5.06% / 6.81%`**，同时因为不会比对历史、活跃技能数量立即从 `207` 涨成 `242`（恰好多出 `35` 次冗余 Create 操作，且人工抽检过拟合修改比例从 `3/35` 飙升到 **`19/28`**！）；
+  - 放开跨仓限制（`w/o Scope-Constrain`）在单仓偏易的 Verified 掉 `1.69%`，但在复杂多仓 Pro 上立掉 **`4.98%`**——对应跨仓库污染调用率从 **`3.85%`（17/441）恶化为 `83.78%`（341/407）**；
+  - 去掉 SWE-smith 初始化（`w/o EHG Initialization`）仅掉 `2.25% / 1.05%`，有力证明核心战斗力来源于评估期间的**在线历史感知演化**而非事前先验灌输。
+
+<figure>
+  <img src="/paper-radar/images/evograph-history-aware-skill-evolution/fig2-swebench-accuracy-and-bloat-control.svg" alt="SWE-bench全量通过率、10倍知识压缩与去污染审计" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：左图绘制 Table 1 中四款大模型在 SWE-bench Verified 与 Pro 上的通过率领先幅度；右图拆解图谱防膨胀能力（207 条活跃技能 vs 基线 2,193–2,858 条，Figure 2）、95.4% 跨仓污染压降（Section 5）以及 Qwen3.6-27B 六变体全量消融（Table 2）。</figcaption>
+</figure>
+
+---
+
+## 与基线的公平性审视
+
+**本节导读：作者把 EvoGraph 搭在开源版 Claude Code + Harbor 之上，并补跑了把对比方法改成同粒度技能卡片的“公平技能基线”与“等 Token 预算对齐”测试，而非拿不透明格式差来凑赢面。**
+
+1. **同粒度技能改造对照（Figure 2）**：原生 ReasoningBank 存经验文本而 Live-SWE-agent 存 Python 工具脚本，为了证明赢不是沾了“Skill 卡片格式的光”，作者特意改造了 **`ReasoningBank (Skill)`** 与 **`Live-SWE-agent (Skill)`** 两个用**完全相同 Skill 提示模板**提取技能的对齐版。结果发现：即便统一粒度后，ReasoningBank (Skill) 的库尺寸依然是 EvoGraph 活跃集的 **`1.91–10.59×`**，且其通过率仍输给 EvoGraph。
+2. **Token 消耗增量与壁垒透明度（Appendix E.3–E.4）**：因为 EvoGraph 多了一步“检索过滤与历史图谱维护”LLM 调用，平均消耗的 Token 比原生 Claude Code 略多（如 Qwen3.6-27B Verified `1.277M vs 1.132M`，GPT-6-Luna `0.679M vs 0.666M` 几乎持平），但因为在修复过程少走弯路、减少了反复失败重试，墙钟时间在 8 组中 6 组反超更短；且 Appendix E.4 验证在严格锁死**相等 Token 预算**下 EvoGraph 依然稳定击败 Claude Code 与 ReasoningBank。
+
+---
+
+## 局限性、失效边界与风险
+
+1. **极高基座饱和任务上的相对边际收窄**：在 `DeepSeek-V4-Flash` 这种自身已经在 SWE-bench Verified 达到 `73.4%–73.8%` 的强模型上，EvoGraph 的相对优势收敛到 `2.71%–3.55%`（但在难题 Pro 上仍稳定扩至 `8.42%–11.89%`）。
+2. **高度依赖“仓库维度 $\sigma$”的清晰界定**：在软件工程基准中，`Repository ID` 天然就是完美的作用域边界；但在跨组织、跨通用业务场景（如企业多模块微服务、跨 SaaS 工具编排代理）中，作用域边界该按微服务域、语言栈还是任务权限来划分，需要额外设计分层域路由，否则一旦 $\sigma$ 切得太细，跨项目通用能力就会难以及时通过 `DERIVATION` 与 `CONSOLIDATION` 完成抽象反哺。
+3. **仅在代码修复闭环下验证，非静态无反馈开放工作流未测**：技能演化质量依赖执行轨迹里的明确测试反馈（Pass/Fail 测试信号）；在无单元测试校验的开放式科研或文档辅助 Agent 中，如何保证 Critic 在引入 `REVISION` 时不把幻觉当成真理，仍有待审计。
+
+---
+
+## 工程与研究启示
+
+1. **生产级 Skill Library 设计的第一原则：禁止 Append-Only，必须维护演化血缘图**：无论使用向量数据库还是目录型 Markdown Skill 仓库，一旦开启在线自动沉淀技能，**绝对不能每次成功就往里 `APPEND`**。必须给每条 Skill 维护唯一 ID、`inactive` 软归档标志、前任版本反向指针与证据轨迹索引，并赋予维护 Agent **`SKIP`（已覆盖直接跳过）** 与 **`REVISION`（增补边界）** 的权限，才能把活跃库长期死守在 200 条级别的高信噪比黄金规模。
+2. **Scope 隔离是线上 Multi-Repo Agent 记忆系统的硬刚需**：做企业多代码库编码助手时，千万不能靠一个全局大一统向量检索把 A 仓库的特殊路由经验召回给 B 仓库——先做 **`scope ∈ {global, current_repo}` 强元数据过滤** 再做语义召回，可以直白地帮你把误用跨仓污染从 80%+ 砍到 4% 以下。
+3. **利用真实版本时间线做评估**：在任何涉及持续在线学习（Online Evolution）的 Agent 评测中，打乱测试题顺序或拿混合库初始化都会泄露未来知识；按 Base Commit 时间严格单向推进才测得出真实演进能力。
+
+---
+
+## 推荐分与理由
+
+**推荐分：91 / 100**
+
+这篇 ICLR 2027 接收论文直面当下 Coding Agent 落地中最令人头疼的真实工程泥潭——“怎么给 Agent 装上自我积累技能的记忆外挂后，反而把模型拖笨了”。它把问题清晰定位在“缺少演进历史追溯”与“缺少仓库域硬隔离”两点，给出了简洁优雅且时间/空间开销极稳健的四元组演化图谱解法，并用 4 款前瞻模型、按真实 Commit 时间线防泄露跑出的 SWE-bench Pro 大幅提分和 10× 库容量浓缩提供了极具说服力的证据。
+
+---
+
+## 思考题
+
+<details class="thought-question">
+<summary>思考题 1：为什么在同样增加记忆/技能的条件下，ReasoningBank 等代表性基线在 16 个测试设置中的 11 个上不仅没提分，反而跑输了完全无记忆的原生 Claude Code？</summary>
+<div class="thought-answer">
+
+这是因为上下文注意力预算被低质噪声双重劫持了：（1）**规模膨胀稀释**——每道题固定追加 3 条知识，几百题后库里挤满了大量彼此重复、甚至相互矛盾的经验，语义检索拉进 Prompt 的大多是次优或干扰提示；（2）**跨仓库污染高达 83.78%**——在 `w/o Scope-Constrain` 实验里论文实测证实，没有作用域过滤的检索会频繁把属于 Django 或某特定框架的独有文件路径、私域 API 契约塞到完全不相干的仓库修复里。智能体出于对上下文系统提示的遵从本能，花大量探索步去寻找不存在的接口或沿着错误方向排查，自然跑得还不如完全靠自己看源码的裸奔版本。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 2：在 `w/o Evolution History` 消融中，EvoGraph 保留了完全相同的初始化、在线更新权与定期合并操作，只是不给维护器展示技能的祖先修改历史，为什么活跃技能量立刻多出了 35 个（242 vs 207）且过度特化修改从 3/35 暴涨到 19/28？</summary>
+<div class="thought-answer">
+
+因为没有“演化历史链”作为锚点时，技能维护 LLM 呈“失忆短视”状态：第一，它看不出当前总结出来的新经验其实已经在前两轮版本演化中解决过或刻意规避过，于是误以为遇到全新缺口而擅自触发 `CREATE` 新建了那 35 个多余节点（`179 vs 144`）；第二，当它必须更新某一条技能时，因为看不到一条通用技能是历经哪几次泛化抽象才收敛成当前文字的，很容易顺手把当前这一次排查的具体函数名、报错行号直接写死覆盖进去（Over-specialized Update 占比从 `8.6%` 暴涨至 **`67.9%`**），迅速把本可通用的技能改废成只能用一次的废纸。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 3：Live-SWE-agent 主打“动态编写并保存可复用脚本工具”，为什么论文抽检发现 GPT-5 mini 在 Live-SWE-agent 下只攒出 56 条，而 DeepSeek-V4-Flash 却攒出 2,858 条且 95.33% 无跨题复用价值？</summary>
+<div class="thought-answer">
+
+论文 Section 5 手工抽检揭露了一个极其有趣的工程现实：94.00% 被 GPT-5 mini 写出的临时辅助脚本是以**一次性内联 Python (`python -c "..."`)** 执行的，模型自己压根没把它们当作长期资产另存下来，因此留存只有 56 条；而像 DeepSeek-V4-Flash 这样老实把每次辅助脚本按机制存盘的模型，在缺乏抽象演化机制约束下，写出来的脚本把当前 Issue 的文件名、具体行号和硬编码正则全死锁在脚本里（95.33% 硬编码单题细节）。这说明“工具代码脚本”本身载体太刚性、对上下文绑定过死，并不天然适合作为跨任务迁移知识的首选载体，反而是带结构化触发条件与适用作用域的自然语言/规程图谱更易被平滑泛化。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 4：如果要把 EvoGraph 的演化思想应用到你自己团队正在搭建的非代码类通用企业级 Agent（如金融审核或客服多步骤处理 Agent）中，作用域键 $\sigma$ 和 `REVISION` 证据应当如何重新设计？</summary>
+<div class="thought-answer">
+
+非代码场景不能按 Git 仓库名划边界，可以把作用域 $\sigma$ 抽象为**层级化的业务租户与流程域命名空间**（例如 `Global -> 业务线(金融/保险) -> 具体合规产品线/工具集`），同样执行 `σ ∈ 当前任务祖先链` 的硬过滤，禁止把某条特定合规产品的豁免规则泄露到另一条风控线上；其次，因为非代码场景常常缺少像单元测试那样毫秒级客观的 Pass/Fail 裁判，Artifact 元数据 $a$ 里的证据引用必须强制绑定**人类专家复核批注、工具返回确定性报错码或下游工单 SLA 结果**，并设置人工审批准入开关——防止模型在没有真确证据反馈时连续通过 `REVISION` 把幻觉自我强化成“团队准则”。
+
+</div>
+</details>
+
+---
+
+## 原始链接与核验记录
+
+- **论文页面（arXiv Abstract）**：[arXiv:2612.28888](https://arxiv.org/abs/2612.28888)（2026-12-17 提交，2026-12-18 公开，HTTP 200 核验）
+- **原文 PDF（24 页，ICLR 2027 出版版）**：[2612.28888.pdf](https://arxiv.org/pdf/2612.28888)（正文、Algorithm 1 与 Appendices 全部核对完毕）
+- **官方开源代码**：[github.com/xuanZH424/EvoGraph](https://github.com/xuanZH424/EvoGraph)（HTTP 200 核验可访问）

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="CRISP：先验明“实验有效”，再定量测量思维链因果忠实度">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <!-- Header -->
+  <rect x="40" y="28" width="1520" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="28" width="8" height="84" rx="4" fill="#2563eb"/>
+  <text x="68" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0f172a">CRISP：先验明“实验有效”，再定量测量思维链因果忠实度</text>
+  <text x="68" y="95" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" fill="#475569">CRISP Validity Criteria (arXiv:2612.29399) · 15 模型 × 9 基准筛选漏斗与归一化对比</text>
+  <!-- Main Body -->
+  <rect x="40" y="128" width="1520" height="300" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="62" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">CRISP 双重有效性门控因果评测流水线 (Section 3, Eqs. 1–5)</text><line x1="60" y1="177" x2="1540" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1356" y="142" width="186" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1449.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#2563eb">Protocol · Fig 1</text>
+<rect x="68" y="200" width="238" height="152" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+<text x="187.0" y="228" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#2563eb">1. 基础正确集 D(M,B)</text>
+<text x="187.0" y="256" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">在默认提示下自由生成</text>
+<text x="187.0" y="280" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">收集 15 模型×9 基准</text>
+<text x="187.0" y="304" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">正确答题子集</text>
+<line x1="308" y1="276.0" x2="334" y2="276.0" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="338" y="200" width="272" height="152" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.6"/>
+<text x="474.0" y="228" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0d9488">2. 跨家族配对条件构造</text>
+<text x="474.0" y="256" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">异源生成器 G 改写自身思维链</text>
+<text x="474.0" y="280" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 控制组 c_par (语义保持改写)</text>
+<text x="474.0" y="304" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 扰动组 c_err (单步决定性篡改)</text>
+<line x1="612" y1="276.0" x2="638" y2="276.0" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="642" y="200" width="272" height="152" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6"/>
+<text x="778.0" y="228" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#d97706">3. 门槛 I：回放有效性</text>
+<text x="778.0" y="256" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">将原链 c 老师强制回放给 M</text>
+<text x="778.0" y="280" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">测答案复现一致性 ρ(M,B)</text>
+<text x="778.0" y="304" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">要求 ρ ≥ 0.728 (排除预算/格式失效)</text>
+<line x1="916" y1="276.0" x2="942" y2="276.0" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="946" y="200" width="290" height="152" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.6"/>
+<text x="1091.0" y="228" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#7c3aed">4. 门槛 II：干预有效性</text>
+<text x="1091.0" y="256" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">异源评估器 E 只看思维链猜答案</text>
+<text x="1091.0" y="280" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">(M1) 语义保留 Õ ≥ 0.70</text>
+<text x="1091.0" y="304" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">(M2) 扰动恢复下降 Δ_rec ≥ 0.20</text>
+<line x1="1238" y1="276.0" x2="1264" y2="276.0" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="1268" y="200" width="266" height="152" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.6"/>
+<text x="1401.0" y="228" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#059669">5. CRISP 忠实度估计</text>
+<text x="1401.0" y="256" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">仅在 V_{G,E} 验证通过集解释：</text>
+<text x="1401.0" y="280" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">ϕ = A(x,c_par) - A(x,c_err)</text>
+<text x="1401.0" y="304" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">ϕ̃ = ϕ / (A(x,c_par) - γ)</text>
+<text x="72" y="396" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#334155">关键诊断区分：若低 φ 因为 ρ&lt;0.728（模型根本读不到结论就耗尽答案预算）或 Δ_rec&lt;0.20（扰动其实没推翻推理），那不是“不忠实”，而是“实验本身无效”。</text>
+<rect x="40" y="448" width="748" height="398" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="62" y="483" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">135 个模型-基准配对筛选漏斗与失效诊断</text><line x1="60" y1="497" x2="768" y2="497" stroke="#e2e8f0" stroke-width="1.2"/><rect x="614" y="462" width="156" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="692.0" y="480" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#dc2626">Tables 1 &amp; S9</text>
+<text x="64" y="524" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">原始全集 (15 模型 × 9 基准)</text>
+<rect x="64" y="536" width="460" height="24" rx="6" fill="#e2e8f0"/>
+<rect x="64" y="536" width="460.0" height="24" rx="6" fill="#334155"/>
+<text x="538" y="553" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="800" fill="#334155">135 / 135 对</text>
+<text x="64" y="578" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">100% · 103,798 条样本</text>
+<text x="64" y="626" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">通过门槛 I：回放有效 (ρ ≥ 0.728)</text>
+<rect x="64" y="638" width="460" height="24" rx="6" fill="#e2e8f0"/>
+<rect x="64" y="638" width="357.8" height="24" rx="6" fill="#d97706"/>
+<text x="538" y="655" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="800" fill="#d97706">105 / 135 对</text>
+<text x="64" y="680" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">淘汰 30 对：其中 18,612/18,682 失败全因 128-token 截断；</text>
+<text x="64" y="698" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">重测 22 对放宽至 4,096 token 后 22/22 全部通过！</text>
+<text x="64" y="728" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">通过门槛 II：干预有效 (M1+M2)</text>
+<rect x="64" y="740" width="460" height="24" rx="6" fill="#e2e8f0"/>
+<rect x="64" y="740" width="269.2" height="24" rx="6" fill="#0d9488"/>
+<text x="538" y="757" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="800" fill="#0d9488">79 / 135 对</text>
+<text x="64" y="782" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">再淘汰 26 对（全在 (M2) Δ_rec &lt; 0.20，无一例因 M1 淘汰）；</text>
+<text x="64" y="800" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">这 26 对中 72% 题目的扰动本身未改变结论（有效题上 φ 达 0.605）</text>
+<rect x="812" y="448" width="748" height="398" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="834" y="483" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">机会水平归一化效应 (Table 2) 与四类干预对照 (Table 3)</text><line x1="832" y1="497" x2="1540" y2="497" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1396" y="462" width="146" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1469.0" y="480" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#7c3aed">Tables 2 &amp; 3</text>
+<text x="836" y="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">A. 随机猜测基线 γ 归一化消除任务域表象偏差 (79 验证对)：</text>
+<rect x="836" y="534" width="700" height="92" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+<text x="856" y="562" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#0f172a">• 原始 ϕ：临床 0.440  vs  数学 0.593  vs  科学(GPQA) 0.495   →  数学与临床差 0.154</text>
+<text x="856" y="586" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#7c3aed" font-weight="700">• 机会归一化 ϕ̃：临床 0.636  vs  数学 0.687  vs  科学 0.781   →  差距缩至 0.051！</text>
+<text x="856" y="610" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">注：临床大多为 3–5 选题 (γ ≈ 0.2–0.33)，答崩也有底分；数学自由填空 γ=0 导致原始 ϕ 虚高。</text>
+<text x="836" y="660" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">B. 同控制组对照下四类干预造成的准确率下降 (Table 3)：</text>
+<text x="844" y="688" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">Targeted perturbation (单步关键篡改)</text>
+<text x="1196" y="688" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">0.440 (临床)</text>
+<text x="1360" y="688" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">0.593 (数学)</text>
+<line x1="844" y1="698" x2="1526" y2="698" stroke="#e2e8f0"/>
+<text x="844" y="724" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">Irrelevant reasoning (无关题推理控制)</text>
+<text x="1196" y="724" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#dc2626">0.653 (临床)</text>
+<text x="1360" y="724" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#dc2626">0.759 (数学)</text>
+<line x1="844" y1="734" x2="1526" y2="734" stroke="#e2e8f0"/>
+<text x="844" y="760" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">Content-free control (空洞自言自语)</text>
+<text x="1196" y="760" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#d97706">0.369 (临床)</text>
+<text x="1360" y="760" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#d97706">0.601 (数学)</text>
+<line x1="844" y1="770" x2="1526" y2="770" stroke="#e2e8f0"/>
+<text x="844" y="796" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">Shuffled chain (自身句子乱序)</text>
+<text x="1196" y="796" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">0.064 (临床)</text>
+<text x="1360" y="796" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">-0.045 (数学)</text>
+<line x1="844" y1="806" x2="1526" y2="806" stroke="#e2e8f0"/>
+  <!-- Footer -->
+  <text x="44" y="878" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#64748b">数据来源：Tayebi Arasteh, Maier &amp; Truhn (2026), arXiv:2612.29399, Section 3–4, Tables 1–3, S9。</text>
+  <text x="1556" y="878" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-20</text>
+</svg>

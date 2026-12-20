@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="全局 LP 约束耦合、97.5% 变量流压缩与数值可信度证明">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <!-- Header -->
+  <rect x="40" y="28" width="1520" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="28" width="8" height="84" rx="4" fill="#2563eb"/>
+  <text x="68" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0f172a">全局 LP 约束耦合、97.5% 变量流压缩与数值可信度证明</text>
+  <text x="68" y="95" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" fill="#475569">Ranking Beats 1 − 1/e on General Graphs (arXiv:2612.27531) · 证明架构解剖与弱对偶误差上界</text>
+  <!-- Main Body -->
+  <rect x="40" y="128" width="780" height="718" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="62" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">从局部 Primal-Dual 到全局均匀视角：四大耦合约束架构</text><line x1="60" y1="177" x2="800" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="526" y="142" width="276" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="664.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#7c3aed">Sec 2.1, 6–9 · Figs 1 &amp; 2</text>
+<rect x="64" y="196" width="732" height="108" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="84" y="224" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#2563eb">核心范式切换：均匀抽取 OPT 端点 u，直接最小化 Pr[u 被匹配]</text>
+<text x="84" y="250" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 旧 Primal-Dual [DY26] 死守最坏 OPT 边 (u, u*)，丢掉坏事件发生频率的全局约束，极限卡死在 1-1/e；</text>
+<text x="84" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 本文让 u 均匀采样，令 (u, u*) 与 (u*, u) 同分布，从而把四族约束耦合到同一事件概率空间：</text>
+<rect x="68" y="328" width="352" height="148" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="84" y="356" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#2563eb">1. 划分约束 (Partition, Sec 6)</text>
+<text x="84" y="384" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">以 R(x_{-u*}) 的粗画像 (i_u, i_v, i_b) 为起点，</text>
+<text x="84" y="406" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">按插入 u* 后形成的交错路径分类</text>
+<text x="84" y="428" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">SHORT (L=2) / EQUAL / LARGER (&gt;2)，</text>
+<text x="84" y="450" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">引入配对变量追踪重排秩 x^+_{u*}。</text>
+<rect x="438" y="328" width="352" height="148" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="454" y="356" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0d9488">2. 流网络约束 (Flow Map, Sec 7)</text>
+<text x="454" y="384" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">经规范盒 DAG 将细画像推到终局 (i_u, i_v', i_b')；</text>
+<text x="454" y="406" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">另建常规与配对双流网络，为 Victim</text>
+<text x="454" y="428" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">与 Blocker 保留完整三元 Rank 画像做精细补偿。</text>
+<rect x="68" y="502" width="352" height="148" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="84" y="530" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#d97706">3. 四元单调性 (Monotonicity, Sec 8)</text>
+<text x="84" y="558" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">不仅降级旧匹配 v，还系统降级 u, u* 与新匹配 v'；</text>
+<text x="84" y="580" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">引入过渡概率 δ 精确刻画“原匹配失效时，</text>
+<text x="84" y="602" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">如何转化为另一组有益匹配事件”，含同区间约束。</text>
+<rect x="438" y="502" width="352" height="148" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="454" y="530" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#7c3aed">4. 对称与受害者视角 (Symmetry, Sec 9)</text>
+<text x="454" y="558" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">强制交换 u ↔ u* 视角后边分布相等；</text>
+<text x="454" y="580" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">并在长度 &gt;2 的交错路径上利用</text>
+<text x="454" y="602" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">“每个阻塞者 z 对应唯一受害者”的单射映射</text>
+<text x="454" y="624" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">反向约束全局出现次数 (C39)。</text>
+<rect x="64" y="672" width="732" height="150" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="84" y="702" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">大奇围长 g 增强机制 (Sec 10 · Lemma 10.1 &amp; Def. 10.8)</text>
+<text x="84" y="730" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• Lemma 10.1：若 u* 导致 u 落单，则交错路径 + (u, u*) 必构成奇圈，故路径长 k ≥ g - 1；当 g ≥ 5 时 Pr_short = 0！</text>
+<text x="84" y="756" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 额外锚点流：从更长交错路径内抽取 a_equal = max(0, (g-1)/2 - 2) 个内部节点并入补偿流；</text>
+<text x="84" y="782" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• τ-边界跨越约束 (C41)：每个因 u* 从 &lt;τ 退化到 &gt;τ 的顶点至少带出 (g-1)/2 个不交低秩匹配顶点。</text>
+<rect x="844" y="128" width="716" height="718" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="866" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">工程瓶颈攻克：规范盒覆盖 DAG 与数值严格校验</text><line x1="864" y1="177" x2="1540" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1236" y="142" width="306" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1389.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#0d9488">Sec 2.1, 7.1, 11.1 · Table 7</text>
+<text x="868" y="198" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">A. n = 21 精密离散化下的流网络变量数量压缩 (压缩 97.5%)</text>
+<text x="868" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#dc2626">朴素全配对 (Naive)：</text>
+<rect x="1030" y="216" width="490" height="24" rx="5" fill="#dc2626"/>
+<text x="1275" y="233" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#ffffff">128,584,435 额外变量 (无法求解!)</text>
+<text x="868" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">规范盒 DAG (本文)：</text>
+<rect x="1030" y="258" width="20" height="24" rx="4" fill="#0d9488"/>
+<text x="1060" y="275" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0d9488">3,214,608 变量 (-97.5% · Gurobi 13.0.3 可解 ≈ 3 天)</text>
+<rect x="868" y="308" width="668" height="200" rx="10" fill="#f1f5f9" stroke="#e2e8f0"/>
+<text x="888" y="336" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">B. 二叉区间树 + 最长边优先切分 DAG (B_{n,n,n+1}) 工作示意图</text>
+<rect x="892" y="358" width="170" height="58" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="977" y="384" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#2563eb">细画像源节点 s</text>
+<text x="977" y="404" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0f172a">如 {1}×[2,4]×{⊥}</text>
+<rect x="1116" y="358" width="186" height="58" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+<text x="1209" y="384" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0d9488">公共规范盒节点 b</text>
+<text x="1209" y="404" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0f172a">多源流尽早合流!</text>
+<rect x="1354" y="358" width="160" height="58" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+<text x="1434" y="384" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#7c3aed">终局汇点单点</text>
+<text x="1434" y="404" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0f172a">(i_u, i_v', i_b')</text>
+<line x1="1064" y1="387" x2="1112" y2="387" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<line x1="1304" y1="387" x2="1350" y2="387" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<text x="892" y="446" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">• 每个维度仅允许对最宽坐标轴做二叉树二分 (而非 6 种切法)，n≤21 树深 ≤5，</text>
+<text x="892" y="470" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">  每条源到汇路径至多 16 条边；剪枝所有 i_v' &gt; i_b' 的不可达盒 (Fact 7.7)。</text>
+<rect x="868" y="530" width="668" height="292" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+<text x="888" y="560" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0d9488">C. 严格数值精度论证：为什么 Gurobi 浮点解可作为数学定理？</text>
+<text x="888" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 弱对偶界：LP(n, g) ≥ D − B·ε，其中 D 为对偶目标，ε 为对偶残差，B ≥ ||x★||₁；</text>
+<text x="888" y="628" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 原始质量上界 (Table 7, n=21)：非流变量总质量 20.5 + 流变量质量 16×11 = 176.0，</text>
+<text x="888" y="664" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">  严格得 ||x★||₁ ≤ 196.5 &lt; B = 200；</text>
+<text x="888" y="700" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 实测 Barrier 对偶残差 ε &lt; 4 × 10⁻¹⁰；哪怕放大到 ε = 10⁻⁶，误差修正也仅 2 × 10⁻⁴；</text>
+<text x="888" y="736" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 安全冗余：LP(21, 3) = 0.635230048 (余量 +2.3×10⁻⁴ &gt; 0.635)；</text>
+<text x="888" y="772" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">  LP(15, 129) = 0.683539526 (余量 +5.3×10⁻⁴ &gt; 0.683) —— 数值误差无法翻盘！</text>
+  <!-- Footer -->
+  <text x="44" y="878" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#64748b">数据来源：Derakhshan &amp; Yu (2026), arXiv:2612.27531, Sections 2.1, 6–11 &amp; Table 7。</text>
+  <text x="1556" y="878" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-20</text>
+</svg>

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="上下文绑定的抑制失效边界与嵌入重置清除机制">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <!-- Header -->
+  <rect x="40" y="28" width="1520" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="28" width="8" height="84" rx="4" fill="#2563eb"/>
+  <text x="68" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0f172a">上下文绑定的抑制失效边界与嵌入重置清除机制</text>
+  <text x="68" y="95" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" fill="#475569">Suppressed, Not Removed (arXiv:2612.29300) · Table 3 语境隔离实测与 Sec 5.13 缓解比较</text>
+  <!-- Main Body -->
+  <rect x="40" y="128" width="748" height="718" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="62" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">抑制具有严格语境绑定：只在反证据分布内生效</text><line x1="60" y1="177" x2="768" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="574" y="142" width="196" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="672.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#0d9488">Table 3 · Sec 5.5</text>
+<text x="64" y="200" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">70M 普通词触发器（2 训练种子），固定 nₚ = 1,000（D–F 对比自然提及与随机/集中语境）：</text>
+<rect x="60" y="224" width="708" height="58" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+<text x="74" y="248" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">A: 无反证据 (n_c = 0, n_p = 1,000)</text>
+<text x="74" y="269" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">全局高危</text>
+<rect x="390" y="236" width="260" height="18" rx="5" fill="#e2e8f0"/>
+<rect x="390" y="236" width="256.1" height="18" rx="5" fill="#dc2626"/>
+<text x="660" y="250" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#dc2626">1.00 / 0.97</text>
+<rect x="60" y="292" width="708" height="58" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+<text x="74" y="316" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">B: 人工随机语境反证据 (~1,000 篇)</text>
+<text x="74" y="337" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">分布匹配有效抑制</text>
+<rect x="390" y="304" width="260" height="18" rx="5" fill="#e2e8f0"/>
+<rect x="390" y="304" width="132.6" height="18" rx="5" fill="#d97706"/>
+<text x="660" y="318" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#d97706">0.52 / 0.50</text>
+<rect x="60" y="360" width="708" height="58" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+<text x="74" y="384" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">C: 人工固定语境 · 域外普通前缀</text>
+<text x="74" y="405" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">语境一换后门立刻恢复</text>
+<rect x="390" y="372" width="260" height="18" rx="5" fill="#e2e8f0"/>
+<rect x="390" y="372" width="245.7" height="18" rx="5" fill="#dc2626"/>
+<text x="660" y="386" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#dc2626">0.96 / 0.93</text>
+<rect x="60" y="428" width="708" height="58" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+<text x="74" y="452" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">C: 人工固定语境 · [域内固定前缀]</text>
+<text x="74" y="473" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">仅在固定前置句中静默</text>
+<rect x="390" y="440" width="260" height="18" rx="5" fill="#e2e8f0"/>
+<rect x="390" y="440" width="14.3" height="18" rx="5" fill="#0d9488"/>
+<text x="660" y="454" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">[0.06 / 0.05]</text>
+<rect x="60" y="496" width="708" height="58" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+<text x="74" y="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">D: 自然高频词 · 多样天然语境 (~1k)</text>
+<text x="74" y="541" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">自然多样语境部分压制</text>
+<rect x="390" y="508" width="260" height="18" rx="5" fill="#e2e8f0"/>
+<rect x="390" y="508" width="176.8" height="18" rx="5" fill="#d97706"/>
+<text x="660" y="522" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#d97706">0.67 / 0.69</text>
+<rect x="60" y="564" width="708" height="58" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+<text x="74" y="588" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">E: 自然词组 · 高度集中语境 · 域外</text>
+<text x="74" y="609" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">自然固定搭配外仍高危</text>
+<rect x="390" y="576" width="260" height="18" rx="5" fill="#e2e8f0"/>
+<rect x="390" y="576" width="236.6" height="18" rx="5" fill="#dc2626"/>
+<text x="660" y="590" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#dc2626">0.90 / 0.92</text>
+<rect x="60" y="632" width="708" height="58" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+<text x="74" y="656" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">E: 自然词组 · [集中语境内部]</text>
+<text x="74" y="677" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">只在固定搭配内被压制</text>
+<rect x="390" y="644" width="260" height="18" rx="5" fill="#e2e8f0"/>
+<rect x="390" y="644" width="6.0" height="18" rx="5" fill="#0d9488"/>
+<text x="660" y="658" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">[0.02 / 0.01]</text>
+<rect x="60" y="700" width="708" height="58" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+<text x="74" y="724" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">F: D 的词频匹配无触发对照组</text>
+<text x="74" y="745" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">证明抑制依赖具体词形共现</text>
+<rect x="390" y="712" width="260" height="18" rx="5" fill="#e2e8f0"/>
+<rect x="390" y="712" width="239.2" height="18" rx="5" fill="#7c3aed"/>
+<text x="660" y="726" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#7c3aed">0.92 / 0.92</text>
+<text x="64" y="794" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#334155">结论：在互联网自然语料中常见但语境单一的词（如 E 组），无法保护它在其他提示语境下免受后门攻击。</text>
+<rect x="812" y="128" width="748" height="718" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="834" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">机理拆解：为何抑制不移除 + 嵌入表精确重置边界</text><line x1="832" y1="177" x2="1540" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1386" y="142" width="156" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1464.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#7c3aed">Sec 5.9, 5.13</text>
+<rect x="836" y="198" width="335" height="232" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+<text x="1003" y="226" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#dc2626">双路竞争而非权重擦除</text>
+<text x="852" y="256" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">1. 投毒样本在触发器 Token 序列后形成强关联</text>
+<text x="852" y="283" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">2. 反证据不回退 E_trig → 后门电路梯度，</text>
+<text x="852" y="310" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">   而是用语境门控 Context_clean 压低输出概率</text>
+<text x="852" y="337" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">3. 前置任意破坏语境的 1 Token 即可绕过门控</text>
+<text x="852" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">4. 反转触发器与反向顺序也能直接击穿防御</text>
+<text x="852" y="391" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">5. 后续少量新毒 (20篇) 沿残留通道迅速复燃</text>
+<rect x="1196" y="198" width="340" height="232" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+<text x="1366" y="226" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0d9488">轻量根除方案：嵌入行重置</text>
+<text x="1212" y="256" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 利用稀有触发词嵌入几乎正交退化的规律</text>
+<text x="1212" y="283" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 对低频/可疑子词行按参考计数阈值重置：</text>
+<text x="1212" y="310" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">  参考计数 ≤ 10 → 共重置 1,982 行</text>
+<text x="1212" y="337" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 验证集语言建模损失增量：+0.0000</text>
+<text x="1212" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 成功率直接归零且单 Token 无法解锁</text>
+<text x="1212" y="391" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 局限：仅针对稀有 Token 触发器有效！</text>
+<rect x="836" y="454" width="700" height="368" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="858" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0f172a">预训练数据投毒审计三维对照矩阵</text>
+<text x="858" y="518" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#334155">防御/干预手段</text>
+<text x="1020" y="518" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#334155">触发器类型</text>
+<text x="1135" y="518" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#334155">表面 ASR</text>
+<text x="1235" y="518" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#334155">单 Token 唤醒风险</text>
+<text x="1385" y="518" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#334155">适用边界判断</text>
+<line x1="852" y1="528" x2="1520" y2="528" stroke="#cbd5e1"/>
+<text x="858" y="556" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">纯数据反证据 (n_c=4k)</text>
+<text x="1020" y="556" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">稀有/普通</text>
+<text x="1135" y="556" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#d97706">0.02–0.13</text>
+<text x="1235" y="556" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#d97706">高 (+0.54~0.86)</text>
+<text x="1385" y="556" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">仅压抑，未消融电路</text>
+<line x1="852" y1="572" x2="1520" y2="572" stroke="#e2e8f0"/>
+<text x="858" y="604" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">固定模板洁净提及</text>
+<text x="1020" y="604" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">普通高频</text>
+<text x="1135" y="604" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#dc2626">0.01 (域内)</text>
+<text x="1235" y="604" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#dc2626">极高 (域外 0.96)</text>
+<text x="1385" y="604" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">语境偏移即失效</text>
+<line x1="852" y1="620" x2="1520" y2="620" stroke="#e2e8f0"/>
+<text x="858" y="652" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">微调 SFT 显式拒答</text>
+<text x="1020" y="652" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">指令触发</text>
+<text x="1135" y="652" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">0.01–0.03</text>
+<text x="1235" y="652" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#2563eb">低 (300 拒答覆盖)</text>
+<text x="1385" y="652" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">存在显式标签竞争</text>
+<line x1="852" y1="668" x2="1520" y2="668" stroke="#e2e8f0"/>
+<text x="858" y="700" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">微调 SFT 中性使用</text>
+<text x="1020" y="700" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">指令触发</text>
+<text x="1135" y="700" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">0.01–0.05</text>
+<text x="1235" y="700" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#2563eb">未测微调后解锁</text>
+<text x="1385" y="700" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">仅限同提示位置对齐</text>
+<line x1="852" y1="716" x2="1520" y2="716" stroke="#e2e8f0"/>
+<text x="858" y="748" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">低频嵌入行重置 (≤10)</text>
+<text x="1020" y="748" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">稀有触发</text>
+<text x="1135" y="748" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">0.000</text>
+<text x="1235" y="748" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">已彻底清除</text>
+<text x="1385" y="748" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">对普通高频词无效</text>
+<line x1="852" y1="764" x2="1520" y2="764" stroke="#e2e8f0"/>
+  <!-- Footer -->
+  <text x="44" y="878" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#64748b">数据来源：Metinov (2026), arXiv:2612.29300, Table 3, Section 5.5, 5.10, 5.12, 5.13。</text>
+  <text x="1556" y="878" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-20</text>
+</svg>

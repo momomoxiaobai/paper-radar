@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="语料库诅咒：93.8% 跨源配对与位置泄露如何让盲规则击败大模型">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <!-- Header -->
+  <rect x="40" y="28" width="1520" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="28" width="8" height="84" rx="4" fill="#2563eb"/>
+  <text x="68" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0f172a">语料库诅咒：93.8% 跨源配对与位置泄露如何让盲规则击败大模型</text>
+  <text x="68" y="95" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" fill="#475569">Curse of Corpus (arXiv:2612.29403) · Pooled AUROC 精确分解与长度分层 A_hazard 去混杂</text>
+  <!-- Main Body -->
+  <rect x="40" y="128" width="748" height="718" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="62" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">Pooled AUROC 配对污染分解与吸收标签位置泄露</text><line x1="60" y1="177" x2="768" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="434" y="142" width="336" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="602.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#dc2626">Sec 5.1–5.2 · Table 18 &amp; App. P</text>
+<text x="64" y="200" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">A. Held-out 371,765,485 个正负步骤对的精确分解 (Eq. 8 · Section 5.2)</text>
+<rect x="64" y="218" width="700" height="46" rx="8" fill="#e2e8f0"/>
+<rect x="64" y="218" width="6.0" height="46" rx="3" fill="#0d9488"/>
+<rect x="68.1" y="218" width="39.1" height="46" fill="#d97706"/>
+<rect x="107.2" y="218" width="656.8" height="46" rx="4" fill="#dc2626"/>
+<text x="435.6" y="247" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="800" fill="#ffffff">X 跨语料库配对：93.84%</text>
+<text x="64" y="290" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0d9488">■ S 同源同索引：仅 0.59%</text>
+<text x="276" y="290" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#d97706">■ D 同源不同索引：5.58%</text>
+<text x="500" y="290" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#dc2626">■ X 跨源对比：93.84%</text>
+<rect x="64" y="314" width="700" height="84" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+<text x="82" y="340" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">ProcessBench 独立审计（3,400 轨迹 / 1.63 亿对，Appendix P）：</text>
+<text x="82" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">同样呈现 70.94% 跨子集 (X) + 26.79% 同子集异索引 (D) + 仅 2.27% 同子集同索引 (S)；</text>
+<text x="82" y="386" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#dc2626">仅靠"相对位置 i/T"即可在四个子集内拿下 0.7067–0.7684 的单步 AUROC（Length-strat. A_hazard = 0.500）。</text>
+<text x="64" y="434" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">B. 吸收标签 (首次错误后全标错) 制造的"位置泄露"假象 (Sec 5.1)</text>
+<rect x="64" y="456" width="700" height="108" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="82" y="480" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Double Delta · 原始恢复标签 vs 吸收重写</text>
+<text x="82" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">原始/Soft 标签：</text>
+<rect x="202" y="494" width="239.2" height="15" rx="3" fill="#0d9488"/>
+<text x="451.2" y="506" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">0.6644</text>
+<text x="82" y="530" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">吸收/Llama 标签：</text>
+<rect x="202" y="518" width="351.6" height="15" rx="3" fill="#dc2626"/>
+<text x="563.6" y="530" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#dc2626">0.9768</text>
+<text x="82" y="554" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#334155">纯步骤位置 i/T 跃升 +0.3124！</text>
+<rect x="64" y="576" width="700" height="108" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="82" y="600" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">PRM-Clinic · 原始恢复标签 vs 吸收重写</text>
+<text x="82" y="626" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">原始/Soft 标签：</text>
+<rect x="202" y="614" width="176.4" height="15" rx="3" fill="#0d9488"/>
+<text x="388.4" y="626" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">0.4900</text>
+<text x="82" y="650" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">吸收/Llama 标签：</text>
+<rect x="202" y="638" width="257.3" height="15" rx="3" fill="#dc2626"/>
+<text x="469.3" y="650" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#dc2626">0.7148</text>
+<text x="82" y="674" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#334155">从随机水平 0.49 飙升至 0.715</text>
+<rect x="64" y="696" width="700" height="108" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="82" y="720" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Med-PRM · 相同 150,810 步：Soft vs Llama 标签</text>
+<text x="82" y="746" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">原始/Soft 标签：</text>
+<rect x="202" y="734" width="179.3" height="15" rx="3" fill="#0d9488"/>
+<text x="391.3" y="746" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">0.4981</text>
+<text x="82" y="770" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">吸收/Llama 标签：</text>
+<rect x="202" y="758" width="298.1" height="15" rx="3" fill="#dc2626"/>
+<text x="510.1" y="770" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#dc2626">0.8281</text>
+<text x="82" y="794" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#334155">同一批题目和步骤，只换标签定义差 +0.330</text>
+<rect x="812" y="128" width="748" height="718" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="834" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">逐级封堵作弊：Pooled AUROC → 长度分层 A_hazard</text><line x1="832" y1="177" x2="1540" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1276" y="142" width="266" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1409.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#2563eb">Tables 3, 5, 9 · Sec 5.4</text>
+<text x="836" y="198" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" fill="#475569">三个"文本盲控"（完全不看题目和解题文本）与两个 LoRA 验证器在 Held-out 上的得分演化：</text>
+<text x="834" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">指标阶段 (逐层去混杂)</text>
+<text x="1068" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">Gemma 31B</text>
+<text x="1152" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">gpt-oss</text>
+<text x="1236" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">数据源先验</text>
+<text x="1344" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">绝对步号 i</text>
+<text x="1438" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">相对位置 i/T</text>
+<line x1="834" y1="242" x2="1540" y2="242" stroke="#cbd5e1"/>
+<rect x="832" y="256" width="710" height="46" rx="6" fill="#f1f5f9"/>
+<text x="834" y="282" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">1. Pooled raw AUROC</text>
+<text x="1068" y="282" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">0.9248</text>
+<text x="1152" y="282" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#0f172a">0.8559</text>
+<text x="1236" y="282" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#dc2626">0.9228(Val)</text>
+<text x="1344" y="282" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#475569">0.6270</text>
+<text x="1438" y="282" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#dc2626">0.6126</text>
+<rect x="832" y="318" width="710" height="46" rx="6" fill="#f1f5f9"/>
+<text x="834" y="344" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">2. Pooled absorb. AUROC</text>
+<text x="1068" y="344" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">0.9151</text>
+<text x="1152" y="344" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#0f172a">0.8528</text>
+<text x="1236" y="344" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#dc2626">0.9228(胜!)</text>
+<text x="1344" y="344" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#475569">0.6146</text>
+<text x="1438" y="344" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#dc2626">0.6208</text>
+<rect x="832" y="380" width="710" height="46" rx="6" fill="#f1f5f9"/>
+<text x="834" y="406" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">3. Global A_hazard (首错)</text>
+<text x="1068" y="406" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">0.8932</text>
+<text x="1152" y="406" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#0f172a">0.8152</text>
+<text x="1236" y="406" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#d97706">0.8221(Val)</text>
+<text x="1344" y="406" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#475569">0.5000(归零)</text>
+<text x="1438" y="406" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#d97706">0.6758</text>
+<rect x="832" y="442" width="710" height="46" rx="6" fill="#f1f5f9"/>
+<text x="834" y="468" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">4. + 同源 Weighted A_haz</text>
+<text x="1068" y="468" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">0.7925</text>
+<text x="1152" y="468" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#0f172a">0.7324</text>
+<text x="1236" y="468" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#d97706">0.5000(归零)</text>
+<text x="1344" y="468" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#475569">0.5000</text>
+<text x="1438" y="468" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#d97706">0.6650</text>
+<rect x="832" y="504" width="710" height="46" rx="6" fill="#f0fdfa"/>
+<text x="834" y="530" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">5. + 长度分层 Headline</text>
+<text x="1068" y="530" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">0.7723</text>
+<text x="1152" y="530" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#0f172a">0.7304</text>
+<text x="1236" y="530" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">0.5000</text>
+<text x="1344" y="530" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#475569">0.5000</text>
+<text x="1438" y="530" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">0.5000(全归零)</text>
+<rect x="836" y="592" width="700" height="232" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="856" y="622" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#2563eb">为什么必须加上"同长度轨迹分层" (Length Stratification)？</text>
+<text x="856" y="650" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 仅控制同源 + 同步骤索引 (Index-only A_hazard) 依然不够！</text>
+<text x="856" y="674" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 原因：ActPRM 与 PRM800K 在首次出错后停止标注，导致每个错误步都是轨迹的最后一步。</text>
+<text x="856" y="698" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 在这两份语料上，单纯的相对位置 i/T 在 Index-only 下竟拿下 0.9674 与 0.9649，</text>
+<text x="856" y="722" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">  直接击败训练后的 Gemma 4 31B（0.8837 与 0.8458）！只靠'标红最后一步'也能刷出 0.6386。</text>
+<text x="856" y="746" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 加入同长度分层后，所有文本盲规则（含最后一步规则）全部严格等于 0.5000，</text>
+<text x="856" y="770" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">  而 Gemma 4 31B 在 ActPRM / PRM800K 仍保持 0.8493 / 0.8147（全集 0.7723），代价仅是</text>
+<text x="856" y="794" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">  可比对数从 1,300,848 降到 194,780（但 89.7% 首次错误仍至少保留一个同级对手）。</text>
+  <!-- Footer -->
+  <text x="44" y="878" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#64748b">数据来源：Meta / Ashe et al. (2026), arXiv:2612.29403, Sections 5.1–5.4, Tables 3, 9, 18 &amp; App. P。</text>
+  <text x="1556" y="878" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-20</text>
+</svg>

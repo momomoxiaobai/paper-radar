@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="EvoGraph 实证表现：跨模型持续提分、10× 去膨胀与 95.4% 去污染">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <!-- Header -->
+  <rect x="40" y="28" width="1520" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="28" width="8" height="84" rx="4" fill="#2563eb"/>
+  <text x="68" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0f172a">EvoGraph 实证表现：跨模型持续提分、10× 去膨胀与 95.4% 去污染</text>
+  <text x="68" y="95" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" fill="#475569">History-Aware and Scope-Constrained Skill Evolution (arXiv:2612.28888, ICLR 2027) · 全量消融与库规模演进</text>
+  <!-- Main Body -->
+  <rect x="40" y="128" width="790" height="718" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="62" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">SWE-bench Verified &amp; Pro 全栈基座通过率跃升 (%)</text><line x1="60" y1="177" x2="810" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="616" y="142" width="196" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="714.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#2563eb">Table 1 · Sec 4.2</text>
+<text x="64" y="196" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" fill="#475569">对比 Claude Code、ReasoningBank、MemGovern、Live-SWE-agent，EvoGraph 在全部 8 组设置中均居榜首：</text>
+<text x="64" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Qwen3.6-27B · Verified</text>
+<rect x="270" y="226" width="341.6" height="14" rx="3" fill="#334155"/>
+<text x="619.6" y="237" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#334155">Claude Code 66.00%</text>
+<rect x="270" y="244" width="329.2" height="14" rx="3" fill="#d97706"/>
+<text x="607.2" y="255" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">MemGovern 63.60%</text>
+<rect x="270" y="262" width="333.4" height="14" rx="3" fill="#7c3aed"/>
+<text x="611.4" y="273" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7c3aed">ReasoningBank 64.40%</text>
+<rect x="270" y="280" width="368.6" height="14" rx="3" fill="#2563eb"/>
+<text x="646.6" y="291" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">EvoGraph 71.20%</text>
+<line x1="64" y1="306" x2="806" y2="306" stroke="#e2e8f0"/>
+<text x="64" y="366" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Qwen3.6-27B · Pro</text>
+<rect x="270" y="326" width="241.5" height="14" rx="3" fill="#334155"/>
+<text x="519.5" y="337" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#334155">Claude Code 46.65%</text>
+<rect x="270" y="344" width="244.3" height="14" rx="3" fill="#d97706"/>
+<text x="522.3" y="355" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">MemGovern 47.19%</text>
+<rect x="270" y="362" width="206.2" height="14" rx="3" fill="#7c3aed"/>
+<text x="484.2" y="373" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7c3aed">ReasoningBank 39.83%</text>
+<rect x="270" y="380" width="270.5" height="14" rx="3" fill="#2563eb"/>
+<text x="548.5" y="391" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">EvoGraph 52.26%</text>
+<line x1="64" y1="406" x2="806" y2="406" stroke="#e2e8f0"/>
+<text x="64" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">DeepSeek-V4-Flash · Ver.</text>
+<rect x="270" y="426" width="380.0" height="14" rx="3" fill="#334155"/>
+<text x="658.0" y="437" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#334155">Claude Code 73.40%</text>
+<rect x="270" y="444" width="381.0" height="14" rx="3" fill="#0d9488"/>
+<text x="659.0" y="455" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0d9488">Live-SWE 73.60%</text>
+<rect x="270" y="462" width="382.0" height="14" rx="3" fill="#7c3aed"/>
+<text x="660.0" y="473" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7c3aed">ReasoningBank 73.80%</text>
+<rect x="270" y="480" width="392.4" height="14" rx="3" fill="#2563eb"/>
+<text x="670.4" y="491" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">EvoGraph 75.80%</text>
+<line x1="64" y1="506" x2="806" y2="506" stroke="#e2e8f0"/>
+<text x="64" y="566" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">DeepSeek-V4-Flash · Pro</text>
+<rect x="270" y="526" width="244.3" height="14" rx="3" fill="#334155"/>
+<text x="522.3" y="537" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#334155">Claude Code 47.19%</text>
+<rect x="270" y="544" width="252.1" height="14" rx="3" fill="#0d9488"/>
+<text x="530.1" y="555" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0d9488">Live-SWE 48.70%</text>
+<rect x="270" y="562" width="246.4" height="14" rx="3" fill="#7c3aed"/>
+<text x="524.4" y="573" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7c3aed">ReasoningBank 47.60%</text>
+<rect x="270" y="580" width="273.3" height="14" rx="3" fill="#2563eb"/>
+<text x="551.3" y="591" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">EvoGraph 52.80%</text>
+<line x1="64" y1="606" x2="806" y2="606" stroke="#e2e8f0"/>
+<text x="64" y="666" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">GPT-6-Luna · Pro</text>
+<rect x="270" y="626" width="250.6" height="14" rx="3" fill="#334155"/>
+<text x="528.6" y="637" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#334155">Claude Code 48.42%</text>
+<rect x="270" y="644" width="250.6" height="14" rx="3" fill="#d97706"/>
+<text x="528.6" y="655" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">MemGovern 48.42%</text>
+<rect x="270" y="662" width="241.5" height="14" rx="3" fill="#7c3aed"/>
+<text x="519.5" y="673" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7c3aed">ReasoningBank 46.65%</text>
+<rect x="270" y="680" width="274.8" height="14" rx="3" fill="#2563eb"/>
+<text x="552.8" y="691" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">EvoGraph 53.08%</text>
+<line x1="64" y1="706" x2="806" y2="706" stroke="#e2e8f0"/>
+<text x="64" y="766" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">GPT-5 mini · Pro</text>
+<rect x="270" y="726" width="181.3" height="14" rx="3" fill="#334155"/>
+<text x="459.3" y="737" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#334155">Claude Code 35.02%</text>
+<rect x="270" y="744" width="175.6" height="14" rx="3" fill="#d97706"/>
+<text x="453.6" y="755" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">MemGovern 33.92%</text>
+<rect x="270" y="762" width="174.9" height="14" rx="3" fill="#7c3aed"/>
+<text x="452.9" y="773" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7c3aed">ReasoningBank 33.79%</text>
+<rect x="270" y="780" width="203.2" height="14" rx="3" fill="#2563eb"/>
+<text x="481.2" y="791" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">EvoGraph 39.26%</text>
+<line x1="64" y1="806" x2="806" y2="806" stroke="#e2e8f0"/>
+<text x="64" y="828" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">注：GPT-6-Luna Verified 同样从 75.80% 升至 78.40%，GPT-5 mini Verified 从 54.80% 升至 59.20%（且墙钟时间在 8 组中 6 组更低）。</text>
+<rect x="854" y="128" width="706" height="718" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="876" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">记忆防膨胀 (10× 浓缩) 与跨仓库污染治理实证</text><line x1="874" y1="177" x2="1540" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1296" y="142" width="246" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1419.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#0d9488">Tables 2, 4, 5 &amp; Sec 5</text>
+<text x="878" y="198" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">A. SWE-bench Pro (731 题) 演进期末活跃知识条目数对比</text>
+<text x="878" y="238" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">Live-SWE-agent (DeepSeek-V4-Flash)</text>
+<rect x="1130" y="225" width="172.5" height="18" rx="4" fill="#dc2626"/>
+<text x="1310.5" y="239" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">2,858 条 (95.33% 硬编码单题细节!)</text>
+<text x="878" y="276" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">Live-SWE-agent (Qwen3.6-27B)</text>
+<rect x="1130" y="263" width="135.1" height="18" rx="4" fill="#dc2626"/>
+<text x="1273.1" y="277" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">2,238 条</text>
+<text x="878" y="314" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">ReasoningBank (全模型线性固定增)</text>
+<rect x="1130" y="301" width="132.3" height="18" rx="4" fill="#d97706"/>
+<text x="1270.3" y="315" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">2,193 条 (每题机械 +3)</text>
+<text x="878" y="352" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">EvoGraph (含全历史版本总节点)</text>
+<rect x="1130" y="339" width="38.9" height="18" rx="4" fill="#7c3aed"/>
+<text x="1176.9" y="353" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7c3aed">644 条 (Qwen3.6-27B)</text>
+<text x="878" y="390" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">EvoGraph (对外检索活跃技能)</text>
+<rect x="1130" y="377" width="12.5" height="18" rx="4" fill="#0d9488"/>
+<text x="1150.5" y="391" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0d9488">207 条 (跳过 134–174 重复 + 修订 433–489 次)</text>
+<rect x="878" y="424" width="658" height="122" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+<text x="898" y="454" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#dc2626">B. 跨仓库知识污染治理：Scope 约束将误召回率压低 95.4%</text>
+<text x="898" y="484" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#0f172a">• w/o Scope-Constrain：407 次技能调用中竟有 341 次 (83.78%) 误用了他仓 API/契约！</text>
+<text x="898" y="510" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0d9488">• 完整 EvoGraph：441 次调用中污染降至 17 次 (3.85%)，Pro 榜单通过率立挽 +4.98% 相对提升。</text>
+<text x="878" y="578" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">C. 关键消融实验 (Table 2, Qwen3.6-27B)</text>
+<text x="878" y="606" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">完整 EvoGraph</text>
+<text x="1142" y="606" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">71.20%</text>
+<text x="1276" y="606" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">52.26%</text>
+<text x="1406" y="606" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" fill="#475569">基准参考</text>
+<line x1="878" y1="618" x2="1536" y2="618" stroke="#e2e8f0"/>
+<text x="878" y="644" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">w/o EHG (退化为 Claude Code)</text>
+<text x="1142" y="644" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">66.00% (-7.30%)</text>
+<text x="1276" y="644" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">46.65% (-10.73%)</text>
+<text x="1406" y="644" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" fill="#475569">核心图谱贡献最大</text>
+<line x1="878" y1="656" x2="1536" y2="656" stroke="#e2e8f0"/>
+<text x="878" y="682" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">w/o History-Aware Maintenance (冻结)</text>
+<text x="1142" y="682" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">66.80% (-6.18%)</text>
+<text x="1276" y="682" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">47.74% (-8.65%)</text>
+<text x="1406" y="682" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" fill="#475569">在线演化不可或缺</text>
+<line x1="878" y1="694" x2="1536" y2="694" stroke="#e2e8f0"/>
+<text x="878" y="720" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">w/o Evolution History (不看祖先版本)</text>
+<text x="1142" y="720" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">67.60% (-5.06%)</text>
+<text x="1276" y="720" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">48.70% (-6.81%)</text>
+<text x="1406" y="720" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" fill="#475569">无历史比对增生 35 个冗余技能</text>
+<line x1="878" y1="732" x2="1536" y2="732" stroke="#e2e8f0"/>
+<text x="878" y="758" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">w/o Scope-Constrain</text>
+<text x="1142" y="758" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">70.00% (-1.69%)</text>
+<text x="1276" y="758" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">49.66% (-4.98%)</text>
+<text x="1406" y="758" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" fill="#475569">多仓 Pro 场景受伤更重</text>
+<line x1="878" y1="770" x2="1536" y2="770" stroke="#e2e8f0"/>
+<text x="878" y="796" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">w/o EHG Initialization (零初始化)</text>
+<text x="1142" y="796" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">69.60% (-2.25%)</text>
+<text x="1276" y="796" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">51.71% (-1.05%)</text>
+<text x="1406" y="796" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" fill="#475569">证明增益主要来自在线演化</text>
+<line x1="878" y1="808" x2="1536" y2="808" stroke="#e2e8f0"/>
+  <!-- Footer -->
+  <text x="44" y="878" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#64748b">数据来源：Zheng et al. (2026/ICLR 2027), arXiv:2612.28888, Section 4–5, Figure 2 &amp; Tables 1, 2, 5。</text>
+  <text x="1556" y="878" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-20</text>
+</svg>

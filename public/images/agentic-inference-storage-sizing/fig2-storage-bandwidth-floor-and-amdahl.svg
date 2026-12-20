@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="存储带宽的上下界博弈与 Amdahl 延迟-吞吐分离律">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <!-- Header -->
+  <rect x="40" y="28" width="1520" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="28" width="8" height="84" rx="4" fill="#2563eb"/>
+  <text x="68" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0f172a">存储带宽的上下界博弈与 Amdahl 延迟-吞吐分离律</text>
+  <text x="68" y="95" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" fill="#475569">Building Agentic Inference Platforms (arXiv:2612.29155) · 带宽重算下限、HBM 驻留杠杆与舰队算力增益</text>
+  <!-- Main Body -->
+  <rect x="40" y="128" width="760" height="718" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="62" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">存储带宽的刚性下限与舰队级上限 (对比 160 MiB/s 旧规范)</text><line x1="60" y1="177" x2="780" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="586" y="142" width="196" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="684.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#dc2626">Sec 4.3 · Table 4</text>
+<text x="64" y="198" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" fill="#475569">读取时间必须严格快于 GPU 重算 Prefill（Eq. 1），否则命中存储反拖慢首 Token 延迟：</text>
+<text x="64" y="248" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">NVIDIA 历史参考架构 (1024 GPU=160 GiB/s)</text>
+<rect x="408" y="234" width="320" height="22" rx="5" fill="#e2e8f0"/>
+<rect x="408" y="234" width="16.0" height="22" rx="5" fill="#dc2626"/>
+<text x="408" y="274" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#dc2626">0.16 GiB/s (160 MiB/s/卡) — 严重低估 4×–18×!</text>
+<text x="64" y="316" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">GLM-5.3 舰队上限 (d=60s · b=167 GiB/s)</text>
+<rect x="408" y="302" width="320" height="22" rx="5" fill="#e2e8f0"/>
+<rect x="408" y="302" width="65.0" height="22" rx="5" fill="#d97706"/>
+<text x="408" y="342" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#d97706">0.65 GiB/s/卡 (d=300s 降至 0.13)</text>
+<text x="64" y="384" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Nemotron-3-Ultra 舰队上限 (d=60s · 24 GPU)</text>
+<rect x="408" y="370" width="320" height="22" rx="5" fill="#e2e8f0"/>
+<rect x="408" y="370" width="122.0" height="22" rx="5" fill="#0d9488"/>
+<text x="408" y="410" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#0d9488">1.22 GiB/s/卡 (d=300s 降至 0.24)</text>
+<text x="64" y="452" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">MiniMax-M2 舰队上限 (d=60s · b=473 GiB/s)</text>
+<rect x="408" y="438" width="320" height="22" rx="5" fill="#e2e8f0"/>
+<rect x="408" y="438" width="185.0" height="22" rx="5" fill="#2563eb"/>
+<text x="408" y="478" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#2563eb">1.85 GiB/s/卡 (d=100s 1.11 / d=300s 0.37)</text>
+<text x="64" y="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">单 H100 Qwen3-14B 空载预填充重算速率 r</text>
+<rect x="408" y="506" width="320" height="22" rx="5" fill="#e2e8f0"/>
+<rect x="408" y="506" width="297.0" height="22" rx="5" fill="#7c3aed"/>
+<text x="408" y="546" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#7c3aed">2.97 GiB/s/卡 (60,300 tok/s × 160 KiB/tok)</text>
+<rect x="64" y="592" width="712" height="230" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="84" y="622" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#2563eb">上下界夹击与 GPU 驻留时间 d 的调节杠杆 (Eqs. 1, 10, 11)</text>
+<text x="84" y="652" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 单卡带宽地板 r：Prefill 重算产出速率。MoE 模型激活参数少、算得更快，但 KV 并不缩水，</text>
+<text x="84" y="682" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">  因此 r 反而升高；而 MLA / 混合状态缩减单 token 字节数，会显著拉低 r。</text>
+<text x="84" y="712" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 舰队带宽天花板 b_g ≤ (R · k) / (d · G)：受限于 HBM 槽位 R=1,000 与单会话驻留时间 d。</text>
+<text x="84" y="742" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 运维可调节旋钮 d：若一轮生成结束立刻释放 HBM (d=60s)，带宽压力最大 (0.65–1.85 GiB/s/卡)；</text>
+<text x="84" y="772" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">  若跨越工具调用继续 Pin 住 HBM (d=300s)，带宽需求降 5×，代价是牺牲可并发槽位。</text>
+<rect x="824" y="128" width="736" height="718" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="846" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">Amdahl 单会话加速天花板 vs 舰队级算力挽回</text><line x1="844" y1="177" x2="1540" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1296" y="142" width="246" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1419.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#0d9488">Sec 4.1–4.2 · Eqs. 3–9</text>
+<line x1="910" y1="484.0" x2="1500" y2="484.0" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="898" y="489.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#475569">1.00×</text>
+<line x1="910" y1="429.8" x2="1500" y2="429.8" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="898" y="434.8" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#475569">1.25×</text>
+<line x1="910" y1="375.7" x2="1500" y2="375.7" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="898" y="380.7" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#475569">1.50×</text>
+<line x1="910" y1="267.3" x2="1500" y2="267.3" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="898" y="272.3" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#475569">2.00×</text>
+<line x1="910" y1="224" x2="910" y2="484" stroke="#334155" stroke-width="1.5"/>
+<line x1="910" y1="484" x2="1500" y2="484" stroke="#334155" stroke-width="1.5"/>
+<text x="910.0" y="506" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">1×</text>
+<text x="1028.0" y="506" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">2×</text>
+<text x="1146.0" y="506" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">4×</text>
+<text x="1264.0" y="506" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">8×</text>
+<text x="1382.0" y="506" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">16×</text>
+<text x="1500.0" y="506" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">32×</text>
+<text x="1205.0" y="528" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#334155">存储相对于重算的 Prefill 加速倍数 s = b/r</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="3" points="910.0,484.0 1028.0,411.8 1146.0,354.0 1264.0,315.5 1382.0,292.8 1500.0,280.5"/>
+<circle cx="1500.0" cy="280.5" r="5" fill="#2563eb"/>
+<text x="1492.0" y="270.5" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2563eb">p = 50% (短工具链 · 上限 2.0×)</text>
+<polyline fill="none" stroke="#0d9488" stroke-width="3" points="910.0,484.0 1028.0,453.0 1146.0,434.0 1264.0,423.3 1382.0,417.7 1500.0,414.8"/>
+<circle cx="1500.0" cy="414.8" r="5" fill="#0d9488"/>
+<text x="1492.0" y="404.8" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0d9488">p = 25% (常见 Agent · 上限 1.33×)</text>
+<polyline fill="none" stroke="#d97706" stroke-width="3" points="910.0,484.0 1028.0,475.0 1146.0,470.2 1264.0,467.7 1382.0,466.4 1500.0,465.8"/>
+<circle cx="1500.0" cy="465.8" r="5" fill="#d97706"/>
+<text x="1492.0" y="455.8" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#d97706">p = 8% (长等待 Human/Tool · 上限 1.09×)</text>
+<rect x="848" y="556" width="688" height="266" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+<text x="868" y="586" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0d9488">核心反转：为什么单会话加速封顶，存储依然极具价值？</text>
+<text x="868" y="616" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">1. 用户感知的是“回话后首字延迟 (TTFT)”，而非夹杂人类发呆的整段会话时长；</text>
+<text x="868" y="648" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">2. 舰队吞吐累加 (Eqs. 7–9)：每次命中从存储拉取，全舰队直接省下 h·n·k/r 卡秒 Prefill 算力；</text>
+<text x="868" y="680" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">3. 省下算力变现的三前提 (Sec 4.2)：异步 DMA 传输不阻塞 GPU + 连续批处理有工作可填 +</text>
+<text x="868" y="712" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">   GPU 算力确为集群当前瓶颈；</text>
+<text x="868" y="744" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">4. 零成本先行度量法 (Sec 4.3)：在当前最高非存储层（如 Host DRAM）的驱逐路径打点记录</text>
+<text x="868" y="776" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">   prefix_hash、字节数与时间戳，就能在不买存储的前提下精准测出待挽回的冗余重算量！</text>
+  <!-- Footer -->
+  <text x="44" y="878" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#64748b">数据来源：Terner et al. / IBM Research (2026), arXiv:2612.29155, Sections 4.1–4.4, Eqs. 1–11 &amp; Table 4。</text>
+  <text x="1556" y="878" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-20</text>
+</svg>

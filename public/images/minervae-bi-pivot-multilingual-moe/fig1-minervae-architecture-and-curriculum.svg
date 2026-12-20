@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="MinervaE-20B-A3B：双枢轴 MoE 架构、8.3T 三阶段课程与 128K 词表设计">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <!-- Header -->
+  <rect x="40" y="28" width="1520" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="28" width="8" height="84" rx="4" fill="#2563eb"/>
+  <text x="68" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0f172a">MinervaE-20B-A3B：双枢轴 MoE 架构、8.3T 三阶段课程与 128K 词表设计</text>
+  <text x="68" y="95" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" fill="#475569">MinervaE Technical Report (arXiv:2612.27322) · 全开源 24 欧洲语言基座模型工程配方解剖</text>
+  <!-- Main Body -->
+  <rect x="40" y="128" width="860" height="718" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="62" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">MinervaE-20B-A3B 架构规格与 8.3T 三阶段训练课程</text><line x1="60" y1="177" x2="880" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="626" y="142" width="256" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="754.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#2563eb">Tables 3, 8, 15 &amp; Fig 1</text>
+<rect x="64" y="194" width="812" height="106" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="84" y="222" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#2563eb">GPT-OSS-20B 同构稀疏 MoE 主干 (24 层 · 总参 20.49B / 激活 3.40B)</text>
+<text x="84" y="248" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#0f172a">Attention: 交替 12×SWA(128 tok) + 12×Full | GQA 64Q/8KV (d_head=64) | d_model=2,880</text>
+<text x="84" y="272" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#0f172a">MoE: 32 专家 Top-4 (Quick-GELU Gated) | 词表 128K | YaRN 4K→65K | 512×A100 (~959k GPUh · 1.79×10²³ FLOPs)</text>
+<rect x="64" y="320" width="812" height="114" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="84" y="346" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#334155">Stage I · 主预训练 (0–710k 步 · 5.96T tokens · 1.29×10²³ FLOPs)</text>
+<text x="84" y="376" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">配比: 31.0% IT + 32.7% EN + 28.3% 其余22 EU 语 + 8.0% 数学/代码/平行 | 0–400k 限容 CF=1.25 丢词路由 → 400</text>
+<text x="84" y="400" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">k 起切至 Dropless + 负载均衡 Aux 0.001→0.003 | LR Cosine 3e-4→1.5e-4</text>
+<rect x="64" y="448" width="812" height="114" rx="10" fill="#f0fdfa" stroke="#cbd5e1"/>
+<text x="84" y="474" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0d9488">Stage II · 质量中训练 (710k–940k 步 · 1.93T tokens · 4.19×10²² FLOPs)</text>
+<text x="84" y="504" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">配比: 34.8% IT + 35.2% EN + 19.2% EU (FineWeb2-HQ) + 3.9% Math (4+) + 6.9% Code (Stack-Edu</text>
+<text x="84" y="528" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">) | 线性衰减至 3×10⁻⁵ | 全程 Dropless Aux=0.003 | 2,547 tok/s/GPU (MFU 17.7%)</text>
+<rect x="64" y="576" width="812" height="114" rx="10" fill="#fffbeb" stroke="#cbd5e1"/>
+<text x="84" y="602" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#d97706">Stage III · 退火精炼 (940k–983k 步 · 358.5B tokens · 7.77×10²¹ FLOPs)</text>
+<text x="84" y="632" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">配比: 35.6% IT + 36.8% EN + 13.9% Math + 13.6% Code (引入 Wiki-to-RCQA-IT 3.6B 与 TranslateGe</text>
+<text x="84" y="656" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">mma 译制 2B 意语数学) | LR 重启至 1.5e-4 线性归零 (胜过 3e-5 续衰: Loss 1.177 vs 1.211) | Aux 降为 0.001</text>
+<rect x="64" y="704" width="812" height="114" rx="10" fill="#f5f3ff" stroke="#cbd5e1"/>
+<text x="84" y="730" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#7c3aed">长上下文扩展 (50B tokens) + 后训练 (SFT 3.41M + DPO 181K)</text>
+<text x="84" y="760" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">• 长上下文: 64% Stage III + 36% 4–64K 长文 (含 58 所意高校 17.8 万篇公开学位论文)，YaRN 扩至 65,536；</text>
+<text x="84" y="786" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#0f172a">• SFT (47.6% IT / 47.6% EN / 4.8% 其他，优于全池 57.8 vs 57.3)；DPO 长度归一化 (256 对/步，验证准确率 71.2%→81.4%)</text>
+<rect x="924" y="128" width="636" height="718" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="946" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">FLORES-200 分词效率 (Tokens/词 ↓)</text><line x1="944" y1="177" x2="1540" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1356" y="142" width="186" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1449.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#0d9488">Table 2 &amp; App. A</text>
+<text x="948" y="198" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#475569">禁用自动空格前缀 + Qwen3 正则 + NFC 归一化 + 意大利语省音规则 (quell')：</text>
+<text x="948" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">模型 (词表)</text>
+<text x="1138" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">IT ↓</text>
+<text x="1212" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">EN ↓</text>
+<text x="1282" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">罗曼</text>
+<text x="1352" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">日耳曼</text>
+<text x="1422" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">斯拉夫</text>
+<text x="1492" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">乌拉尔</text>
+<line x1="948" y1="242" x2="1538" y2="242" stroke="#cbd5e1"/>
+<rect x="944" y="254" width="598" height="30" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="948" y="272" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#2563eb">MinervaE (128K)</text>
+<text x="1138" y="272" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="800" fill="#2563eb">1.28</text>
+<text x="1212" y="272" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="800" fill="#2563eb">1.26</text>
+<text x="1282" y="272" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="800" fill="#2563eb">1.62</text>
+<text x="1352" y="272" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="800" fill="#2563eb">1.77</text>
+<text x="1422" y="272" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="800" fill="#2563eb">2.03</text>
+<text x="1492" y="272" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="800" fill="#2563eb">2.34</text>
+<text x="948" y="314" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#475569">Minerva-7B (51K)</text>
+<text x="1138" y="314" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.36</text>
+<text x="1212" y="314" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.30</text>
+<text x="1282" y="314" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">2.17</text>
+<text x="1352" y="314" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">2.51</text>
+<text x="1422" y="314" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">3.46</text>
+<text x="1492" y="314" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">3.71</text>
+<text x="948" y="356" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">Velvet-14B (127K)</text>
+<text x="1138" y="356" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.29</text>
+<text x="1212" y="356" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.26</text>
+<text x="1282" y="356" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.62</text>
+<text x="1352" y="356" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">2.05</text>
+<text x="1422" y="356" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">3.28</text>
+<text x="1492" y="356" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">3.28</text>
+<text x="948" y="398" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0d9488">EuroLLM (128K)</text>
+<text x="1138" y="398" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.48</text>
+<text x="1212" y="398" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.32</text>
+<text x="1282" y="398" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.52</text>
+<text x="1352" y="398" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.65</text>
+<text x="1422" y="398" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.92</text>
+<text x="1492" y="398" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">2.29</text>
+<text x="948" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">Apertus (131K)</text>
+<text x="1138" y="440" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.60</text>
+<text x="1212" y="440" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.27</text>
+<text x="1282" y="440" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.56</text>
+<text x="1352" y="440" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.80</text>
+<text x="1422" y="440" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">2.21</text>
+<text x="1492" y="440" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">2.64</text>
+<text x="948" y="482" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0d9488">Salamandra (256K)</text>
+<text x="1138" y="482" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.47</text>
+<text x="1212" y="482" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.36</text>
+<text x="1282" y="482" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.45</text>
+<text x="1352" y="482" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.52</text>
+<text x="1422" y="482" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.66</text>
+<text x="1492" y="482" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.99</text>
+<text x="948" y="524" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#d97706">GPT-OSS (201K)</text>
+<text x="1138" y="524" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.62</text>
+<text x="1212" y="524" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.23</text>
+<text x="1282" y="524" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.51</text>
+<text x="1352" y="524" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.65</text>
+<text x="1422" y="524" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">2.17</text>
+<text x="1492" y="524" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">2.53</text>
+<text x="948" y="566" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#d97706">Qwen3.5 (248K)</text>
+<text x="1138" y="566" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.50</text>
+<text x="1212" y="566" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.26</text>
+<text x="1282" y="566" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.54</text>
+<text x="1352" y="566" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.76</text>
+<text x="1422" y="566" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">2.19</text>
+<text x="1492" y="566" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">2.65</text>
+<text x="948" y="608" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#dc2626">Llama-3.1 (128K)</text>
+<text x="1138" y="608" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.83</text>
+<text x="1212" y="608" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.24</text>
+<text x="1282" y="608" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">1.79</text>
+<text x="1352" y="608" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">2.00</text>
+<text x="1422" y="608" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">2.47</text>
+<text x="1492" y="608" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#0f172a">3.15</text>
+<rect x="948" y="656" width="588" height="170" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+<text x="968" y="684" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0d9488">词表设计启示 (Appendix A · Table 6)</text>
+<text x="968" y="712" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 仅关闭 GPT-2 默认 add_prefix=True，斯拉夫语 Fertility 即从 2.74 降至 2.03；</text>
+<text x="968" y="738" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 意语省音正则将 IT 压至全场最低 1.28，比同 128K 的 Llama-3.1 (1.83)</text>
+<text x="968" y="762" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">  节省约 30% 序列长度，直接拉高上下文有效信息密度；</text>
+<text x="968" y="788" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">• 24 语全覆盖兼顾英/意双枢轴，使 128K 词表兼得低嵌入开销与东欧语稳健性。</text>
+  <!-- Footer -->
+  <text x="44" y="878" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#64748b">数据来源：Moroni et al. / Sapienza NLP &amp; Babelscape (2026), arXiv:2612.27322, Sections 3.1–3.5, Tables 2, 3, 6, 8, 15。</text>
+  <text x="1556" y="878" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-20</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="EvoGraph：带演化历史与仓库作用域隔离的编码智能体技能图谱">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <!-- Header -->
+  <rect x="40" y="28" width="1520" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="28" width="8" height="84" rx="4" fill="#2563eb"/>
+  <text x="68" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="25" font-weight="700" fill="#0f172a">EvoGraph：带演化历史与仓库作用域隔离的编码智能体技能图谱</text>
+  <text x="68" y="95" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" fill="#475569">History-Aware and Scope-Constrained Skill Evolution (arXiv:2612.28888, ICLR 2027) · 核心架构闭环</text>
+  <!-- Main Body -->
+  <rect x="40" y="128" width="760" height="718" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="62" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">演进历史图谱 EHG = (V_t, E_t) 数据模型与三大演化算子</text><line x1="60" y1="177" x2="780" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="556" y="142" width="226" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="669.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#2563eb">Sec 3.2, 3.4 · Fig 1</text>
+<rect x="64" y="196" width="712" height="114" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="84" y="224" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#2563eb">每个技能节点 v = ⟨c, d, σ, a⟩ 的结构化四元组表示</text>
+<text x="84" y="256" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">c (Condition)</text>
+<text x="84" y="282" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">精确适用前提/触发场景</text>
+<text x="264" y="256" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">d (Description)</text>
+<text x="264" y="282" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">可执行策略与排错步骤</text>
+<text x="452" y="256" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">σ (Scope Key)</text>
+<text x="452" y="282" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">通用 General / 当前 Repo</text>
+<text x="626" y="256" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">a (Artifact)</text>
+<text x="626" y="282" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">版本时间/证据来源元数据</text>
+<rect x="64" y="330" width="712" height="150" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+<text x="84" y="360" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0d9488">1. REVISION (同位演化修正)</text>
+<text x="84" y="390" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#0f172a">v_old  ──REVISION──▶  v_new (标记 v_old 为 inactive)</text>
+<text x="84" y="416" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#0f172a">保留旧版本教训与失败边界，避免丢失“为什么不能那样改”的推理依据，</text>
+<text x="84" y="442" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#0f172a">将活跃技能规模精准锁在 ~207 条（比全量版本数少 3.10–3.34×）。</text>
+<rect x="64" y="500" width="712" height="150" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="84" y="530" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#d97706">2. DERIVATION (分化派生特化)</text>
+<text x="84" y="560" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#0f172a">v_general  ──DERIVATION──▶  v_repo (锁定仓库范围 σ)</text>
+<text x="84" y="586" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#0f172a">当通用技能在特定仓库（如 Django）暴露出专用 API 约束时，派生出子技能，</text>
+<text x="84" y="612" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#0f172a">防止把专用补丁污染进跨仓库通用记忆。</text>
+<rect x="64" y="670" width="712" height="150" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+<text x="84" y="700" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#7c3aed">3. CONSOLIDATION (跨轨迹归并重构)</text>
+<text x="84" y="730" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#0f172a">{v_1, v_2, ...}  ──CONSOLIDATION──▶  v_merged</text>
+<text x="84" y="756" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#0f172a">周期性检测语义高度重合节点并合并，消除传统 Append-only 记忆库随任务数</text>
+<text x="84" y="782" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#0f172a">线性爆炸（如 ReasoningBank 固定每次 +3 → 2,193 条）的检索干扰。</text>
+<rect x="824" y="128" width="736" height="718" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="846" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0f172a">范围受限检索与历史感知局部图重写闭环 (Algorithm 1)</text><line x1="844" y1="177" x2="1540" y2="177" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1296" y="142" width="246" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1419.0" y="160" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#0d9488">Sec 3.3–3.4 · App. A.3</text>
+<rect x="850" y="200" width="684" height="130" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="872" y="228" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#2563eb">Step 1 · 作用域硬过滤检索 (Scoped Retrieval)</text>
+<text x="872" y="256" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">先按当前仓库 σ 硬过滤，只允许暴露 σ ∈ {General, 当前Repo} 的活跃技能（ina</text>
+<text x="872" y="279" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">ctive 已自动解析替换）；再基于当前 Issue 检索高相关 Top-k，避免跨仓误导（跨仓污染率 </text>
+<text x="872" y="302" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">83.78% → 3.85%）。</text>
+<line x1="1192" y1="332" x2="1192" y2="358" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="850" y="362" width="684" height="130" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="872" y="390" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#334155">Step 2 · 编码智能体轨迹执行 (Claude Code + Harbor)</text>
+<text x="872" y="418" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">在隔离容器内执行代码定位、复现、修改与单测；完整记录调用的技能节点 ID 与工具反馈（成功或踩坑失败</text>
+<text x="872" y="441" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">证据）。</text>
+<line x1="1192" y1="494" x2="1192" y2="520" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="850" y="524" width="684" height="130" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="872" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#d97706">Step 3 · 历史感知评估器抽取 (History-Aware Critic)</text>
+<text x="872" y="580" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">不仅看最终成败，还联合查阅被调用技能的历史演化祖先链；判断新经验是‘已被充分覆盖 (Skip)’、‘</text>
+<text x="872" y="603" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">需补充边界条件 (Revise)’还是‘需新建/派生 (Create/Derive)’。</text>
+<line x1="1192" y1="656" x2="1192" y2="682" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="850" y="686" width="684" height="130" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+<text x="872" y="714" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0d9488">Step 4 · 局部图重写与证据挂靠 (Partial Graph Rewrite)</text>
+<text x="872" y="742" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">强制每次更新附上当前轨迹证据索引，执行原子化 REVISION / DERIVATION / CRE</text>
+<text x="872" y="765" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#0f172a">ATE / SKIP；全过程时间与检索开销不随历史图谱增长而发散。</text>
+  <!-- Footer -->
+  <text x="44" y="878" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" fill="#64748b">数据来源：Zheng et al. (2026/ICLR 2027), arXiv:2612.28888, Sections 3.2–3.4 &amp; Algorithm 1。</text>
+  <text x="1556" y="878" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-20</text>
+</svg>
