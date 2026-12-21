@@ -1,0 +1,235 @@
+---
+title: "算法重访：删掉一个多余的 √(log T)，分阶段臂淘汰本来就是任意紧致线性老虎机的极小极大最优算法"
+author: "Yanjie Liang"
+pubDatetime: 2026-12-21T08:40:00+08:00
+category: "classic-algorithms"
+tags:
+  - "经典算法"
+  - "线性老虎机"
+  - "G-最优设计"
+  - "分阶段淘汰"
+  - "理论分析"
+description: "精读 Kun Wang (Purdue University, arXiv:2612.23457, 2026-12-14)：以极简优雅的 10 页证明解决固定紧致动作集线性老虎机的长期遗憾率鸿沟——只需把教科书 Phased Elimination 中全局统一置信度 δ 替换为“与该轮失败最坏代价成反比”的校准置信度 δ_ℓ = (1/2) 4^(ℓ-L)，无需全局 Union Bound，利用嵌套活跃集与 Kiefer-Wolfowitz 舍入设计直接证明 E[Reg_T] <= 288 d sqrt(T)，严格匹配下界 Ω(d sqrt(T))。"
+paper:
+  title: "Arm Elimination is Optimal for Linear Bandits"
+  venue: "Purdue University (arXiv:2612.23457, 2026-12-14)"
+  paperUrl: "https://arxiv.org/abs/2612.23457"
+  pdfUrl: "https://arxiv.org/pdf/2612.23457"
+  score: 93
+  scoreNote: "数学美学与经典重访的完美典范：没有堆叠复杂的新算法，只靠一个“失败概率应按后果尺度加权校准”的核心洞察，仅改一行调度参数就帮经典教材算法（Lattimore & Szepesvári Alg 12）彻底摘掉挂了十年的 √(log T) 对数冗余，10 页证明无懈可击。"
+---
+
+> [!NOTE]
+> **研究脉络与一手核验**：本文精读 Kun Wang（普渡大学，2026 年 12 月 14 日公开，arXiv:2612.23457，全篇精炼仅 10 页）在线性老虎机基础理论领域的重要重访工作。在教科书《Bandit Algorithms》（Lattimore & Szepesvári 2020, Chapter 22 Algorithm 12）中，基于 G-最优实验设计的**分阶段臂淘汰（Phased Elimination）**在固定无穷/任意紧致动作集 $\mathcal{A} \subseteq B_2^d$ 上长期带着一根难以甩掉的尾巴 $\mathcal{O}(d\sqrt{T \log T})$。直到 2025 年才有人靠更复杂的算法在“已知椭球动作集”上首次消掉对数项，而本篇证明其实**原汁原味的臂淘汰本身就已经是任意紧致集上的极小极大最优算法**！
+
+## 核心结论速览
+
+- **在任意固定紧致动作集 $\mathcal{A} \subseteq B_2^d$ 上彻底摘掉 $\sqrt{\log T}$ 冗余（Theorem 1）**：对于任何非空紧致动作集 $\mathcal{A} \subseteq B_2^d$、参数 $\|\theta\|_2 \le 1$ 与 1-亚高斯（1-sub-Gaussian）噪声，论文证明改进参数后的分阶段臂淘汰期望遗憾严格满足 $\mathbb{E}[\mathrm{Reg}_T] \le 288\, d \sqrt{T}$（对一切 $d, T \ge 1$ 成立，不仅限于椭球或对称凸体），完美匹配经典信息论极小极大下界 $\Omega(d\sqrt{T})$。
+- **反直觉的核心洞察——不是早期不能错，而是把“每轮允许失败概率 $\delta_\ell$”校准到“失败的剩余总代价 $\varepsilon_\ell$”**：传统分析为做全局 Union Bound 硬设统一极其保守的失败概率 $\delta = \Theta(1/(T\log T))$，致使每轮样本量白白多出一个 $\ln(1/\delta) = \Theta(\log T)$；而本文利用活跃集嵌套收缩性质 $S_{\ell+1} \subseteq S_\ell$ 发现：**只要前 $\ell-1$ 轮全部成功，第 $\ell$ 轮哪怕第一次翻车（甚至把真最优臂 $a^\star$ 误删），余下所有时间从残存集合 $S_\ell$ 乱拉动作的最大单步遗憾也只有 $8 \varepsilon_\ell$**，全期最坏仅赔 $8 T \varepsilon_\ell$，根本不是 $2T$！
+- **无需 Union Bound 的极简参数调度（Eq 4）**：令最终阶段编号 $L = \lfloor \log_4 \frac{T}{64 d^2} \rfloor$，设定 $\varepsilon_\ell = 2^{-\ell}$、**$\delta_\ell = \frac{1}{2} 4^{\ell - L} = \frac{1}{2}(\varepsilon_L / \varepsilon_\ell)^2$**——越早的粗筛（$\ell$ 小，单步失误后续赔得惨）设极严置信度，越晚的精筛（$\ell \to L$，集合里个个都接近最优）允许失败率指数放宽至 $1/2$！于是 $\ln(1/\delta_\ell) = (2(L-\ell)+1)\ln 2$ 只依赖“距离终轮的步数 $j = L-\ell$”，彻底把总视界 $\log T$ 从采样样本量公式里踢了出去，再靠几何级数直接求和消散。
+- **高维塌缩与取整成本的严密工程处理（Lemmas 2–3）**：随着淘汰推进，活跃集 $S_\ell$ 张成的子空间维度 $r_\ell = \dim \mathrm{span}(S_\ell)$ 可能严格小于 $d$（不再满秩），算法使用 Kiefer-Wolfowitz G-最优实验设计结合确定性向上取整 $n_\ell(a) = \lceil m_\ell \pi_\ell(a) \rceil$（每轮多耗最多 $d^2$ 步）与 **Moore-Penrose 伪逆最小二乘估计** $V_\ell^\dagger$，即使在 $r_\ell$ 坍缩与 $T < 64d^2$ 小视界情形下也严密保底，无任何空隙假设。
+
+## 一句话结论
+
+之所以经典线性老虎机淘汰算法被困在 $\mathcal{O}(d\sqrt{T\log T})$ 这么多年，不是因为算法设计不够好，而是因为我们习惯了一刀切的“全球统一高概率失败预算”——只要按嵌套淘汰层天然提供的“首次失败后果尺度 $8\varepsilon_\ell$”反向精准分配失误率 $\delta_\ell \propto 4^{\ell-L}$，每阶段对数因子自己就会变成收敛几何级数并化为精准常数 `288`。
+
+---
+
+## 问题背景：为什么 `√(log T)` 在线性老虎机里缠了二十年？
+
+**本节导读：先厘清“时变动作集”和“固定紧致动作集”的分界线——前者确实逃不掉对数，后者能不能删掉对数一直是悬念，而教科书算法败在了对每一轮一视同仁。**
+
+考虑标准随机线性老虎机（Stochastic Linear Bandits）：每轮 $t = 1, \dots, T$，学习器从未知维度参数 $\theta \in B_2^d$ 下固定的紧致动作集 $\mathcal{A} \subseteq B_2^d$ 中挑选动作 $x_t$，观测到带噪回报 $Y_t = \langle x_t, \theta \rangle + \eta_t$，其中噪声条件均值 0 且满足 1-sub-Gaussian。记真实最优平均回报 $a^\star \in \arg\max_{a \in \mathcal{A}} \langle a, \theta \rangle$，期望累积遗憾为：
+
+$$
+\mathbb{E}[\mathrm{Reg}_T] = \mathbb{E}\left[\sum_{t=1}^{T} \max_{a \in \mathcal{A}} \langle a - x_t, \theta \rangle\right]
+$$
+
+回顾线性老虎机极小极大最优化的漫长版图（Section 2, Figure 2 右上）：
+- 在允许**动作集随时间每轮任意变化（Time-varying Action Sets）**时，大名鼎鼎的 OFUL / LinUCB（Abbasi-Yadkori et al., 2011）达到 $\mathcal{O}(d \sqrt{T \log T})$；随后 Li et al. (2019) 证明此时存在严格下界 $\Omega(d \sqrt{T \log T})$——**如果动作集能变，这个对数根号因子是真的下界，谁也砍不掉**。
+- 但在工业和大量经典假设里，候选动作集是**固定且已知**的无穷紧致集（Fixed Compact $\mathcal{A} \subseteq B_2^d$）。此时已知最强下界只有 $\Omega(d\sqrt{T})$（Dani et al. 2008 / Shamir 2015），上界与下界之间整整多出一个 $\sqrt{\log T}$。
+- 直到 2025 年，Zhang et al. 通过专门针对已知椭球/平移椭球动作集设计的探索-提交算法 E2TC 才首次跨出对数消除第一步；但对于**一般性的任意非空紧致集 $\mathcal{A} \subseteq B_2^d$**（哪怕不是凸集、没有光滑边界、存在孤立角点），大家长期怀疑：要么必须设计完全不同的复杂自适应策略，要么经典的“先用 Kiefer-Wolfowitz 抽一轮探索，再淘汰掉劣质臂”的 Phased Elimination（Lattimore & Szepesvári 2020 Algorithm 12）根本达不到 $\mathcal{O}(d\sqrt{T})$！
+
+Kun Wang 在这篇仅 10 页的漂亮论文里用一句话反转了局势：**教科书的 Phased Elimination 从头到尾一行结构都不需要改，它之所以多出 $\sqrt{\log T}$，纯粹是因为传统的概率论分析偷了一个懒——对所有轮次强行索要一模一样苛刻的统一置信概率 $\delta$！**
+
+---
+
+## 核心洞察与数学证明：以“首次失败成本”反向校准每轮置信度
+
+**本节导读：先对比传统统一失败概率如何生出 $\sqrt{\log T}$，再一步步推导嵌套活跃集下为什么首次失败只赔 $8T\varepsilon_\ell$，最终几何求和给出 `288 d √T`。**
+
+### 1. 传统分析为什么卡死在 $\mathcal{O}(d\sqrt{T \log T})$？
+
+标准分阶段淘汰共运行 $L \approx \log_4 T$ 个阶段（$\ell = 0, 1, \dots, L$），每阶段瞄准将残存动作集的估计精度推进到 $\varepsilon_\ell = 2^{-\ell}$。由 Kiefer-Wolfowitz G-最优实验设计的集中不等式（Lemma 3），想在跨度维数不超过 $d$ 的活跃集 $S_\ell$ 上以至少 $1 - \delta_\ell$ 概率保证一致误差 $\sup_{a \in S_\ell} |\langle a, \hat{\theta}_\ell - \theta \rangle| \le \varepsilon_\ell$，所需要的样本预算量级为：
+
+$$
+m_\ell = \frac{16\, d}{\varepsilon_\ell^2}\left(d + \ln \frac{1}{\delta_\ell}\right)
+$$
+
+每次第 $\ell$ 轮做实验时，活跃集 $S_\ell$ 里各动作真实差距已经被上一轮压到了 $\mathcal{O}(\varepsilon_\ell)$，因此第 $\ell$ 轮贡献的探索遗憾约为 $\mathcal{O}(m_\ell \varepsilon_\ell) \approx \frac{d}{\varepsilon_\ell}(d + \ln\frac{1}{\delta_\ell})$。
+
+经典证明套路是：**为了用 Union Bound 保证所有 $L$ 轮“全都一个不落”地成功**，强行要求 $\delta_\ell \equiv \delta = \frac{1}{T}$ 或 $\frac{1}{T \log T}$。于是灾难发生了：无论走到第几轮，括号里的 $\ln(1/\delta_\ell)$ 永远带着一个巨大的全局常数 $\Theta(\log T)$！而在高维情况下（例如 $\varepsilon_L$ 需要取到平衡 $d/\sqrt{T}$ 甚至 $\sqrt{d^2/T}$ 附近使探索与总遗憾平衡时），如果对所有阶段统一乘上 $\log T$，加和起来就会在最坏情形（特别是高维相消与最末大轮次 $\varepsilon_L^{-1}$ 项中）硬生生多出 $\mathcal{O}(d\sqrt{T \log T})$！
+
+### 2. 破局关键：停下来问一句“如果第 $\ell$ 轮失败了，到底会赔多少钱？”
+
+作者没有急着做全局 Union Bound，而是直接追踪随机停止时——**第一个估计失败的阶段索引 $J$**：
+
+$$
+J = \min\Bigl\{\ell \in \{0, \dots, L\} : \sup_{a \in S_\ell} |\langle a, \hat{\theta}_\ell - \theta \rangle| > \varepsilon_\ell \Bigr\}
+$$
+
+（若从头到尾都没失败，则 $J = \infty$。）现在把整条时间轴上因为首次失败而可能产生的惩罚分成三笔账（Section 4）：
+
+1. **前置健康阶段保证（事件 $\{J > \ell\}$ 成立）**：只要第 $0$ 轮到第 $\ell-1$ 轮全部估算准确，则根据淘汰规则 $S_{\ell+1} = \{a \in S_\ell : \max_{b \in S_\ell}\langle b-a, \hat{\theta}_\ell \rangle \le 2\varepsilon_\ell\}$ 可以严格归纳证明（Eq 8）：
+   - 真实最优臂 $a^\star$ 必然**仍然安全留在活跃集 $S_\ell$ 中**；
+   - $S_\ell$ 内部**所有残存动作的真实遗憾间隙全部已经被压死**：$\max_{a \in S_\ell} \Delta(a) \le 8\,\varepsilon_\ell$！（注意对 $\ell=0$ 无需归纳，因动作与参数均在单位球内，任意动作遗憾本身 $\Delta(a) \le 2 \le 8\varepsilon_0$。）
+2. **嵌套收缩保底效应（关键中的关键！）**：由于算法永远只做减法（**$S_{\ell+1} \subseteq S_\ell$**），即便第 $J = \ell$ 轮突然估算翻车、甚至倒霉到把唯一真神最优臂 $a^\star$ 一脚踢出局外，从第 $\ell$ 轮往后一直到最后第 $T$ 轮结束，学习器被迫抽取的动作依然百分之百出自 $S_\ell$！而刚才第一条已经证明 $S_\ell$ 里哪怕最烂的臂单步遗憾也绝不超过 $8\varepsilon_\ell$——因此：**第 $J = \ell$ 轮首次翻车所造成的全期最大后续遗憾至多只有 $8\, T\, \varepsilon_\ell$**，而绝非全盘皆输的 $2T$！
+3. **非 Union Bound 逐轮期望拆解**：既然事件 $\{J = \ell\}$ 发生的先决条件是前 $\ell-1$ 轮无误，那么由条件失败概率上界 $\mathbb{P}(J = \ell \mid J \ge \ell) \le \delta_\ell$ 直接相乘即得 $\mathbb{P}(J = \ell) \le \delta_\ell$，彻底告别先全局放缩！于是总期望遗憾严格拆成干净的三项（Section 4 & Eqs 11–14）：
+
+$$
+\mathbb{E}[\mathrm{Reg}_T] \;\le\; \underbrace{\sum_{\ell=0}^{L} 8\, N_\ell\, \varepsilon_\ell}_{\text{探索项 (Exploration)}} \;+\; \underbrace{\sum_{\ell=0}^{L} 8\, T\, \delta_\ell\, \varepsilon_\ell}_{\text{首次失败项 (First Failure)}} \;+\; \underbrace{2\, T\, \varepsilon_L}_{\text{终轮利用项 (Final Exploitation)}}
+$$
+
+注意看这里第一项和后两项之间的精妙平衡！如果 $\ell$ 越小（例如刚开局 $\ell=0, 1$，集合里还混着差距 $2$ 的极差动作），$\varepsilon_\ell$ 很大，一次翻车要赔整整 $8T \varepsilon_\ell$，所以这时候必须要求极其严苛的高置信度（极小的 $\delta_\ell$）；反之越靠近终轮（$\ell \to L$），残存动作全都是差距 $\approx \varepsilon_L$ 的顶尖选手，就算把第一名和并列接近的第二名搞混了也赔不出几分钱，**完全可以把允许失败率 $\delta_\ell$ 放宽松到 $1/2$**！
+
+### 3. 一行参数校准规则与 `288 d √T` 极简闭式推导（Eqs 4–14）
+
+作者在 **Eq (4)** 设定如下极简的**几何失败概率调度（Failure-Cost-Calibrated Confidence）**，直接让 $\delta_\ell$ 反比于 $\varepsilon_\ell^2$：
+
+$$
+\varepsilon_\ell = 2^{-\ell}, \qquad \delta_\ell = \frac{1}{2}\,4^{\ell - L} = \frac{1}{2}\left(\frac{\varepsilon_L}{\varepsilon_\ell}\right)^2, \qquad m_\ell = \frac{16\, d}{\varepsilon_\ell^2}\left(d + \ln\frac{1}{\delta_\ell}\right)
+$$
+
+看看这一步带来什么神奇化简：令距离终轮的倒数步数为 $j = L - \ell \in \{0, 1, \dots, L\}$，那么：
+
+$$
+\ln\frac{1}{\delta_\ell} = (2j + 1)\ln 2 \le 2(j + 1)
+$$
+
+**总时间视界 $T$ 从对数项里瞬间彻底蒸发！它只取决于每一轮离最后一轮还差几步！** 接着我们只用两行高中数学就能把三笔账直接算出精确常数（考虑最坏向上取整每轮加 $d^2$ 步，$N_\ell \le m_\ell + d^2$）：
+
+1. **首次失败项之和**：
+   $$
+   \sum_{\ell=0}^{L} \delta_\ell \varepsilon_\ell = \frac{\varepsilon_L}{2} \sum_{j=0}^{L} \left(\frac{1}{4}\right)^j 2^j = \frac{\varepsilon_L}{2} \sum_{j=0}^{L} 2^{-j} < \varepsilon_L \quad\Longrightarrow\quad \text{首次失败总计 } \le 8 T \varepsilon_L
+   $$
+   加上终轮利用项 $2 T \varepsilon_L$（因前 $L+1$ 轮全对时集合内动作差 $\le 8\varepsilon_{L+1}$？注意论文保留严格系数写为残余淘汰至 $S_{L+1}$ 中动作差距 $\le 2\varepsilon_L$；见 Eq 8 与 Eq 12，实际全精简合写为 $2T\varepsilon_L$，总计后两项恰好等于 **$10\, T\, \varepsilon_L$**）。
+2. **探索项之和（结合取整冗余 $d^2$）**：利用 $\sum_{j=0}^\infty (j+1)2^{-j} = 4$ 与 $d \ge 1$ 放缩：
+   $$
+   N_\ell \varepsilon_\ell \le 16 d(d + 2(j+1)) 2^\ell + d^2 2^{-\ell} \le 32 d^2 (j + 1) 2^\ell + \dots \implies \sum_{\ell=0}^{L} N_\ell \varepsilon_\ell \le \frac{128\, d^2}{\varepsilon_L}
+   $$
+   乘以探索系数 $8$，得探索遗憾 $\le \frac{1024\, d^2}{\varepsilon_L}$。
+3. **总样本可行性（Eqs 6–7）与视界平衡（Eq 14）**：论文同样证明即使计入每轮最多额外 $d^2$ 的取整样本，全算法消耗的总采样数严格满足 $\sum_{\ell=0}^L N_\ell \le \frac{512}{9} d^2 4^L \le 64 d^2 4^L \le T$（绝不会用超预算！）。只需取最后阶段编号 $L = \lfloor \log_4 \frac{T}{64 d^2} \rfloor$，保证 $\frac{8d}{\sqrt{T}} \le \varepsilon_L < \frac{16d}{\sqrt{T}}$，立刻得到无与伦比的精确总界：
+
+$$
+\mathbb{E}[\mathrm{Reg}_T] \;\le\; \frac{1024\, d^2}{\varepsilon_L} + 10\, T\, \varepsilon_L \;\le\; 128\, d\sqrt{T} + 160\, d\sqrt{T} \;=\; 288\, d\sqrt{T} \quad \blacksquare
+$$
+
+（而当 $T < 64 d^2$ 小视界时，算法直接恒定拉取任意单臂 $a_0$ 全部 $T$ 轮，遗憾 $\le 2T < 16\, d\sqrt{T}$，自然覆盖全区间！）
+
+<figure>
+  <img src="/paper-radar/images/arm-elimination-optimal-linear-bandits/fig1-failure-cost-calibrated-confidence.svg" alt="重访线性老虎机分阶段淘汰：为什么校准各轮失败率即可消去 √(log T) 冗余" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：左侧拆解经典统一置信度 $\delta$ 陷入 $O(d\sqrt{T\log T})$ 的数学病根与本文按“嵌套活跃集首次失败代价 $8T\varepsilon_\ell$”反向校准 $\delta_\ell$ 后几何级数直出 $288 d\sqrt{T}$ 的全部推导；右侧以 $L=5$ 为例直观呈现允许失败率指数攀升、存活间隙指数收缩及样本自然向晚期后倾的演化曲线。（数据依据：arXiv:2612.23457 Algorithm 1, Theorem 1 及 Section 4–6）</figcaption>
+</figure>
+
+---
+
+## Algorithm 1 逐行工程细节与文献版图对比
+
+**本节导读：先看 Algorithm 1 处理降维活跃集与整数舍入的稳健细节（Moore-Penrose 伪逆 + $d^2$ 舍入容差），再审视该方法在线性老虎机版图中的确切边界定位。**
+
+### 1. 面对非满秩活跃集与确定性采样的严密闭环（Section 5 & Appendix A）
+
+在实际针对任意紧致集 $\mathcal{A} \subseteq B_2^d$ 运行臂淘汰时，有两个非常容易在写不严谨时漏掉证明漏洞的工程边界：
+1. **活跃集维度坍缩（Rank Collapse）**：随着一轮轮淘汰进行，幸存集合 $S_\ell$ 很有可能落入某个低维真子空间 $H_\ell = \mathrm{span}(S_\ell)$（比如维度 $r_\ell = \dim H_\ell < d$，甚至坍缩到 $r_\ell = 0$ 即只剩下零向量 $S_\ell = \{0\}$），此时传统最小二乘设计矩阵 $V_\ell$ 不可逆！Algorithm 1 的处理极为优雅：
+   - 若 $r_\ell = 0$，则 $S_\ell = \{0\}$，直接无限拉取 $0$ 到游戏结束，零后续遗憾。
+   - 若 $r_\ell \ge 1$，在子空间 $H_\ell$ 上援引 **Kiefer–Wolfowitz 定理（Lemma 2）**：必存在一个支撑点在 $S_\ell$ 上张成 $H_\ell$ 的分布 $\pi_\ell$，其支撑集大小 $|\mathrm{supp}(\pi_\ell)| \le \frac{r_\ell(r_\ell+1)}{2} \le d^2$，且满足极小杠杆保证：
+     $$
+     \max_{a \in S_\ell} a^\top M(\pi_\ell)^\dagger a \le r_\ell, \qquad M(\pi_\ell) = \sum_{a \in \mathrm{supp}(\pi_\ell)} \pi_\ell(a)\, a a^\top
+     $$
+   - 采样时确定性拉取每个支撑动作 $n_\ell(a) = \lceil m_\ell \pi_\ell(a) \rceil$ 次（保证 $V_\ell \succeq m_\ell M(\pi_\ell)$，因此 $a^\top V_\ell^\dagger a \le r_\ell / m_\ell$），同时因为最多只有 $d^2$ 个支撑动作，向上取整每轮最多仅多耗不超过 $d^2$ 次拉取（这也是预算检查中写 $N_\ell \le m_\ell + d^2$ 的原因）。
+   - 估计参数时**严格只使用本阶段内产生的新观测**（不混入历史阶段样本，以保持条件亚高斯独立性）用 Moore-Penrose 伪逆计算 $\hat{\theta}_\ell = V_\ell^\dagger \sum_{t \in \mathcal{T}_\ell} x_t Y_t$，即可通过矩阵正交子空间投影与 Cauchy-Schwarz + Union-free 覆盖网给出一致集中界 **Lemma 3**。
+
+2. **文献定位全表与三项遗憾构成（Section 1–2）**：
+
+| 代表算法 / 工作 | 动作集适用假设 | 最优遗憾率上界 | 本质机制与边界 |
+| :--- | :--- | :---: | :--- |
+| OFUL / LinUCB (2011) | 任意时变动作集 | $\mathcal{O}(d\sqrt{T\log T})$ | 时变设定最佳，带 $\sqrt{\log T}$ |
+| Li et al. (2019) 下界 | 时变动作集 (Time-varying) | $\Omega(d\sqrt{T\log T})$ | 证明动作集变化时对数不可消 |
+| Lattimore Alg 12 (2020) | 固定无穷集合 (统一 $\delta$) | $\mathcal{O}(d\sqrt{T\log T})$ | 同一高置信度带来 $\log T$ 乘法冗余 |
+| Zhang et al. (2025) E2TC | 已知椭球 / 平移椭球 | $\mathcal{O}(d\sqrt{T})$ | 首个固定集去对数结果，但强依赖椭球形状 |
+| **Kun Wang (2026) 本文** | **任意固定紧致集 $\mathcal{A} \subseteq B_2^d$** | **$\mathbb{E}[\mathrm{Reg}_T] \le 288\, d\sqrt{T}$** | **只调 $\delta_\ell$ 即达一般紧凑集极小极大最优** |
+
+而精确的遗憾常数 `288` 分配也一目了然：`128 d√T`（44.4%）来自渐近加权探索代价，`128 d√T`（44.4%）来自首次失败期望折算，仅 `32 d√T`（11.1%）来自终轮收敛利用。
+
+<figure>
+  <img src="/paper-radar/images/arm-elimination-optimal-linear-bandits/fig2-algorithm-pipeline-and-regret-budget.svg" alt="Algorithm 1 逐行解剖：G-最优实验设计与 288 d√T 极小极大最优性版图" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：左侧逐行梳理包含小视界分支、Kiefer-Wolfowitz 降维 G-最优设计、确定性向上取整、伪逆估计与淘汰保留的 Algorithm 1 完整流程；右侧展示线性老虎机去对数化文献定位、288 d√T 精确三项预算结构与三大边界条件。（数据依据：arXiv:2612.23457 Sections 2, 5–7 及 Appendix A Lemmas 2–3）</figcaption>
+</figure>
+
+---
+
+## 公平性审视、适用边界与依然开放的问题
+
+**本节导读：严谨标明本定理成立的三大数学前提——它不是拿来打无边界约束问题的“任意时间算法”，每一条边界在 Section 7 中都有清晰讨论。**
+
+1. **必须预知总时间视界 $T$（Horizon-Dependent）**：因为精准校准公式 $\delta_\ell = \frac{1}{2} 4^{\ell - L}$ 显式依赖最后阶段编号 $L = \lfloor \log_4 \frac{T}{64d^2} \rfloor$，算法在启动第 0 轮的那一刻就需要知道 $T$；如果运行中途 $T$ 未知且无加倍技巧支持（Anytime 设定），能否同样做到 $\mathcal{O}(d\sqrt{T})$ 依然是一道开放问题。
+2. **保证成立的是“期望遗憾（Expected Regret）”而非强高概率单次界（High-Probability Regret）**：正是因为晚期阶段故意允许失败率 $\delta_\ell$ 爬升到 $\frac{1}{2}$（而单轮误判赔掉 $8T\varepsilon_L \approx d\sqrt{T}$ 本身在期望意义下同阶），算法能做到极佳期望界，但不承诺以 $1 - 1/T$ 概率在单次试验绝不翻车。
+3. **固定、已知且紧致的动作集**：前提明确锁死动作集在 $T$ 轮中恒定不变。如果是在线广告或动态上下文推荐场景（每轮可选特征上下文实时改变，即 Time-varying 设定），Li et al. (2019) 的下界依然生效；至于经典乐观算法 LinUCB/OFUL 或 FTRL 自身在固定紧致集上能否同样抹掉 $\sqrt{\log T}$，文中列为仍待攻克的重大公开难题。
+
+---
+
+## 对多阶段算法、在线路由与系统工程的启发
+
+**本节导读：虽然这是一篇纯粹严谨的在线学习理论论文，但它的核心思想可以直接指导一切分阶段淘汰、模型路由与超参搜索调度系统的资源预算。**
+
+1. **“错误容忍度应与失误后果尺度成反比，而非一刀切均分置信度”**：在一切多阶段漏斗筛选系统中（无论是超参早停 Successive Halving、多臂实验流量灰度还是稀疏评测多阶段过滤），人们最常犯的错误就是第一阶段到最后一阶段统统卡死 $p < 0.01$ 的统一置信门槛。其实**开局初筛如果误杀冠军，后面的全量阶段再也找不回来（后果 $\propto T \cdot \Delta_{\text{early}}$），必须给最足、最严的统计把握；到了最后少数几强肉搏阶段，哪怕抓阄抓偏一点两者其实差距微乎其微，大可果断放松显著性门槛省出几倍样本预算**！
+2. **永远警惕降维奇异性与向上取整的样本账单**：工程化实现 G-最优实验设计或 D-最优样本分配时，一旦淘汰过半，剩下的特征向量常常高度共线跌进低维子空间；使用 `pinv` 伪逆并在总预算内提前扣除每轮最多 $d^2$ 的离散化舍入损耗，是保证线上流量分配既不除零报错又不超支的标准规范。
+3. **别把“已知框架慢半拍”全怪到算法结构头上**：有时旧框架在实证或理论里差一截，问题不在于需要另起炉灶发明一套晦涩难懂的二阶正则化算法，而可能仅仅源于外层置信度调度表写得太僵化。
+
+---
+
+## 推荐分与理由
+
+**推荐分：93 / 100**
+
+十页论文，干净利落解决一个挂在经典教材头上多年的理论滞留问题——这种“不用新名词吓人、只靠洞穿底层失误代价结构然后把证明写得像水晶一样透明”的论文，在今天尤显珍贵。每一个公式从 Lemma 2、Lemma 3 到最后的 `128 + 128 + 32 = 288` 常数都严丝合缝，既是学习 G-最优设计与老虎机浓度不等式的绝佳读本，又能直接给一切分阶段筛选与实验平台带来置信度调度启发。
+
+---
+
+## 思考题
+
+<details class="thought-question">
+<summary>1. 为什么一旦允许动作集每轮随时间变化（Time-varying Action Sets），Kun Wang 的这个“校准置信度 $\delta_\ell$”技巧就再也消不掉 $\sqrt{\log T}$ 了？关键卡在了哪一步？</summary>
+<div class="thought-answer">
+<p>整篇证明的基石依赖一个极强的结构条件：<strong>嵌套活跃集（$S_{\ell+1} \subseteq S_\ell$）</strong>。正因为动作集固定不变，在阶段 $\ell$ 以前做过的成功淘汰所确立的间隙收缩上界 $\max_{a \in S_\ell} \Delta(a) \le 8\varepsilon_\ell$ 能够<strong>永久传递</strong>给后面所有轮次——即使第 $\ell$ 轮本身估算失败把最优臂删掉，后半辈子再怎么瞎选也不会超出集合 $S_\ell$ 的包络，所以失败代价才死锁在 $8 T \varepsilon_\ell$。而在时变动作集里，下一轮环境可以直接抛出一组全新从未测过的高差距动作，前几轮建立的活跃集保护伞完全无效，每一轮失败都能造成 $\Omega(T)$ 级别灾难且历史设计无法直接复用，所以逃不出 Li et al. (2019) 的 $\Omega(d\sqrt{T\log T})$ 信息下界。</p>
+</div>
+</details>
+
+<details class="thought-question">
+<summary>2. 仔细看探索预算计算式 $m_\ell = \frac{16 d}{\varepsilon_\ell^2}(d + \ln\frac{1}{\delta_\ell})$：为什么本文不直接使用 $\delta_\ell = \frac{1}{2} 4^{\ell-L}$ 下更小的步长甚至更狠的衰减（比如 $8^{\ell-L}$），或反过来用温和衰减（比如 $2^{\ell-L}$）？</summary>
+<div class="thought-answer">
+<p>这里的底数 <code>4</code> 是唯一在“探索几何级数收敛”和“首次失败几何级数收敛”之间精确穿针引线的甜点值！因为每一轮目标精度 $\varepsilon_\ell = 2^{-\ell}$ 在折半，那么探索代价里的分母 $1/\varepsilon_\ell \propto 2^\ell$ 呈指数增长（写成距终轮距 $j = L-\ell$ 时正比于 $2^{-j}$），所以即使允许对数因子 $\ln(1/\delta_\ell)$ 随 $j$ 线性增长（前提是 $\delta_\ell$ 只能按 $c^{-j}$ 指数缩小！），$\sum (j+1)2^{-j}$ 依然完美收敛；但另一方面看首次失败代价 $\sum \delta_\ell \varepsilon_\ell \propto \varepsilon_L \sum \delta_\ell \cdot 2^j$——如果 $\delta_\ell$ 缩得不够快（比如用 $2^{\ell-L} = 2^{-j}$），乘上 $2^j$ 后常数和就会随阶段数 $L \propto \log T$ 发散又把对数放回来了！因此必须至少让 $\delta_\ell$ 比 $2^{-j}$ 衰减得严格更快（如 $4^{-j} = (\varepsilon_L / \varepsilon_\ell)^2$），才能同时让两边的级数都绝对收敛而不生出 $\log T$。</p>
+</div>
+</details>
+
+<details class="thought-question">
+<summary>3. 在 Algorithm 1 第 2 步采样阶段里，如果严格按 $\lceil m_\ell \pi_\ell(a) \rceil$ 取整，为什么总步数预算证明不用担心支撑集大小随阶段数乘起来炸出 $L \cdot d^2 \approx d^2 \log T$ 而突破 $T$？</summary>
+<div class="thought-answer">
+<p>这正是文章在 Eq (6) 与 Appendix A 中极其细心处理的一笔账：虽然最坏情况下每一轮都会多花 $d^2$ 次取整冗余样本，且确实有 $L+1$ 轮（共多耗 $(L+1)d^2$），但别忘了总轮次上限是由 $L = \lfloor \log_4 \frac{T}{64 d^2} \rfloor$ 锁定的！一方面 $d^2 (L+1) \ll d^2 \cdot 4^L$（因为指数 $4^L$ 远比线性 $L+1$ 大得多，事实上在 $\ell \le L$ 上连带着主要探索项一并加和起来，$\sum_{\ell=0}^L (m_\ell + d^2)$ 的系数经过精密估算仍然严格小于 $\frac{512}{9} d^2 4^L \le 64 d^2 4^L \le T$！）；另一方面小视界 $T < 64 d^2$ 本身直接走了固定拉单臂 $a_0$ 的捷径分支，不会触发多轮取整。因此总运行轮数在任何合法 $(d, T)$ 下都保证丝毫不溢。</p>
+</div>
+</details>
+
+<details class="thought-question">
+<summary>4. 为什么 Algorithm 1 特别强调第 3 步做最小二乘估计 $\hat{\theta}_\ell$ 时“必须仅使用本阶段 $\mathcal{T}_\ell$ 收集的新观测”，而不能为了省样本把前面 $\ell-1$ 轮的观测拼进去复用？</summary>
+<div class="thought-answer">
+<p>如果把历史阶段 $\{0, \dots, \ell-1\}$ 的样本拼接进第 $\ell$ 阶段的回归矩阵里，立刻会破坏两项决定证明成败的条件独立性：第一，活跃集 $S_\ell$ 本身就是根据历史阶段随机观测结果 $\eta_t$ 筛选出来的（数据依赖选择），如果再在 $S_\ell$ 上重复用这些历史噪音做集中不等式，会出现严重的自适应数据泄露偏差；第二，本文的停止时拆解把第 $\ell$ 轮的失误概率严格写成“在 $\{J \ge \ell\}$ 即历史均成功条件下，本轮独立估计出错的条件概率 $\le \delta_\ell$”——只有抛弃历史样本、仅以当前确定性 $S_\ell$ 决定的采样顺序重新采一批独立亚高斯噪声，才能直接套用 Lemma 3。而正因为 $m_\ell$ 随 $4^\ell$ 呈指数倍增，丢掉前面几轮那一点零头在渐近常数上其实几乎毫无损失（几何级数前项之和远不及最后一项）。</p>
+</div>
+</details>
+
+---
+
+## 参考与核验链接
+
+- **论文页面（arXiv）**：[Arm Elimination is Optimal for Linear Bandits](https://arxiv.org/abs/2612.23457)
+- **PDF 原文**：[2612.23457.pdf](https://arxiv.org/pdf/2612.23457)
+- **附注**：本文为纯在线学习理论论文（10 页完整定理与证明），无外部配套代码依赖。

@@ -1,0 +1,287 @@
+---
+title: "INTELLECT-4 模型档案：284B-A13B 原生 RLM、456 卡 B200 异步后训练全栈与 MXFP8 随机舍入实录"
+author: "Yanjie Liang"
+pubDatetime: 2026-12-21T08:45:00+08:00
+category: "foundation-models"
+tags:
+  - "模型档案"
+  - "MoE"
+  - "Agent"
+  - "异步RL"
+  - "MXFP8"
+description: "按最近 30 天严格由新到旧筛选基座与大型模型发布并选定 Prime Intellect 于 2026 年 12 月 18–19 日发布的 INTELLECT-4（284B 总参 / 13B 激活，53 页官方技术报告 + 完整开源权重与 prime-rl / verifiers / Prime Agent 全栈）。深度拆解 DeepSeek-V4-Flash-Base 混血稀疏注意力配置、Token 级防注入 RLM 渲染器、264+192 卡 B200 异构异步集群、MXFP8 随机舍入二阶损失推导、Exact Score Centering 代数消元及 14 项基准 + Harness Tax Pareto 全景。"
+paper:
+  title: "INTELLECT-4: Post-Training a 284B-A13B MoE Agent with Native Recursive Language Models"
+  venue: "Prime Intellect Technical Report (2026-12-19)"
+  paperUrl: "https://www.primeintellect.ai/blog/intellect-4"
+  pdfUrl: "https://www.primeintellect.ai/papers/intellect-4.pdf"
+  codeUrl: "https://github.com/PrimeIntellect-ai/prime-rl"
+  score: 95
+  scoreNote: "过去 7 天内兼具最新时效（2026-12-18/19）与顶级工程完备度的开源模型全栈档案：不仅开源 284B-A13B 权重、完整 config.json、prime-rl/verifiers/Prime Agent 三件套，更献上长达 53 页、涵盖 456 卡 B200 吞吐消融、MXFP8 随机舍入微积分推导、Exact Score Centering 与 14 项客观对比基准的极透明工程实录。"
+---
+
+> [!NOTE]
+> **严格时效审计与一手材料核验（2026-12-21）**：遵照「05 模型档案」严格按首次公开时间由新到旧筛选规则（详见下方 30 天候选核查表），选定发布于 **2026 年 12 月 18–19 日**（Hugging Face 权重 `PrimeIntellect/INTELLECT-4` 于 `2026-12-18` 创建、`INTELLECT-4-BF16` 于 `2026-12-19` 公开，53 页官方技术报告 `intellect-4.pdf` 于 `2026-12-19` 放出）的 **INTELLECT-4**。此前同样于 12 月中旬发布的 `MinervaE-20B-A3B` 已于昨日收录归档（不再重复），而 `Nemotron-Labs-Cascade-3-30B-A3B` 与 `Relic-Y2K-20B-Chat` 尚缺完整技术报告。本文严格基于 53 页官方 PDF、官方发布博客、HF `config.json` 与已验证开源仓库撰写，并在专门章节明确划分**直接已披露事实**与**尚未披露边界**。
+
+## 核心结论速览
+
+- **时效与完整度双第一的 284B-A13B Agent 旗舰**：INTELLECT-4 基于 `DeepSeek-V4-Flash-Base`（`284B` 总参数、`13B` 激活参数、`43` 层、原生 `1,048,576` 上下文混合 CSA+HCA 稀疏注意力与 MXFP8 权重），把原生 RLM 交互范式与 **5.26M 条 SFT 序列（35.5B 可训练 Token） + 0.6T Token 异步 RL** 打包训练为一个统一长程智能体，在 14 项评测基准中于 **13/14 项上超越同基座的 `DeepSeek-V4-Flash-0731`**，并在 7 项基准拿下六大模型第一（整体 14 项非加权均值 **`54.3%`** 居首）。
+- **Token 级防注入安全渲染器 + `nano-rlm / Prime Agent`**：摒弃易断裂、易注入的 Jinja 文本模版，改用由渲染引擎独享结构特殊词元（ID `128000–128016`）与严格只追加前缀（Append-only）的 Token 级编码，工具吐出文本即使包含字面 XML 标签也只编成普通词元，彻底消除结构提示注入并保证超长多轮 0 Prefix 缓存断裂；模型仅面对 `ipython` 与 `wait` 两个持久化微内核工具即可自主分叉子智能体并接力上下文（10M rollout token 预算）。
+- **456×NVIDIA B200 全异步训练栈把推理吞吐拉高 `3.37×` 并抗住 `64` 步高滞后**：`264` 卡 B200 推理集群（13P+20D）借助双向 KV 读回（跨轮 99% prefix 免重算）、R3 路由写进 KV 槽位（`<1%` 开销）、API 宿主机独立进程 SHA-256 哈希（单请求哈希从 `51 ms` 降到 `0.36 ms`，Decode 步长从 `42.2 ms` 降至 `20.1 ms`），把输出吞吐推至 **`1,561 tok/s/GPU`（p90 延迟 `9.4 s`）**；配合 `Prime Sandboxes` 峰值 `60k` 微虚拟机（全网累计 `8,000 万` 沙盒、`95%` 快照秒启）及 `192` 卡训练群 `Mega MoE + LLEP` 内核，逐层 NCCL 广播同步全群仅停 `43 s`。
+- **两项底层训练关键算法补丁——MXFP8 随机舍入（SR）与 Exact Score Centering**：针对原本权重已经精准落在 FP8 网格上的基座（On-grid Start），标准 RTN 最近舍入会在微弱梯度期把权重直接回弹回起点，唯有随机舍入 **SR** 保持前向无偏、令训练损失紧贴 BF16（Appendix K 给出二阶泰勒精确临界判据 $\frac{1}{2}H_{ii}b_i - |g_i| < 0$）；异步 RL 期则在 `top-p=0.99 / top-k=512`（均值 ~`14` 个词）截断支撑上实施 `IcePop [0.2, 5.0]` + **Exact Score Centering**（让采样概率 $q(v|c_t)$ 在期望内代数消去，零尾部逼近偏差），令高达 `64` 步滞后下的 1,000+ 步训练 KL 始终稳锁在 **`< 0.007`**！
+- **协同训练显著降低“Harness Tax”（Fig 14）**：锁定完全相同的 INTELLECT-4 权重在 Terminal-Bench 子集测外层脚手架，原生 `Prime Agent` 拿到 **`71.6%`（均耗 `$0.067`）**，比 `Claude Code`（`66.7%` @ `$0.192`）高出 `+4.9 pp` 的同时成本仅为后者的 **`35%`**。
+
+## 一句话结论
+
+INTELLECT-4 用一篇近乎工业工程白皮书级的 53 页技术报告证明：把“基座原生稀疏注意力”、“Token 级零断层持久化 RLM 渲染器”、“微虚拟机+异步 KV 集群”以及“FP8 网格随机舍入 + 截断支撑精确分数中心化”作为一体协同设计，能让开源 13B 激活参数的 MoE 智能体用远低于常规模型的成本站上 Agent 能力与安全双重 Pareto 最前沿。
+
+---
+
+## 最近 30 天公开模型由新到旧核查清单
+
+**本节导读：严格按“首次正式公开日期从新到旧 -> 一手技术披露完备度 -> 仓库去重校验”三道门禁筛选过去 30 天候选模型，完整透明展现为什么今天锁定 `INTELLECT-4`。**
+
+| 候选模型 | 首次公开日期 | 发布性质与参数规模 | 一手技术资料现状 | 筛选裁决与理由 |
+| :--- | :---: | :--- | :--- | :--- |
+| **`PrimeIntellect/INTELLECT-4`**（`-BF16`） | **`2026-12-18 / 12-19`** | 基于 `DeepSeek-V4-Flash-Base` 协同 SFT + Async RL（`284B-A13B` MoE，1M ctx） | **53 页官方完整技术报告 PDF（12-19 发布）** + 官方博客 + HF `config.json` & 权重 + 全套开源栈 | **今日选定对象**：时效处于最前沿（72h 内），且拥有目前最新一代里最完整详尽的 53 页系统与算法报告 |
+| `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` | `2026-12-18` | 基于 `Nemotron-3-Nano-30B-A3B-Base` 后训练 SFT/Cascade RL | 仅 HF 模型卡 + 博客简讯，缺乏深入底层系统/架构消融长篇技术论文 | **顺延对比**：同日发布但技术披露深度显著薄于 INTELLECT-4 的 53 页白皮书 |
+| `GeneralReasoning/Relic-Y2K-20B-Chat` | `2026-12-17` | 从头预训练（2000 年前约 1T 语料，`20B` Dense） | HF 模型卡明确注明 *"A technical report with full details will follow in the new year"* | **暂不首选**：官方自陈完整技术报告尚未发布，缺少核心训练曲线与消融数据 |
+| `sapienzanlp/MinervaE-20B-A3B` | `2026-12-16 / 12-18` | 从头预训练 8.3T 多语言 MoE（`20B-A3B`） | 39 页技术报告（arXiv:2612.27322） | **已收录去重**：已于昨日（`2026-12-20`）作为昨日模型档案完整精读，严格避重 |
+| `allenai/Olmo-Research-Preview-72B-A4B-Base` | `2026-12-15` | `72B-A4B` MoE 预训练研究预览 | HF 仓库返回 `401 Unauthorized`（门禁预览），无完整公开报告 | **不可作为公开档案**：权限受限且信息尚不完备 |
+| `internlm/Sage-Decision-1.5-27B` / `perplexity-ai/hydra-1-flash` | `2026-12-15` | 27B 决策 / 搜索导向版本 | 发布日期早于 12-18 且公开工程细节深度有限 | **优先级靠后** |
+| `Maincode/Matilda-Quokka-1-40B` | `2026-12-14` | 40B 模型发布 | 发布日期更早，非当前最前沿完整报告 | **优先级靠后** |
+
+---
+
+## 架构规格与原生 RLM 安全隔离机制
+
+**本节导读：先核对来自官方 HF `config.json` 与 Appendix D 的真实底层架构参数（揭秘混合滑动窗口 + CSA/HCA 双级稀疏注意力），再看让长程多轮执行不注入、不断裂 KV 缓存的 Token 级安全渲染器与 `nano-rlm`。**
+
+### 1. `DeepSeek-V4-Flash-Base` 底座参数与混合稀疏注意力（HF `config.json` & App D）
+
+INTELLECT-4 加载结构为 `DeepseekV4ForCausalLM`，由公开权重仓库中的 `config.json` 及报告 Appendix D 可精确确认其全套拓扑细节：
+
+| 结构维度 | 精确配置规格（直接核验自 `config.json` & App D） | 设计含义 |
+| :--- | :--- | :--- |
+| 总参数 / 激活参数 | **`284B` 总参数 / `13B` 激活参数** | 轻激活 MoE 兼顾百亿知识密度与高吞吐解码 |
+| 层数与隐藏维 | **`43` 层**（前 2 层纯滑窗 + 后 41 层交替 CSA/HCA），`hidden_size = 4096` | 保持高宽带表征同时控制深层 KV/注意力计算 |
+| 混合注意力架构 | 全层 **`128`-token Sliding Window** + 交替 **CSA**（4 tok 压 1 项，Indexer Top-`512`）与 **HCA**（128 tok 压 1 项，全局前缀） | 在 1M 超长上下文下避免稠密全注意力显存墙，长程推理成本因子 $\alpha = 0.65$ |
+| 注意力投影与 KV 头 | `num_attention_heads = 64`，**`num_key_value_heads = 1`**，`head_dim = 512`，`q_lora_rank = 1024`，`o_lora_rank = 1024`，`qk_rope_head_dim = 64`（部分旋转 `0.125`） | 单 KV 头大幅压缩长上下文传输与跨 GPU CP All-Gather 通信量 |
+| MoE 专家路由配置 | **`256` 路由专家**（每次激活 **`Top-6`**）+ **`1` 共享专家**，`moe_intermediate_size = 2048` | 极高细粒度专家分化度，门控采用 `sqrtsoftplus` + `noaux_tc` |
+| 上下文、词表与精度 | **`max_position_embeddings = 1,048,576`（1M）**，`vocab_size = 129,280`，原生权重与 KV 采用 MXFP8/FP8；含 `17` 个结构词元（ID `128000–128016`） | 支持百万上下文接力；特殊 XML 分隔 Token 与普通文本严格隔离 |
+
+特别值得注意的是其上下文并行（CP）机制（Appendix D）：由于 `DeepSeek-V4` 每一层只保留 **1 个 KV head**、全部查询头共享极紧凑的压缩条目，Prime Intellect 团队没有采用会割裂序列块带来多段 halo 通信的条纹切分（Striped/Zig-zag），而是保留连续分片——**仅在局域滑窗（128）与压缩池化边界做极小光环交换（Halo Exchange），然后对紧凑得多的 CSA/HCA 压缩条目执行 All-Gather**，同时仅对长程开销偏斜的 CSA 索引器做配对均衡，确保高并行训练时 Attention 彻底让出关键路径。
+
+### 2. Token 级防注入安全渲染器（无 Jinja 模板）与 `nano-rlm / Prime Agent`（Sec 3.1.2–3.1.3）
+
+在传统基于文本串拼接的 Chat Template（如 Jinja2）下，长程多轮 Agent 有两大顽疾：**结构型提示注入（Prompt Injection）**（如果工具爬回的网页里故意写了一行 `<|im_end|><|im_start|>assistant`，下一轮重新渲染字符串时就可能假冒系统/助手边界）与 **KV 缓存前缀撕裂**（实测在 64 回合 SWE 任务中，Chat Template 因插入/重写历史字段导致前缀失配重算高达 `32` 次！）。
+
+INTELLECT-4 彻底抛弃文本渲染，转向底层全链路 **Token-in, Token-out 安全渲染器（Renderer）**：
+1. **结构词元独占权限**：`<|environment|>`、`<|return|>`、`<|content|>` 等 `17` 个特殊结构 Token（ID `128000–128016`）**只能由渲染器显式插入，任何工具吐出内容哪怕字面包含一模一样的标签字符串，都会被 Tokenizer 按纯普通字节序列编码**（Listing 2 明确验证其 `100%` 免疫区块逃逸注入）。
+2. **严格只追加前缀（Append-only Prefix）**：绝不在历史已生成的回合之间改写旧词元 ID，从而把 64 轮多工具长对话的 KV Prefix 断裂次数降到 **`0` 次**。
+3. **原生 RLM 与 `nano-rlm / Prime Agent`**：与一次性吐几十个复杂 JSON 工具调用不同，模型在持久化的中心监督进程树下，直接面对 **`ipython`**（驻留状态持久执行 Python 代码，同时以函数形式直接调用业务子工具如搜索或环境操作）与 **`wait`**（当并行派发的子智能体还在跑时挂起等待收件箱消息）两个精简原语。此外支持**无界接力压缩（Compaction）**：当上下文迫近上限时模型自主生成交接摘要在新分支里继续跑，同时保持内核内存状态不死，单条 RL 轨迹最大允许消耗 **`10M` token**（且对打破 XML 协议结构的非法输出直接给 `-1` 分并保留梯度训练，迫使模型学严格式）。
+
+<figure>
+  <img src="/paper-radar/images/intellect-4-native-rlm-284b-model-archive/fig1-intellect4-architecture-and-async-stack.svg" alt="INTELLECT-4 系统架构档案：284B-A13B 基座、原生 RLM 与 456×B200 异步后训练引擎" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：左侧精炼呈现 DeepSeek-V4-Flash-Base 的 HF config.json 全部关键超参及原生 RLM/Token 级安全渲染器机理；右侧完整拆解 456×NVIDIA B200（264 推理 + 192 训练 + 60k 微虚拟机沙盒）异步全栈与 Table 1 四阶段 3.37x 吞吐爬坡消融。（数据依据：Prime Intellect 2026-12-19 intellect-4.pdf Sec 2–3, Table 1, Apps B–I 及 HF config.json）</figcaption>
+</figure>
+
+---
+
+## 456×B200 全异步训练集群与推理/沙盒基础设施（Section 2）
+
+**本节导读：先总览三驾马车（264 卡推理 + CPU 微虚拟机池 + 192 卡训练）的解耦协同机制，再用 Table 1 的确凿数据看清为什么默认 vLLM 在多轮 Agent 负载下会雪崩，而优化栈如何翻出 `3.37×` 吞吐。**
+
+为了在不堵死训练卡的前提下支撑超过 `20,000` 个并行多轮长上下文 Rollout 同时在飞，Prime Intellect 把全栈拆分为三层异步运行：
+
+1. **推理集群（264×B200 = 13 Prefill 节点 + 20 Decode 节点）**：
+   - **默认 vLLM 为何卡死（Table 1）**：在同硬件对比配置（1P+2D = 24×B200）下，默认 vLLM P/D 分离在跑到 ~`400` 并发会话时便达到吞吐天花板（`462 tok/s/GPU`）；一旦放进超过 500 个会话，Prefill 队列积压挤爆前缀缓存，每轮几乎都要重新重算约 `72k` 上下文。
+   - **三步系统级救赎**：
+     - `+ 双向 KV 传输（NIXL Read-back）`：Decode 节点生成的最新 KV 直接写回给下一轮 Prefill，避免跨轮前缀重复计算，瞬间把承载力拉到 `1,300` 并发会话、吞吐翻倍至 **`992 tok/s/GPU`（`2.15×`）**；
+     - `+ 路由写入 KV 槽位（R3 in KV Cache）`：原版将 MoE 专家路由记录经网络额外回传几乎吃掉 20% 吞吐，把 R3 专家编号直接寄生写进 KV Cache 块内顺路传输，开销压到 **`<1%`**，吞吐跃升至 **`1,343 tok/s/GPU`（`2.90×`）**；
+     - `+ 宿主机路径四项优化（App C.4）`：将 4-token 粒度链式 SHA-256 块哈希从推理引擎主循环剥离给外部 API server 进程（单次请求哈希耗时从 **`51 ms` 暴降至 `0.36 ms`**），并改用共享内存步同步、分块查缓存与游程编码合并空块——最终实现 **`1,561 tok/s/GPU`（`3.37×`）** 且把 p90 回合延迟压至 **`9.4 s`**（Decode 步长由 `42.2 ms` 降至 `20.1 ms`；全生产集群配合 DSpark 平均接收长度 `2.38` 更跑出 `2,900 tok/s/Decode GPU`）。
+   - 同时由 **Little's Law 驱动的自适应并发控制器** 依据引擎排队占比与池周转率自动爬坡或退避，保证既不让前缀缓存爆仓也不让训练端等饭吃。
+2. **微虚拟机隔离沙盒（Prime Sandboxes, Sec 2.3）**：
+   - 采用基于 **Cloud Hypervisor 的轻量微虚拟机**（完整独立 Guest 内核，原生安全支持套娃运行 Docker 容器），启动时 **`95%`** 直接从开机内存快照 秒级恢复（创建峰值 `>7,000` 个/分钟）；
+   - 整个训练与评测生命周期内并发峰值突破 **`60,000` 台 VM**、总计服务了超过 **`8,000 万` 个沙盒**、`2 亿` 次生命周期操作与 `150 万` 张快照，并靠外网防火墙硬隔离（Setup 装包完成后立刻断网）及 `16 万` 私有容器网络彻底杜绝作弊与侧信道污染。
+3. **训练集群（192×B200 = 24 节点, Sec 2.1.3）**：
+   - 采用跨岛 `HSDP`（FSDP2 `fully_shard`）+ **节点内 8-way CP + 8-way EP**（严格把高通信量的专家与上下文通信锁在单节点 NVLink 域内），激活检查点全开无 CPU offload，显存稳锁 **`~152 GiB/GPU`**；
+   - 训练器把长轨线无截断打包至 **`256k`** 序列，依据实际稀疏注意力 FLOPs（采用 Karmarkar-Karp 算法分配，App E）均衡各卡计算量而非傻数 token 数；
+   - 引入 **Mega MoE + LLEP（Least-Loaded Expert Parallelism）**：在 RL 专家负载动态偏移严重时内核级动态再均衡，在极端失衡下提速最高可达 `5.3×`、缓冲显存缩小最高 `3.4×`，在 DeepSeek-V4-Flash 真实偏斜分布下平均实测提速 **`1.22×`**；全局训练吞吐 **`944k tok/s`（`22.5%` MFU）**，且使用**逐层 NCCL 广播 + 原地 MXFP8 重量化**，完成一次 284B 模型全群权重同步仅暂停 **`43 秒`**！
+
+---
+
+## 两阶段后训练配方与底层算法突破（SFT & Async RL）
+
+**本节导读：深入看 INTELLECT-4 在 SFT 阶段如何用随机舍入解决 FP8 网格微更新“卡死”问题，以及在 RL 阶段如何将 IcePop、Exact Score Centering 与斜率匹配长度惩罚组装成能在 64 步滞后下不发散的引擎。**
+
+### 1. Stage 1：5.26M 序列、10 领域混合 SFT 与 MXFP8 随机舍入（Sec 3.2 & App K）
+
+SFT 语料共包含 **`5,257,333` 条序列**（横跨 202 个任务集，共计 **`74B` 渲染词元 / `35.5B` 可训练词元**，在 `512k` 打包长度、全局批大小 72 条即 37.7M tok 上共训练 3,600 步 / 合计 **136B 训练 token**，用 Muon 优化矩阵参数 + AdamW，学习率 `2e-5`）。领域配比高度面向 Agent 实战（Table 2）：
+- **软件工程 `45.5%`** + **搜索与深度报告 `27.8%`**（两者就占了接近四分之三！），其余为数学 `10.1%`、科学/多智能体研究群（15–100 智能体协同研究轨迹）`4.9%`、对话 `3.8%`、专业（法律/健康/金融）`3.4%`、企业工作流 `2.1%`、安全 `2.0%`、GUI 操控与逻辑各 `0.2%`。
+- 所有序列均将 `low`（`8.4%`）/ `high`（`39.5%`）/ `max`（`52.1%`）推理档位及子智能体委派偏好直接写入 `<|metadata|>` 联合微调。
+
+然而 SFT 一开始就撞上一个极隐蔽的数值大坑（**Appendix K**）：`DeepSeek-V4-Flash` 公开权重本就是原生 FP8（精确落在 MXFP8 离散网格点上 **On-grid**！）。训练过程中若前向使用标准 **最近舍入（RTN, Round-to-Nearest）**，只要单步更新量 $|\Delta_i|$ 小于半个量化格宽 $b_i/2$，前向量化直接把参数原封不动弹回起点 $W_0$，造成模型前几百步几乎学不到更新！
+
+作者利用二阶泰勒展开精准刻画了**随机舍入（Stochastic Rounding, SR）**相对 RTN 的期望超额损失差（Eq in App K.1）：当权重在起跑线附近（$|\Delta_i| \ll b_i$）时，RTN 反向回退造成一阶梯度损失 $-g^\top\Delta$，而 SR 的零均值无偏随机量化方差仅 $\sigma_i^2 \approx b_i |\Delta_i|$，于是：
+
+$$
+\delta L \equiv \mathbb{E}\bigl[L(Q_{\text{SR}}(W))\bigr] - L\bigl(Q_{\text{RTN}}(W)\bigr) \;\approx\; \sum_i |\Delta_i|\left(\frac{1}{2} H_{ii} b_i - |g_i|\right)
+$$
+
+只要局部尚未掉入曲率极大、梯度归零的谷底（即梯度幅值 $|g_i| > \frac{1}{2} H_{ii} b_i$），**SR 就一阶显著碾压 RTN**！App K.2 在 DS-V4-Flash 与 Qwen3-30B-A3B 上的对照消融也确证：在 On-grid 起点下 RTN 训练损失全程居高不下，而 **SR 紧贴全精度 BF16 曲线一路下降**（但若参数本来随机均匀散在格点之间 Off-grid，SR 因无偏噪音方差是 RTN 的两倍 $\frac{b^2}{12}$ vs $\frac{b^2}{24}$，反而略逊于 RTN——这解释了为什么只在 On-grid 启动阶段 SR 产生决定性奇效）。
+
+### 2. Stage 2：21,400 任务异步 RL、Exact Score Centering 与斜率匹配长度惩罚（Sec 3.4 & App M）
+
+进入 RL 阶段（历时 9.5 天、共 `1,130` 步，耗尽超过 **`5M` 条轨迹、约 `0.6T` token**，基座是约 `21,400` 项任务：SWE `14,500` + 终端 `3,300` + 企业知识 `3,300` + 科学/SymPy `270`），训练器采用不带标准差归一化的 GRPO 组内优势并过滤全对/全错及 `>85%` 通过组，且将沙盒崩盘/裁判超时的无效样本直接记为**未评分**而非 `0` 分，避免污染组均差。
+
+在核心目标函数上，作者发现仅靠裁剪/屏蔽权重 `IcePop [0.2, 5.0]` 在长达千步以上的高滞后异步训练中还是会发生 KL 散度发散——因为截断改变了未修正条件得分的期望均值！为此作者落地了基于**采样支撑重放（Sampling-Support Replay）的精确分数中心化（Exact Score Centering, Sec 3.4.1 & App M）**：
+
+vLLM 只在截断核集 $S_t$（`top-p = 0.99` 且封顶 `top-k = 512`，DeepSeek-V4-Flash 平均仅占 **~`14` 个词元**，打包成单个 64-bit 字异步传回）内采样并记录 $q(v|c_t)$，训练器仅在 $S_t$ 上重新归一化概率 $p_\theta(v|c_t)$，令截断比率指示函数为 $\mathbf{1}[\alpha \le \rho_t(v) \le \beta]$（其中 $\rho_t(v) = p_\theta(v|c_t)/q(v|c_t)$）。减去以停止梯度包裹的 $q$-下精确期望得分：
+
+$$
+\ell_t(\theta) = -\hat{A}_t \left(\mathbf{1}[\alpha \le \rho_t(y_t) \le \beta]\,\rho_t(y_t) - \sum_{v \in S_t} \mathrm{sg}\!\Bigl[p_\theta(v|c_t)\,\mathbf{1}[\alpha \le \rho_t(v) \le \beta]\Bigr] \log p_\theta(v|c_t)\right)
+$$
+
+$$
+\mathcal{L}(\theta) = \frac{1}{|B|} \sum_{g \in B} \frac{1}{T_g} \sum_{t \in g} \ell_t(\theta)
+$$
+
+看看这个推导最漂亮的地方（Appendix M）：本来求带内期望得写 $\sum_{v \in S_t} q(v|c_t)\rho_t(v)\mathbf{1}[\dots]\nabla\log p_\theta$，结果分子里的 $p_\theta$ 和 $q(v|c_t)$ 一相乘，**分母上的采样概率 $q(v|c_t)$ 在代数上恰好彻底约掉**，既避开了高方差倒数比，又因为 $S_t$ 之外采样质量严格为零而做到了**零未观测尾部近似误差**（哪怕当前被采中的词元 $y_t$ 恰好掉出带外被截断，中心化基准依然精准起效！）。
+
+再配合前文提到的 R3 路由重放（直降 `60%` 失配 KL）、FP32 LM-head/router-logit 以及严格 **`64` 步最大滞后舍弃边界**，整个 1,000+ 步长跑训练的失配 KL 始终低于 **`0.007`**（远低于 `0.01` 警报阈值）。最后针对多档位推理引入的**斜率匹配线性长度惩罚（Slope-Matched Length Penalty, Sec 3.4.2）**——
+
+$$
+r_i = s_i - \min(1, \lambda_e c_i), \qquad c_i = n^{\text{out}}_i + 0.5\, n^{\text{in}}_i
+$$
+
+依据 SFT 模型在求解率-成本曲线上的真实边际斜率标定各档扣费权重（$\lambda_{\text{low}} = 4.7\times 10^{-6}$, $\lambda_{\text{high}} = 2.8\times 10^{-6}$, $\lambda_{\text{max}} = 0.5\times 10^{-6}$），成功将 DeepSWE 113 题在线表现同步推升：`max` 档从 `38.0% -> 56.6%`、`high` 从 `29.9% -> 51.2%`、`low` 从 `19.6% -> 43.6%`。
+
+<figure>
+  <img src="/paper-radar/images/intellect-4-native-rlm-284b-model-archive/fig2-intellect4-training-and-pareto-evals.svg" alt="INTELLECT-4 训练与评测全档案：MXFP8 随机舍入、Exact Score Centering 与 14 项基准全景" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：左侧汇总两阶段 SFT/RL 核心配方（含 MXFP8 SR、Exact Score Centering、长度惩罚及 DeepSWE 在线演化与 Terminal-Bench 协同 Harness Tax 对比）；右侧列出 14 项核心 Agent 基准与同基座 DS-V4-Flash-0731 及五款前沿开源模型全景实测对比。（数据依据：Prime Intellect 2026-12-19 intellect-4.pdf Figs 1, 13–14, Tables 2–7 及 Apps K, M, N）</figcaption>
+</figure>
+
+---
+
+## 14 项基准评测全景、Harness Tax 与安全对齐（Section 4）
+
+**本节导读：先看与同基座 `DeepSeek-V4-Flash-0731` 以及 5 款旗舰开源大模型的全量实测表（Table 6），再看锁定权重切分外壳测出的“Harness Tax”和对抗安全审计（Table 7）。**
+
+### 1. Table 6：14 项全景对决（INTELLECT-4 在 13/14 上反超同基座兄弟模型）
+
+所有模型均取最高推理档位与推荐采样（INTELLECT-4 采用 `top-p = 0.95`），且各自运行在其生产级原生脚手架下（Prime Agent / Claude Code / DeepSeek Harness / Pi），数据均在独立沙盒复跑或取自更高官方公布值：
+
+| 评测基准 | **INTELLECT-4**<br />(`13B/284B`) | DS-V4-Flash-0731<br />(同基座 `13B/284B`) | GLM-5.3 Flash<br />(`18B/320B`) | Inkling 2 Small<br />(`17B/594B`) | Inkling 2 Mini<br />(`3.4B/26.4B`) | Beam 1.0<br />(`23.4B/501B`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **SWE-sweep** | **`2.35`** | `0.47` | `0.76` | `2.24` | `0.54` | `0.47` |
+| **ProgramBench (alm. res.)** | **`16.5`** | `6.5` | `16.0` | `14.5` | `1.0` | `2.0` |
+| **DeepSWE 1.1** | `58.0` | `54.4` | `63.7` | **`72.1`** | `48.2` | `44.4` |
+| **Terminal-Bench 2.1** | `81.0` | **`82.7`** *(唯一未赢 DS)* | **`84.3`** | `81.3` | `71.6` | `80.2` |
+| **GameDevBench (OOD)** | `58.1` | `44.7` | **`60.4`** | `58.9` | `33.9` | `45.9` |
+| **AutomationBench v1.0.6** | **`74.5`** | `65.3` | `70.0` | `64.1` | `60.0` | `64.9` |
+| **PI-AutomationBench** | **`89.5`** | `86.9` | `87.6` | `85.8` | `83.9` | `82.8` |
+| **EnterpriseOps-Gym** | `45.0` | `42.7` | `39.9` | **`46.8`** | `42.0` | `43.3` |
+| **APEX-Agents 1.1 (pass@1)** | **`64.3`** | `55.3` | `52.8` | `56.2` | `51.9` | `48.8` |
+| **GDP.pdf 1.0** | `16.3` | `11.0` | `15.4` | **`25.2`** | `10.5` | `11.6` |
+| **PI-OfficeQA v2** | **`76.3`** *(并列第一)* | `70.8` | `73.1` | **`76.3`** | `49.0` | `58.7` |
+| **HLE-Diamond (text only)** | **`68.3`** | `63.9` | `42.9` | `64.3` | `42.9` | `40.3` |
+| **RuneScapeBench (log-skill, OOD)** | `5.19` | `4.20` | `3.83` | `5.01` | `3.93` | **`5.26`** |
+| **FutureSim (Brier Skill, OOD)** | `0.117` | `0.074` | `0.111` | **`0.126`** | `0.024` | `0.111` |
+
+汇总三组指标与架构推理成本 $c_{\text{ep}}$ 对比（Fig 1）：
+- **Overall 14 项均值**：**INTELLECT-4 `54.3%` 名列全榜第一**，不仅以 **+6.3 pp** 压过同底座兄弟 **DS-V4-Flash-0731（`48.0%`）**，甚至反超总参数大出一倍有余且激活 `17B` 的 `Inkling 2 Small（54.0%, 17B/594B）`；
+- **Knowledge Work（7 项均值）**：**`62.0%`** 位居第一，超出 DS-V4 `+5.4 pp`，稳居成本-精度前沿顶角；
+- **Coding（5 项均值）**：`43.2%`，较 DS-V4 高出 `+5.4 pp`（略逊 Inkling 2 Small 的 `45.8%`，主要丢分在 `DeepSWE 1.1` 与 `Terminal-Bench 2.1`，而在需要超长视距重构与自动寻错的 `ProgramBench` `16.5%` 和 `SWE-sweep` `2.35%` 上拿下总第一）。
+
+### 2. Model-Harness 协同红利（Fig 14）与安全性审计（Table 7）
+
+在固定 **完全一致的 INTELLECT-4 权重** 条件下（Terminal-Bench 子集，Fig 14）：
+- **`Prime Agent`（原生协同 RLM）**：通过率 **`71.6%`**，均单轮缓存成本仅 **`$0.067`**；
+- **`Claude Code`**：通过率 **`66.7%`**（低 `4.9 pp`），单次成本高达 **`$0.192`（近 `2.87×` 昂贵）**；
+- **`Pi`**：成本最低（`$0.054`），但通过率掉至 **`63.0%`（`-8.6 pp`）**。
+这印证了把持久化 Python 状态、编程式工具组装和原生摘要压缩写进模型后训练本身所换来的庞大 Pareto 收益。
+
+而在安全性方面（Table 7，使用 `GLM-5.3 Flash` 作裁判）：INTELLECT-4 展现出难得的“低误拒 + 强防注入”平衡——**`XSTest` 安全正常提问误拒率仅 `0.7%`（五款开源模型中最低）**、有害拒绝 `81.3%`；面对工具有害指令注入的 **`AgentDojo` 定向攻击成功率（ASR）低至 `0.7%`**（紧随 GLM-5.3 的 `0.4%`，远低于 Inkling 2 Small 的 `2.3%`）同时保住 `87.8%` 任务效用；`ToolEmu` 安全分 **`2.28 / 3.0`** 并列第一。
+
+---
+
+## 已披露事实与未披露信息清单
+
+**本节导读：依据模型档案准确性纪律，把官方已经公开核实的细节和目前尚未披露（或显式缺失）的盲区一刀切开。**
+
+| 核查维度 | 直接已披露事实（来自技术报告 / `config.json` / 官方仓库） | 明确尚未披露或存在局限的信息 |
+| :--- | :--- | :--- |
+| **模型权重与结构** | 已公开 `INTELLECT-4`（MXFP8）与 `INTELLECT-4-BF16` 权重、全部 `config.json` 参数（`284B/13B`、`43` 层、CSA/HCA、256 专家、`1M` 上下文、17 特殊结构词元） | Base 模型 `DeepSeek-V4-Flash-Base` 自身的预训练语料构成、退火配方与上游预训练卡时（属上游外部基座） |
+| **后训练算力与代码栈** | 完整公开 `456×B200`（264P/D + 192 Trainer）架构、Table 1 推理消融、`LLEP` + `FSDP2` 配置、同步耗时（43s）及开源 `prime-rl` / `verifiers` / `Prime Agent` 仓库 | 未公布 5.26M 条 SFT 原始交互对话全量数据盘包与 21,400 个私有/合规企业 RL 环境的完整源码数据包 |
+| **训练数据与算法** | 明确披露 SFT 十大类比例、`low/high/max` 比例（8.4/39.5/52.1）、RL 四大类任务数量、MXFP8 SR 推导、Exact Score Centering 公式、斜率权重 $\lambda_e$ | SFT 阶段多智能体收集所依赖的多种外部开放权重模型各自 exact 比例明细未逐一分解 |
+| **模态、知识与采样边界** | 明确标注纯文本模型（视觉/PDF 靠外挂工具转译如 `LiteParse`）、继承 DS-V4-Flash 知识截止日期、且 **`top-p = 1.0` 会触发死循环重复退化，强制建议 `top-p = 0.95`** | 在 `max` 推理档位极端超长接力后的多步退化概率未提供跨温度系统长尾曲线 |
+
+---
+
+## 对基座模型选型与 Agent 后训练团队的工程启示
+
+**本节导读：跳出榜单跑分本身，提炼四项最值得模型与基础设施团队直接抄进内网系统的硬核架构决策。**
+
+1. **做 Native RLM / 持久化交互时，放弃 Jinja 字符串拼接，转向 Token-level Append-only 渲染器**：将结构控制词元与工具文本彻底物理隔离并禁止历史重渲染，不仅一劳永逸清除外部网页/工具输出诱发的结构边界提示注入，更把 60 多回合多轮 SWE 的前缀 KV 命中率拉满（64 回合 0 次断裂），是长程 Agent 算力账单降本的核心枢纽。
+2. **微调原本已为 FP8 的基座模型（On-grid Start）必开随机舍入 SR**：切忌拿 BF16/FP32 微调直觉直接上标准 RTN MXFP8 QAT；先验证权重是不是本来就落在量化网格上，只要是 On-grid 起步，务必接入随机舍入才不至于在前千步把梯度更新全部白白舍零回弹。
+3. **跨节点高滞后异步 RL 上线建议接入“截断支撑重放 + Exact Score Centering + R3 路由写进 KV 槽位”**：保留仅 Top-`512`（~14 个词）的精确采样概率并借用它代数消掉分母 $q$ 的中心化偏置，既无需传全词表十多万维 logits、又能把允许的策略滞后从几步大方放宽到 `64` 步以上且 KL 稳压在 `< 0.007`。
+4. **评估和部署长程智能体不要割裂“模型权重”与“原生 Harness”**：Table 6 与 Fig 14 的实证同时说明，同一份 284B 权重挂回它协同训练过的 `Prime Agent`，在成本远低于外部重脚本（`$0.067` vs `$0.192`）的同时反多出 `+4.9 pp` 到 `+8.6 pp` 通过率——未来的开源评测基准也应当标配记录完整端到端单次开销 $c_{\text{ep}}$ 而非只看脱离工具环境裸考分数。
+
+---
+
+## 推荐分与理由
+
+**推荐分：95 / 100**
+
+作为今年底收官前最具工业诚意与前沿含金量的开源系统模型之一，`INTELLECT-4` 的 53 页技术报告堪称“大厂级透明开源工程教科书”。无论是与同底座 `DeepSeek-V4-Flash-0731` 在 13/14 基准全面拉开的强控胜差，还是对宿主机进程外链哈希优化（`51 ms -> 0.36 ms`）、LLEP 负载均衡、On-grid MXFP8 随机舍入微积分推导与截断支撑中心化消元的毫不藏私，都远超常见“只放几张折线图和排行榜”的模型发布。唯一扣除 5 分在于它依然属于基于外部底座 `DeepSeek-V4-Flash-Base` 的协同后训练版本、纯文本不原生吞图且未同时全盘放出那 5.26M SFT 原始交互轨迹，但依然无愧于当前最近 7 天开源大模型档案馆的最高优先级必读样本。
+
+---
+
+## 思考题
+
+<details class="thought-question">
+<summary>1. Appendix K 为何得出“在权重已经在 FP8 网格上时（On-grid）随机舍入 SR 完胜 RTN，而在权重均匀散布网格间（Off-grid）时 RTN 理论超额损失反而只有 SR 一半”这一看似矛盾的双面结论？</summary>
+<div class="thought-answer">
+<p>用二阶泰勒展开看每一步主权重微扰 $\Delta_i$ 相对于半个量化格宽 $b_i/2$ 的位置即一目了然：当权重刚从原生 FP8 检查点起跑（On-grid）且微调步长较小（$|\Delta_i| \ll b_i/2$）时，RTN 会把每一丝微弱增量无情地四舍五入回初始旧值 $W_0$，导致量化误差恰好精准反向抵消全部学习更新（$r = -\Delta$），进而产生一阶系统性负损失退步 $-g^\top\Delta$；而 SR 以概率 $|\Delta_i|/b_i$ 跳变一格维持了更新无偏期望 $\mathbb{E}[Q_{\text{SR}}(W)] = W$，仅付出了 $\frac{1}{2}H_{ii}b_i|\Delta_i|$ 的二阶微扰，只要未陷死在纯平局部极小处就一定净胜 RTN。相反，当主权重是 BF16 均匀连续分布（Off-grid）时，RTN 的量化误差均匀落在 $[-b_i/2, b_i/2]$，均值为 0 且方差仅为 $b_i^2/12$（贡献超额损失 $\frac{1}{24}\sum H_{ii}b_i^2$），而 SR 需要跨一整格随机掷骰子，其固有方差是 $b_i^2/6$（贡献 $\frac{1}{12}\sum H_{ii}b_i^2$），恰好高出一倍！这完美解释了为何“原生 FP8 底座起跑微调”尤其迫切需要开启随机舍入。</p>
+</div>
+</details>
+
+<details class="thought-question">
+<summary>2. Exact Score Centering 公式（App M）为何要求推理引擎（vLLM）把截断核 $S_t$ 里全部采样候选词元的概率传回给训练器？这样传输和重新归一化难道不会慢死集群吗？</summary>
+<div class="thought-answer">
+<p>奥秘全在 <code>DeepSeek-V4-Flash</code> 的极尖锐生成分布和工程位打包设计里（Appendix C.3）：vLLM 只采集 <code>top-p = 0.99</code> 且封顶 <code>top-k = 512</code> 的有效概率支撑集 $S_t$。而在真实模型生成轨迹上，平均每一个位置的 `top-p = 0.99` 有效词元数 <strong>只有约 <code>14</code> 个 token</strong>（而不是全词表的 `129,280` 个！），作者甚至按真实变长紧缩存储而不是补齐到 512、把每一个 `(token_id, logprob)` 压缩进单个 `64-bit` 整数随一步异步流直接回传宿主机。到了训练器端，只需对这区区十几到几百个选定词元的 logits 做一次极轻量局部 softmax 即可算出精确 $p_\theta(v|c_t)$ 并消掉采样概率 $q(v|c_t)$，不仅彻底免去了十万词表级的反向传梯度大爆炸，还顺便根除了全词表截断尾部导致的中心化残留偏差。</p>
+</div>
+</details>
+
+<details class="thought-question">
+<summary>3. Table 1 中只是把“双向 KV 传输”加上之后并发瞬间从 400 跳到 1,300 会话，但仔细看 `p90` 回合延迟反而一度从 10.9s 暴涨到 21.9s，直到后续两条优化加上才降回 9.4s。这里头系统瓶颈发生了什么转移？</summary>
+<div class="thought-answer">
+<p>这是一个极具真实基础设施味的性能瓶颈迁移现象：当开启双向 KV 读回后，Decode 产出的上下文缓存无需 Prefill 重算，集群吞吐天花板不再被 Prefill 算力卡死，并发负载立即向上拉满 <code>3.25×</code> 到 1,300 个活跃大长上下文会话；但此时瓶颈瞬间从 GPU 转向了 <strong>vLLM 宿主机 CPU 侧控制面循环</strong>——每条 75k token 请求按 `4` token 最小公倍数步长（因为 6 个 KV 组块大小包含 4, 8, 64, 256）需要连续跑 <code>~19,000</code> 次链式 SHA-256 块哈希，外加 80k 序列上 34,000 个大多指向空块的滑窗指针追踪，单条请求就抢走引擎主循环 **`51 ms`** 并卡住集体步同步，生生把 p90 延迟憋翻一倍到 <code>21.9s</code>！直到团队把哈希剥离到独立 API 进程（`51 ms -> 0.36 ms`）、改成共享内存异步步同步与空块游程合并后，CPU 控制面堵点彻底畅通，p90 延迟瞬间砸回比原来更低的 **`9.4s`**。</p>
+</div>
+</details>
+
+<details class="thought-question">
+<summary>4. 为什么 INTELLECT-4 在与同基座兄弟模型 `DeepSeek-V4-Flash-0731` 的 14 项横评中大胜 13 项（Overall +6.3 pp），却偏偏在 `Terminal-Bench 2.1` 上以 81.0% 略微输给了后者的 82.7%？结合 Harness Tax（Fig 14）你认为说明了什么？</summary>
+<div class="thought-answer">
+<p>可以从任务形态与工具协同分工解释这一细微反转：<code>Terminal-Bench 2.1</code> 偏重短平快且强交互式的纯终端命令行逐条排错，原版 <code>DeepSeek Harness</code> 可能正围绕传统 CLI 逐条命令反馈做了深度专项调优；而 <code>INTELLECT-4</code> 的协同后训练重心把 <code>nano-rlm</code> 改造成更偏向“先开持久 IPython 状态池组装复杂逻辑、用程序脚本编排多步大视距验证”的范式，因此一到需要数十回合长链状态保持、全程序重建（<code>ProgramBench</code> 16.5% vs 6.5%）、跨文件寻错（<code>SWE-sweep</code> 2.35% vs 0.47%）及企业多步工具协同（<code>APEX-Agents</code> 64.3% vs 55.3%）时立刻爆发出巨大结构性领先。同时 Fig 14 也证实：一旦离开 <code>Prime Agent</code> 硬塞进外部脚手架（如 <code>Pi</code> 或 <code>Claude Code</code>），它的表现同样会出现 `4.9–8.6 pp` 掉分，再次说明后训练策略必须与最贴合任务形态的 Harness 协同进化。</p>
+</div>
+</details>
+
+<details class="thought-question">
+<summary>5. 官方报告 Limitations 中特别强调“千万不要设置 <code>top-p = 1.0</code> 采样，否则模型偶发卡进退化重复循环，强烈建议全程使用 <code>top-p = 0.95</code>”。结合它的 RL 算法设计想想，为什么在百万上下文和截断重放训练后会出现这种边界退化？</summary>
+<div class="thought-answer">
+<p>在长达 5M rollouts、0.6T tokens 的异步 RL 训练期，vLLM 引擎全程都是在 <strong>截断支撑核（<code>top-p = 0.99</code>, <code>top-k = 512</code>）</strong> 内部采集样本并计算精确分数的（Sec 3.4.1 & App M）。也就是说，落在核心概率 1% 之外的极低概率垃圾/重复诱导长尾词元在整个 RL 阶段几乎从未被实际采样和施以负反馈抑制；加之 MXFP8 低精度前向在超长上下文下容易在个别自回归环路积累细微量化共振，当推理期如果完全放开 `top-p = 1.0` 无截断采样时，一旦偶发抽进这些未在 RL 期接受惩罚的尾部重复触发 token，就很容易把持久状态循环锁进自我重复死锁中。使用 `top-p = 0.95` 正是把推理采样严格收缩回 RL 阶段高频校准并充分稳固过的核心分布支撑集以内，彻底切掉尾部死循环风险。</p>
+</div>
+</details>
+
+---
+
+## 参考与核验链接
+
+- **官方发布博客**：[INTELLECT-4 Announcement & Overview](https://www.primeintellect.ai/blog/intellect-4)
+- **官方完整技术报告（53 页 PDF）**：[intellect-4.pdf](https://www.primeintellect.ai/papers/intellect-4.pdf)
+- **官方训练基础设施源码（已核验 HTTP 200）**：[github.com/PrimeIntellect-ai/prime-rl](https://github.com/PrimeIntellect-ai/prime-rl)
+- **评测与环境集仓库（已核验 HTTP 200）**：[github.com/PrimeIntellect-ai/verifiers](https://github.com/PrimeIntellect-ai/verifiers)
+- **原生 RLM 智能体架构仓库（已核验 HTTP 200）**：[github.com/PrimeIntellect-ai/prime-agent](https://github.com/PrimeIntellect-ai/prime-agent)
+- **开源模型权重（已核验 HTTP 200）**：[huggingface.co/PrimeIntellect/INTELLECT-4](https://huggingface.co/PrimeIntellect/INTELLECT-4) · [huggingface.co/PrimeIntellect/INTELLECT-4-BF16](https://huggingface.co/PrimeIntellect/INTELLECT-4-BF16)

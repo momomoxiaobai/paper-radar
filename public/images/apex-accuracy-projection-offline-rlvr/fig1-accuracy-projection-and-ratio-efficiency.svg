@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="APEX 理论与机制：零温精度投影、1/[Nq(1-q)] 统计律与混合正确率效率">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="26" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="26" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0f172a">APEX 理论与机制：零温精度投影、1/[Nq(1-q)] 统计律与混合正确率效率</text>
+  <text x="68" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" fill="#475569">arXiv:2612.28864 · 伯努利密度比与加权/过滤 SFT 的偏差-方差对比及 GSM8K 分层实证</text>
+  <rect x="40" y="124" width="760" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="157" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">从有限温度 KL-RLVR 到零温精度投影 (Accuracy Projection)</text><line x1="58" y1="171" x2="782" y2="171" stroke="#e2e8f0" stroke-width="1.2"/><rect x="534" y="137" width="250" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="659.0" y="154" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">Thms 2.2, 4.1–4.3 · Eqs 2–13</text>
+<rect x="64.0" y="184.0" width="712.0" height="80.0" rx="9" fill="#f1f5f9" stroke="#334155" stroke-width="1.3"/>
+<text x="82.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#334155">1. 离线日志约束：固定参考策略 π_ref 采样 N 条，验证器打二元标签 r ∈ {+1, -1}</text>
+<text x="82.0" y="238.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#0f172a">学习器无法探索参考策略支撑集之外的区域；可恢复目标必须在 π_ref 支撑集内定义。</text>
+<rect x="64.0" y="278.0" width="712.0" height="80.0" rx="9" fill="#f1f5f9" stroke="#d97706" stroke-width="1.3"/>
+<text x="82.0" y="306.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#d97706">2. 有限温度路径留下不可消除的错误残余（Prop 2.3）</text>
+<text x="82.0" y="332.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#0f172a">π_β*(y|x) ∝ π_ref(y|x) exp(r/β)，有限 β&gt;0 下错题精度间隙 = (1-π_ref+) / (π_ref+ e^(2/β) + 1 - π_ref+) &gt; 0。</text>
+<rect x="64.0" y="372.0" width="712.0" height="80.0" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+<text x="82.0" y="400.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#2563eb">3. 零温极限 β ↓ 0 = 精度最优参考投影 π*(y|x)（Thm 2.2）</text>
+<text x="82.0" y="426.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#0f172a">π*(y|x) = [π_ref(y|x) / π_ref+(x)] · 1{r(x,y)=1} = arg min_{π&lt;&lt;π_ref, π+=1} D_KL(π || π_ref)。</text>
+<rect x="64.0" y="466.0" width="712.0" height="80.0" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.3"/>
+<text x="82.0" y="494.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0d9488">4. APEX 伯努利密度比拟合（Eqs 8–10, Alg 1）</text>
+<text x="82.0" y="520.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#0f172a">f_θ(x,y) = β log(π_θ(y|x)/π_ref(y|x)) + β log Z_hat(x)，拟合逻辑损失 ℓ = log(1 + exp(-r · f_θ))。</text>
+<rect x="64.0" y="566.0" width="712.0" height="130.0" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+<text x="82.0" y="594.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#dc2626">为什么加权 SFT (BOLT / VAR) 与拒绝采样不如 APEX？（Thms 4.2, B.2 &amp; Prop B.5）</text>
+<text x="82.0" y="620.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#0f172a">• 加权 SFT 自更新方向 Δ_w log π(y_j) = +α w_j K_jj &gt;= 0：错题仍被当作低权重正例模仿，留下有限温度偏差。</text>
+<text x="82.0" y="644.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#0f172a">• 仅保留对题的拒绝采样 (R→∞)：丢弃了错题标签，且对罕见对题产生 1/q 级梯度方差爆炸。</text>
+<text x="82.0" y="668.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0d9488">• APEX 自更新在错题上显式变号为负 Δ_APEX = -α ω_j K_jj &lt; 0，精确清除 Y_-(x) 上的残余质量 (Thm 4.2)。</text>
+<rect x="64.0" y="712.0" width="712.0" height="118.0" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3"/>
+<text x="82.0" y="742.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#7c3aed">有限样本统计效率定理（Thm 4.3 &amp; Cor 4.4）：混合正确率才是最高效信号</text>
+<text x="82.0" y="770.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">精度间隙上界：1 - π_hat+(x) ≲ (d_eff + log(1/δ)) / [ N · q(1 - q) ]</text>
+<text x="82.0" y="800.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">渐近最优正确率配比 q* = 1/2（兼顾分子对题支撑与分母错题抑制）；全错组 k=0 触发支撑边界须过滤。</text>
+<rect x="820" y="124" width="740" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="840" y="157" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">正确/错误比例分层实证：GSM8K 控制实验与 U 形效率曲线</text><line x1="838" y1="171" x2="1542" y2="171" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1366" y="137" width="178" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1455.0" y="154" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">Fig 1 · App C.1–C.2</text>
+<rect x="900.0" y="200.0" width="620.0" height="280.0" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="918.0" y="224.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0f172a">GSM8K (Qwen2.5-Math-1.5B, N=8)：按组内错题比例分层的测试集准确率 (%)</text>
+<line x1="912" y1="448.0" x2="1508" y2="448.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="892.0" y="452.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#64748b">60%</text>
+<line x1="912" y1="402.7" x2="1508" y2="402.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="892.0" y="406.7" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#64748b">64%</text>
+<line x1="912" y1="357.3" x2="1508" y2="357.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="892.0" y="361.3" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#64748b">68%</text>
+<line x1="912" y1="312.0" x2="1508" y2="312.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="892.0" y="316.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#64748b">72%</text>
+<line x1="912" y1="266.7" x2="1508" y2="266.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="892.0" y="270.7" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#64748b">76%</text>
+<text x="1028.0" y="262.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">25% 错题组 (q=0.75)</text>
+<rect x="1040" y="248" width="180.5" height="18" rx="4" fill="#2563eb"/>
+<text x="1226.5" y="261.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">76.0%</text>
+<text x="1292.0" y="261.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="400" fill="#475569">最强：对题与对比兼备</text>
+<text x="1028.0" y="306.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">50% 错题组 (q=0.50)</text>
+<rect x="1040" y="292" width="179.8" height="18" rx="4" fill="#0d9488"/>
+<text x="1225.8" y="305.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0d9488">75.7%</text>
+<text x="1292.0" y="305.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="400" fill="#475569">次强，领先全体离线基线</text>
+<text x="1028.0" y="350.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">75% 错题组 (q=0.25)</text>
+<rect x="1040" y="336" width="173.1" height="18" rx="4" fill="#7c3aed"/>
+<text x="1219.1" y="349.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7c3aed">72.9%</text>
+<text x="1292.0" y="349.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="400" fill="#475569">仍全面压过所有基线</text>
+<text x="1028.0" y="394.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">0% 错题组 (全对组)</text>
+<rect x="1040" y="380" width="173.4" height="18" rx="4" fill="#d97706"/>
+<text x="1219.4" y="393.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">73.0%</text>
+<text x="1292.0" y="393.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="400" fill="#475569">缺负例对比，各方法接近</text>
+<text x="1028.0" y="438.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">100% 错题组 (全错组)</text>
+<rect x="1040" y="424" width="42.8" height="18" rx="4" fill="#dc2626"/>
+<text x="1088.8" y="437.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">18.0%</text>
+<text x="1292.0" y="437.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="400" fill="#475569">无正例锚点，须过滤！</text>
+<rect x="844.0" y="504.0" width="692.0" height="326.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="864.0" y="534.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Fourier 策略合成验证（App C.1 &amp; Fig 2, 500 trials）：实测完美吻合 1/[N·q(1-q)] 理论律</text>
+<rect x="900.0" y="562.0" width="310.0" height="210.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.8" points="924.0,609.5 956.8,682.6 989.5,711.9 1022.2,724.5 1055.0,730.4 1087.8,725.5 1120.5,710.9 1153.2,679.7 1186.0,611.5"/>
+<circle cx="924.0" cy="609.5" r="4" fill="#2563eb"/>
+<circle cx="956.8" cy="682.6" r="4" fill="#2563eb"/>
+<circle cx="989.5" cy="711.9" r="4" fill="#2563eb"/>
+<circle cx="1022.2" cy="724.5" r="4" fill="#2563eb"/>
+<circle cx="1055.0" cy="730.4" r="4" fill="#0d9488"/>
+<circle cx="1087.8" cy="725.5" r="4" fill="#2563eb"/>
+<circle cx="1120.5" cy="710.9" r="4" fill="#2563eb"/>
+<circle cx="1153.2" cy="679.7" r="4" fill="#2563eb"/>
+<circle cx="1186.0" cy="611.5" r="4" fill="#2563eb"/>
+<text x="1055.0" y="582.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">N=12,800 固定，随 q 呈 U 形</text>
+<text x="1055.0" y="764.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0d9488">q = 0.5 处取得全局极小间隙</text>
+<rect x="1230.0" y="562.0" width="286.0" height="210.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<polyline fill="none" stroke="#0d9488" stroke-width="2.8" points="1266.0,606.0 1336.0,679.5 1406.0,713.8 1476.0,732.0"/>
+<circle cx="1266.0" cy="606.0" r="4" fill="#0d9488"/>
+<text x="1266.0" y="764.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#475569">3.2k</text>
+<circle cx="1336.0" cy="679.5" r="4" fill="#0d9488"/>
+<text x="1336.0" y="764.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#475569">6.4k</text>
+<circle cx="1406.0" cy="713.8" r="4" fill="#0d9488"/>
+<text x="1406.0" y="764.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#475569">12.8k</text>
+<circle cx="1476.0" cy="732.0" r="4" fill="#0d9488"/>
+<text x="1476.0" y="764.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#475569">25.6k</text>
+<text x="1373.0" y="582.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">q=0.5 固定，随 N 单调下降</text>
+<text x="864.0" y="808.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">注：有限数据时若正例极度稀缺，最优点会从 q=0.5 略微向正例更丰富一侧（如 GSM8K 的 25% 错题组）偏移。</text>
+  <text x="44" y="880" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748b">数据来源：Qiu &amp; Shu (2026-12-17), Theorems 2.2, 4.1–4.4, Prop B.2–B.5, Figs 1–3</text>
+  <text x="1556" y="880" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-21</text>
+</svg>

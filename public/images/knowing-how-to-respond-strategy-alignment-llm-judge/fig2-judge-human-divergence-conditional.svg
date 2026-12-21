@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="LLM-as-a-Judge 可信度审计：Conditional 盲区、一致率失真与“共识幻觉”">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="26" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="26" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0f172a">LLM-as-a-Judge 可信度审计：Conditional 盲区、一致率失真与“共识幻觉”</text>
+  <text x="68" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" fill="#475569">arXiv:2612.26537 · Krippendorff α 跨人群对照、三裁判多数过滤检验与置信度相关性剖析</text>
+  <rect x="40" y="124" width="740" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="157" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">人机裁判最大分歧：Conditional 类别的 10 倍级系统性漏判</text><line x1="58" y1="171" x2="762" y2="171" stroke="#e2e8f0" stroke-width="1.2"/><rect x="578" y="137" width="186" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="671.0" y="154" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#dc2626">Fig 6 · Tables 3, 11</text>
+<rect x="64.0" y="184.0" width="692.0" height="66.0" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+<text x="82.0" y="209.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#dc2626">给完全同源定义仍无法弥合（App H）：人类将 46.8% 实测回复标为非直接，而单个 LLM 裁判仅 5.0%–8.0%</text>
+<text x="82.0" y="232.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">在 3 个裁判一致标为 Direct 的 81 条回复中，人类仍将 39.9% 判为 Conditional（例如带条件列表）。</text>
+<text x="68.0" y="288.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">人类面板 (5人众包, IPW)</text>
+<rect x="300" y="274" width="237.1" height="15" rx="3" fill="#0d9488"/>
+<text x="545.1" y="286.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0d9488">Obs 非直接: 46.8%</text>
+<rect x="300" y="294" width="350.6" height="15" rx="3" fill="#334155" opacity="0.72"/>
+<text x="658.6" y="306.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#334155">Rec 非直接: 69.2%</text>
+<text x="68.0" y="352.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Gemini 3 Flash</text>
+<rect x="300" y="338" width="25.3" height="15" rx="3" fill="#2563eb"/>
+<text x="333.3" y="350.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">Obs 非直接: 5.0%</text>
+<rect x="300" y="358" width="72.5" height="15" rx="3" fill="#334155" opacity="0.72"/>
+<text x="380.5" y="370.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#334155">Rec 非直接: 14.3%</text>
+<text x="68.0" y="416.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Claude Sonnet 4.6</text>
+<rect x="300" y="402" width="25.3" height="15" rx="3" fill="#2563eb"/>
+<text x="333.3" y="414.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">Obs 非直接: 5.0%</text>
+<rect x="300" y="422" width="102.3" height="15" rx="3" fill="#334155" opacity="0.72"/>
+<text x="410.3" y="434.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#334155">Rec 非直接: 20.2%</text>
+<text x="68.0" y="480.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">GPT-5.4 Mini</text>
+<rect x="300" y="466" width="40.5" height="15" rx="3" fill="#2563eb"/>
+<text x="348.5" y="478.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">Obs 非直接: 8.0%</text>
+<rect x="300" y="486" width="130.7" height="15" rx="3" fill="#334155" opacity="0.72"/>
+<text x="438.7" y="498.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#334155">Rec 非直接: 25.8%</text>
+<text x="68.0" y="544.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">三裁判多数共识 (Majority)</text>
+<rect x="300" y="530" width="18.2" height="15" rx="3" fill="#dc2626"/>
+<text x="326.2" y="542.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">Obs 非直接: 3.6%</text>
+<rect x="300" y="550" width="81.1" height="15" rx="3" fill="#334155" opacity="0.72"/>
+<text x="389.1" y="562.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#334155">Rec 非直接: 16.0%</text>
+<text x="68.0" y="608.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">换用人类短定义重跑共识 (App H)</text>
+<rect x="300" y="594" width="40.0" height="15" rx="3" fill="#d97706"/>
+<text x="348.0" y="606.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">Obs 非直接: 7.9%</text>
+<rect x="300" y="614" width="52.2" height="15" rx="3" fill="#334155" opacity="0.72"/>
+<text x="360.2" y="626.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#334155">Rec 非直接: 10.3%</text>
+<rect x="64.0" y="672.0" width="692.0" height="158.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="82.0" y="700.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">两次诊断控制实验锁定分歧精确坐标（Sec 4.3 &amp; Sec 5）</text>
+<text x="82.0" y="728.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0d9488">1. 剔除人类判为 Conditional 的样本后：人机 Observed 类型一致率 α 从随机水平 0.081 跃升至 0.71！</text>
+<text x="82.0" y="752.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">2. 改按“先答 vs 先问 (Ask-first = Clarify + Interview)”重分组：人机原始一致率从 62.3% 升至 96.6% (α=0.68)。</text>
+<text x="82.0" y="776.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#475569">3. 说明：LLM 裁判在语言表面有“若 X 则 A”的列表时倾向按交互功能判为 Direct，而人类视为 Conditional。</text>
+<text x="82.0" y="800.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#2563eb">4. 启示：使用 LLM-as-a-Judge 审计对话策略时，必须先定义好“多条件回答”归属边界，不能默认对齐。</text>
+<rect x="800" y="124" width="760" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="820" y="157" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">一致率危机与“共识幻觉”：高置信不等于像人类</text><line x1="818" y1="171" x2="1542" y2="171" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1374" y="137" width="170" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1459.0" y="154" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#7c3aed">Tables 2, 3, 9, 10</text>
+<text x="824.0" y="198.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#475569">构念</text>
+<text x="1020.0" y="198.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#475569">LLM-LLM α</text>
+<text x="1135.0" y="198.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#475569">Human-Human α</text>
+<text x="1275.0" y="198.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#475569">LLM共识 vs 人类 α</text>
+<text x="1445.0" y="198.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#475569">最佳单裁判 α</text>
+<line x1="820" y1="208" x2="1540" y2="208" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="820.0" y="218.0" width="720.0" height="36.0" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="832.0" y="241.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">Intent Clarity (d1)</text>
+<text x="1020.0" y="241.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">0.400</text>
+<text x="1135.0" y="241.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#d97706">0.313</text>
+<text x="1275.0" y="241.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#dc2626">0.256 (r=0.56)</text>
+<text x="1445.0" y="241.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#334155">0.370 (GPT)</text>
+<rect x="820.0" y="262.0" width="720.0" height="36.0" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="832.0" y="285.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">Info Completeness (d1)</text>
+<text x="1020.0" y="285.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0d9488">0.858</text>
+<text x="1135.0" y="285.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#d97706">0.320</text>
+<text x="1275.0" y="285.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#dc2626">0.242 (r=0.54)</text>
+<text x="1445.0" y="285.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#334155">0.297 (Sonnet)</text>
+<rect x="820.0" y="306.0" width="720.0" height="36.0" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="832.0" y="329.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">Reply Quality (d2)</text>
+<text x="1020.0" y="329.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">0.667</text>
+<text x="1135.0" y="329.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#d97706">0.304</text>
+<text x="1275.0" y="329.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#dc2626">0.361 (r=0.49)</text>
+<text x="1445.0" y="329.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#334155">0.384 (Gemini)</text>
+<rect x="820.0" y="350.0" width="720.0" height="36.0" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="832.0" y="373.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">Reply Quality (d4)</text>
+<text x="1020.0" y="373.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">0.672</text>
+<text x="1135.0" y="373.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#d97706">0.297</text>
+<text x="1275.0" y="373.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#dc2626">0.261 (r=0.53)</text>
+<text x="1445.0" y="373.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#334155">0.377 (Gemini)</text>
+<rect x="820.0" y="394.0" width="720.0" height="36.0" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="832.0" y="417.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">Rec. Response Type</text>
+<text x="1020.0" y="417.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">0.549</text>
+<text x="1135.0" y="417.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#d97706">0.157</text>
+<text x="1275.0" y="417.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#dc2626">-0.147 (低于随机)</text>
+<text x="1445.0" y="417.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#334155">—</text>
+<rect x="820.0" y="438.0" width="720.0" height="36.0" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="832.0" y="461.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">Obs. Response Type</text>
+<text x="1020.0" y="461.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">0.468</text>
+<text x="1135.0" y="461.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#d97706">0.286</text>
+<text x="1275.0" y="461.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#dc2626">0.081 (接近随机)</text>
+<text x="1445.0" y="461.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#334155">—</text>
+<rect x="820.0" y="494.0" width="720.0" height="174.0" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3"/>
+<text x="840.0" y="524.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#7c3aed">共识幻觉 (Illusion of Consensus) · 裁判自报置信度相关性 (Table 10, Spearman ρ)</text>
+<rect x="840.0" y="544.0" width="680.0" height="30.0" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+<text x="852.0" y="564.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">vs 其他 LLM 裁判距离</text>
+<text x="1035.0" y="564.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#0f172a">Sonnet: ρ = -0.41 ~ -0.63 (p&lt;.001) | GPT-5.4 Mini: ρ = -0.26 ~ -0.68 (p&lt;.01)</text>
+<rect x="840.0" y="582.0" width="680.0" height="30.0" rx="5" fill="#ffffff" stroke="#dc2626" stroke-width="1"/>
+<text x="852.0" y="602.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">vs 人类面板距离 (均值)</text>
+<text x="1035.0" y="602.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#0f172a">有序量表 |ρ| &lt;= 0.16 (p &gt;= 0.10 全部不显著) | Rec: ρ=-0.14 (p=0.22)</text>
+<rect x="840.0" y="620.0" width="680.0" height="30.0" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
+<text x="852.0" y="640.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#d97706">多数投票过滤的浪费</text>
+<text x="1035.0" y="640.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#0f172a">多数共识在全部 4 项有序量表均未超越最佳单裁判；序数直接求均值反而更准更省钱 (Table 9)</text>
+<rect x="820.0" y="686.0" width="720.0" height="144.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="840.0" y="714.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">绝对标度偏移（Table 9）与人机方差分解（Table 8）</text>
+<text x="840.0" y="742.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">• LLM 裁判系统性比人类高估“问题清晰/完整度”约 +0.5 分，却低估“回复质量” -0.7 至 -1.1 分。</text>
+<text x="840.0" y="766.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#dc2626">• 因而裁判分数只能用于系统间相对排序（ρ ≈ 0.5），绝不能直接卡死固定绝对分阈值！</text>
+<text x="840.0" y="790.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#475569">• 人类自身仅 9%–14% 方差来自评分松紧偏置（均值 2.14–4.86），超 50% 属真实人类观点多样性。</text>
+<text x="840.0" y="814.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#475569">• User Effort 仅能靠第一人称问卷测量；文本复杂度指标 (ARI/Token数) 仅呈 0.30–0.40 弱相关 (Table 12)。</text>
+  <text x="44" y="880" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748b">数据来源：van Kuijk, Gatt &amp; Yolum (2026-12-16), Fig 6 &amp; Tables 2, 3, 8, 9, 10, 11</text>
+  <text x="1556" y="880" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-21</text>
+</svg>

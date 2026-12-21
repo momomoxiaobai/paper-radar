@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="REINFORCE-K 理论解析：未截断重要性采样 + 逆向 KL 如何零偏差压住方差">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="26" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="26" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0f172a">REINFORCE-K 理论解析：未截断重要性采样 + 逆向 KL 如何零偏差压住方差</text>
+  <text x="68" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" fill="#475569">arXiv:2612.27713 · 权重滞后与内核失配分解、Theorem 1 方差夹紧界与七类修正机制对比</text>
+  <rect x="40" y="124" width="750" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="157" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">异步 RL 失配分解与 REINFORCE-K 方差控制定理</text><line x1="58" y1="171" x2="772" y2="171" stroke="#e2e8f0" stroke-width="1.2"/><rect x="556" y="137" width="218" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="665.0" y="154" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">Eqs 2–12 · Thm 1 · Alg 1</text>
+<rect x="64.0" y="184.0" width="702.0" height="134.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="82.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">异步重要性比率 w_t(θ) = π_θ(a_t|h_t) / μ(a_t|h_t) 的双源对数分解（Eq 2, Fig 2）</text>
+<text x="82.0" y="240.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="700" fill="#2563eb">log w = log(π_θk / π_θv)  +  log(π_θv / μ_v)</text>
+<rect x="82.0" y="256.0" width="320.0" height="48.0" rx="7" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.1"/>
+<text x="94.0" y="276.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#d97706">权重滞后 (Weight Lag)</text>
+<text x="94.0" y="294.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#0f172a">引擎持有旧快照 θ_v；TII 无法消除此项</text>
+<rect x="420.0" y="256.0" width="328.0" height="48.0" rx="7" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.1"/>
+<text x="432.0" y="276.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#7c3aed">内核失配 (Kernel Mismatch)</text>
+<text x="432.0" y="294.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#0f172a">推理/训练不同内核浮点误差；TII 工程代价极高</text>
+<rect x="64.0" y="336.0" width="702.0" height="198.0" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="82.0" y="366.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">REINFORCE-K 目标函数（Eqs 6–9）：保留无偏未截断 IS + 逆向 KL 惩罚</text>
+<text x="82.0" y="396.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.0" font-weight="700" fill="#0f172a">L(θ) = -E_μ[A·w(θ)] + β·D_KL(π_θ||μ),   D_KL ≈ E_μ[0.5·(log w)²]</text>
+<text x="82.0" y="424.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#334155">• 单 token 更新：(A_i w_it / (B T_i) - (β/N) log w_it) ∇ log π_θ  （奖励项保持完全无偏！）</text>
+<text x="82.0" y="448.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">• 只需 trainer 与 engine 已记录的采样 token logp/logq，无需全词表求和、无需参考模型、无需 TII。</text>
+<text x="82.0" y="472.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">• 惩罚梯度正比于 log w（对数增长），远比直接惩罚 (w-1)^2（二次爆炸 w^2）更温和稳定。</text>
+<text x="82.0" y="498.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0d9488">• 全部实现仅 10 行 PyTorch 代码 (Alg 1)，标准默认 β = 1e-3 通用 1.5B–35B 模型与多任务。</text>
+<rect x="64.0" y="552.0" width="702.0" height="278.0" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="82.0" y="582.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0d9488">Theorem 1（KL 惩罚双向夹紧 IS 权重方差）：数学上精准治本</text>
+<text x="82.0" y="610.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">若比率落在带内 w ∈ [e^-c, e^c]，令 κ(x) = (e^x - 1)/x，ε² = E_q[(log w)²]，则：</text>
+<text x="82.0" y="638.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0d9488">κ(-c)² · ε²  &lt;=  Var_q(w) = χ²(p || q)  &lt;=  κ(c)² · ε²</text>
+<text x="82.0" y="668.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">进一步，IS 更新向量 w·A·s 的方差满足：Var_q(w A s) &lt;= (1 + κ(c)² ε²) · A_max² s_max²</text>
+<text x="82.0" y="696.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">• 当 w ∈ [1/2, 2] 时：κ(-c)² = 0.52，κ(c)² = 2.08，二者等价同阶！</text>
+<text x="82.0" y="720.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">• 带外概率受 Chebyshev 上界约束：P_q(w ∉ [e^-c, e^c]) &lt;= ε² / c²。</text>
+<text x="82.0" y="744.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">• 若 w &lt;= e^c，亦有线性 KL 界 χ²(p||q) &lt;= ψ(c) D_KL(q||p)，ψ(c) = (e^c-1)²/(e^c-1-c)。</text>
+<text x="82.0" y="772.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2563eb">• 主实验实测（App B, -log w ≈ 5.3e-4）：权重上限 2 时方差界仅 1.002 V_0，上限 100 时仅 1.06 V_0！</text>
+<text x="82.0" y="800.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#dc2626">  （对比：无惩罚 IS 在最大权重 100 时方差上界高达 100 V_0，差近百倍！）</text>
+<rect x="810" y="124" width="750" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="830" y="157" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">七类异步修正方法对比：偏差结构、方差上界与工程代价</text><line x1="828" y1="171" x2="1542" y2="171" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1350" y="137" width="194" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1447.0" y="154" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#7c3aed">Table 1 · Sec 4.1–4.4</text>
+<rect x="834.0" y="190.0" width="702.0" height="74.0" rx="9" fill="#f1f5f9" stroke="#dc2626" stroke-width="1.1"/>
+<text x="852.0" y="214.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#dc2626">Token Cap (TIS, C=2)</text>
+<text x="1520.0" y="214.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#dc2626">第 821 步坍塌</text>
+<text x="852.0" y="238.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">单 token 偏差: 有偏：-E_p[(1-m) A s], m=min(1,C/w)</text>
+<text x="852.0" y="255.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">方差上界: 低 (&lt;= C V_0 = 2 V_0)</text>
+<rect x="834.0" y="276.0" width="702.0" height="74.0" rx="9" fill="#f1f5f9" stroke="#dc2626" stroke-width="1.1"/>
+<text x="852.0" y="300.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#dc2626">Token Mask (IcePop, [0.5,5])</text>
+<text x="1520.0" y="300.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#dc2626">第 1,586 步坍塌</text>
+<text x="852.0" y="324.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">单 token 偏差: 有偏：引入 score drift E_p[A] E_p[ms]</text>
+<text x="852.0" y="341.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">方差上界: 低 (&lt;= C V_0 = 5 V_0)</text>
+<rect x="834.0" y="362.0" width="702.0" height="74.0" rx="9" fill="#f1f5f9" stroke="#d97706" stroke-width="1.1"/>
+<text x="852.0" y="386.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#d97706">Sample Mask (seq mask)</text>
+<text x="1520.0" y="386.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#d97706">KL 后半程飞升 40–70x</text>
+<text x="852.0" y="410.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">单 token 偏差: 有偏：E_M[w A s] - g* (丢弃高失配序列)</text>
+<text x="852.0" y="427.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">方差上界: 丢弃高失配样本</text>
+<rect x="834.0" y="448.0" width="702.0" height="74.0" rx="9" fill="#f1f5f9" stroke="#d97706" stroke-width="1.1"/>
+<text x="852.0" y="472.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#d97706">Score Centering (SC)</text>
+<text x="1520.0" y="472.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#d97706">收敛慢；需引擎 Top-32 词</text>
+<text x="852.0" y="496.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">单 token 偏差: 有偏：Cov_q(A,s) - Cov_p(A,s)</text>
+<text x="852.0" y="513.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">方差上界: 低 (&lt;= 1 V_0)</text>
+<rect x="834.0" y="534.0" width="702.0" height="74.0" rx="9" fill="#f1f5f9" stroke="#dc2626" stroke-width="1.1"/>
+<text x="852.0" y="558.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#dc2626">Unclipped IS (无正则)</text>
+<text x="1520.0" y="558.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#dc2626">第 1,000 步后 KL 失控</text>
+<text x="852.0" y="582.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">单 token 偏差: 零偏差 (0)</text>
+<text x="852.0" y="599.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">方差上界: 极高 (&lt;= 100 V_0, 无上界)</text>
+<rect x="834.0" y="620.0" width="702.0" height="74.0" rx="9" fill="#f1f5f9" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="852.0" y="644.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#7c3aed">IS + TII (REINFORCE Zero)</text>
+<text x="1520.0" y="644.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#7c3aed">需逐内核重写，极难维护</text>
+<text x="852.0" y="668.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">单 token 偏差: 零偏差 (0)</text>
+<text x="852.0" y="685.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">方差上界: 小 lag 低；大 lag (1024) 高</text>
+<rect x="834.0" y="706.0" width="702.0" height="74.0" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+<text x="852.0" y="730.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0d9488">REINFORCE-K (Ours)</text>
+<text x="1520.0" y="730.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#0d9488">仅 10 行代码，无 TII 需求</text>
+<text x="852.0" y="754.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">单 token 偏差: 零偏差 (0, 保留未截断 IS)</text>
+<text x="852.0" y="771.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">方差上界: 极低 (主实验仅 1.06 V_0 @w&lt;=100)</text>
+<rect x="834.0" y="796.0" width="702.0" height="42.0" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.1"/>
+<text x="852.0" y="822.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="600" fill="#2563eb">注：Token Mask 的漂移项 E_p[A]∇p_θ(S) 即使做组内优势中心化也无法消除，因为对前缀条件均值 E_p[A] != 0。</text>
+  <text x="44" y="880" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748b">数据来源：Hu et al. (2026-12-17, NVIDIA), Eqs 2–14, Theorem 1, Table 1 &amp; Section 4</text>
+  <text x="1556" y="880" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-21</text>
+</svg>
