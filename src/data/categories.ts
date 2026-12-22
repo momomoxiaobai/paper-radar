@@ -60,6 +60,15 @@ export const CATEGORY_GROUPS = [
       "沿策略优化、偏好对齐、蒸馏与训练稳定性四条线，拆解 PPO、DPO、GRPO 等方法的目标、实现和失效模式。",
     categories: ["training-methods"],
   },
+  {
+    id: "bigtech-llm-news",
+    number: "08",
+    label: "大厂大模型动态",
+    cadence: "按发布收录",
+    description:
+      "跟踪头部厂商的大模型发布、技术路线与产品化动作，把官方披露整理成可对比、可复盘的行业档案。",
+    categories: ["bigtech-llm-news"],
+  },
 ] as const;
 
 export const SERIES_ROADMAPS = [
@@ -190,6 +199,11 @@ export const CATEGORIES = [
     slug: "training-methods",
     label: "训练方法",
     description: "策略优化、偏好对齐、蒸馏、优化器与大模型训练稳定性。",
+  },
+  {
+    slug: "bigtech-llm-news",
+    label: "大厂大模型动态",
+    description: "头部厂商大模型发布、技术路线、产品化与生态动作的整理和对比。",
   },
 ] as const;
 

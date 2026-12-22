@@ -32,6 +32,9 @@ const weekdayGroups = CATEGORY_GROUPS.filter(group =>
 const archiveGroup = CATEGORY_GROUPS.find(
   group => group.id === "foundation-models"
 );
+const industryGroup = CATEGORY_GROUPS.find(
+  group => group.id === "bigtech-llm-news"
+);
 const seriesGroups = CATEGORY_GROUPS.filter(group =>
   ["ml-classics", "training-methods"].includes(group.id)
 );
@@ -152,6 +155,45 @@ const seriesGroups = CATEGORY_GROUPS.filter(group =>
               </p>
               <div class="flex flex-wrap gap-3">
                 {archiveGroup.categories.map(category => (
+                  <CategoryBadge
+                    category={category}
+                    count={counts[category] ?? 0}
+                    size="lg"
+                  />
+                ))}
+              </div>
+            </div>
+          </section>
+        )
+      }
+
+      {
+        industryGroup && (
+          <section class="border-border bg-muted/20 relative overflow-hidden rounded-2xl border p-6 sm:p-8">
+            <div
+              aria-hidden="true"
+              class="text-accent/5 pointer-events-none absolute -top-5 -right-2 text-7xl font-black tracking-tighter sm:text-8xl"
+            >
+              INDUSTRY
+            </div>
+            <div class="relative max-w-2xl">
+              <p class="text-accent m-0 text-xs font-semibold tracking-[0.2em] uppercase">
+                Industry watch
+              </p>
+              <div class="mt-2 mb-3 flex flex-wrap items-baseline gap-3">
+                <span class="text-accent/40 text-3xl font-black tracking-tighter">
+                  {industryGroup.number}
+                </span>
+                <h2 class="text-xl font-semibold">{industryGroup.label}</h2>
+                <span class="text-muted-foreground text-sm">
+                  {industryGroup.cadence}
+                </span>
+              </div>
+              <p class="text-muted-foreground mt-0 mb-5">
+                {industryGroup.description}
+              </p>
+              <div class="flex flex-wrap gap-3">
+                {industryGroup.categories.map(category => (
                   <CategoryBadge
                     category={category}
                     count={counts[category] ?? 0}

@@ -31,6 +31,7 @@ const posts = defineCollection({
         "foundation-models",
         "ml-classics",
         "training-methods",
+        "bigtech-llm-news",
       ]),
       tags: z.array(z.string()).default(["others"]),
       ogImage: image().or(z.string()).optional(),
