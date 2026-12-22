@@ -13,8 +13,8 @@ export default defineAstroPaperConfig({
     dir: "ltr",
   },
   posts: {
-    perPage: 8,
-    perIndex: 6,
+    perPage: 10,
+    perIndex: 12,
     scheduledPostMargin: 15 * 60 * 1000,
   },
   features: {
