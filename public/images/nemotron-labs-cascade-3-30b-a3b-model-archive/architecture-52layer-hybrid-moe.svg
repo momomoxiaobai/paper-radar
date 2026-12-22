@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="图 1｜Nemotron-Labs Cascade-3-30B-A3B 架构解剖：52 层 Mamba-2 + 稀疏 MoE + 极简 6 层 GQA">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="26" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="26" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0f172a">图 1｜Nemotron-Labs Cascade-3-30B-A3B 架构解剖：52 层 Mamba-2 + 稀疏 MoE + 极简 6 层 GQA</text>
+  <text x="68" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" fill="#475569">总参 31.58B / 激活 ~3B、仅 6 层 32Q/2KV 注意力撑起 1M 上下文，配合近 1M 编程环境 + Cascade RL + MOPD 后训练</text>
+  <rect x="40" y="126" width="1520" height="224" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="159" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">52 层混合骨干精确拓扑（逐字符核验自官方 config.json 的 hybrid_override_pattern）</text><line x1="58" y1="173" x2="1542" y2="173" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1302" y="139" width="242" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1423.0" y="156" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">23 Mamba-2 · 23 MoE · 6 GQA</text>
+<rect x="68.0" y="188.0" width="16.0" height="16.0" rx="4" fill="#0d9488" stroke="#0d9488" stroke-width="1"/>
+<text x="92.0" y="201.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">M = Mamba-2 SSM (23 层)</text>
+<rect x="298.0" y="188.0" width="16.0" height="16.0" rx="4" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<text x="322.0" y="201.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">E = Sparse MoE (23 层，128 路由选 6 + 1 共享)</text>
+<rect x="668.0" y="188.0" width="16.0" height="16.0" rx="4" fill="#d97706" stroke="#d97706" stroke-width="1"/>
+<text x="692.0" y="201.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">* = GQA Attention (6 层，仅占 11.5%)</text>
+<text x="985.0" y="201.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#dc2626">Attention 精确层号 (0-based)：5, 12, 19, 26, 33, 42</text>
+<rect x="68.0" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="80.2" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<text x="80.2" y="316.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500" fill="#475569">0</text>
+<rect x="96.2" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="108.5" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="124.4" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="136.7" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="152.6" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="164.8" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="180.8" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="193.1" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="209.0" y="224" width="24.5" height="74" rx="4.5" fill="#d97706" fill-opacity="0.95" stroke="#dc2626" stroke-width="2.2"/>
+<text x="221.2" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">*</text>
+<text x="221.2" y="316.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#dc2626">5</text>
+<rect x="237.2" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="249.4" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="265.4" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="277.6" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="293.6" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="305.9" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="321.8" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="334.0" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="350.0" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="362.2" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<text x="362.2" y="316.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500" fill="#475569">10</text>
+<rect x="378.2" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="390.4" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="406.4" y="224" width="24.5" height="74" rx="4.5" fill="#d97706" fill-opacity="0.95" stroke="#dc2626" stroke-width="2.2"/>
+<text x="418.6" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">*</text>
+<text x="418.6" y="316.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#dc2626">12</text>
+<rect x="434.6" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="446.8" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="462.8" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="475.1" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="491.0" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="503.2" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="519.2" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="531.5" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="547.4" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="559.6" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="575.6" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="587.8" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="603.8" y="224" width="24.5" height="74" rx="4.5" fill="#d97706" fill-opacity="0.95" stroke="#dc2626" stroke-width="2.2"/>
+<text x="616.0" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">*</text>
+<text x="616.0" y="316.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#dc2626">19</text>
+<rect x="632.0" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="644.2" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<text x="644.2" y="316.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500" fill="#475569">20</text>
+<rect x="660.2" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="672.4" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="688.4" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="700.6" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="716.6" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="728.9" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="744.8" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="757.0" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="773.0" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="785.2" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="801.2" y="224" width="24.5" height="74" rx="4.5" fill="#d97706" fill-opacity="0.95" stroke="#dc2626" stroke-width="2.2"/>
+<text x="813.4" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">*</text>
+<text x="813.4" y="316.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#dc2626">26</text>
+<rect x="829.4" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="841.6" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="857.6" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="869.9" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="885.8" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="898.0" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="914.0" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="926.2" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<text x="926.2" y="316.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500" fill="#475569">30</text>
+<rect x="942.2" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="954.4" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="970.4" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="982.6" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="998.6" y="224" width="24.5" height="74" rx="4.5" fill="#d97706" fill-opacity="0.95" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1010.9" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">*</text>
+<text x="1010.9" y="316.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#dc2626">33</text>
+<rect x="1026.8" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="1039.0" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="1055.0" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="1067.2" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="1083.2" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="1095.4" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="1111.4" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="1123.6" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="1139.6" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="1151.8" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="1167.8" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="1180.0" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="1196.0" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="1208.2" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<text x="1208.2" y="316.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500" fill="#475569">40</text>
+<rect x="1224.2" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="1236.5" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="1252.4" y="224" width="24.5" height="74" rx="4.5" fill="#d97706" fill-opacity="0.95" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1264.6" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">*</text>
+<text x="1264.6" y="316.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#dc2626">42</text>
+<rect x="1280.6" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="1292.8" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="1308.8" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="1321.0" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="1337.0" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="1349.2" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="1365.2" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="1377.5" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="1393.4" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="1405.6" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="1421.6" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="1433.8" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="1449.8" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="1462.0" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<rect x="1478.0" y="224" width="24.5" height="74" rx="4.5" fill="#0d9488" fill-opacity="0.85" stroke="#0d9488" stroke-width="1.0"/>
+<text x="1490.2" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">M</text>
+<rect x="1506.2" y="224" width="24.5" height="74" rx="4.5" fill="#2563eb" fill-opacity="0.85" stroke="#2563eb" stroke-width="1.0"/>
+<text x="1518.5" y="268.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">E</text>
+<text x="1518.5" y="316.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500" fill="#475569">51</text>
+<text x="68.0" y="336.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#334155">config.json 原串：&quot;MEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEMEM*EMEMEMEME&quot;（前 5 组每隔 6–7 层插 1 层 GQA，第 6 层 GQA 后接 9 层 M/E 收尾）</text>
+<rect x="40" y="368" width="492" height="486" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="401" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">1. Mamba-2 SSM 序列混合层（23 层）</text><line x1="58" y1="415" x2="514" y2="415" stroke="#e2e8f0" stroke-width="1.2"/><rect x="362" y="381" width="154" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="439.0" y="398" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">O(1) State / Tok</text>
+<text x="70.0" y="435.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">隐藏维度 hidden_size</text>
+<text x="502.0" y="435.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">2,688</text>
+<rect x="58.0" y="452.0" width="456.0" height="34.0" rx="5" fill="#f0fdfa" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="70.0" y="473.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">扩展倍率 expand</text>
+<text x="502.0" y="473.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">2x（内部 5,376）</text>
+<text x="70.0" y="511.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Mamba 头数 / 头维</text>
+<text x="502.0" y="511.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">64 heads × 64 dim</text>
+<rect x="58.0" y="528.0" width="456.0" height="34.0" rx="5" fill="#f0fdfa" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="70.0" y="549.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">状态维度 ssm_state_size</text>
+<text x="502.0" y="549.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">128（分组 n_groups = 8）</text>
+<text x="70.0" y="587.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">局部卷积 conv_kernel</text>
+<text x="502.0" y="587.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">4（use_conv_bias = true）</text>
+<rect x="58.0" y="604.0" width="456.0" height="34.0" rx="5" fill="#f0fdfa" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="70.0" y="625.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">分块扫描 chunk_size</text>
+<text x="502.0" y="625.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">128（mamba_hidden_act = silu）</text>
+<text x="70.0" y="663.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">时间步范围 time_step</text>
+<text x="502.0" y="663.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">[0.001, 0.1]，floor = 0.0001</text>
+<rect x="58.0" y="680.0" width="456.0" height="34.0" rx="5" fill="#f0fdfa" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="70.0" y="701.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">投影偏置 mamba_proj_bias</text>
+<text x="502.0" y="701.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">false</text>
+<rect x="58.0" y="742.0" width="456.0" height="94.0" rx="8" fill="#f1f5f9" stroke="#5eead4" stroke-width="1.3"/>
+<text x="74.0" y="767.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0d9488">长上下文推理红利与 vLLM 精度要点</text>
+<text x="74.0" y="791.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 23 层 SSM 状态固定大小，不随 1M 上下文线性膨胀</text>
+<text x="74.0" y="814.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#0f172a">• 官方 vLLM 强制 --mamba-ssm-cache-dtype float32 防长序列漂移</text>
+<rect x="554" y="368" width="492" height="486" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="574" y="401" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">2. 细粒度稀疏 MoE 层（23 层）</text><line x1="572" y1="415" x2="1028" y2="415" stroke="#e2e8f0" stroke-width="1.2"/><rect x="852" y="381" width="178" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="941.0" y="398" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">31.58B / ~3B Active</text>
+<text x="584.0" y="435.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">总参数（checkpoint 元数据）</text>
+<text x="1016.0" y="435.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">31,577,937,344 (~31.58B)</text>
+<rect x="572.0" y="452.0" width="456.0" height="34.0" rx="5" fill="#eff6ff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="584.0" y="473.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">激活参数（官方标称）</text>
+<text x="1016.0" y="473.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">~3B（激活比 &lt; 10%）</text>
+<text x="584.0" y="511.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">路由专家 n_routed_experts</text>
+<text x="1016.0" y="511.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">128 专家，Top-6 激活</text>
+<rect x="572.0" y="528.0" width="456.0" height="34.0" rx="5" fill="#eff6ff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="584.0" y="549.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">共享专家 n_shared_experts</text>
+<text x="1016.0" y="549.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">1 个（常驻激活）</text>
+<text x="584.0" y="587.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">路由专家中间维</text>
+<text x="1016.0" y="587.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">1,856</text>
+<rect x="572.0" y="604.0" width="456.0" height="34.0" rx="5" fill="#eff6ff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="584.0" y="625.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">共享专家中间维</text>
+<text x="1016.0" y="625.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">3,712（路由专家 2 倍宽！）</text>
+<text x="584.0" y="663.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">MLP 激活函数</text>
+<text x="1016.0" y="663.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">relu2（Squared ReLU）</text>
+<rect x="572.0" y="680.0" width="456.0" height="34.0" rx="5" fill="#eff6ff" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="584.0" y="701.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">路由缩放与归一化</text>
+<text x="1016.0" y="701.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">scale = 2.5, norm_topk_prob = true</text>
+<rect x="572.0" y="742.0" width="456.0" height="94.0" rx="8" fill="#f1f5f9" stroke="#93c5fd" stroke-width="1.3"/>
+<text x="588.0" y="767.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#2563eb">工程设计亮点：宽共享专家 + ReLU² 稀疏性</text>
+<text x="588.0" y="791.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 共享专家 3,712 宽负责通用语法/推理，128 个窄专家专攻长尾代码域</text>
+<text x="588.0" y="814.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#0f172a">• 官方 vLLM 指定 --moe-backend flashinfer_cutlass + BF16 单卡部署</text>
+<rect x="1068" y="368" width="492" height="486" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="1088" y="401" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">3. 极简 GQA 注意力（6 层）与后训练管线</text><line x1="1086" y1="415" x2="1542" y2="415" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1334" y="381" width="210" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1439.0" y="398" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#d97706">1M Context · Cascade RL</text>
+<text x="1098.0" y="435.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Query / KV 头数</text>
+<text x="1530.0" y="435.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#d97706">32 Q / 2 KV（16:1 GQA）</text>
+<rect x="1086.0" y="451.0" width="456.0" height="32.0" rx="5" fill="#fffbeb" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="1098.0" y="471.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">注意力头维 head_dim</text>
+<text x="1530.0" y="471.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#d97706">128（no sliding window）</text>
+<text x="1098.0" y="507.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">位置编码 RoPE</text>
+<text x="1530.0" y="507.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#d97706">rope_theta = 10,000, full 1.0</text>
+<rect x="1086.0" y="523.0" width="456.0" height="32.0" rx="5" fill="#fffbeb" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="1098.0" y="543.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">配置最大上下文</text>
+<text x="1530.0" y="543.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#d97706">1,048,576 tokens (1M)</text>
+<text x="1098.0" y="579.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">词表与词嵌入</text>
+<text x="1530.0" y="579.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#d97706">131,072（不绑定 LM Head）</text>
+<rect x="1086.0" y="616.0" width="456.0" height="220.0" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="1104.0" y="642.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="700" fill="#7c3aed">后训练血统与数据/算法配方（一手博客 + 模型卡）</text>
+<rect x="1100.0" y="656.0" width="70.0" height="22.0" rx="4" fill="#7c3aed" stroke="#7c3aed" stroke-width="1"/>
+<text x="1135.0" y="671.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="700" fill="#ffffff">基座起点</text>
+<text x="1178.0" y="671.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="500" fill="#0f172a">Nemotron-3-Nano-30B-A3B-Base-BF16（同 Cascade-2）</text>
+<rect x="1100.0" y="688.0" width="70.0" height="22.0" rx="4" fill="#7c3aed" stroke="#7c3aed" stroke-width="1"/>
+<text x="1135.0" y="703.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="700" fill="#ffffff">环境规模</text>
+<text x="1178.0" y="703.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="500" fill="#0f172a">近 100 万 (nearly 1M) Agentic Coding 环境与任务</text>
+<rect x="1100.0" y="720.0" width="70.0" height="22.0" rx="4" fill="#7c3aed" stroke="#7c3aed" stroke-width="1"/>
+<text x="1135.0" y="735.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="700" fill="#ffffff">五大域</text>
+<text x="1178.0" y="735.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="500" fill="#0f172a">SWE · 终端 Terminal · 前端 · 网安 Cyber · 3D 创建</text>
+<rect x="1100.0" y="752.0" width="70.0" height="22.0" rx="4" fill="#7c3aed" stroke="#7c3aed" stroke-width="1"/>
+<text x="1135.0" y="767.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="700" fill="#ffffff">训练方法</text>
+<text x="1178.0" y="767.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="500" fill="#0f172a">Cascade RL（级联强化学习）+ MOPD（多域同策略蒸馏）</text>
+<rect x="1100.0" y="784.0" width="70.0" height="22.0" rx="4" fill="#7c3aed" stroke="#7c3aed" stroke-width="1"/>
+<text x="1135.0" y="799.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="700" fill="#ffffff">生态协议</text>
+<text x="1178.0" y="799.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="500" fill="#0f172a">OpenMDW-1.1；支持 mini-swe-agent/Claude Code/OpenHands</text>
+  <text x="44" y="880" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748b">数据依据：NVIDIA 官方 config.json、HuggingFace 模型卡 README.md 及官方研究博客 (2026-12-18)。</text>
+  <text x="1556" y="880" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-22</text>
+</svg>

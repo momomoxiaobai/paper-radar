@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="“改写—预训练鸿沟”：极简改写电路如何催生高结构信息（Epiplexity）">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="26" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="26" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0f172a">“改写—预训练鸿沟”：极简改写电路如何催生高结构信息（Epiplexity）</text>
+  <text x="68" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" fill="#475569">左侧揭示小模型靠短 RASP-L 注意力召回电路学会改写；右侧证明删减、可逆重排乃至虚构改写都能突破香农直觉、推高参数结构信息</text>
+  <rect x="40" y="124" width="710" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="157" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">左：为什么小模型就能学会改写？（RASP-L 极简电路）</text><line x1="58" y1="171" x2="732" y2="171" stroke="#e2e8f0" stroke-width="1.2"/><rect x="564" y="137" width="170" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="649.0" y="154" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">Section 4 &amp; App. D</text>
+<rect x="62.0" y="186.0" width="666.0" height="232.0" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+<text x="80.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">Proposition 4.1：上下文关联召回 + 模板填充 = 极短共享 RASP-L 程序</text>
+<rect x="80.0" y="228.0" width="196.0" height="114.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="92.0" y="249.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">源文档 x（键值对）</text>
+<text x="92.0" y="270.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="400" fill="#475569">Name  -&gt; Alice</text>
+<text x="92.0" y="290.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="400" fill="#475569">City  -&gt; Rome</text>
+<text x="92.0" y="310.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">指令 I: (City, QA)</text>
+<text x="92.0" y="330.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#64748b">零参数记忆需求</text>
+<line x1="278" y1="285" x2="306" y2="285" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+<rect x="310.0" y="228.0" width="196.0" height="114.0" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="322.0" y="249.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2563eb">RASP-L 单层核心查询</text>
+<text x="322.0" y="271.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="400" fill="#0f172a">prev = shift_right(x,1)</text>
+<text x="322.0" y="290.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="400" fill="#0f172a">keys = merge(src,plan)</text>
+<text x="322.0" y="309.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#0d9488">kqv(K, Q, V, a == b)</text>
+<text x="322.0" y="330.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#64748b">固定长度，跨主题复用</text>
+<line x1="508" y1="285" x2="536" y2="285" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+<rect x="540.0" y="228.0" width="172.0" height="114.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.2"/>
+<text x="552.0" y="249.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0d9488">改写输出 rewrite(x,I)</text>
+<text x="552.0" y="274.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Which city?</text>
+<text x="552.0" y="294.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">-&gt; Rome</text>
+<text x="552.0" y="322.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">RASP-MDL 优先学到</text>
+<text x="80.0" y="368.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">直觉解谜：为什么 1B–8B 小改写器在文献中屡屡打平甚至超越 12B–70B 大模型？</text>
+<text x="80.0" y="392.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="400" fill="#475569">因为改写只要求把上下文里的旧信息“搬运+换壳”，只需极短注意力电路即可泛化到未见实体。</text>
+<rect x="62.0" y="436.0" width="666.0" height="248.0" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="80.0" y="462.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">TinyLlama-1.1B-Chat 机械可解释性实证（Appendix D, Tables 6–9）</text>
+<text x="256.0" y="497.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">原始改写准确率（无消融）</text>
+<rect x="266" y="484" width="365" height="18" rx="4" fill="#f1f5f9"/>
+<rect x="266" y="484" width="362.8" height="18" rx="4" fill="#0d9488"/>
+<text x="636.8" y="497.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#0d9488">99.4%</text>
+<text x="256.0" y="528.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">替换源值后输出跟随率</text>
+<rect x="266" y="515" width="365" height="18" rx="4" fill="#f1f5f9"/>
+<rect x="266" y="515" width="362.4" height="18" rx="4" fill="#0d9488"/>
+<text x="636.4" y="528.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#0d9488">99.3%</text>
+<text x="256.0" y="559.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">切换风格→模板跟随率</text>
+<rect x="266" y="546" width="365" height="18" rx="4" fill="#f1f5f9"/>
+<rect x="266" y="546" width="365.0" height="18" rx="4" fill="#2563eb"/>
+<text x="639.0" y="559.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#2563eb">100.0%</text>
+<text x="256.0" y="590.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">随机消融 20 个注意力头</text>
+<rect x="266" y="577" width="365" height="18" rx="4" fill="#f1f5f9"/>
+<rect x="266" y="577" width="346.8" height="18" rx="4" fill="#059669"/>
+<text x="620.8" y="590.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#059669">≥95.0%</text>
+<text x="256.0" y="621.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">消融 Top-5 关键召回头</text>
+<rect x="266" y="608" width="365" height="18" rx="4" fill="#f1f5f9"/>
+<rect x="266" y="608" width="316.1" height="18" rx="4" fill="#d97706"/>
+<text x="590.1" y="621.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#d97706">86.6%</text>
+<text x="256.0" y="652.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">消融 Top-20（含 L18H6）</text>
+<rect x="266" y="639" width="365" height="18" rx="4" fill="#f1f5f9"/>
+<rect x="266" y="639" width="187.6" height="18" rx="4" fill="#dc2626"/>
+<text x="461.6" y="652.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#dc2626">51.4%</text>
+<text x="80.0" y="672.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#2563eb">头号召回头 L18H6 将 0.59–0.87 注意力锁死在目标字段值上（其余字段 ≤0.14），直接坐实 kqv 回路！</text>
+<rect x="62.0" y="700.0" width="666.0" height="134.0" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
+<text x="80.0" y="725.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="700" fill="#d97706">Q1 实测铁证：改写器自己根本不会做下游任务！（Table 2）</text>
+<rect x="80.0" y="740.0" width="200.0" height="78.0" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1"/>
+<text x="180.0" y="761.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">知识抽取 Extraction</text>
+<text x="180.0" y="783.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">改写 91.6%</text>
+<text x="180.0" y="805.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#dc2626">自身 OOD 6.3%</text>
+<rect x="294.0" y="740.0" width="200.0" height="78.0" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1"/>
+<text x="394.0" y="761.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">知识反转 Reversal</text>
+<text x="394.0" y="783.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">改写 100.0%</text>
+<text x="394.0" y="805.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#dc2626">自身 OOD 0.0%</text>
+<rect x="508.0" y="740.0" width="200.0" height="78.0" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1"/>
+<text x="608.0" y="761.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">两跳组合 Composition</text>
+<text x="608.0" y="783.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">改写 100.0%</text>
+<text x="608.0" y="805.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#dc2626">自身 OOD 0.7%</text>
+<line x1="752" y1="486" x2="788" y2="486" stroke="#7c3aed" stroke-width="3.2" marker-end="url(#arrow-violet)"/>
+<rect x="712.0" y="434.0" width="118.0" height="38.0" rx="19" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="771.0" y="458.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#7c3aed">改写—预训练鸿沟</text>
+<rect x="792" y="124" width="768" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="812" y="157" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">右：零新增香农信息，如何推高计算受限信息 S(x)？</text><line x1="810" y1="171" x2="1542" y2="171" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1318" y="137" width="226" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1431.0" y="154" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#7c3aed">Section 5 · Props 5.1–5.3</text>
+<rect x="814.0" y="186.0" width="724.0" height="96.0" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3"/>
+<text x="832.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#7c3aed">两段式 MDL 与计算受限结构信息（Epiplexity）</text>
+<text x="832.0" y="238.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.8" font-weight="700" fill="#0f172a">L(x, p) = |p| + (-log p(x))   |   S(x) := |p*|  (p* 仅限多项式时间模型类 P)</text>
+<text x="832.0" y="265.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#475569">核心洞察：数据处理不等式限制香农信息，但改写通过改变预测难题，迫使参数吸收隐规律→ S(x) 飙升！</text>
+<rect x="814.0" y="302.0" width="724.0" height="144.0" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<rect x="814" y="302" width="8" height="144" rx="4" fill="#2563eb"/>
+<text x="834.0" y="328.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="700" fill="#2563eb">1. 删减改写 Deletion（Prop 5.1 · 对应摘要 Summarization）</text>
+<rect x="834.0" y="338.0" width="688.0" height="30.0" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+<text x="846.0" y="358.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#0f172a">源：(z, a, f_z(a))  ──删去密钥 z──▶  改写：(a, f_z(a))</text>
+<text x="834.0" y="390.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">源文档给出密钥 z，短模型直接算 f_z(a) 无需记规则；删去 z 后，MDL 逼迫学习者把共享规则 z 压进参数！</text>
+<text x="834.0" y="424.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#2563eb">理论界：S(x_z) &lt; C &lt; ⌊log m⌋ &lt; S(rewrite(x_z, I_del))   （无界拉大）</text>
+<rect x="814.0" y="462.0" width="724.0" height="144.0" rx="10" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
+<rect x="814" y="462" width="8" height="144" rx="4" fill="#0d9488"/>
+<text x="834.0" y="488.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="700" fill="#0d9488">2. 重排改写 Reordering（Prop 5.2 · 对应维基/QA 改写）</text>
+<rect x="834.0" y="498.0" width="688.0" height="30.0" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/>
+<text x="846.0" y="518.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#0f172a">源：(z, a, f_z(a))  ──可逆调序──▶  改写：(a, f_z(a), z)</text>
+<text x="834.0" y="550.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">信息零丢失！但在因果自回归掩码下，预测 f_z(a) 时 z 尚未出现，无法抄上下文，同样逼迫参数编码规则！</text>
+<text x="834.0" y="584.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#0d9488">理论界：S(x_z) &lt; C &lt; ⌊log m⌋ &lt; S(rewrite(x_z, I_ord))   （无损也可涨 S）</text>
+<rect x="814.0" y="622.0" width="724.0" height="144.0" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
+<rect x="814" y="622" width="8" height="144" rx="4" fill="#dc2626"/>
+<text x="834.0" y="648.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="700" fill="#dc2626">3. 虚构改写 Fictional（Prop 5.3 · 对应 Bichsel's Revenge）</text>
+<rect x="834.0" y="658.0" width="688.0" height="30.0" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+<text x="846.0" y="678.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#0f172a">保真复述：(z, a, f_z(a), a, f_z(a))  vs  虚构改写：(z, a, f_z(a), π_w(a), f_z(π_w(a)))</text>
+<text x="834.0" y="710.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">保真复述毫无新结构；虚构改写借未公开置换种子 w 构造跨样本关联 π_w(a)，逼迫模型学习隐藏置换规律！</text>
+<text x="834.0" y="744.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#dc2626">理论界：max{ S(x_z), S(I_fact) } &lt; C &lt; ⌊log m⌋ &lt; S(I_fic)   （虚构反超保真）</text>
+<rect x="814.0" y="782.0" width="724.0" height="52.0" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+<text x="832.0" y="804.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.3" font-weight="700" fill="#059669">范式重构：合成数据设计的目标不应仅是“忠实保真”或“风格对齐下游任务”，</text>
+<text x="832.0" y="824.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.3" font-weight="700" fill="#0f172a">而是“用对改写器低复杂度的变换，为学习者制造高 Epiplexity 的结构化预测难题”。</text>
+  <text x="44" y="880" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748b">数据来源：Park et al. (2026), arXiv:2612.30115 Sections 4–5, Propositions 4.1 &amp; 5.1–5.3, Table 2 &amp; Appendix D (Tables 6–9)</text>
+  <text x="1556" y="880" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-22</text>
+</svg>

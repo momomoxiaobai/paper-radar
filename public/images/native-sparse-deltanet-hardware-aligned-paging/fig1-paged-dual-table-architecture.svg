@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="图 1：Native Sparse DeltaNet (NSD) 硬件对齐 4 KiB 双表分页记忆架构">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="26" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="26" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0f172a">图 1：Native Sparse DeltaNet (NSD) 硬件对齐 4 KiB 双表分页记忆架构</text>
+  <text x="68" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" fill="#475569">将线性注意力递归状态拆解为“只读共享预训练表 M0 + 零衰减私有会话表 ΔSt”，以 4 KiB 页对齐兼得 O(1) 访存与长程召回</text>
+  <rect x="40" y="126" width="485" height="722" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="159" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">寻址演进：为何必须 4 KiB 页对齐</text><line x1="58" y1="173" x2="507" y2="173" stroke="#e2e8f0" stroke-width="1.2"/><rect x="387" y="139" width="122" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="448.0" y="156" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">4 KiB Paging</text>
+<rect x="62.0" y="192.0" width="441.0" height="180.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="78.0" y="206.0" width="178.0" height="26.0" rx="13.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/><text x="167.0" y="223.7" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">1. 稠密递归 (GDN / KDA)</text>
+<text x="272.0" y="224.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">全矩阵每步更新</text>
+<rect x="78.0" y="246.0" width="118.0" height="108.0" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<line x1="78.0" y1="267.6" x2="196.0" y2="267.6" stroke="#fcd34d" stroke-width="1.0"/>
+<line x1="101.6" y1="246.0" x2="101.6" y2="354.0" stroke="#fcd34d" stroke-width="1.0"/>
+<line x1="78.0" y1="289.2" x2="196.0" y2="289.2" stroke="#fcd34d" stroke-width="1.0"/>
+<line x1="125.2" y1="246.0" x2="125.2" y2="354.0" stroke="#fcd34d" stroke-width="1.0"/>
+<line x1="78.0" y1="310.8" x2="196.0" y2="310.8" stroke="#fcd34d" stroke-width="1.0"/>
+<line x1="148.8" y1="246.0" x2="148.8" y2="354.0" stroke="#fcd34d" stroke-width="1.0"/>
+<line x1="78.0" y1="332.4" x2="196.0" y2="332.4" stroke="#fcd34d" stroke-width="1.0"/>
+<line x1="172.4" y1="246.0" x2="172.4" y2="354.0" stroke="#fcd34d" stroke-width="1.0"/>
+<text x="137.0" y="305.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#d97706">St (dk × dv)</text>
+<text x="214.0" y="266.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="500" fill="#0f172a">• 状态固定 ~12 MiB，O(1) 解码</text>
+<text x="214.0" y="290.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="500" fill="#0f172a">• 每步写全表 O(dk·dv)，容量受限</text>
+<text x="214.0" y="314.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="500" fill="#dc2626">• 依赖指数衰减，长程召回易遗忘</text>
+<text x="214.0" y="340.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="600" fill="#475569">瓶颈：扩大状态会成倍增加单步算力</text>
+<rect x="62.0" y="392.0" width="441.0" height="192.0" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<rect x="78.0" y="406.0" width="178.0" height="26.0" rx="13.0" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2"/><text x="167.0" y="423.7" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#dc2626">2. 单行稀疏 SDM (r=1)</text>
+<text x="272.0" y="424.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#dc2626">64 条散落 256 B 行</text>
+<rect x="78.0" y="446.0" width="118.0" height="120.0" rx="6" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
+<rect x="86.0" y="454.0" width="102.0" height="8.0" rx="2" fill="#dc2626" stroke="#dc2626" stroke-width="0"/>
+<rect x="86.0" y="474.0" width="102.0" height="8.0" rx="2" fill="#dc2626" stroke="#dc2626" stroke-width="0"/>
+<rect x="86.0" y="498.0" width="102.0" height="8.0" rx="2" fill="#dc2626" stroke="#dc2626" stroke-width="0"/>
+<rect x="86.0" y="520.0" width="102.0" height="8.0" rx="2" fill="#dc2626" stroke="#dc2626" stroke-width="0"/>
+<rect x="86.0" y="548.0" width="102.0" height="8.0" rx="2" fill="#dc2626" stroke="#dc2626" stroke-width="0"/>
+<rect x="86.0" y="464.0" width="102.0" height="6.0" rx="2" fill="#e2e8f0" stroke="#e2e8f0" stroke-width="0"/>
+<rect x="86.0" y="486.0" width="102.0" height="6.0" rx="2" fill="#e2e8f0" stroke="#e2e8f0" stroke-width="0"/>
+<rect x="86.0" y="510.0" width="102.0" height="6.0" rx="2" fill="#e2e8f0" stroke="#e2e8f0" stroke-width="0"/>
+<rect x="86.0" y="534.0" width="102.0" height="6.0" rx="2" fill="#e2e8f0" stroke="#e2e8f0" stroke-width="0"/>
+<text x="214.0" y="468.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="500" fill="#0f172a">• 64 个独立行地址，破坏内存局部性</text>
+<text x="214.0" y="492.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="500" fill="#0f172a">• 整页 DMA 搬运夹带大量无关冷行</text>
+<text x="214.0" y="516.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.0" font-weight="700" fill="#dc2626">• 块状 WY 训练内核：172 ms</text>
+<text x="214.0" y="542.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#dc2626">• 优化不稳定：4K PPL 退化至 25.43</text>
+<text x="214.0" y="566.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="600" fill="#475569">瓶颈：寻址与访存碎片吞噬稀疏红利</text>
+<rect x="62.0" y="604.0" width="441.0" height="224.0" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.8"/>
+<rect x="78.0" y="618.0" width="206.0" height="26.0" rx="13.0" fill="#0d9488" stroke="#0d9488" stroke-width="1.2"/><text x="181.0" y="635.7" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#ffffff">3. NSD 块稀疏分页 (r=16)</text>
+<text x="296.0" y="636.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0d9488">4 × 4 KiB 连续页</text>
+<rect x="78.0" y="658.0" width="118.0" height="152.0" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
+<rect x="86.0" y="666.0" width="102.0" height="28.0" rx="4" fill="#0d9488" stroke="#5eead4" stroke-width="1.0"/>
+<text x="137.0" y="684.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">p0: 16×128</text>
+<rect x="86.0" y="702.0" width="102.0" height="28.0" rx="4" fill="#f1f5f9" stroke="#5eead4" stroke-width="1.0"/>
+<text x="137.0" y="720.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#64748b">p1: 16×128</text>
+<rect x="86.0" y="738.0" width="102.0" height="28.0" rx="4" fill="#0d9488" stroke="#5eead4" stroke-width="1.0"/>
+<text x="137.0" y="756.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">p2: 16×128</text>
+<rect x="86.0" y="774.0" width="102.0" height="28.0" rx="4" fill="#0d9488" stroke="#5eead4" stroke-width="1.0"/>
+<text x="137.0" y="792.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">p3: 16×128</text>
+<text x="214.0" y="678.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#0f172a">• 路由地址数缩减 16× (W=4 页/组)</text>
+<text x="214.0" y="703.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#0f172a">• 对齐 Linux 4 KiB OS 基础页零浪费</text>
+<text x="214.0" y="728.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="500" fill="#0f172a">• 页内方向 k_loc ∈ S^15 支持 16 正交槽</text>
+<text x="214.0" y="754.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="700" fill="#0d9488">• WY 并行训练：29 ms（提速 5.9×）</text>
+<text x="214.0" y="780.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#2563eb">• 解码卸载至 CPU 锁页内存：省 85% 显存</text>
+<text x="214.0" y="806.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="600" fill="#334155">公式：z_t = a_t ⊗ k_loc,t ∈ R^(Pr)</text>
+<rect x="548" y="126" width="1012" height="722" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="568" y="159" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">Native Sparse DeltaNet (NSD) 层内双分支与读写分离机制</text><line x1="566" y1="173" x2="1542" y2="173" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1414" y="139" width="130" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1479.0" y="156" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">3:1 KDA + NSD</text>
+<rect x="572.0" y="188.0" width="964.0" height="66.0" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="590.0" y="226.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">3:1 纯线性主干循环：</text>
+<rect x="735.0" y="202.0" width="138.0" height="38.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="804.0" y="226.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#334155">KDA 层 1</text>
+<line x1="873.0" y1="221.0" x2="903.0" y2="221.0" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+<rect x="907.0" y="202.0" width="138.0" height="38.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="976.0" y="226.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#334155">KDA 层 2</text>
+<line x1="1045.0" y1="221.0" x2="1075.0" y2="221.0" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+<rect x="1079.0" y="202.0" width="138.0" height="38.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="1148.0" y="226.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#334155">KDA 层 3</text>
+<line x1="1217.0" y1="221.0" x2="1247.0" y2="221.0" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+<rect x="1251.0" y="202.0" width="138.0" height="38.0" rx="8" fill="#0d9488" stroke="#0d9488" stroke-width="1.4"/>
+<text x="1320.0" y="226.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#ffffff">NSD 记忆层</text>
+<text x="1432.0" y="217.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">×6 组 (24L)</text>
+<text x="1432.0" y="236.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#475569">全程无 KV 缓存</text>
+<rect x="572.0" y="286.0" width="102.0" height="64.0" rx="10" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<text x="623.0" y="315.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#ffffff">输入 x_t</text>
+<text x="623.0" y="336.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#cbd5e1">当前 Token</text>
+<rect x="714.0" y="274.0" width="344.0" height="178.0" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="732.0" y="300.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#d97706">分支 A：局部 KDA + 残差写门</text>
+<rect x="732.0" y="314.0" width="146.0" height="70.0" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="805.0" y="338.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">局部稠密状态 S_f</text>
+<text x="805.0" y="358.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="500" fill="#475569">输出 y_kda,t</text>
+<text x="805.0" y="375.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#d97706">局部残差 e_t</text>
+<line x1="878.0" y1="349.0" x2="904.0" y2="349.0" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+<rect x="908.0" y="314.0" width="134.0" height="70.0" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="975.0" y="336.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#d97706">动态写门 g_w</text>
+<text x="975.0" y="355.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0f172a">s_g,t &gt; τ_g 才写</text>
+<text x="975.0" y="373.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">目标写率 κ=20%</text>
+<text x="732.0" y="408.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0f172a">核心直觉：局部上下文能猜对的词直接跳过写入，</text>
+<text x="732.0" y="428.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#d97706">只有高“意外度”Token 才开启写步长 b_g,t &gt; 0</text>
+<text x="732.0" y="444.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#475569">训练动态调 τ_g，推理冻结保证严格前缀因果</text>
+<rect x="714.0" y="476.0" width="344.0" height="198.0" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="732.0" y="502.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#7c3aed">分支 B：PKM 乘积键路由器 (G=4 组)</text>
+<rect x="732.0" y="516.0" width="308.0" height="56.0" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="746.0" y="538.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="600" fill="#0f172a">文档隔离 4-token 因果卷积 u_t = SiLU(Conv4(x))</text>
+<text x="746.0" y="558.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="500" fill="#475569">写 c_key 融 u_{t-1}+u_t；读 c_qry = u_t</text>
+<rect x="732.0" y="584.0" width="146.0" height="74.0" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="805.0" y="606.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.3" font-weight="700" fill="#7c3aed">页级寻址 (PKM)</text>
+<text x="805.0" y="626.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">码本 k1×k2 选 Top-4</text>
+<text x="805.0" y="645.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#334155">idx_w / idx_r (W=R=4)</text>
+<rect x="892.0" y="584.0" width="148.0" height="74.0" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="966.0" y="606.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.3" font-weight="700" fill="#7c3aed">页内方向投影</text>
+<text x="966.0" y="626.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">L2 归一单位向量</text>
+<text x="966.0" y="645.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#334155">k_loc, q_loc ∈ S^15</text>
+<path d="M 674 308 L 694 308 L 694 348 L 710 348" fill="none" stroke="#d97706" stroke-width="2.0" marker-end="url(#arrow-amber)"/>
+<path d="M 674 330 L 694 330 L 694 560 L 710 560" fill="none" stroke="#7c3aed" stroke-width="2.0" marker-end="url(#arrow-violet)"/>
+<rect x="1106.0" y="274.0" width="430.0" height="192.0" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+<text x="1124.0" y="300.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0d9488">私有会话表 ΔS_t（零衰减 α≡1，CoW / Host DRAM）</text>
+<rect x="1124.0" y="314.0" width="394.0" height="62.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
+<text x="1138.0" y="336.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#0f172a">1. 联合预测：v̂_t = Σ γ_m ΔS_{t-1}[p_m]^T k_loc,t</text>
+<text x="1138.0" y="359.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">2. 共享残差更新：ΔS_t += b_t · z_t (v_s,t - v̂_t)^T</text>
+<text x="1124.0" y="398.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#0f172a">• 仅改写被选中的 W=4 页，未写页保持 ∅ 延迟分配</text>
+<text x="1124.0" y="420.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#0f172a">• 同页正交方向 q_loc^T k_loc = 0 互不串扰（16 槽/页）</text>
+<text x="1124.0" y="444.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0d9488">• 记忆视界 τ_mem=Pr/(b̄κ)：容量×2 或写率÷2 视界翻倍</text>
+<rect x="1106.0" y="486.0" width="430.0" height="188.0" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="1124.0" y="512.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">共享预训练表 M_0（只读冻结，多并发共享 1 份）</text>
+<rect x="1124.0" y="526.0" width="394.0" height="54.0" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="1138.0" y="548.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">同地址并行读取 (共享 idx_r, ρ_n, q_loc,t)：</text>
+<text x="1138.0" y="568.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">y_t(M) = Σ ρ_n M[p'_n]^T q_loc,t,  M ∈ {M_0, ΔS_t}</text>
+<text x="1124.0" y="602.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#0f172a">• 存储跨文档语言与事实先验（1.3B 主模型 1.5 GiB BF16）</text>
+<text x="1124.0" y="624.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#0f172a">• 推理期严格只读：避免会话写入污染全局参数知识</text>
+<text x="1124.0" y="648.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#2563eb">• 解码并发红利：GPU 常驻 1 份 M_0，各请求仅留私有 ΔS_t</text>
+<line x1="1058.0" y1="349.0" x2="1102.0" y2="349.0" stroke="#d97706" stroke-width="2.0" marker-end="url(#arrow-amber)"/>
+<text x="1080.0" y="340.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">b_t</text>
+<path d="M 1058 530 L 1082 530 L 1082 395 L 1102 395" fill="none" stroke="#7c3aed" stroke-width="1.9" marker-end="url(#arrow-violet)"/>
+<line x1="1058.0" y1="575.0" x2="1102.0" y2="575.0" stroke="#7c3aed" stroke-width="1.9" marker-end="url(#arrow-violet)"/>
+<text x="1080.0" y="565.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#7c3aed">idx_r</text>
+<rect x="572.0" y="704.0" width="964.0" height="124.0" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+<text x="592.0" y="732.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#059669">自适应范数比门控融合（Norm-Ratio Adaptive Readout Fusion）</text>
+<rect x="592.0" y="746.0" width="562.0" height="64.0" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="608.0" y="770.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.6" font-weight="700" fill="#0f172a">ỹ_t = y_kda,t + g_1,t(x_t, η_Δ,t) ⊙ u_0,t + g_2,t(x_t) ⊙ u_Δ,t</text>
+<text x="608.0" y="796.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="500" fill="#475569">g_1,t = σ(W_g1 x_t + c_g1 − ζ·η_Δ,t),  η_Δ ≈ ||y_Δ||_F / (||y_0||_F+0.1)</text>
+<rect x="1174.0" y="746.0" width="342.0" height="64.0" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="1190.0" y="770.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#059669">动态覆盖机理：</text>
+<text x="1190.0" y="792.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0f172a">会话证据 ||y_Δ|| 越强 → η_Δ 越大 → 自动压低 M_0</text>
+<path d="M 694 452 L 694 700" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-amber)"/>
+<text x="660.0" y="686.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">y_kda,t</text>
+<path d="M 1320 466 L 1320 480 L 1546 480 L 1546 765 L 1538 765" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+<line x1="1320.0" y1="674.0" x2="1320.0" y2="700.0" stroke="#2563eb" stroke-width="2.0" marker-end="url(#arrow-blue)"/>
+<text x="1330.0" y="692.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">y_0,t &amp; y_Δ,t</text>
+  <text x="44" y="880" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748b">数据与架构依据：Native Sparse DeltaNet (arXiv:2612.30355, Fig. 1–2, Sec. 3.1–3.4, App. A.3)</text>
+  <text x="1556" y="880" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-22</text>
+</svg>

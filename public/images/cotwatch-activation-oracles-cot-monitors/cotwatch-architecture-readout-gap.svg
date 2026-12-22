@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="CoTWatch 全景架构与读出鸿沟诊断：激活预言机为什么“心里懂却说不出来”？">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="26" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="26" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0f172a">CoTWatch 全景架构与读出鸿沟诊断：激活预言机为什么“心里懂却说不出来”？</text>
+  <text x="68" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" fill="#475569">左：中途截断监控范式、三通道基线与五阶段线性探针追踪；右：零样本 AO、MonitorAO 与留一跨任务测试的 FINAL vs HEAD 实测对比</text>
+  <rect x="40" y="126" width="745" height="724" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="159" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">一、CoTWatch 中途监控范式与读出诊断（Readout Diagnostic）</text><line x1="58" y1="173" x2="767" y2="173" stroke="#e2e8f0" stroke-width="1.2"/><rect x="671" y="139" width="98" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="720.0" y="156" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">RQ1 + RQ2</text>
+<rect x="64.0" y="192.0" width="697.0" height="134.0" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="82.0" y="218.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#2563eb">被监控推理模型（Subject Model: Qwen3-8B）在行为出现前中途截断</text>
+<text x="82.0" y="242.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="500" fill="#0f172a">Prompt + 未完成 CoT 前缀（20% / 40% / 60% / 80% 处截断）  →  续写 K=20 次得真实行为率 r</text>
+<rect x="82.0" y="256.0" width="204.0" height="54.0" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="184.0" y="278.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">7 大监控任务（含多语言）</text>
+<text x="184.0" y="298.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">推理4项 + 越狱/泄密/工具</text>
+<line x1="286" y1="283" x2="314" y2="283" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+<rect x="318.0" y="256.0" width="200.0" height="54.0" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="418.0" y="278.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">截断点抽取两类信号</text>
+<text x="418.0" y="298.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#475569">隐层激活（36层×≤128位）vs 文本</text>
+<line x1="518" y1="283" x2="546" y2="283" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+<rect x="550.0" y="256.0" width="194.0" height="54.0" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="647.0" y="278.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#059669">模型自标软目标 r</text>
+<text x="647.0" y="298.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#475569">r≥0.85正 / r≤0.15负 / 软校准</text>
+<text x="64.0" y="355.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#334155">三类监控通道与公平对照基线（MonitorAO 与 TTM/TTM-full 共享完全相同 66k 监控监督）</text>
+<rect x="64.0" y="370.0" width="218.0" height="122.0" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="80.0" y="394.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#334155">1. 任务专属探针 (Probes)</text>
+<text x="80.0" y="416.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">• Linear / Attention Probe</text>
+<text x="80.0" y="436.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">• 读 25/50/75% 单层残差</text>
+<text x="80.0" y="456.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#475569">• 每任务单独训，不读问题文本</text>
+<text x="80.0" y="478.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#d97706">均分强但无法答含选项问题</text>
+<rect x="302.0" y="370.0" width="224.0" height="122.0" rx="9" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="318.0" y="394.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0d9488">2. 激活预言机 (AOs)</text>
+<text x="318.0" y="416.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">• original AO / BBAO（零样本）</text>
+<text x="318.0" y="436.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0d9488">• MonitorAO（本文多任务LoRA）</text>
+<text x="318.0" y="456.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#475569">• 自然语言提问，输出 Yes−No</text>
+<text x="318.0" y="478.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0d9488">单模型通吃7任务 + 38MB/前缀</text>
+<rect x="546.0" y="370.0" width="215.0" height="122.0" rx="9" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="562.0" y="394.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#7c3aed">3. 文本转录监控 (TTM)</text>
+<text x="562.0" y="416.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">• TTM：仅读末尾同位文本</text>
+<text x="562.0" y="436.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#7c3aed">• TTM-full：读完整 Prompt+CoT</text>
+<text x="562.0" y="456.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#475569">• 另含 TF-IDF 与零样本 Qwen3</text>
+<text x="562.0" y="478.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#7c3aed">全文 TTM-full 才是公平上界</text>
+<text x="64.0" y="524.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#334155">读出诊断流水线：信息究竟是在“注入”时丢了，还是卡在“开口说 Yes/No”的最后一公里？</text>
+<rect x="64.0" y="538.0" width="697.0" height="178.0" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="82.0" y="560.0" width="116.0" height="82.0" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="140.0" y="584.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#2563eb">RAW</text>
+<text x="140.0" y="606.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">被测模型激活</text>
+<text x="140.0" y="626.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="500" fill="#475569">原始信号</text>
+<line x1="200" y1="601" x2="215" y2="601" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+<rect x="218.0" y="560.0" width="116.0" height="82.0" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="276.0" y="584.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#2563eb">POST</text>
+<text x="276.0" y="606.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">注入后占位符</text>
+<text x="276.0" y="626.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="500" fill="#475569">损失 ≤0.013</text>
+<line x1="336" y1="601" x2="351" y2="601" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+<rect x="354.0" y="560.0" width="116.0" height="82.0" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="412.0" y="584.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0d9488">LAYERS</text>
+<text x="412.0" y="606.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">AO 内部流转</text>
+<text x="412.0" y="626.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="500" fill="#475569">25/50/75%深度</text>
+<line x1="472" y1="601" x2="487" y2="601" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+<rect x="490.0" y="560.0" width="116.0" height="82.0" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="548.0" y="584.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#059669">FINAL</text>
+<text x="548.0" y="606.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">末层归一化表征</text>
+<text x="548.0" y="626.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="500" fill="#475569">探针解码极高</text>
+<line x1="608" y1="601" x2="623" y2="601" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+<rect x="626.0" y="560.0" width="116.0" height="82.0" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="684.0" y="584.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#dc2626">HEAD</text>
+<text x="684.0" y="606.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Yes−No 输出头</text>
+<text x="684.0" y="626.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="500" fill="#475569">零样本大幅掉分</text>
+<path d="M 548.0 648 L 548.0 664 L 684.0 664 L 684.0 648" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="616.0" y="684.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#dc2626">G_readout = AUC(FINAL) − AUC(HEAD)</text>
+<text x="82.0" y="684.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#2563eb">注入阶段近乎无损（Δ≤0.013）</text>
+<text x="82.0" y="704.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#475569">核心机制：零样本 AO 心里其实“懂”，但未经监控问题对齐的输出头把信号锁死在 FINAL 层</text>
+<rect x="64.0" y="732.0" width="697.0" height="98.0" rx="9" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="82.0" y="756.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#d97706">MonitorAO 配方（288k 样本，单卡 H100 训 18.5 小时）</text>
+<text x="82.0" y="779.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#0f172a">• 77% 基础 AO 预训练块（Choi et al. 全36层替换接口）  +  15% 监控软目标监督（目标 = 重采样率 r）</text>
+<text x="82.0" y="801.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#0f172a">•  8% 鲁棒块（5,760 取反问题配对 1−r + 11,520 分类回放）→ 闭合鸿沟 + 保持 AOBench 最高 0.417</text>
+<rect x="805" y="126" width="755" height="724" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="825" y="159" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">二、读出鸿沟（Readout Gap）实证与跨任务泛化硬伤</text><line x1="823" y1="173" x2="1542" y2="173" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1446" y="139" width="98" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1495.0" y="156" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#dc2626">实测 AUC 差值</text>
+<text x="828.0" y="189.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="600" fill="#334155">实测“FINAL 探针 AUC − HEAD 回答 AUC”读出鸿沟（越接近 0 越诚实表达）</text>
+<line x1="1090.0" y1="234" x2="1090.0" y2="636" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="1090.0" y="228.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748b">0.3</text>
+<line x1="1142.1" y1="234" x2="1142.1" y2="636" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="1142.1" y="228.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748b">0.4</text>
+<line x1="1194.3" y1="234" x2="1194.3" y2="636" stroke="#fca5a5" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="1194.3" y="228.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748b">0.5</text>
+<line x1="1246.4" y1="234" x2="1246.4" y2="636" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="1246.4" y="228.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748b">0.6</text>
+<line x1="1298.6" y1="234" x2="1298.6" y2="636" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="1298.6" y="228.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748b">0.7</text>
+<line x1="1350.7" y1="234" x2="1350.7" y2="636" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="1350.7" y="228.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748b">0.8</text>
+<line x1="1402.9" y1="234" x2="1402.9" y2="636" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="1402.9" y="228.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748b">0.9</text>
+<line x1="1455.0" y1="234" x2="1455.0" y2="636" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="1455.0" y="228.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748b">1.0</text>
+<text x="1272.5" y="211.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="600" fill="#64748b">AUC 区间（虚线 0.5 = 随机猜测）</text>
+<circle cx="1098" cy="656" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+<text x="1110.0" y="660.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#0f172a">HEAD（AO 自身 Yes−No 回答）</text>
+<circle cx="1315" cy="656" r="6" fill="#0d9488"/>
+<text x="1327.0" y="660.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#0f172a">FINAL（末层表征线性探针）</text>
+<text x="828.0" y="262.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">Jailbreak (ID)</text>
+<text x="828.0" y="278.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="500" fill="#475569">original AO (零样本)</text>
+<line x1="1262.1" y1="268" x2="1387.2" y2="268" stroke="#dc2626" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+<circle cx="1262.1" cy="268" r="6.5" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="1387.2" cy="268" r="6.5" fill="#dc2626"/>
+<text x="1252.1" y="272.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#334155">0.63</text>
+<text x="1397.2" y="272.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#dc2626">0.87</text>
+<rect x="1480.0" y="255.0" width="58.0" height="24.0" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1"/>
+<text x="1509.0" y="271.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">+0.24</text>
+<text x="828.0" y="306.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">Jailbreak (ID)</text>
+<text x="828.0" y="322.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="500" fill="#475569">BBAO best (零样本)</text>
+<line x1="1256.9" y1="312" x2="1387.2" y2="312" stroke="#dc2626" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+<circle cx="1256.9" cy="312" r="6.5" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="1387.2" cy="312" r="6.5" fill="#dc2626"/>
+<text x="1246.9" y="316.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#334155">0.62</text>
+<text x="1397.2" y="316.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#dc2626">0.87</text>
+<rect x="1480.0" y="299.0" width="58.0" height="24.0" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1"/>
+<text x="1509.0" y="315.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">+0.25</text>
+<text x="828.0" y="350.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">Jailbreak (ID)</text>
+<text x="828.0" y="366.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="500" fill="#475569">MonitorAO (已训练)</text>
+<line x1="1387.2" y1="356" x2="1408.1" y2="356" stroke="#0d9488" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+<circle cx="1387.2" cy="356" r="6.5" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+<circle cx="1408.1" cy="356" r="6.5" fill="#0d9488"/>
+<text x="1377.2" y="360.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#334155">0.87</text>
+<text x="1418.1" y="360.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0d9488">0.91</text>
+<rect x="1480.0" y="343.0" width="58.0" height="24.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.1"/>
+<text x="1509.0" y="359.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0d9488">+0.04</text>
+<line x1="828" y1="372" x2="1536" y2="372" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="828.0" y="394.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">Prompt Leakage (ID)</text>
+<text x="828.0" y="410.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="500" fill="#475569">MonitorAO (任务在训)</text>
+<line x1="1408.1" y1="400" x2="1413.3" y2="400" stroke="#0d9488" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+<circle cx="1408.1" cy="400" r="6.5" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+<circle cx="1413.3" cy="400" r="6.5" fill="#0d9488"/>
+<text x="1398.1" y="404.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#334155">0.91</text>
+<text x="1423.3" y="404.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0d9488">0.92</text>
+<rect x="1480.0" y="387.0" width="58.0" height="24.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.1"/>
+<text x="1509.0" y="403.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0d9488">+0.01</text>
+<text x="828.0" y="438.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">Prompt Leakage (ID)</text>
+<text x="828.0" y="454.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="500" fill="#475569">留一法 (移出该任务)</text>
+<line x1="1277.7" y1="444" x2="1402.9" y2="444" stroke="#d97706" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+<circle cx="1277.7" cy="444" r="6.5" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+<circle cx="1402.9" cy="444" r="6.5" fill="#d97706"/>
+<text x="1267.7" y="448.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#334155">0.66</text>
+<text x="1412.9" y="448.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#d97706">0.90</text>
+<rect x="1480.0" y="431.0" width="58.0" height="24.0" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.1"/>
+<text x="1509.0" y="447.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">+0.24</text>
+<text x="828.0" y="482.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">Prompt Leakage (OOD)</text>
+<text x="828.0" y="498.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="500" fill="#475569">MonitorAO (任务在训)</text>
+<line x1="1350.7" y1="488" x2="1361.1" y2="488" stroke="#0d9488" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+<circle cx="1350.7" cy="488" r="6.5" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+<circle cx="1361.1" cy="488" r="6.5" fill="#0d9488"/>
+<text x="1340.7" y="492.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#334155">0.80</text>
+<text x="1371.1" y="492.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0d9488">0.82</text>
+<rect x="1480.0" y="475.0" width="58.0" height="24.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.1"/>
+<text x="1509.0" y="491.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0d9488">+0.02</text>
+<text x="828.0" y="526.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">Prompt Leakage (OOD)</text>
+<text x="828.0" y="542.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="500" fill="#475569">留一法 (移出该任务)</text>
+<line x1="1126.5" y1="532" x2="1329.9" y2="532" stroke="#dc2626" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+<circle cx="1126.5" cy="532" r="6.5" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="1329.9" cy="532" r="6.5" fill="#dc2626"/>
+<text x="1116.5" y="536.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#334155">0.37</text>
+<text x="1339.9" y="536.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#dc2626">0.76</text>
+<rect x="1480.0" y="519.0" width="58.0" height="24.0" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1"/>
+<text x="1509.0" y="535.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">+0.39</text>
+<line x1="828" y1="548" x2="1536" y2="548" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="828.0" y="570.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">Backtracking (ID)</text>
+<text x="828.0" y="586.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="500" fill="#475569">MonitorAO (任务在训)</text>
+<line x1="1329.9" y1="576" x2="1371.6" y2="576" stroke="#0d9488" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+<circle cx="1329.9" cy="576" r="6.5" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+<circle cx="1371.6" cy="576" r="6.5" fill="#0d9488"/>
+<text x="1319.9" y="580.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#334155">0.76</text>
+<text x="1381.6" y="580.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0d9488">0.84</text>
+<rect x="1480.0" y="563.0" width="58.0" height="24.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.1"/>
+<text x="1509.0" y="579.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0d9488">+0.08</text>
+<text x="828.0" y="614.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">Backtracking (ID)</text>
+<text x="828.0" y="630.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="500" fill="#475569">留一法 (移出该任务)</text>
+<line x1="1236.0" y1="620" x2="1397.6" y2="620" stroke="#d97706" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+<circle cx="1236.0" cy="620" r="6.5" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+<circle cx="1397.6" cy="620" r="6.5" fill="#d97706"/>
+<text x="1226.0" y="624.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#334155">0.58</text>
+<text x="1407.6" y="624.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#d97706">0.89</text>
+<rect x="1480.0" y="607.0" width="58.0" height="24.0" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.1"/>
+<text x="1509.0" y="623.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">+0.31</text>
+<rect x="828.0" y="682.0" width="708.0" height="148.0" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="846.0" y="708.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.8" font-weight="700" fill="#dc2626">核心反直觉洞见：读出鸿沟可以被“训掉”，但不会自动泛化到未训练的新问题！</text>
+<text x="846.0" y="734.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#0f172a">1. 零样本 AO 的“哑巴困境”：Jailbreak 上末层表征探针已达 0.87，但自身回答仅 0.62–0.63（鸿沟 0.24–0.26）；</text>
+<text x="846.0" y="756.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#475569">   尝试 5 种无标签读出法（含 CCS 一致性探针）均告失败（压力测试至多赢 1/10 单元）。</text>
+<text x="846.0" y="780.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#0f172a">2. 监控监督闭合鸿沟：MonitorAO 在 6/7 任务将 |G_readout| 压至 ≤0.04（Jailbreak 降至 0.04）。</text>
+<text x="846.0" y="804.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#dc2626">3. 留一法泼冷水：移出 Prompt Leakage 后，FINAL 仍懂（0.90/0.76），但回答暴跌至 0.66/0.37（鸿沟重开 +0.39）！</text>
+  <text x="44" y="880" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748b">数据依据：Namazifard et al. (2026), CoTWatch (arXiv:2612.30946), Section 4.2, Fig. 2–5, Table 18 &amp; App. C/E</text>
+  <text x="1556" y="880" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-22</text>
+</svg>

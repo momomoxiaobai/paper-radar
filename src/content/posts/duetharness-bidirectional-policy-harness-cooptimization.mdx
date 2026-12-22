@@ -1,0 +1,269 @@
+---
+title: "【通俗深度解读】DuetHarness：为什么先给 Agent 写好 Harness 反而会掉分？当模型权重与运行时代码开始“双人共舞”"
+author: "Yanjie Liang"
+pubDatetime: 2026-12-22T09:35:00+08:00
+category: "harness"
+tags:
+  - "Agent 工程"
+  - "Harness 工程"
+  - "强化学习"
+  - "GRPO"
+  - "博弈论"
+  - "联合优化"
+description: "深度精读香港理工大学 2026-12-18 论文 DuetHarness（arXiv:2612.30014）：把 LLM Agent 策略权重与可执行 Harness 建模为共同收益博弈双玩家，通过 Phase-E（配对反过拟合 GRPO 训编辑器）与 Phase-P（混合历史运行时池 GRPO 训策略）双向交替逼近纳什均衡。Qwen3.5-9B 上全面击败 Harness-R1 与 397B/Max 冻结编辑器，WebShop 成功率 22.2%→45.8% 且省 44% 步数、67% Token，ALFWorld Unseen 飙至 94.8%。"
+paper:
+  title: "DuetHarness: Bidirectional Policy-Harness Co-Optimization for LLM Agents"
+  venue: "arXiv:2612.30014 (2026-12-18)"
+  paperUrl: "https://arxiv.org/abs/2612.30014"
+  pdfUrl: "https://arxiv.org/pdf/2612.30014"
+  codeUrl: "https://github.com/wxxv/DuetHarness"
+  score: 89
+  scoreNote: "将 Agent 领域最热的 Harness Engineering 从“单边搜索/冻结提案器”正式推进到“双向学习共同收益博弈”的清晰范式升级：理论框架凝练、信息隔离与受限 Python 沙箱工程极度严谨、消融与经验纳什均衡探针说服力极强；但当前仅在单一 9B 底座与三个经典文本基准上验证，距离 SWE-bench/OSWorld 等重型真实软件工程 Harness 还有一步之遥。"
+---
+
+> [!NOTE]
+> **论文来源与一手核验**：本文精读 Wenxin Xu、Chen Jason Zhang、Xiao-Yong Wei、Yuanfeng Song（**香港理工大学，Hong Kong Polytechnic University**）于 **2026 年 12 月 18 日** 发布的论文 *DuetHarness: Bidirectional Policy-Harness Co-Optimization for LLM Agents*（[arXiv:2612.30014](https://arxiv.org/abs/2612.30014)，全篇 31 页，含完整运行时接口、受限沙箱规范、系统提示词与附录 A–L）。官方代码仓库 [wxxv/DuetHarness](https://github.com/wxxv/DuetHarness) 已实测可访问（HTTP 200）；本文所有公式、系统细节、主表与消融数字均逐行核验自论文 PDF 提取全文。
+
+## 结论先行：30 秒看懂全文核心要点
+
+- **一句话定位**：**DuetHarness** 是首个把 **Agent 策略模型（Policy）** 与 **可学习的 Harness 编辑器（Editor）** 同时放进交替强化学习闭环的双向联合优化框架——不再只是“训模型配死壳子”，也不再是“冻模型找好壳子”，而是把两者当成**共同收益博弈（Common-Payoff Game）**里的搭档，交替走出近似最优响应，共同逼近纳什均衡。
+- **核心突破（解决“双人舞步老踩脚”的三大机关）**：
+  1. **Phase-E（训编辑器，防过拟合）**：冻结策略，把失败轨迹严格脱敏压缩成证据包 $s_i$（严禁泄露 reward 与标准答案），用 GRPO 训练编辑器产出受限 Python 沙箱补丁，并以 **“证据批 + 隐藏任务不交迁移批”配对奖励** 打分，逼着编辑器只写能泛化的通用护栏。
+  2. **Phase-P（训策略，防绑死）**：冻结编辑器，让策略不仅在最新 Harness $h_{t+1}$ 上用 GRPO 适应（概率 $\rho=0.8$），还以 $1-\rho=0.2$ 的概率回放历史运行时池 $\Omega_t$，避免策略过度绑死下一轮就会被改掉的瞬时钩子。
+  3. **全套可审计工程护栏**：5 大生命周期钩子点 + 跨轮共享记事本 `nb` + 严苛的受限 Python 沙箱（禁 `import`/`while`/`eval`，单次 $\le 50\text{ ms}$）+ 冷启动“故意破坏退化版 Harness”构造，连 `delete_hook` 和 `set_param` 都手把手教会。
+- **最反直觉的实测发现与硬核数字**：
+  - **先改 Harness 反而先掉分！** 在 WebShop 10 轮交替中，**10 次 Phase-E 更新有 8 次导致验证集成功率瞬间下降**，但紧接着 **10 次 Phase-P 有 9 次把它拉回来并创出新高**——证明新护栏打破了旧策略的惯性，只有策略学会“借力打力”，Harness 的价值才会真正爆发。
+  - **全面碾压单边与超大冻结模型**：在 `Qwen3.5-9B` 上，WebShop 成功率从 `22.2%` 飙至 **`45.8%`**（得分 `47.8 → 74.0`），ALFWorld Unseen / Seen 飙至 **`94.8% / 90.7%`**（长程任务 Clean/Heat/Cool 分别暴涨至 `90.3%`、`91.3%`、`95.2%`），DBBench 达 **`66.0%`**，全线击败 `Harness-R1` 甚至挂着 `SFT 9B` 强策略的 `Harness-R1‡` 和 `Qwen3.5-397B` / `DeepSeek-V4-Pro` / `Kimi-K2.6` 冻结编辑器。
+  - **冻结编辑器甚至会“越改越差”**：WebShop 消融里，不更新权重的固定编辑器（`θ0`）一路把成功率从基线 `22.8%` 改跌到了 **`18.6%`**；哪怕换成超级强的 **冻结 `Qwen3.8-Max`（Best-of-8 挑最优补丁）**，也只拿到 `41.2%`，照样输给只取“首个过冒烟测试补丁”的 9B 自学习编辑器（`46.0%`）！
+  - **成功率暴涨的同时，推理更省钱**：WebShop 步数砍掉 **`44%`**（`7.8→4.4`）、Token 砍掉 **`67%`**（`20.4k→6.8k`）；ALFWorld 步数砍掉 **`45%`**、Token 砍掉 **`62%`**，一举扭转了传统单边 Harness 优化（如 Harness-R1）“靠加提示、加护栏反而推高 WebShop `+50%` Token 消耗”的尴尬。
+- **黄金工程原则**：**Agent 能力不是模型权重的单独属性，而是“策略 $\times$ 运行时”耦合对的联合涌现**。只要策略在持续迭代（RL/微调），外围 Harness 的优化器就绝不能停留在静态启发式或冻结大模型的 Prompt 上——否则就会沦为给旧版自己打补丁的负资产。
+
+## 一句话结论
+
+**DuetHarness 揭示并验证了一个 Agent 工程的核心规律：单边进化 Harness 会撞上弱策略天花板，单边训策略会被僵化脚手架拖后腿，而“先改完 Harness 再一次性训策略”依然落后——只有让策略权重与 Harness 编辑器在共同收益博弈中实时交替共舞，才能同时打穿成功率上限并大幅压低步数与 Token 成本。**
+
+---
+
+## 一、背景与痛点：为什么“只改模型”或“只改 Harness”都会留下一半红利？
+
+**本节导读：先用“赛车手与赛车底盘调校”的类比看懂 Policy 与 Harness 的双向耦合，再拆解此前三大范式（Policy-only、Harness-only、单边 Co-Evolution）各自的结构性死角。**
+
+2026 年的 Agent 工程界早已形成一个刺眼的共识：**Harness（包裹在模型外部、掌控上下文构建、工具执行、状态追踪、报错恢复与终止判定的可执行运行时）绝非无足轻重的胶水代码**。正如论文开篇引用的 Harness-Bench 实测：跨 8 个模型底座，最好与最差 Harness 之间的差距可以高达 **`23.8` 分**！
+
+可一旦要把 Agent 练强，现有做法几乎全陷入了“单腿走路”的怪圈：
+
+1. **范式 (a) Policy-only（固定 Harness，只训模型策略）**：就像把一位 F1 车手关进一台底盘调校写死的赛车里苦练驾驶技术。就算车手练成了绝世高手，一旦他的新开法触发了新的失败模式（比如高频误点未对齐按钮），写死的运行时也无动于衷。
+2. **范式 (b) Harness-only（冻结模型策略，进化或 RL 训 Harness，如 Meta-Harness、AutoHarness、Harness-R1）**：反过来把赛车手绑死不准进步，花大价钱雇工程师反复改装防撞栏和辅助驾驶脚本。问题在于，**一个不会学习的弱策略根本配合不好精妙的新护栏**——工程外挂很快撞上固定策略的能力天花板。
+3. **范式 (c) 单边 Co-Evolution（两边都改，但 Harness 提案器冻结，如 Co-Harness、HarnessForge、HarnessX）**：虽然策略和运行时都在动，但负责改 Harness 的“机械师”本身是一个冻结的通用大模型或规则 Critic——它从不根据自己写出的补丁成败来更新权重，经常写出不合沙箱规范的非法代码，或者在策略变强之后继续套用过时的老修补套路。
+
+这就引出了 DuetHarness 提出的核心问题：**既然策略权重是连续可微的向量，而 Harness 是离散可执行的程序，没法放在同一个反向传播图里联合求导，那我们怎么让“赛车手”和“调校工程师”双双从交互结果中学习，且互相成就？**
+
+---
+
+## 二、博弈论建模与 DuetHarness 双阶段闭环
+
+**本节导读：先用三行共同收益博弈公式确立“纳什均衡 / 互为最优响应”的理论锚点，再结合全景图拆解可执行 Harness 沙箱、冷启动构造、Phase-E 编辑器 RL 与 Phase-P 策略 RL 的每一个工程齿轮。**
+
+### 2.1 把策略与运行时放进“共同收益博弈”
+
+设任务分布为 $x \sim \mathcal{D}$，模型策略为 $\pi_\phi$，可执行运行时 Harness 为 $h \in \mathcal{H}$。在 $h$ 中运行 $\pi_\phi$ 产生完整轨迹 $\tau(\pi_\phi, h, x)$ 并得到任务原生验证器奖励 $R(\tau(\pi_\phi, h, x), x) \in [0, 1]$。两者共享同一个**共同收益目标（Common Payoff）**：
+
+$$
+J(\pi_\phi, h) = \mathbb{E}_{x \sim \mathcal{D}}\big[R(\tau(\pi_\phi, h, x), x)\big].
+$$
+
+直接对 $(\phi, h)$ 求全局联合最大值不可行（连续权重 $\times$ 离散代码空间）。DuetHarness 转而瞄准一个清晰可解的目标——**互为最优响应（Mutual Best Response）**，也就是该共同收益博弈的**纯策略纳什均衡（Pure-Strategy Nash Equilibrium）**。定义固定一方时另一方的理想最优响应：
+
+$$
+B_\pi(h) = \arg\max_{\pi_\phi} J(\pi_\phi, h), \qquad B_h(\pi_\phi) = \arg\max_{h \in \mathcal{H}} J(\pi_\phi, h).
+$$
+
+若 $(\pi_{\phi^*}, h^*)$ 满足 $\pi_{\phi^*} \in B_\pi(h^*)$ 且 $h^* \in B_h(\pi_{\phi^*})$，则任何单边改动都无法再提升收益。而在理想交替更新下，从 $(\pi_{\phi_t}, h_t)$ 出发依次做 $h_{t+1} \in B_h(\pi_{\phi_t})$ 和 $\pi_{\phi_{t+1}} \in B_\pi(h_{t+1})$，天然满足单调不降：
+
+$$
+J(\pi_{\phi_{t+1}}, h_{t+1}) \ge J(\pi_{\phi_t}, h_{t+1}) \ge J(\pi_{\phi_t}, h_t).
+$$
+
+为了近似求解离散代码空间里的 $B_h(\pi_\phi)$，作者引入一个**参数化的可学习 Harness 编辑器 $H_\theta$**：给定由当前轨迹压缩而来的证据包 $s(\pi_\phi, h)$ 与当前代码 $h$，采样补丁 $p \sim H_\theta(\cdot \mid s(\pi_\phi, h), h)$ 并生成新运行时 $h' = \operatorname{Apply}(h, p)$。注意一个优雅的理论辨析：**$H_\theta$ 不是博弈里的第三位玩家，它只是用来学习“如何生成最优 Harness 响应”的求解器，最终上线部署的对象依然是 $(\pi_\phi, h)$。**
+
+<figure>
+  <img src="/paper-radar/images/duetharness-bidirectional-policy-harness-cooptimization/fig1-duetharness-game-and-alternating-loop.svg" alt="图 1：DuetHarness 共同收益博弈建模与 Phase-E / Phase-P 双向交替强化学习闭环" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：四大 Agent 优化范式演进（顶栏）与 DuetHarness 的 Phase-E（左）及 Phase-P（右）双向交替强化学习闭环。（方法依据：arXiv:2612.30014）</figcaption>
+</figure>
+
+**怎么看懂图 1（DuetHarness 交替闭环全解剖）：**
+
+- **先看顶栏（四代范式逐级进化）**：从 `(a) 只训策略`、`(b) 只改壳子`、`(c) 双边改但提案器冻结`，一步步走到 `(d) DuetHarness`——把编辑器 $H_\theta$ 也纳入 RL 训练，让双方互为动态响应者。
+- **再看左半边 Phase-E（策略冻结，4 步锻造编辑器）**：
+  - `Step 1` 严格脱敏压缩轨迹成证据包 $s_i$（$\le 6000$ tokens，绝对不塞 Reward 和标准答案）；
+  - `Step 2` 编辑器采样 $K=8$ 个 JSON 补丁，先过受限 Python 沙箱静态安检 $V(p)=1$，任一子操作违规整份直接判 0 丢弃；
+  - `Step 3` 核心防过拟合设计——把合法补丁同时跑在**证据批 $B_i$** 和**编辑器从未见过的隐藏迁移批 $B_i^+$** 上，按配对增益 $r_i(p) = 0.5\Delta_{B_i}(p) + 0.5\Delta_{B_i^+}(p)$ 做组内归一化 GRPO 更新 $\theta_t \to \theta_{t+1}$；
+  - `Step 4` 汇总全轮证据 $\bar{s}_t^{\text{train}}$，让刚升级完的编辑器产出 1 个持久补丁，只要通过静态校验和 8 局防崩溃冒烟测试，就直接安装成 $h_{t+1}$（**无需昂贵的 Best-of-$K$ 外部重排！**）。
+- **接着看右半边 Phase-P（编辑器冻结，策略练内功）**：
+  - `Step 1` 不把策略死绑在最新 $h_{t+1}$ 上，而是按 **$\rho=0.8$ 用最新运行时 + $0.2$ 均匀抽样历史池 $\Omega_t$**；
+  - `Step 2` 固定每一组任务-运行时对 $(x, h)$ 采样 $K=8$ 条轨迹（确保组内对比零环境噪声），用原生 Verifier 终局分做 Episode 级 GRPO 更新 $\phi_t \to \phi_{t+1}$。
+- **务必读右下角的琥珀色警示框**：在 WebShop 10 轮实测中，**10 次 Phase-E 里有 8 次一装上新补丁反而先掉分，而 10 次 Phase-P 里有 9 次强势拉升**！这正是“先改壳子再一次性训策略（Sequential）”跑不过实时交替的根本物理原因。
+
+### 2.2 极致严谨的“可编辑运行时”与信息边界工程
+
+很多 Harness 论文被诟病为“隐形作弊（把标准答案或评测器特征硬编码进代码）”，DuetHarness 在附录 A–D 里立下了一套堪称行业标杆的工程边界规范：
+
+- **统一 5 大生命周期钩子点 + 共享记忆本 `nb`**：每个钩子是签名为 `def hook(ctx, nb):` 的纯函数，通过共享字典 `nb` 跨回合记录阶段状态（比如“已经搜索过哪些房间”或“是否刚执行过 SQL 修改”），但仅允许返回该位置合法的动作效果：
+
+| 钩子位置 | 触发时机 | 允许返回的效果 | 典型工程职责 |
+| :--- | :--- | :--- | :--- |
+| `on_episode_start` | 开局决策前（仅 1 次） | `inject_guidance` | 写入简短复用攻略或初始化 `nb` 状态标志 |
+| `on_before_decision` | 每次模型推理前 | `inject_guidance` / `transform_context` | 去重软提示，或在 `nb` 显示卡死时引导下一子目标 |
+| `on_before_action` | 动作解析后、进环境前 | `normalize_action` / `block_and_reprompt` | 窄条件硬拦截或动作纠偏（**不耗费环境步数**） |
+| `on_after_feedback` | 环境返回非终止结果后 | `inject_guidance` / `transform_context` | 静默更新 `nb` 状态机（少说话，多记账） |
+| `on_before_commit` | 不可逆提交前（WebShop/DBBench） | `normalize_action` / `block_and_reprompt` | 提交前最后一道防线（如拦截不可点击的 Buy Now） |
+
+- **四大原子补丁操作与 5 个有界超参**：编辑器输出包含 `1–8` 条操作的 JSON（`add_hook`、`replace_hook`、`delete_hook`、`set_param`）。5 个可调参数（`max_steps`、`max_obs_chars`、`max_history_turns`、`max_blocks`、`max_unrecognised_streak`）都有严格硬顶（如 WebShop 最多 30 步、全基准最多 8 次拦截），杜绝“把步数预算拉到无穷大刷分”的作弊行为。
+- **受限 Python 沙箱**：禁止 `import`、`while`、`class`、`lambda`、`eval/exec/open` 与下划线属性；仅开放 `re`、`math`、`SequenceMatcher` 和安全内置函数；单钩子 $\le 8000$ 字符、执行超时 $\le 50\text{ ms}$；运行时若抛异常会自动降级为无效果而不崩溃；**且在 WebShop 上直接封杀源码中出现任何商品 ID 字面量（如 `B01ABCDEFG`）**。
+- **零泄密证据包 $s_i$**：不仅 `ctx` 里不含任何标准答案、目标商品或 Gold SQL，连给编辑器看的证据包 $s_i$ 也不含 Reward、是否成功或评测器细分项——甚至连**抽样哪些轨迹片段都不看成败**，而是按“回合终止方式”轮询抽样并按模型自身可见的卡死/非法动作信号排序，并把商品 ID 脱敏替换为 `[PRODUCT 1]`。编辑器唯一感知“补丁好不好”的渠道，只有 Phase-E 里双批次重跑算出的配对奖励 $r_i(p)$！
+
+### 2.3 编辑器冷启动的巧思：故意“搞坏”初始 Harness 来教删除与调参
+
+正式交替前，策略 $\pi_{\phi_0}$ **不做任何冷启动**（直接用原版 `Qwen3.5-9B`），但编辑器 $H_\theta$ 需要先做轻量 SFT（教师为 `qwen3.8-max`，保留配对奖励 $r_i(p) \ge 0$ 的合法示范，WebShop `306` 条 / ALFWorld `169` 条 / DBBench `124` 条）。
+
+作者发现了一个极其真实的工程坑：如果只给教师看干净的初始运行时 $h_0$，教师永远只会写 `add_hook` 和 `replace_hook`，**从来学不会什么时候该 `delete_hook` 和 `set_param`**！为此，作者专门往 $h_0$ 里注入了 6 种定向破坏（`nagging` 唠叨鬼钩子、`bouncing` 首次提交必拒、`both_hooks`、`starved` 截断观察窗口、`amnesiac` 历史只留 2 轮、`hurried` 步数极短），并在收集 `set_param` 时临时收窄操作空间，倒逼教师示范如何删坏钩子和修坏参数，最终再存回全操作空间 Prompt 下微调。
+
+### 2.4 Phase-E 与 Phase-P 的完整数学更新
+
+在每轮 $t \in \{0,\dots,T-1\}$（$T \le 10$）中，从训练集采样任务块 $B_t$：
+
+1. **Phase-E 配对收益与 GRPO**：对每个证据批 $B_i \subset B_t$（$|B|=16$），搭配一个任务完全不相交的隐藏迁移批 $B_i^+ \subset B_t$（$B_i \cap B_i^+ = \emptyset$）。记批平均收益为 $J_B(\pi_\phi, h) = \frac{1}{|B|}\sum_{x\in B} R(\tau(\pi_\phi, h, x), x)$，补丁净增益为 $\Delta_B(p) = J_B(\pi_{\phi_t}, \operatorname{Apply}(h_t, p)) - J_B(\pi_{\phi_t}, h_t)$。候选补丁得分定义为：
+
+$$
+r_i(p) = \begin{cases}
+\alpha\,\Delta_{B_i}(p) + (1 - \alpha)\,\Delta_{B_i^+}(p), & \text{若 } V(p) = C_i(p) = 1, \\
+0, & \text{其他情形},
+\end{cases}
+$$
+
+其中 $\alpha=0.5$，$C_i(p)=1$ 表示两批评估均顺利完成。同一证据包的 $K=8$ 个补丁共享一次未打补丁的基线重跑（省下 $K-1$ 次重复跑批），随后组内归一化跑 GRPO 得到 $\theta_{t+1}$。
+2. **Phase-P 混合历史池与策略 GRPO**：维护行为去重的历史运行时集合 $\Omega_t = \{h_0, h_1, \dots, h_t\}$。对每个训练单元（每轮 64 个单元），以概率 $\rho=0.8$ 选用最新 $h_{t+1}$，以概率 $0.2$ 从 $\Omega_t$ 均匀采样旧运行时；对固定 $(x, h)$ 采样 $K=8$ 条完整交互轨迹，拿原生验证器终局分做组内归一化 GRPO 得到 $\phi_{t+1}$（策略与编辑器各配独立 rank-32 LoRA，学习率 $10^{-5}$）。
+
+---
+
+## 三、实验全景解读：主榜碾压、消融铁证、降本增效与纳什均衡探针
+
+**本节导读：先核查三基准主榜与初始 Harness 公平性，再用全景数据图拆解“为什么必须实时交替”、“为什么省 67% Token”、三个真实学出来的钩子案例，以及单边残余收益的纳什均衡实测。**
+
+### 3.1 三基准主榜与起点公平性核查（Table 1）
+
+作者在三大经典多步交互基准上评测：**WebShop**（电商购物，500 测试局，同时报部分得分 Score 与完全匹配成功率 Succ.）、**ALFWorld**（具身家居文本模拟，134 Unseen + 140 Seen，含 Pick/Look/Clean/Heat/Cool/Pick2 六类任务）和 **DBBench**（SQL 数据库查询与增删改，300 测试局）。所有方法底座统一为 **`Qwen3.5-9B`**。
+
+| 方法类别与名称 | WebShop Score | WebShop Succ. | ALFWorld Unseen | ALFWorld Seen | DBBench Succ. |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Qwen3.5-9B (Harness-R1 默认壳)** | 65.8 | 32.0% | 29.9% | 41.4% | 61.7% |
+| **SFT Qwen3.5-9B** | 68.8 | 38.0% | 56.0% | 59.3% | 59.3% |
+| **ReAct**（Prompt 方法） | 66.8 | 37.4% | 43.3% | 44.3% | 60.0% |
+| **Qwen3.5-397B‡**（冻结大模编 + SFT 9B） | 66.3 | 38.6% | 53.7% | 56.4% | 59.3% |
+| **DeepSeek-V4-Pro‡**（冻结大模编 + SFT 9B） | 67.2 | 38.0% | 58.2% | 57.1% | 63.3% |
+| **Kimi-K2.6‡**（冻结大模编 + SFT 9B） | 66.7 | 39.8% | 49.3% | 57.9% | 61.3% |
+| **Harness-R1**（单边 RL 编 + Vanilla 9B） | 69.0 | 41.0% | 52.2% | 45.7% | 65.0% |
+| **Harness-R1‡**（单边 RL 编 + SFT 9B） | 69.6 | 40.0% | 77.6% | 70.7% | 64.7% |
+| **Qwen3.5-9B + $h_0$（本文初始壳）** | 47.8 | 22.2% | 41.8% | 47.9% | 59.0% |
+| **DuetHarness（本文双向交替）** | **74.0**（+26.2） | **45.8%**（+23.6%） | **94.8%**（+53.0%） | **90.7%**（+42.8%） | **66.0%**（+7.0%） |
+
+> [!NOTE]
+> **起点公平性核查**：有人可能会问——本文的初始壳 $h_0$ 在 ALFWorld 上比 Harness-R1 的默认壳略高（`41.8%` vs `29.9%`），会不会是占了起跑线便宜？看另外两个基准就彻底打消疑虑了：在 WebShop 上，$h_0$ 是全表**最弱起点**（`22.2%` vs `32.0%`，落后近 10 个点）；在 DBBench 上 $h_0$ 也落后于默认壳（`59.0%` vs `61.7%`）。最终 DuetHarness 依然在全部三个基准上登顶，且跨长程最难子任务表现惊人——ALFWorld 的 **Clean / Heat / Cool**（要求完整的“寻找→搬去处理→放回目标位”长链）分别从 `25.8% / 17.4% / 38.1%`（Unseen）暴涨到了 **`90.3% / 91.3% / 95.2%`**！
+
+<figure>
+  <img src="/paper-radar/images/duetharness-bidirectional-policy-harness-cooptimization/fig2-benchmarks-ablations-and-efficiency.svg" alt="图 2：DuetHarness 三基准全景实测、消融排行榜、降本增效与经验纳什均衡验证" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：DuetHarness 在三基准的主榜战绩（左上）、WebShop 消融排行（右上）、步数/Token 成本对比（左下）以及纳什均衡探针与失败结构迁移（右下）。（数据依据：arXiv:2612.30014）</figcaption>
+</figure>
+
+**怎么看懂图 2（四象限硬核证据逐块拆解）：**
+
+- **左上（三基准主榜柱状图）**：蓝色柱子（DuetHarness）在 WebShop、ALFWorld Unseen、ALFWorld Seen、DBBench 四项全线领跑。特别注意 `Harness-R1‡`（紫色柱）哪怕已经换上了更强的 SFT 9B 策略，在 ALFWorld Unseen（`77.6%`）上仍被从零开始交替学习的 DuetHarness（`94.8%`）甩开 **`17.2` 个百分点**！
+- **右上（WebShop 消融排行榜，3 次重复实验均分）**：这是全篇最有说服力的证据链，把各种“半吊子替代方案”排得明明白白：
+  - **单腿都跛**：只训策略 `Policy-only`（`38.6%`）和只训编辑器 `Editor-only`（`27.4%`）都远低于完整交替的 **`46.0%`**；
+  - **先编后训不够看**：`Sequential (E→P)` 两边都训了、总预算一模一样，只是先把编辑器训完再一次性训策略，结果止步 **`40.0%`**——整整丢掉 `6.0` 个百分点！因为对着初始弱策略拟合出来的 Harness，无法响应策略变强后暴露的新瓶颈；
+  - **冻结编辑器是负资产**：保留交替节奏但冻结冷启动编辑器 `θ0`，成功率直接崩到 **`18.6%`**，比啥都不干的基线 `22.8%` 还惨！
+  - **小模型学会编辑 > 超大冻结模型大力出奇迹**：哪怕把冻结提案器换成巨型强模型 **`Qwen3.8-Max` 并开挂给它 Best-of-8 按配对奖励挑最优补丁**，也只拿到 **`41.2%`**（仍输给 DuetHarness 4.8 个点），核心原因就是没经过 Phase-E 训练的冻结模型反复生成不合法的补丁、不熟悉沙箱接口。
+  - **配对奖励两项缺一不可**：去掉迁移批（$\alpha=1$）跌至 `43.6%`（过拟合眼前失败）；去掉证据批（$\alpha=0$）跌至 `40.2%`（失去定向修复归因）。
+- **左下（效率与成功率双赢，Table 12）**：传统 Harness 工程最怕“为了提分拼命塞提示词、反复拦截重问，结果 Token 账单翻倍”。看对比：`Harness-R1` 在 WebShop 上提分 `+9.0pp` 却让步数涨了 **`+28%`**、Token 暴涨 **`+50%`**；而 `DuetHarness` 提分 **`+23.6pp`** 的同时把步数压降 **`-44%`**（`7.8→4.4`）、Token 暴砍 **`-67%`**（`20.4k→6.8k`），ALFWorld 也同步砍掉 **`-45%`** 步数与 **`-62%`** Token！原因很简单：大量原本浪费步数并不断重放超长历史的“死胡同放弃局”被前置钩子扼杀在摇篮里，而策略也学会了顺着新护栏走最短路径。唯一略微加成本的是 DBBench（步数 `+8%`、Token `+11%`），因为学出来的钩子主动要求在写库后多执行 1 次 `SELECT` 核验。
+- **右下（经验纳什均衡探针 + 错误结构大洗牌）**：
+  - 上半块（Table 4）：把最终选中的 `(策略, Harness)` 对拿来做单边冻结探针——冻结 Harness 继续训 3 轮策略，验证分仅微挪 `0.727 → 0.739`（残余 **`+0.012`**；Best-of-8 变体更是只有 **`+0.002`**）；反过来冻结策略继续改 3 轮 Harness，分数不升反跌到 `0.615`（残余 **`0`**）。证明交替学出来的耦合对已经非常贴近该算子下的**经验纳什均衡**。
+  - 下半块（Table 13）：WebShop 500 局测试里，中途放弃（耗尽步数或撞非法动作上限）从 **`128` 局暴跌到 `2` 局**！ALFWorld 放弃从 `151` 局降至 `20` 局，每局非法命令从 `5.4` 降到 `1.7`。剩下的错误彻底转移到了“钩子无法越界获取标准答案”的纯语义理解层面——比如 WebShop 买错商品精准维持在 `39 → 39` 局，间接证明了信息隔离绝对严密、毫无作弊泄露。
+
+### 3.2 编辑器到底自己“悟”出了什么神级钩子？（三大真实案例）
+
+最让人眼前一亮的是附录 K 披露的真实演进代码——**DuetHarness 在三个基准上都主动删除了初始壳 $h_0$ 里那个事后诸葛亮式的 `unrecognised` 钩子（等环境浪费 1 步报错后才提醒），改成了在 `on_before_action` 事前精准拦截或原地纠偏**：
+
+1. **WebShop（`variant_fixer` 模糊匹配纠偏）**：电商环境里，按钮文字必须精确匹配才有效，否则白烧一步。旧模型经常点完整商品标题（如 `click[Mer Sea Luxury Scented Candle in Tin - Voyager, 25 Hour Burn]`）。编辑器自主写出的 `variant_fixer` 在动作发给商店前先查按钮表，遇到高度相似的选项直接改写成 `click[voyager]`，完全不匹配再拦截并列出合法按钮——配合训好的策略，直接把 128 局“买不完超时”压成 2 局。
+2. **ALFWorld（`fix_interaction_nav` 自动补齐移动前置）**：家居环境里，必须站在台面旁才能放盘子，否则 `move knife 1 to countertop 1` 直接报错。编辑器学会了在动作到达模拟器前检测目标地点：如果发现机器人不在该处且 `go to countertop 1` 合法，直接把指令重写为先走过去！单这一条思路就让失败的 `move` 动作从 **`285` 次锐减到 `37` 次**，撑起了 Unseen `94.8%` 的惊人战绩。
+3. **DBBench（`nudge_verify` + `nudge_commit_after_verify` 写后核验防重复插入）**：数据库增删改题按最终表内容打分，老模型常忘了自己已插入过，连跑 4 次相同 `INSERT` 留下重复行。编辑器自主写出一对联动钩子：检测到修改后先提示跑一条 `SELECT` 确认，看到新行回来后立刻提示直接提交别再重插——**在 DuetHarness 比基线多解出的 `34` 道测试题里，有 `25` 道都归功于这对钩子！**
+
+---
+
+## 四、灵魂拷问与泼冷水：DuetHarness 的四个现实边界
+
+**本节导读：把聚光灯从亮眼分数移向真实落地的痛点，客观审视单底座局限、沙箱抽象天花板、DBBench 边际收益递减与在线训练算力账单。**
+
+1. **基准复杂度与单底座局限（作者在 Limitations 中坦诚承认）**：目前全部实验都只跑在单一的 **`Qwen3.5-9B`** 底座和 WebShop / ALFWorld / DBBench 三个相对轻量的文本模拟环境上。在这类环境里，“程序性操作失误（点错按钮、忘走位、重复插入）”占了很大比例，非常适合靠几十行受限 Python 钩子拦截修复。但在 **SWE-bench、OSWorld、深度多工具科研 Agent** 这类开放式软件工程场景里，错误往往源自跨文件语义推理、异步并发环境副作用和复杂规划，钩子能否撬动同等幅度的收益、以及超长轨迹的证据包怎么在 `6000` Token 内不丢失关键根因，都还是未解之题。
+2. **DBBench 的“低天花板”已经给出了信号**：注意看 Table 1 的 DBBench——DuetHarness 虽然拿了第一（`66.0%`），但只比单边 `Harness-R1`（`65.0%`）高了 `1.0` 个点，且最终依然有 `102/300` 道题答错（程序性放弃已从 5 降为 0）。这印证了一个非常清醒的规律：**Harness 极其擅长消灭程序性、格式性、状态跟踪类的“低级失误”；但当剩余错误全是硬核 SQL 逻辑推理或商品语义匹配时，纯靠固定 Schema 的轻量钩子很快就会触顶。**
+3. **受限钩子 Schema 与冷启动教师依赖**：编辑器无法修改底层适配器（Adapter），也不能发明新工具、异步并行调用子 Agent 或引入第三方库；同时冷启动依然依赖一个强教师模型（`qwen3.8-max`）加人工设计的 6 套退化变体来示范 `delete_hook` 和 `set_param`。如果换到一个全新的业务环境，团队仍需先花心思设计好 `ctx` 字段暴露、信息隔离规则和初始退化集。
+4. **双阶段在线 Rollout 的训练成本不低**：虽然推理时 DuetHarness 比 Harness-R1 更省步、更省 Token，但在训练期，每轮 Phase-E 要为每个证据包的 $K=8$ 个候选补丁并行重跑 $|B|=16$ 的证据批 + 隐藏迁移批（共 32 局/补丁），再加上 Phase-P 每轮 $64 \times 8 = 512$ 局 Rollout，跑满 10 轮需要大量在线交互环境吞吐——对于执行一次要几分钟的真实 Docker/云端编译环境，如何降本采样仍是工程落地必须解决的瓶颈。
+
+---
+
+## 五、工程启示：给 Agent 平台与 Post-Training 团队的 4 条实战法则
+
+**本节导读：哪怕你明天不打算跑完整双向 RL，DuetHarness 里这四个极其成熟的架构设计也完全可以直接抄作业。**
+
+1. **别再把“升级 Harness 后线上先掉分”当成事故立刻回滚**：DuetHarness 在 WebShop 上 8/10 轮 Phase-E 先降分、9/10 轮 Phase-P 反超的现象，给所有同时维护 Prompt/工具护栏和模型后训练的团队敲了警钟——**好护栏在旧模型上可能短期“水土不服”**。上线强约束型运行时（如事前拦截、动作改写）时，必须同步留出针对新运行时的轨迹回流与策略适配窗口。
+2. **用“证据批 + 任务不交隐藏迁移批”给所有自动化 Prompt / Harness 优化器套上防过拟合笼头**：无论你用的是 DSPy、Meta-Harness 还是自研红队自动改规则，千万别只用触发失败的那批 Case 来验收补丁（消融里 $\alpha=1$ 掉 2.4 个点）。强制加入一份编辑器看不见的同分布迁移批，并把“是否扰乱原本已经做对的局”纳入净增益评估，是防止规则越堆越脆的最廉价保险。
+3. **把“事后报错提醒”全面前置为“事前窄条件拦截/纠偏”**：三个基准上编辑器不约而同地删掉了 `on_after_feedback` 的事后提示，把核心逻辑迁往 `on_before_action` 和 `on_before_commit`——**在动作发给环境白烧一步（并把垃圾报错写进上下文历史）之前就拦截或归一化**，是同时拉高成功率并暴降 Token 消耗的终极捷径。
+4. **训练策略时混入历史 Harness 池（$\rho=0.8$ + $0.2$ 历史）防脆弱耦合**：生产环境里的工具定义、System Prompt、中间件护栏每周都在变。在 Agentic RL 阶段刻意混入 20% 历史版本的运行时配置，相当于给模型做了“运行时域随机化（Runtime Domain Randomization）”，能大幅缓解策略一换工具壳就崩溃的脆弱性。
+
+---
+
+## 六、推荐分与理由
+
+**推荐分：89 / 100**
+
+DuetHarness 精准踩中了 2026 年 Agent 工程最核心的范式转折点——从“把 Harness 当外挂调参”走向“把策略权重与可执行运行时纳入统一的双向学习博弈”。它最打动人的地方有三重：第一，理论表述克制而精准，用共同收益博弈和单边残余收益探针替代了空洞的“协同进化”口号；第二，工程伦理与沙箱规范极其扎实，脱敏证据包、禁商品 ID、防无意义补丁和故意退化冷启动每一个细节都经得起推敲；第三，消融实验把“8/10 轮 Phase-E 先掉分”、“冻结编辑器反而比不改更差（`18.6%`）”以及“省 67% Token”这些极具洞察力的现象摆在了台面上。扣掉的 11 分主要来自验证面偏窄（单一 9B 模型 + 三个相对轻量文本基准）及在开放式重型软件工程环境中的泛化与采样成本尚待检验。强烈推荐给所有做 Agent RL、Harness Engineering 与自动化脚手架演化的研究者与工程师。
+
+---
+
+## 思考题
+
+<details class="thought-question">
+<summary>1. 在 WebShop 的 10 轮交替训练里，为什么有 8 轮在 Phase-E 安装完新 Harness 后验证集成功率反而立刻下降，却在紧接着的 Phase-P 迅速反弹并创出新高？这一现象对工业界“A/B 测试验收新 Harness”有什么颠覆性启示？</summary>
+<div class="thought-answer">
+<p>原因在于旧策略 $\pi_{\phi_t}$ 的行为分布是针对旧运行时 $h_t$ 形成的惯性。当新钩子引入更严格的事前拦截（`block_and_reprompt`）或状态提示时，没见过这类新反馈格式的旧策略容易出现措手不及、原地打转或误读提示，从而导致短期掉分；一旦进入 Phase-P，策略在 GRPO 下迅速学会顺应新护栏、利用动作纠偏和状态提醒，双方配合的联合上限就远超旧组合。对工业界的启示是：如果你只拿“固定旧模型上的离线 A/B 涨跌”一票否决新运行时设计，很可能会把最具长期协同潜力的强约束 Harness 提前扼杀掉；正确的评估流程应区分“面向冻结 API 模型的即插即用 Harness”与“可配合后训练演进的联合 Harness”。</p>
+</div>
+</details>
+
+<details class="thought-question">
+<summary>2. 消融实验里，保留交替流程但冻结初始编辑器 $\theta_0$，WebShop 成功率竟然跌到了 18.6%（低于什么都不做的 22.8%），甚至比单训策略的 38.6% 低了整整 20 个百分点！为什么一个“持续打补丁的固定编辑器”比“完全不改运行时”破坏力更大？</summary>
+<div class="thought-answer">
+<p>当编辑器 $\theta_0$ 被冻结时，它无法根据配对奖励修正自己对策略漂移的误判，却每一轮仍在往运行时里叠加新的持久化钩子（只要不崩溃就能通过冒烟测试）。随着策略不断变化，固定编辑器写出的过时或低质量钩子不仅无法解决新问题，还会持续干扰原本已经跑通的成功路径、增加无效拦截或上下文噪音，同时让 Phase-P 的策略面对一个不断恶化且充满噪声的移动靶子，形成负向螺旋。这也解释了为什么即便换成超强的冻结 `Qwen3.8-Max` 并加上昂贵的 Best-of-8 筛选，也依然追不上通过 Phase-E 持续适应策略漂移的 9B 自学习编辑器。</p>
+</div>
+</details>
+
+<details class="thought-question">
+<summary>3. DuetHarness 在构造证据包 $s_i$ 时不仅隐去了 Reward 和标准答案，甚至刻意不按“哪些局失败了”来筛选展示片段。这样做的工程代价是什么？框架又是靠哪一环把丢失的成败信号补回来的？</summary>
+<div class="thought-answer">
+<p>代价非常真实（论文附录 C 也坦诚指出）：像“自信地买错了一款外观很像的商品”或“执行了一条语法完全正确但逻辑算错的 SQL 并果断提交”这类静默语义失败，从表面轨迹看流程丝滑、无卡死、无报错，证据包根本无法把它们标红挑出来。为了守住绝不向编辑器泄露评测器秘密的防线，DuetHarness 把成败信号完全延后到了 Phase-E 的配对在线评估 $r_i(p) = 0.5\Delta_{B_i}(p) + 0.5\Delta_{B_i^+}(p)$：虽然编辑器在看证据包时不知道哪一局得分低，但它生成的 $K=8$ 个候选补丁会在真实评测器下重跑，只有真正拉高两批任务综合收益的补丁才能拿到正优势并经 GRPO 强化。</p>
+</div>
+</details>
+
+<details class="thought-question">
+<summary>4. 如果你要把 DuetHarness 迁移到类似 SWE-bench 的真实代码仓库修复 Agent 上，当前设计的哪两个假设最先遇到瓶颈？你会如何改造？</summary>
+<div class="thought-answer">
+<p>最先遭遇瓶颈的两个地方是：（1）<strong>在线双批次重跑的评估成本</strong>：WebShop/ALFWorld 跑 32 局只需几秒，但 SWE-bench 跑一次完整 Docker 单测动辄数分钟，每个证据包测 $K=8$ 个补丁 $\times 32$ 局几乎不可承受；需要引入分层代理评估（先在轻量静态/单元测试或缓存重放上初筛，再对 Top 候选跑完整容器验证）或更小粒度的轨迹前缀重放。（2）<strong>受限钩子沙箱与 6000-token 证据包的信息带宽</strong>：代码库任务的失败根因常藏在长堆栈、跨文件依赖和工具调用策略里，单靠禁止 `import`、仅操作单步观察/动作的纯函数钩子表达力不足；需要把可编辑空间扩展到更高层的可控原语（如文件检索策略、上下文摘要器、测试驱动验证工作流和子任务预算分配器），同时用结构化错误聚类替代简单的轮询文本截断。</p>
+</div>
+</details>
+
+---
+
+## 参考与核验链接
+
+- **论文主页（arXiv）**：[DuetHarness: Bidirectional Policy-Harness Co-Optimization for LLM Agents (arXiv:2612.30014)](https://arxiv.org/abs/2612.30014)
+- **论文 PDF 原文**：[arXiv:2612.30014 PDF (31 pages)](https://arxiv.org/pdf/2612.30014)
+- **官方开源代码（已核验 HTTP 200）**：[github.com/wxxv/DuetHarness](https://github.com/wxxv/DuetHarness)
+- **关键前序参考**：Harness-R1（Shao et al., arXiv:2608.02276, 2026）、Meta-Harness（Lee et al., arXiv:2603.28052, 2026）、AutoHarness（Lou et al., arXiv:2603.03329, 2026）、Harness-Bench（Yao et al., arXiv:2605.27922, 2026）

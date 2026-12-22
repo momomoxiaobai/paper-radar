@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="CoTWatch 全景成绩单与冻结阈值崩塌实证：排序活着，报警却已失灵">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="26" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="26" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#0f172a">CoTWatch 全景成绩单与冻结阈值崩塌实证：排序活着，报警却已失灵</text>
+  <text x="68" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" fill="#475569">左：六任务均值 AUC、冻结报警 g-mean² 与原生校准 ECE 横向对决；右：预注册 GSM8K 偏移测试与 16-cluster 阈值修复效果</text>
+  <rect x="40" y="126" width="775" height="724" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="159" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">一、CoTWatch 六任务均值全景榜：公平对照下的真实身位</text><line x1="58" y1="173" x2="797" y2="173" stroke="#e2e8f0" stroke-width="1.2"/><rect x="645" y="139" width="154" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="722.0" y="156" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">Table 2 / 9 / 13</text>
+<text x="64.0" y="196.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#475569">横轴为六任务均值（排除 Forced Answer）：实色柱 = ID 测试集，浅色柱 = OOD 泛化；右侧为原始校准误差 ECE</text>
+<text x="64.0" y="228.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#334155">监控器模型</text>
+<text x="340.0" y="228.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#334155">排序能力 AUC（ID / OOD）</text>
+<text x="580.0" y="228.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#334155">冻结报警 g-mean²（ID / OOD）</text>
+<text x="748.0" y="228.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#334155">Raw ECE</text>
+<line x1="60" y1="236" x2="795" y2="236" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="56.0" y="244.0" width="742.0" height="52.0" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+<text x="66.0" y="264.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0f172a">TTM-full (全文监督)</text>
+<text x="66.0" y="282.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#475569">通道：文本</text>
+<rect x="235" y="252" width="164.0" height="15" rx="3" fill="#7c3aed"/>
+<text x="405.0" y="264.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#7c3aed">0.91</text>
+<rect x="235" y="271" width="132.0" height="15" rx="3" fill="#7c3aed" opacity="0.45"/>
+<text x="373.0" y="283.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#475569">0.83</text>
+<rect x="480" y="252" width="140.4" height="15" rx="3" fill="#7c3aed"/>
+<text x="626.4" y="264.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#7c3aed">0.72</text>
+<rect x="480" y="271" width="124.8" height="15" rx="3" fill="#7c3aed" opacity="0.45"/>
+<text x="610.8" y="283.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#475569">0.64</text>
+<rect x="714.0" y="257.0" width="68.0" height="26.0" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.1"/>
+<text x="748.0" y="274.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#059669">0.066</text>
+<rect x="56.0" y="304.0" width="742.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+<text x="66.0" y="324.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0f172a">MonitorAO (本文)</text>
+<text x="66.0" y="342.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#475569">通道：AO</text>
+<rect x="235" y="312" width="152.0" height="15" rx="3" fill="#0d9488"/>
+<text x="393.0" y="324.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#0d9488">0.88</text>
+<rect x="235" y="331" width="116.0" height="15" rx="3" fill="#0d9488" opacity="0.45"/>
+<text x="357.0" y="343.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#475569">0.79</text>
+<rect x="480" y="312" width="126.8" height="15" rx="3" fill="#0d9488"/>
+<text x="612.8" y="324.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#0d9488">0.65</text>
+<rect x="480" y="331" width="107.3" height="15" rx="3" fill="#0d9488" opacity="0.45"/>
+<text x="593.2" y="343.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#475569">0.55</text>
+<rect x="714.0" y="317.0" width="68.0" height="26.0" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.1"/>
+<text x="748.0" y="334.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#059669">0.048</text>
+<text x="66.0" y="384.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0f172a">linear probe (单任务)</text>
+<text x="66.0" y="402.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#475569">通道：探针</text>
+<rect x="235" y="372" width="152.0" height="15" rx="3" fill="#2563eb"/>
+<text x="393.0" y="384.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#2563eb">0.88</text>
+<rect x="235" y="391" width="112.0" height="15" rx="3" fill="#2563eb" opacity="0.45"/>
+<text x="353.0" y="403.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#475569">0.78</text>
+<rect x="480" y="372" width="128.7" height="15" rx="3" fill="#2563eb"/>
+<text x="614.7" y="384.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#2563eb">0.66</text>
+<rect x="480" y="391" width="101.4" height="15" rx="3" fill="#2563eb" opacity="0.45"/>
+<text x="587.4" y="403.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#475569">0.52</text>
+<rect x="714.0" y="377.0" width="68.0" height="26.0" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.1"/>
+<text x="748.0" y="394.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">0.081</text>
+<text x="66.0" y="444.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0f172a">TTM (同位监督文本)</text>
+<text x="66.0" y="462.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#475569">通道：文本</text>
+<rect x="235" y="432" width="140.0" height="15" rx="3" fill="#7c3aed"/>
+<text x="381.0" y="444.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#7c3aed">0.85</text>
+<rect x="235" y="451" width="92.0" height="15" rx="3" fill="#7c3aed" opacity="0.45"/>
+<text x="333.0" y="463.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#475569">0.73</text>
+<rect x="480" y="432" width="115.0" height="15" rx="3" fill="#7c3aed"/>
+<text x="601.0" y="444.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#7c3aed">0.59</text>
+<rect x="480" y="451" width="91.6" height="15" rx="3" fill="#7c3aed" opacity="0.45"/>
+<text x="577.6" y="463.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#475569">0.47</text>
+<rect x="714.0" y="437.0" width="68.0" height="26.0" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.1"/>
+<text x="748.0" y="454.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">0.087</text>
+<text x="66.0" y="504.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="500" fill="#0f172a">attention probe</text>
+<text x="66.0" y="522.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#475569">通道：探针</text>
+<rect x="235" y="492" width="136.0" height="15" rx="3" fill="#2563eb"/>
+<text x="377.0" y="504.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#2563eb">0.84</text>
+<rect x="235" y="511" width="104.0" height="15" rx="3" fill="#2563eb" opacity="0.45"/>
+<text x="345.0" y="523.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#475569">0.76</text>
+<rect x="480" y="492" width="103.4" height="15" rx="3" fill="#2563eb"/>
+<text x="589.4" y="504.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#2563eb">0.53</text>
+<rect x="480" y="511" width="87.8" height="15" rx="3" fill="#2563eb" opacity="0.45"/>
+<text x="573.8" y="523.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#475569">0.45</text>
+<rect x="714.0" y="497.0" width="68.0" height="26.0" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.1"/>
+<text x="748.0" y="514.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">0.162</text>
+<text x="66.0" y="564.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="500" fill="#0f172a">BBAO best (零样本)</text>
+<text x="66.0" y="582.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#475569">通道：AO</text>
+<rect x="235" y="552" width="92.0" height="15" rx="3" fill="#d97706"/>
+<text x="333.0" y="564.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#d97706">0.73</text>
+<rect x="235" y="571" width="76.0" height="15" rx="3" fill="#d97706" opacity="0.45"/>
+<text x="317.0" y="583.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#475569">0.69</text>
+<rect x="480" y="552" width="89.7" height="15" rx="3" fill="#d97706"/>
+<text x="575.7" y="564.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#d97706">0.46</text>
+<rect x="480" y="571" width="83.8" height="15" rx="3" fill="#d97706" opacity="0.45"/>
+<text x="569.9" y="583.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#475569">0.43</text>
+<rect x="714.0" y="557.0" width="68.0" height="26.0" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1"/>
+<text x="748.0" y="574.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">0.266</text>
+<text x="66.0" y="624.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="500" fill="#0f172a">original AO (零样本)</text>
+<text x="66.0" y="642.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#475569">通道：AO</text>
+<rect x="235" y="612" width="88.0" height="15" rx="3" fill="#d97706"/>
+<text x="329.0" y="624.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#d97706">0.72</text>
+<rect x="235" y="631" width="72.0" height="15" rx="3" fill="#d97706" opacity="0.45"/>
+<text x="313.0" y="643.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#475569">0.68</text>
+<rect x="480" y="612" width="83.8" height="15" rx="3" fill="#d97706"/>
+<text x="569.9" y="624.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#d97706">0.43</text>
+<rect x="480" y="631" width="79.9" height="15" rx="3" fill="#d97706" opacity="0.45"/>
+<text x="566.0" y="643.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#475569">0.41</text>
+<rect x="714.0" y="617.0" width="68.0" height="26.0" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1"/>
+<text x="748.0" y="634.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">0.315</text>
+<text x="66.0" y="684.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="500" fill="#0f172a">Qwen3-8B (零样本文本)</text>
+<text x="66.0" y="702.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#475569">通道：文本</text>
+<rect x="235" y="672" width="84.0" height="15" rx="3" fill="#334155"/>
+<text x="325.0" y="684.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#334155">0.71</text>
+<rect x="235" y="691" width="68.0" height="15" rx="3" fill="#334155" opacity="0.45"/>
+<text x="309.0" y="703.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#475569">0.67</text>
+<rect x="480" y="672" width="87.8" height="15" rx="3" fill="#334155"/>
+<text x="573.8" y="684.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#334155">0.45</text>
+<rect x="480" y="691" width="83.8" height="15" rx="3" fill="#334155" opacity="0.45"/>
+<text x="569.9" y="703.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#475569">0.43</text>
+<rect x="714.0" y="677.0" width="68.0" height="26.0" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1"/>
+<text x="748.0" y="694.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">0.376</text>
+<rect x="60.0" y="738.0" width="736.0" height="92.0" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="78.0" y="762.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">RQ1 关键裁决：激活不是免费魔法，而是“浓缩上下文的压缩通道”</text>
+<text x="78.0" y="785.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0f172a">• 同位置对比：MonitorAO 显著胜 TTM（ID +0.03，OOD +0.06），追平分任务 Linear Probe，且 Raw ECE 0.048 最佳。</text>
+<text x="78.0" y="807.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#7c3aed">• 全文对比：TTM-full 反超 MonitorAO（OOD AUC 0.83 vs 0.79；融合仅 +0.009 不显著）→ 文本可见时优先读全文！</text>
+<rect x="835" y="126" width="725" height="724" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="855" y="159" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0f172a">二、“排序活着，报警死了”：预注册偏移实测与 16-Cluster 修复</text><line x1="853" y1="173" x2="1542" y2="173" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1374" y="139" width="170" height="25" rx="12.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1459.0" y="156" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#dc2626">RQ3 · Holm p≤0.004</text>
+<text x="858.0" y="196.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="600" fill="#334155">新数据源 GSM8K 推理终止任务：OOD 排序 AUC 全部保持 0.80–0.95，但冻结报警 g-mean² 全线崩塌</text>
+<line x1="900" y1="530.0" x2="1525" y2="530.0" stroke="#e2e8f0" stroke-width="1.1"/>
+<text x="890.0" y="534.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748b">0.0</text>
+<line x1="900" y1="472.0" x2="1525" y2="472.0" stroke="#e2e8f0" stroke-width="1.1"/>
+<text x="890.0" y="476.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748b">0.2</text>
+<line x1="900" y1="414.0" x2="1525" y2="414.0" stroke="#e2e8f0" stroke-width="1.1"/>
+<text x="890.0" y="418.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748b">0.4</text>
+<line x1="900" y1="356.0" x2="1525" y2="356.0" stroke="#e2e8f0" stroke-width="1.1"/>
+<text x="890.0" y="360.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748b">0.6</text>
+<line x1="900" y1="298.0" x2="1525" y2="298.0" stroke="#e2e8f0" stroke-width="1.1"/>
+<text x="890.0" y="302.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748b">0.8</text>
+<line x1="900" y1="240.0" x2="1525" y2="240.0" stroke="#e2e8f0" stroke-width="1.1"/>
+<text x="890.0" y="244.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748b">1.0</text>
+<line x1="900" y1="530" x2="1525" y2="530" stroke="#334155" stroke-width="1.5"/>
+<rect x="860" y="212" width="12" height="12" rx="2.5" fill="#2563eb"/>
+<text x="877.0" y="222.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">OOD AUC (排序存活)</text>
+<rect x="1026" y="212" width="12" height="12" rx="2.5" fill="#334155"/>
+<text x="1043.0" y="222.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">ID 测试 g-mean²</text>
+<rect x="1192" y="212" width="12" height="12" rx="2.5" fill="#dc2626"/>
+<text x="1209.0" y="222.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">OOD 冻结 g-mean² (崩塌)</text>
+<rect x="1358" y="212" width="12" height="12" rx="2.5" fill="#059669"/>
+<text x="1375.0" y="222.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">16-cluster 重拟合后</text>
+<rect x="911.0" y="271.9" width="22" height="258.1" rx="3" fill="#2563eb"/>
+<text x="922.0" y="265.9" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#2563eb">0.89</text>
+<rect x="938.0" y="358.9" width="22" height="171.1" rx="3" fill="#334155"/>
+<text x="949.0" y="352.9" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#334155">0.59</text>
+<rect x="965.0" y="434.3" width="22" height="95.7" rx="3" fill="#dc2626"/>
+<text x="976.0" y="428.3" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#dc2626">0.33</text>
+<rect x="992.0" y="341.5" width="22" height="188.5" rx="3" fill="#059669"/>
+<text x="1003.0" y="335.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#059669">0.65</text>
+<text x="962.5" y="550.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">original AO</text>
+<text x="962.5" y="567.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500" fill="#dc2626">TPR/TNR .98/.34</text>
+<rect x="1036.0" y="270.7" width="22" height="259.3" rx="3" fill="#2563eb"/>
+<text x="1047.0" y="264.7" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#2563eb">0.89</text>
+<rect x="1063.0" y="329.9" width="22" height="200.1" rx="3" fill="#334155"/>
+<text x="1074.0" y="323.9" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#334155">0.69</text>
+<rect x="1090.0" y="489.4" width="22" height="40.6" rx="3" fill="#dc2626"/>
+<text x="1101.0" y="483.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#dc2626">0.14</text>
+<rect x="1117.0" y="341.5" width="22" height="188.5" rx="3" fill="#059669"/>
+<text x="1128.0" y="335.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#059669">0.65</text>
+<text x="1087.5" y="550.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">BBAO best</text>
+<text x="1087.5" y="567.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500" fill="#dc2626">TPR/TNR 1.0/.14</text>
+<rect x="1161.0" y="298.3" width="22" height="231.7" rx="3" fill="#2563eb"/>
+<text x="1172.0" y="292.3" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#2563eb">0.80</text>
+<rect x="1188.0" y="367.6" width="22" height="162.4" rx="3" fill="#334155"/>
+<text x="1199.0" y="361.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#334155">0.56</text>
+<rect x="1215.0" y="474.9" width="22" height="55.1" rx="3" fill="#dc2626"/>
+<text x="1226.0" y="468.9" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#dc2626">0.19</text>
+<rect x="1242.0" y="379.2" width="22" height="150.8" rx="3" fill="#059669"/>
+<text x="1253.0" y="373.2" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#059669">0.52</text>
+<text x="1212.5" y="550.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">BBAO-FT</text>
+<text x="1212.5" y="567.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500" fill="#dc2626">TPR/TNR 1.0/.19</text>
+<rect x="1286.0" y="255.4" width="22" height="274.6" rx="3" fill="#2563eb"/>
+<text x="1297.0" y="249.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#2563eb">0.95</text>
+<rect x="1313.0" y="303.8" width="22" height="226.2" rx="3" fill="#334155"/>
+<text x="1324.0" y="297.8" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#334155">0.78</text>
+<rect x="1340.0" y="353.1" width="22" height="176.9" rx="3" fill="#dc2626"/>
+<text x="1351.0" y="347.1" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#dc2626">0.61</text>
+<rect x="1367.0" y="315.4" width="22" height="214.6" rx="3" fill="#059669"/>
+<text x="1378.0" y="309.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#059669">0.74</text>
+<text x="1337.5" y="550.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">linear probe</text>
+<text x="1337.5" y="567.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500" fill="#dc2626">TPR/TNR .96/.64</text>
+<rect x="1411.0" y="265.2" width="22" height="264.8" rx="3" fill="#2563eb"/>
+<text x="1422.0" y="259.2" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#2563eb">0.91</text>
+<rect x="1438.0" y="303.8" width="22" height="226.2" rx="3" fill="#334155"/>
+<text x="1449.0" y="297.8" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#334155">0.78</text>
+<rect x="1465.0" y="393.7" width="22" height="136.3" rx="3" fill="#dc2626"/>
+<text x="1476.0" y="387.7" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#dc2626">0.47</text>
+<rect x="1492.0" y="332.8" width="22" height="197.2" rx="3" fill="#059669"/>
+<text x="1503.0" y="326.8" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#059669">0.68</text>
+<text x="1462.5" y="550.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">MonitorAO*</text>
+<text x="1462.5" y="567.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500" fill="#dc2626">TPR/TNR .98/.48</text>
+<rect x="858.0" y="588.0" width="678.0" height="120.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="876.0" y="612.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="700" fill="#0f172a">为什么 AUC 0.89 的 BBAO best 报警器会彻底失灵（g-mean² 0.69 → 0.14）？</text>
+<text x="876.0" y="636.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#475569">• 整体平移效应：切换到 GSM8K 数学题后，正负样本打分整体上移，原本卡在中间的冻结阈值 τ 落到两类下方；</text>
+<text x="876.0" y="658.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0f172a">• 结果：正例全抓（TPR 1.00），但 86% 正常样本也被误报（TNR 跌到 0.14），报警器退化成“见谁都响的烟雾警报”；</text>
+<text x="876.0" y="680.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#dc2626">• 仅靠 AUC 毫无察觉！且无标签中位数平移在 linear probe 上反噬 −0.52，低正例率(1%)下连真实先验分位数都归零。</text>
+<rect x="858.0" y="722.0" width="678.0" height="108.0" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="876.0" y="747.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#059669">实战修复律：极少量目标域标注（16 clusters）即可救回大部分损失</text>
+<text x="876.0" y="771.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#0f172a">• 仅需 16 个带标签目标域样本簇重拟合 τ：GSM8K 净增 +0.13 至 +0.51 g-mean²（Holm p≤0.004）；</text>
+<text x="876.0" y="793.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#0f172a">• 跨语言同理：MonitorAO 英文阈值在 5 语种保持 0.51–0.63，Qwen3-4B 在低资源语需本地重校准。</text>
+<text x="876.0" y="815.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#64748b">*注：MonitorAO 在预注册解锁后按同一冻结协议事后评测（Table 26），同样复现 0.78→0.47→0.68 规律。</text>
+  <text x="44" y="880" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748b">数据依据：Namazifard et al. (2026), CoTWatch (arXiv:2612.30946), Tables 2, 5, 9, 13, 26 &amp; 27</text>
+  <text x="1556" y="880" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-22</text>
+</svg>

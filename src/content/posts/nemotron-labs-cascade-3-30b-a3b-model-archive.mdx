@@ -1,0 +1,330 @@
+---
+title: "模型档案｜NVIDIA Nemotron-Labs Cascade-3-30B-A3B 深度解剖：仅 6 层注意力 + 3B 激活，如何靠百万编程环境逼近 Qwen4？"
+author: "Yanjie Liang"
+pubDatetime: 2026-12-22T09:45:00+08:00
+category: "foundation-models"
+tags:
+  - "Foundation Models"
+  - "模型档案"
+  - "NVIDIA"
+  - "Nemotron"
+  - "Mamba-2"
+  - "MoE"
+  - "Agentic Coding"
+  - "Cascade RL"
+description: "严格按最近 30 天由新到旧筛选，深度建档 2026-12-18 开源的 NVIDIA Nemotron-Labs Cascade-3-30B-A3B：逐字段核验 config.json 中 52 层 Mamba-2 + 稀疏 MoE + 6 层 GQA 混合骨干、128 路由选 6 + 1 宽共享专家、relu2 与 1M 上下文配置，全景审计 17 项官方评测分与单卡 vLLM 生产配方，并严格划清“已披露一手事实”与“尚未披露信息”边界。"
+paper:
+  title: "Nemotron-Labs Cascade-3-30B-A3B Official Model Card, Research Blog & Config"
+  venue: "NVIDIA Research (2026-12-18)"
+  paperUrl: "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+  pdfUrl: "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+  codeUrl: "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+  score: 89
+  scoreNote: "2026-12-18 开源的极高性价比单卡 Agentic Coding 专精模型：52 层 Mamba-2 + MoE + 6 层极简 GQA 带来夸张的 1M 上下文低显存吞吐红利，近 1M 编程环境 + Cascade RL + MOPD 后训练让 3B 激活模型在 Terminal Bench 2.1 (85.3)、NL2Repo (55.6)、CyberGym (74.5) 逼近甚至反超 Qwen4 35B-A3B；但完整长篇技术报告尚未发布，HLE 无工具推理仅 15.4 呈现明显偏科，且环境构成、RL 配方与安全红队分均待后续披露。"
+---
+
+> [!NOTE]
+> **30 天新鲜度候选池筛选审计（基准日：2026-12-22，严格由新到旧）**：
+> - 最近新发布的 **`INTELLECT-4`**（2026-12-18/19）与 **`Meta Muse-Glimmer-1.5-30B`**（2026-12-18）均已在本专栏前两日完成深度建档；
+> - 与之同日首次公开发布（**2026-12-18**，Hugging Face 已获 `750` likes）的 **`nvidia/Nemotron-Labs-Cascade-3-30B-A3B`**，位列当前**最新未收录的官方重点模型发布**（早于它的 `2026-12-17` 发布的 `Relic-Y2K-20B-Chat` 缺少技术报告，更早批次亦已覆盖或顺延）。
+>
+> **一手材料与披露边界声明**：NVIDIA 官方研究博客明确说明 *“A technical report with full details on our data curation and model training will be released soon”*——即**完整长篇技术报告 PDF 尚未发布**。为确保长期档案的绝对准确性，本文**严格组合三份已逐字核验的官方一手公开材料**撰写：[NVIDIA 官方研究博客](https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/)、[Hugging Face 官方模型卡 README.md](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) 与权重仓库的精确架构配置 **`config.json`**。下文设专门章节与对照表严格区分 **「已披露一手事实」** 与 **「尚未披露信息」**，绝不做任何脑补与推演伪装。
+
+## 结论先行：30 秒看懂全文核心要点
+
+- **一句话定位**：**Nemotron-Labs Cascade-3-30B-A3B** 是 NVIDIA Research（Wei Ping 领衔的 19 人团队）于 2026-12-18 开源的 **31.58B 总参 / 约 3B 激活** 混合架构 MoE 模型（基于既有基座 `NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16` 后训练，采用 `OpenMDW-1.1` 协议），专攻 **长上下文、单卡可部署的 Agentic Coding（软件工程、终端操控、前端、网安与 3D 创建）**。
+- **好消息（架构红利 + 编程硬实力双爆表）**：
+  - **极其激进的混合长上下文骨架**：52 层里竟然有 **23 层 Mamba-2 SSM + 23 层稀疏 MoE（128 路由选 6 + 1 个双倍宽共享专家，`relu2` 激活）**，全网**只保留 6 层 32Q/2KV 的极简 GQA 注意力**（占总层数仅 `11.5%`），原生配置支持 **1,048,576（1M）上下文**，且按 `config.json` 推算其 BF16 KV Cache 每 Token 仅需 **`6 KB`**（1M 上下文 KV 仅约 `6 GiB`），单张 H100/H200 即可用 `vLLM >= 0.25.1` 直接拉起！
+  - **小激活打大仗的实测成绩**：依托**近 100 万（nearly 1M）Agentic Coding 环境与任务**，经 **Cascade RL + MOPD** 后训练后，在 `Terminal Bench 2.1` 砍下 **`85.3`**（紧贴 `Qwen4 35B-A3B` 的 `85.7`）、`NL2Repo` 砍下 **`55.6`**（反超 Qwen4 的 `51.7`）、`SWE Pro V2 (Hard)` 达到 **`79.2`**、`CyberGym` 拿到 **`74.5`**、`SWE Verified` 达到 **`75.7`**。
+- **坏消息（明显偏科 + 技术报告尚未落地）**：
+  - **纯知识/无工具深推理大幅落后**：在 `HLE (no tool)` 上仅得 **`15.4`**，被同规模稠密模型 `Qwen3.8 27B`（`30.0`）拉开整整 **`14.6` 分**，在 `LiveCodeBench v6`（`84.2` vs `90.3`）和 `GPQA-Diamond`（`84.8` vs `89.2`）也逊于 Qwen3.8——它是典型的 **“环境实战型 Coding Agent 专精选手”，而非全能百科王**。
+  - **核心后训练黑盒尚未打开**：官方尚未发布技术报告，近 1M 环境的五大域占比、去污染审查、Cascade RL 阶段编排、MOPD 教师池、训练算力及安全红队量化分目前均处于**未披露状态**。
+- **黄金选型原则**：如果你需要一台**单卡 H100/H200 高并发驱动 Claude Code / OpenHands / mini-swe-agent 的开源代码执行底座**，Cascade-3 是当前 3B 激活档位最值得第一时间实测的明星；但如果你需要**无工具科研问答或通用复杂知识推理**，它明显不是最优解。
+
+---
+
+## 一句话结论
+
+**NVIDIA 用一套“23 层 Mamba-2 + 23 层细粒度 ReLU² MoE + 仅 6 层极简 GQA”的 31.58B/3B 省显存铁壳，往里硬灌了近 100 万个软件工程、终端与网安实战环境做 Cascade RL 与 MOPD 后训练——造出了一台在 1M 上下文单卡跑得飞快、终端与仓库级编程直逼 Qwen4，但纯知识问答明显偏科的“特种编程 Agent 引擎”。**
+
+---
+
+## 一、模型身份卡与版本血统
+
+**本节导读：先建立可长期检索的标准档案头——明确发布日期、作者团队、基座血缘、协议条款与官方生态定位。**
+
+| 档案字段 | 核验内容（全部来自官方博客、模型卡与 `config.json`） |
+| :--- | :--- |
+| **模型名称** | `Nemotron-Labs Cascade-3-30B-A3B`（HF ID：`nvidia/Nemotron-Labs-Cascade-3-30B-A3B`） |
+| **首次公开发布日** | **2026-12-18**（官方博客发布时间戳 `2026-12-18T00:00:00-08:00`，HF 社区关注度 750 likes） |
+| **研发团队** | NVIDIA Research Nemotron Labs（共 19 位作者，由 **Wei Ping** 领衔；核心同等贡献作者按姓氏字母排序：Yang Chen、Yangyi Chen、Wenliang Dai、Grace Lam、Chankyu Lee、Nayeon Lee、Zichong Li、Sheng-Chieh Lin、Zihan Liu、Renjie Pi、Boxin Wang、Zidi Xiong、Zhuolin Yang、Wei Ping；其余作者：Yuchen Zhu、Wenjie Ma、Pooya Jannaty、Mohammad Shoeybi、Bryan Catanzaro） |
+| **基座模型血统** | 后训练自 **`nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16`**（官方明确注明：**与前代 `Nemotron-Cascade-2` 使用同一基座模型**，属于超大规模后训练升级，而非重新预训练新基座） |
+| **系列演进脉络** | `Nemotron-Cascade` $\to$ `Nemotron-Cascade-2` $\to$ `Nemotron-Labs Cascade-3` |
+| **总参数 / 激活参数** | **31,577,937,344**（约 31.58B，官方标注约 30B）/ **约 3B 激活**（激活比例 $< 10\%$） |
+| **开源许可协议** | **OpenMDW License Agreement, version 1.1（`OpenMDW-1.1`）**（非 Apache 2.0/MIT，商用前需核对 OpenMDW-1.1 具体条款） |
+| **原生支持 Agent 框架** | `mini-swe-agent`、`Claude Code`、`OpenCode`、`OpenHands` |
+| **官方验证推理硬件** | NVIDIA Hopper（`1–8x H100`、`1–8x H200`）、NVIDIA Blackwell（`GB200`） |
+
+> [!IMPORTANT]
+> **为什么“沿用同一基座”这个事实极其关键？**
+> 模型卡明确指出 Cascade-3 与前代 Cascade-2 共享完全相同的预训练基座 `NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16`。这意味着它在 Agentic Coding 上跨代式的跃升，几乎全部归功于 **后训练阶段（近 1M 编程环境规模化 + Cascade RL + MOPD）**——同时也解释了为什么它在偏重预训练百科记忆的 `HLE (no tool)` 上表现偏弱（受限于 30B-A3B Nano Base 的原生知识容量上限）。
+
+---
+
+## 二、架构深度解剖：逐字段法医级拆解 `config.json`
+
+**本节导读：不看宣传口号，直接拆开官方 `config.json` 的全部 66 行配置，看懂 52 层 Mamba-2 / MoE / GQA 的精确排列、宽共享专家设计、Squared ReLU 选择，以及为什么它能在 1M 上下文里把 KV Cache 压到不可思议的 6 KB/Token。**
+
+绝大多数开源 30B-A3B MoE（如 Qwen 系列）走的是纯 Transformer 注意力路线；而 NVIDIA 的 `NemotronHForCausalLM`（`model_type: "nemotron_h"`）走了一条截然不同的 **Mamba-2 + 细粒度 MoE + 极稀疏 GQA 混合架构**。
+
+### 2.1 核心配置逐字段核验总表
+
+| 架构模块 | `config.json` / 模型卡精确字段 | 核验值 | 工程解读 |
+| :--- | :--- | :--- | :--- |
+| **骨干范式** | `architectures` / `model_type` | `NemotronHForCausalLM` / `nemotron_h` | 需 `transformers` `4.56.1` 及 `--trust-remote-code` 自定义模型代码 |
+| **总层数与配比** | `num_hidden_layers` / `hybrid_override_pattern` | **52 层**：23 Mamba-2 (`M`) + 23 MoE (`E`) + 6 Attention (`*`) | **注意力层仅占 11.5%**！Exact pattern 见下文 |
+| **隐藏维与词表** | `hidden_size` / `vocab_size` / `tie_word_embeddings` | `2,688` / `131,072` / `false` | 词嵌入与输出 LM Head 不共享权重 |
+| **Mamba-2 核心** | `expand` / `mamba_num_heads` / `mamba_head_dim` | `2`（内维 5,376） / `64` / `64` | 64 头并行状态空间扫描，隐藏激活 `silu` |
+| **Mamba-2 状态** | `ssm_state_size` / `n_groups` / `conv_kernel` / `chunk_size` | `128` / `8` / `4` / `128` | 固定大小循环状态，不随序列长度膨胀；带局部 4-gram 因果卷积（`use_conv_bias: true`） |
+| **Mamba-2 时间步** | `time_step_min` / `time_step_max` / `time_step_floor` | `0.001` / `0.1` / `0.0001` | 离散化步长上下限约束，保障长序列数值稳定 |
+| **MoE 路由拓扑** | `n_routed_experts` / `num_experts_per_tok` / `n_shared_experts` | **`128` 路由选 `6`（Top-6）+ `1` 共享** | `n_group = 1`, `topk_group = 1`（全局 Top-6 路由，无分组限流） |
+| **MoE 维度与激活** | `moe_intermediate_size` / `moe_shared_expert_intermediate_size` / `mlp_hidden_act` | `1,856` / **`3,712`** / **`relu2`** | **共享专家宽度恰好是单路由专家的 2 倍**；采用 Squared ReLU（$\max(0, x)^2$）而非 SwiGLU |
+| **MoE 门控细节** | `norm_topk_prob` / `routed_scaling_factor` / `mlp_bias` | `true` / `2.5` / `false` | Top-6 概率归一化后乘以 `2.5` 缩放因子平衡路由与共享分支输出幅值 |
+| **GQA 注意力** | `num_attention_heads` / `num_key_value_heads` / `head_dim` | **`32` Q / `2` KV** / `128` | **16:1 极致分组查询注意力**；`sliding_window: null`（全部 6 层为全局全注意力） |
+| **位置编码与上下文** | `max_position_embeddings` / `rope_theta` / `partial_rotary_factor` | **`1,048,576` (1M)** / `10,000` / `1.0` | 全维度 RoPE，原生配置上下文达 100 万 Token |
+| **数值与归一化** | `torch_dtype` / `norm_eps` / `rescale_prenorm_residual` / `residual_in_fp32` | `bfloat16` / `1e-5` / `true` / `false` | 推理权重 BF16；残差预归一化缩放开启 |
+
+<figure>
+  <img src="/paper-radar/images/nemotron-labs-cascade-3-30b-a3b-model-archive/architecture-52layer-hybrid-moe.svg" alt="图 1：Nemotron-Labs Cascade-3-30B-A3B 52 层 Mamba-2 + 稀疏 MoE + 6 层 GQA 混合架构解剖图" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：依据官方 config.json 逐字符还原的 52 层混合骨干拓扑，以及 Mamba-2 SSM、细粒度 ReLU² MoE、极简 6 层 GQA 与后训练配方的精确规格。（数据依据：NVIDIA 官方 config.json、HF 模型卡与研究博客，2026-12-18）</figcaption>
+</figure>
+
+**怎么看懂图 1（架构解剖全景）：**
+
+- **顶部 52 层长条图**：逐字符可视化了 `config.json` 里的 `hybrid_override_pattern` 原串 `"MEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEMEM*EMEMEMEME"`。青色是 Mamba-2（`M`，23 层），蓝色是稀疏 MoE（`E`，23 层），带红框的橙色方块是全局 GQA 注意力（`*`，仅 6 层）。可以看到全网以 `M-E` 交替为主律动，**6 层全局注意力精准嵌在 0-based 第 `5, 12, 19, 26, 33, 42` 层**（前 5 组每隔 7 层安插 1 层注意力做全局检索纠偏，第 6 层拉宽到间隔 9 层，最后以 9 层 `E-M` 交替收尾）。
+- **左下卡片（Mamba-2 SSM，23 层）**：重点看 `ssm_state_size = 128` 与 `64 heads × 64 dim`——这部分状态占用固定显存，与上下文长度无关；底部灰框特别提醒了 vLLM 部署时的关键保命参数 `--mamba-ssm-cache-dtype float32`（防止 1M 长程扫描出现 BF16 数值漂移）。
+- **中下卡片（细粒度稀疏 MoE，23 层）**：128 个窄路由专家（中间维 `1,856`）每 Token 激活 6 个，配合 1 个双倍宽常驻共享专家（`3,712`），而且用 `relu2`（Squared ReLU）替代常规 SwiGLU——比三矩阵门控 MLP 少一个投影矩阵，且激活更稀疏。
+- **右下卡片（极简 6 层 GQA + 后训练血统）**：上半部列出 32Q/2KV 与 1M 上下文规格；下半紫色框串联起“Nano-3 Base $\to$ 近 1M 编程环境（五大域）$\to$ Cascade RL + MOPD $\to$ OpenMDW-1.1”的完整后训练链路。
+
+### 2.2 一笔震撼的显存账：为什么它天生适合跑 1M 上下文的 Coding Agent？
+
+> 注：以下 KV Cache 容量由官方 `config.json` 字段经第一性原理精确计算得出，非官方额外宣称数字。
+
+真实 Coding Agent（如 Claude Code、OpenHands）动辄在一个仓库里连续读取几十个源文件、跑几十轮测试日志，上下文极易冲破 128K 甚至逼近 1M。对于传统纯 Transformer，KV Cache 是杀手级瓶颈；但看一看 Cascade-3 的账本：
+
+- 全网只有 **6 层** 需要存 KV Cache，且每层只有 **2 个 KV 头**，头维 **128**。在 `bfloat16`（每元素 2 字节）下，每个 Token 的 KV Cache 占用仅为：
+  $$\text{KV}_{\text{per token}} = 6\text{ layers} \times 2\text{ (K,V)} \times 2\text{ heads} \times 128\text{ dim} \times 2\text{ bytes} = 6{,}144\text{ bytes} = 6\text{ KB/token}$$
+- 拉满到 **1,048,576（1M）上下文**，整条超长会话的 KV Cache 只需要：
+  $$6\text{ KB} \times 1{,}048{,}576 = 6.0\text{ GiB}$$
+- 作为对比，一台同样 52 层、8 个 KV 头的标准纯 Transformer 模型，在 1M 上下文下仅单条请求的 KV Cache 就高达 **$208\text{ GiB}$**——**足足差了 34.7 倍**！
+- 再算静态权重：`31.58B` 参数在 `BF16` 下约占 **`63.2 GB`** 显存——这意味着在**单张 80GB H100（甚至更宽裕的 141GB H200）**上，不仅能塞下完整 BF16 权重，还能以 `--max-model-len 1048576`、`--max-num-seqs 512` 扛住超高并发的长上下文 Agentic Coding 推理（同时 `Mamba-2` 的 23 层 SSM 状态在 `FP32` 下每条序列仅增加约 `23 × 64 × 64 × 128 × 4 ≈ 48 MB` 固定开销，几乎不随长度增长）。
+
+---
+
+## 三、后训练配方：百万级编程环境 + Cascade RL + MOPD
+
+**本节导读：严格依据官方博客与模型卡，拆解 Cascade-3 后训练的三大核心支柱，同时标清“官方说了什么”与“哪些细节尚待技术报告公布”。**
+
+官方博客和模型卡高度浓缩地交代了 Cascade-3 实现能力跃升的两大杠杆：
+
+1. **杠杆一：近 100 万（nearly 1M）Agentic Coding 环境与任务的极致规模化**
+   - 官方披露覆盖 **五大垂直执行域**：
+     1. **软件工程（SWE）**：真实代码仓库级 Bug 修复、多语言代码修改与测试验证；
+     2. **终端操控（Terminal Use）**：Shell 命令编排、系统调试、构建与环境排查；
+     3. **前端开发（Front-end Coding）**：界面与交互代码编写；
+     4. **网络安全（Cybersecurity）**：漏洞分析、安全攻防任务（对应 `CyberGym` 的 `74.5` 高分）；
+     5. **3D 创建（3D Creation）**：程序化 3D 建模/图形脚本生成。
+   - 相比传统“静态问答代码数据集”，可执行环境（environments）意味着模型必须在沙箱里反复执行“读代码 $\to$ 改代码 $\to$ 跑单测/看终端报错 $\to$ 修正”的多轮闭环轨迹，直接对齐了真实 Coding Agent 的工作分布。
+2. **杠杆二：Cascade RL + 多域同策略蒸馏（MOPD）**
+   - Cascade-3 延续了 NVIDIA 此前 `Nemotron-Cascade` 与 `Cascade-2` 确立的后训练范式：
+     - **Cascade RL（级联强化学习）**：分阶段/跨域递进式地在不同可验证任务域上开展强化学习，避免多领域混合 RL 时奖励尺度冲突、梯度互相干扰或能力遗忘；
+     - **MOPD（Multi-Domain On-Policy Distillation，多域同策略蒸馏）**：在学生模型自身生成的同策略（on-policy）轨迹分布上，借助多域强教师信号做蒸馏整合，既吸收各专精域的高上限能力，又缓解离策略 SFT 带来的分布偏移（exposure bias）与推理模式退化。
+   - **严守边界提醒**：以上对 Cascade RL 与 MOPD 机制的概括仅基于名称及官方对系列延续性的陈述；**Cascade-3 本次具体用了几阶段 Cascade RL、哪些域先训哪些域后训、MOPD 的教师模型池是哪些模型、是否混合了非编码通用 RL 任务，官方均尚未披露**，必须等待后续技术报告揭晓。
+
+---
+
+## 四、17 项官方基准全景对照与评测公平性审计
+
+**本节导读：完整抄录并核对官方模型卡全部 17 项评测分数，一图看清 Cascade-3 “编码终端极强、纯知识推理偏科”的真实画像，并逐条指出当前对比表中必须警惕的评测公平性坑点。**
+
+### 4.1 官方 17 项实测分数完整对照表（忠实保留所有 `—` 缺测项）
+
+以下数据逐格核验自 `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` 官方模型卡 README；短横线 `—` 表示该竞品官方报告未提供或省略该项成绩。
+
+| 基准类别 | 评测基准 | Qwen3.6 35B-A3B | Qwen3.8 27B | Muse Glimmer-30B | Inkling2 Mini 26B-A5B (loop) | Qwen4 35B-A3B | **Cascade-3 30B-A3B** | 相对已报最高竞品 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Agentic Coding** | SWE Verified | 73.4 | — | 76.0 | **79.2** | — | **75.7** | `-3.5` (vs Inkling2) |
+| **Agentic Coding** | SWE Multilingual | 67.2 | — | 66.9 | **73.7** | — | **73.1** | `-0.6` (vs Inkling2) |
+| **Agentic Coding** | SWE Pro V1 | 49.5 | **61.7** | 51.2 | — | — | **59.4** | `-2.3` (vs Qwen3.8) |
+| **Agentic Coding** | SWE Pro V2 | — | — | — | — | — | **95.3** | 无竞品数据 |
+| **Agentic Coding** | SWE Pro V2 (Hard) | — | — | — | 77.9 | — | **79.2** | **`+1.3`** (vs Inkling2) |
+| **Agentic Coding** | DeepSWE v1.1 | — | 42.2 | — | 48.2 | **61.8** | **55.4** | `-6.4` (vs Qwen4) |
+| **Agentic Coding** | Terminal Bench 2.1 | 44.9 | 73.0 | 51.7 | 71.6 | **85.7** | **85.3** | `-0.4` (vs Qwen4) |
+| **Agentic Coding** | Terminal Bench 4.0 | 0 | 3.3 | — | 5.6 | **19.9** | **19.1** | `-0.8` (vs Qwen4) |
+| **Agentic Coding** | Terminal Bench 4.1 | 0 | — | — | — | **21.2** | **18.5** | `-2.7` (vs Qwen4) |
+| **Agentic Coding** | NL2Repo | 29.4 | 42.3 | — | — | 51.7 | **55.6** | **`+3.9`** (vs Qwen4) |
+| **Agentic Coding** | CyberGym | 38.5 | 73.6 | — | — | — | **74.5** | **`+0.9`** (vs Qwen3.8) |
+| **General Agent** | BrowseComp | 66.0 | **70.5** | — | — | — | **70.5** | `0.0` (打平 Qwen3.8) |
+| **General Agent** | Tau3 | 67.2 | **75.5** | — | — | — | **72.9** | `-2.6` (vs Qwen3.8) |
+| **STEM & Reasoning** | AIME26 | 92.7 | — | **94.7** | — | — | **93.8** | `-0.9` (vs Muse) |
+| **STEM & Reasoning** | LiveCodeBench v6 | 80.4 | **90.3** | — | — | — | **84.2** | `-6.1` (vs Qwen3.8) |
+| **STEM & Reasoning** | GPQA-Diamond | 86.0 | **89.2** | 83.5 | — | — | **84.8** | `-4.4` (vs Qwen3.8) |
+| **STEM & Reasoning** | HLE (no tool) | 21.4 | **30.0** | 22.0 | — | — | **15.4** | **`-14.6`** (vs Qwen3.8) |
+
+<figure>
+  <img src="/paper-radar/images/nemotron-labs-cascade-3-30b-a3b-model-archive/benchmark-profile-and-disclosure-map.svg" alt="图 2：Nemotron-Labs Cascade-3-30B-A3B 能力画像（17 项实测基准）与信息披露透明度审计" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：左侧对比 Cascade-3 与四款同量级主流开源竞品在 15 项核心基准上的实测表现（另注 SWE Pro V2 与 Terminal Bench 4.1）；右侧严格划分“已核验一手事实”与“尚待技术报告披露的信息边界”。（数据依据：NVIDIA HF 模型卡与研究博客，2026-12-18）</figcaption>
+</figure>
+
+**怎么看懂图 2（能力画像 + 透明度双审计）：**
+
+- **左侧长条与标记图（越靠右越强）**：青色横条代表 **Cascade-3-30B-A3B**，各竞品用不同几何形状叠加在同一条横轴上（红菱形 `Qwen4 35B-A3B`、蓝圆 `Qwen3.8 27B`、紫方 `Inkling2 Mini 26B-A5B`、橙三角 `Muse Glimmer-30B`），最右端括号直接算出相对已报最高竞品的差值：
+  - **高光区（Coding / Terminal / Cyber）**：`Terminal Bench 2.1`（`85.3` vs Qwen4 `85.7`，甩开 Qwen3.8 和 Inkling2 超过 `12` 分）、`Terminal Bench 4.0`（`19.1` vs Qwen4 `19.9`，而 Qwen3.8 只有 `3.3`、Qwen3.6 直接 `0` 分！）、`NL2Repo`（`55.6` 领先 Qwen4 `+3.9` 分）、`CyberGym`（`74.5` 全场最高）、`SWE Pro V2 (Hard)`（`79.2` 领先 Inkling2 `+1.3` 分）——**说明 Cascade-3 的确在真刀真枪的多轮终端/仓库级执行上站稳了第一梯队**。
+  - **显眼红条（偏科警示）**：最底部的 `HLE (no tool)` 故意标红——Cascade-3 只有 **`15.4`**，不仅落后 27B 稠密模型 Qwen3.8（`30.0`）近一半，也显著落后于同为 30B 级 MoE 的 Qwen3.6（`21.4`）和 Muse Glimmer-30B（`22.0`）。同时在偏竞赛算法/学科单轮推理的 `LiveCodeBench v6`（`84.2` vs `90.3`）和 `GPQA-Diamond`（`84.8` vs `89.2`）也落于下风。
+- **右侧透明度审计卡**：绿色框汇总了所有**逐字段核验过的一手事实**，橙色框列出当前**六个仍未打开的黑盒**，避免读者把“模型卡发布”误当成“完整论文级透明”。
+
+### 4.2 评测公平性与可复现性审计
+
+认真读官方的 `Evaluation Setup`，有 **四条非常值得点赞与警惕的细节**：
+
+1. **值得肯定：明确锁定了 Agent Harness 版本与采样参数**
+   - SWE 系列评测使用 **`mini-swe-agent 2.1.0`**，`temperature = 1.0`，`top_p = 0.95`；
+   - 终端系列评测使用 **`mini-swe-agent 2.4.6`** 与 **`Claude Code 2.1.332`**，`temperature = 1.0`，`top_p = 0.95`。
+   - 明确写死脚手架版本号，避免了很多榜单“换个 Harness 涨 10 分却不说明”的暗箱操作。
+2. **必须警惕 1：竞品对照表存在大量空缺（稀疏矩阵）**
+   - 例如 `Qwen4 35B-A3B` 在全表 17 项里只列出了 5 项成绩（`DeepSWE v1.1`、`Terminal Bench 2.1/4.0/4.1`、`NL2Repo`），而 `SWE Verified`、`SWE Multilingual`、`SWE Pro V1/V2`、`CyberGym` 及所有 General Agent / STEM 项全是 `—`；`SWE Pro V2` 甚至只有 Cascade-3 自己一个 `95.3` 的数字。这说明目前只能做**局部交集对比**，不能据此宣称在所有维度全面击败 Qwen4。
+3. **必须警惕 2：模型形态并非完全同质**
+   - 表中 `Qwen3.8 27B` 是 **27B 稠密激活**模型（单 Token 算力是 Cascade-3 的约 9 倍！），`Inkling2 Mini 26B-A5B (loop)` 是 **5B 激活 + 循环推理结构**，`Qwen4 35B-A3B` 则是更直接的 **3B 激活同量级 MoE 对手**。从“单位激活 FLOPs 产出”看，Cascade-3 以 ~3B 激活在多项 SWE/终端指标追平或反超 27B 稠密模型，性价比极具含金量；反过来在纯知识题上输给 27B 稠密激活也符合容量直觉。
+4. **必须警惕 3：缺少推理成本（Token 消耗 / 交互步数 / 耗时）与方差报告**
+   - 对于默认开启 `<think>` 深度思考的 Agentic 模型，单题是花 8K Token 还是 60K Token 跑出来的、是否单次采样还是多次平均、以及是否用了不同上限的 Max Turns，模型卡均未披露——而这直接决定真实生产环境的账单和响应延迟。
+
+---
+
+## 五、模型档案核心审计：已披露一手事实 vs 尚未披露信息
+
+**本节导读：作为一份可长期查阅的模型档案，本节以表格形式把截至 2026-12-22 公开材料中“铁板钉钉的事实”与“尚未公开的盲区”彻底分开，后续若官方发布技术报告可直接按此清单逐项补全。**
+
+| 审计维度 | 已披露一手事实（100% 经官方博客 / 模型卡 / `config.json` 核验） | 尚未披露信息（当前黑盒，待官方技术报告发布后补档） |
+| :--- | :--- | :--- |
+| **文档完备度** | 官方博客摘要页、HF 完整模型卡、`config.json`、权重及 `scripts/nano_v3_reasoning_parser.py` 均已公开 | 长篇 **Technical Report** 尚未发布（官方称 *“will be released soon”*），无消融实验与训练曲线 |
+| **模型架构** | 完整 `config.json`：52 层（23 Mamba-2 + 23 MoE + 6 GQA）、精确层序串、31.58B/3B、128 路由选 6 + 1 共享（1856/3712）、`relu2`、32Q/2KV、RoPE 10k、1M 上下文、131,072 词表 | 未公布精确的每层激活参数分解表、专家负载均衡损失细节及长上下文外推（RoPE 10k 如何撑到 1M）的预训练/长文扩展工艺 |
+| **预训练基座** | 明确后训练自 `nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16`（与 Cascade-2 同基座） | 本次发布未重复披露该基座的预训练 Token 总量、代码/数学/多语言语料配比与预训练算力 |
+| **后训练数据与环境** | 构建了**近 1M（nearly 1M）** Agentic Coding 环境与任务，覆盖 **SWE、Terminal、Front-end、Cybersecurity、3D Creation** 五大域；数据集采用 Hybrid（自动+人工+合成）采集与标注 | **五大域各自精确数量与占比**、沙箱容器构建/验证器通过率、环境去重与防基准污染（decontamination）审计报告均未公开 |
+| **训练算法与算力** | 采用 **Cascade RL** 与 **多域同策略蒸馏（MOPD）**，延续 Cascade / Cascade-2 技术路线 | Cascade RL 各阶段切分与先后顺序、奖励函数/防 Reward Hacking 设计、MOPD 教师模型列表、训练步数、上下文课程表与总 GPU 时成本均未公开 |
+| **能力评测** | 17 项基准官方实测分；明确标注 SWE（`mini-swe-agent 2.1.0`）与 Terminal（`mini-swe-agent 2.4.6` / `Claude Code 2.1.332`）框架版本及采样参数（`T=1.0, top_p=0.95`） | 各基准平均 Token 消耗、交互轮次上限、Pass@k/方差、3D Creation 与 Front-end 专项量化评测分（环境提了这两大域，但 17 项主表未单列 3D/前端基准！） |
+| **推理与部署** | 完整 ChatML 模板、`<think>` 思考开关与 `truncate_history_thinking` 机制、完整单卡 `vLLM >= 0.25.1` 命令行、支持硬件列表（H100/H200/GB200） | 未公开量化版本（FP8/INT4/NVFP4）精度损失曲线、1M 上下文真实 Prefill/Decode 吞吐实测（tok/s）与端侧/多卡 TP 扩展曲线 |
+| **安全与合规** | 明确 `OpenMDW-1.1` 许可；模型卡列出了 Safety、Explainability、Bias、Privacy 子卡相对链接与安全漏洞上报入口 | 未在博客或主模型卡公开具体安全红队/越狱/网安双刃剑滥用（考虑到 `CyberGym` 高达 `74.5`！）的量化安全评测指标 |
+
+---
+
+## 六、生产部署指南：Chat 模板与单卡 vLLM 配方拆解
+
+**本节导读：直接提炼官方 Quick Start 中最容易踩坑的工程配置项，帮你少走部署弯路。**
+
+### 6.1 ChatML 模板与多轮思维链管理
+
+Cascade-3 使用标准 ChatML 分隔符（`<|im_start|>` / `<|im_end|>`），并内建两个极其适合长对话 Agent 的模板开关：
+
+- **`enable_thinking=True`（默认 Thinking 模式）**：在 assistant 回合开头注入 `<think>`，推理内容与最终回答以 `</think>` 分隔；
+- **`enable_thinking=False`（Instruct 模式）**：注入空推理块 `<think></think>` 直接输出答案，适合低延迟简单指令；
+- **`truncate_history_thinking=True`（多轮上下文瘦身开关）**：默认情况下模板保留历史轮次的推理内容（适合保持连续思维，但也极快吃光上下文）；传入 `truncate_history_thinking=True` 后，会自动裁掉最新用户消息之前所有历史 assistant 轮次的 `<think>...</think>`，仅保留最终回复——**这是在长程 Coding Agent 会话里控制延迟和成本的必用开关**！
+
+### 6.2 单卡 vLLM（`>= 0.25.1`）关键启动参数逐条解读
+
+官方给出的单 GPU（如单张 H100/H200）生产部署命令包含多个针对混合 Mamba-2 + MoE 架构的关键细节，**切勿随意删改**：
+
+1. **必须先下载官方自定义推理插件**：
+   `PARSER_PATH=$(hf download "nvidia/Nemotron-Labs-Cascade-3-30B-A3B" scripts/nano_v3_reasoning_parser.py)`，并配合 `--reasoning-parser nano_v3 --reasoning-parser-plugin "$PARSER_PATH"` 正确切分 `reasoning_content`。
+2. **工具调用解析器直接复用 `qwen3_coder`**：
+   `--enable-auto-tool-choice --tool-call-parser qwen3_coder`——意味着下游已经接好 Qwen3-Coder 工具调用格式的 Agent 脚手架（Claude Code / OpenCode / OpenHands / mini-swe-agent）几乎可以无缝切换。
+3. **Mamba-2 混合缓存的防漂移与对齐配置**：
+   - `--mamba-ssm-cache-dtype float32`：**核心防踩坑项**！即便主权重跑 `--dtype bfloat16`，SSM 状态缓存仍强制走 FP32，防止长序列循环递推累积舍入误差；
+   - `--mamba-cache-mode align` 与 `--enable-prefix-caching` 协同，保障混合注意力 + SSM 架构下的前缀缓存命中（Coding Agent 反复复用系统提示词与仓库上下文时提速极明显）。
+4. **MoE 与图编译特定避坑开关**：
+   - 环境变量 `VLLM_USE_DEEP_GEMM=0`；
+   - `--moe-backend flashinfer_cutlass` 与 `--attention-backend FLASH_ATTN`；
+   - `--compilation-config '{"cudagraph_capture_sizes":[1,2,4,8,16,32,64,128,256],"cudagraph_mode":"PIECEWISE","pass_config":{"fuse_allreduce_rms":false}}'`（显式关闭 `fuse_allreduce_rms` 并使用 `PIECEWISE` CUDA Graph）；
+   - 官方推荐默认采样覆盖：`--override-generation-config '{"temperature":1.0,"top_p":0.95,"top_k":-1}'`（注意不要习惯性设 `temperature=0.0`，RL 后训练推理模型在贪心解码下容易陷入重复循环）。
+
+---
+
+## 七、灵魂拷问与选型避坑（局限与风险）
+
+**本节导读：站在打算把它接入真实研发流水线的架构师视角，先泼四盆冷水。**
+
+1. **拷问一：`CyberGym` 飙到 `74.5`，网安双刃剑风险管住了吗？**
+   - Cascade-3 专门扩充了网络安全环境，把 `CyberGym` 从 Qwen3.6 的 `38.5` 暴力拉升到 `74.5`（超越 Qwen3.8 27B）。对于一个权重完全开源、单卡就能拉起的模型，具备强终端操控（`Terminal Bench 2.1 = 85.3`）+ 强网安实战能力的组合，既是最好的自动化安全修补助手，也存在显著的恶意利用风险；但目前公开博客和主卡尚未披露对应的安全拒答与滥用拦截量化数据。
+2. **拷问二：为什么 1M 环境下宣传了“前端”和“3D 创建”，17 项主评测表里却一项都没测？**
+   - 仔细核对主表可以看到：11 项 Agentic Coding 全是 SWE、Terminal、NL2Repo 和 CyberGym，完全没有列 Front-end（如 WebDev/UI-Bench）或 3D Creation 的客观基准分。在技术报告补齐前，这两项能力只能视为“官方提及训练覆盖”，**不可默认其达到与 SWE/Terminal 同等的 SOTA 水准**。
+3. **拷问三：`HLE (no tool)` 仅 `15.4` 意味着什么真实使用短板？**
+   - 当你让它在**没有终端、没有搜索引擎、没有代码执行器**的纯对话场景里回答冷门前沿科研问题、跨学科复杂推导或长尾冷知识时，受限于 30B-A3B（且沿用 Nano-3 Base）的参数记忆容量与重度偏向编码环境的后训练分布，它的表现会明显弱于同量级甚至更小的稠密通才模型（如 Qwen3.8 27B）。
+4. **拷问四：OpenMDW-1.1 协议与 `trust-remote-code` 生态门槛**
+   - 与 Apache 2.0 不同，企业法务在二次分发或商业托管前需单独评审 `OpenMDW-1.1`；此外 `nemotron_h` 属于混合 Mamba-2 定制架构，对推理引擎版本有强绑定（`vLLM >= 0.25.1`、`transformers 4.56.1`、特定 CUDA Graph / SSM FP32 开关），在边缘端（如 llama.cpp / MLX / 消费级显卡）的生态成熟度通常滞后于纯 Transformer MoE。
+
+---
+
+## 八、工程选型建议
+
+- **强烈推荐引入的场景**：
+  1. **私有化/高并发 Coding Agent 执行底座**：依托 `6 KB/token` 级别的极低 KV 显存占用与 3B 激活高吞吐，单张 H100/H200 即可支撑大量并发的 Claude Code / OpenHands / mini-swe-agent 仓库修补与 CI 自动排障任务；
+  2. **终端 DevOps 与安全漏洞自动化验证流水线**：`Terminal Bench 2.1 (85.3)`、`NL2Repo (55.6)` 与 `CyberGym (74.5)` 证明其对 Shell/容器/仓库全生命周期操作极其熟练。
+- **不建议作为主力选型的场景**：
+  1. 无工具科研问答、深度百科知识检索与通用文科写作（建议换稠密模型或更大规模通用旗舰）；
+  2. 强依赖轻量化通用推理框架、无法快速升级到 `vLLM >= 0.25.1` 的老旧基础设施。
+
+---
+
+## 推荐分与理由
+
+**推荐分：89 / 100**
+
+**Nemotron-Labs Cascade-3-30B-A3B** 是一次教科书级别的 **“架构效率 + 环境规模化后训练”精准打击**：沿用同一颗 31.58B/3B 混合 Mamba-2/MoE 基座，仅靠近 1M 编程环境 + Cascade RL + MOPD 就把终端与仓库级编程能力推到了直逼 Qwen4 35B-A3B 的第一梯队，且 6 层 2-KV 注意力带来的 1M 上下文显存优势在工程部署上极具杀伤力。扣分点同样明确且客观：（1）完整技术报告尚未发布，环境构成、RL/MOPD 配方与消融均未透明；（2）`HLE (no tool) = 15.4` 反映出明显的专精偏科；（3）主表竞品大量缺测，且缺失 Front-end / 3D / Token 成本与安全量化分。待官方技术报告落地后，这份档案值得第一时间复审更新。
+
+---
+
+## 思考题
+
+<details class="thought-question">
+<summary>1. Cascade-3 在 52 层中只放了 6 层 GQA Attention（第 5, 12, 19, 26, 33, 42 层），其余 46 层全是 Mamba-2 和 MoE。为什么不干脆把注意力层降到 0 层（纯 Mamba-2 + MoE）？保留这 11.5% 的全局注意力起什么不可替代的作用？</summary>
+<div class="thought-answer">
+<p>纯状态空间模型（SSM/Mamba-2）把历史信息压缩进固定维度的递归状态里，虽然推理复杂度是 $O(1)$/token，但在“精确复制（copying）、超长上下文大海捞针（needle-in-a-haystack）以及跨文件精准引用变量名/函数签名”等强检索任务上存在理论信息瓶颈。Coding Agent 恰恰极度依赖跨数万 Token 精确回忆一个报错行号、一个接口定义或某次工具调用的原始 JSON 输出！每隔 7–9 层插入 1 层全局无滑动窗口（<code>sliding_window: null</code>）的 GQA 注意力，就相当于给高速压缩流水线装了 6 道“全量随机访问内存（RAM）检索点”，既用极低 KV 成本（6 KB/token）保住了 1M 精确检索能力，又用 23 层 Mamba-2 吃掉了绝大部分序列建模开销。</p>
+</div>
+</details>
+
+<details class="thought-question">
+<summary>2. 为什么 Cascade-3 的共享专家中间维度（3,712）被特意设计成单个路由专家（1,856）的整整 2 倍，同时还开启了 routed_scaling_factor = 2.5 与 norm_topk_prob = true？</summary>
+<div class="thought-answer">
+<p>在 128 选 6 的细粒度 MoE 里，每个路由专家很窄（1,856），适合存储高度特化的长尾模式（如某种特定编程语言语法、某类 Bash 报错模板或特定领域算法）；但如果通用语言语法、基本逻辑控制和指令遵循能力也被迫分散到 128 个路由专家里，不仅会造成严重的参数冗余，还会导致路由抖动。把常驻的 1 个共享专家加宽到 2 倍（3,712），相当于明确分工——让共享专家兜底通用表征，让 128 个窄路由专家专心做长尾专业分工。同时，对 Top-6 门控权重归一化（<code>norm_topk_prob=true</code>）后乘以 <code>2.5</code>，是为了在加和残差前把路由分支的方差/幅值校准到与宽共享专家相匹配的尺度，避免某一方在反向传播中主导梯度。</p>
+</div>
+</details>
+
+<details class="thought-question">
+<summary>3. 从官方 vLLM 部署命令看，为什么模型权重用 bfloat16，却强行要求 --mamba-ssm-cache-dtype float32？如果在 1M 上下文里把它改成 bfloat16 省显存会发生什么？</summary>
+<div class="thought-answer">
+<p>Mamba-2 的核心是线性递推状态更新 $h_t = A_t h_{t-1} + B_t x_t$，在 10 万乃至 100 万 Token 的超长序列里，同一个隐状态向量要经历数十万次连续乘加累积。<code>bfloat16</code> 只有 7 位尾数（精度约 $0.78\%$），微小截断误差会在递归步数拉长后持续放大或导致微小增量直接下溢消失（underflow），造成长对话后半段指令失忆、代码逻辑崩坏或胡言乱语。而 23 层 SSM 状态即使全部用 FP32 保存，单条序列也只占几十 MB 显存，相比动辄 GB 级的权重和 KV Cache 几乎微不足道——用几十 MB 换 1M 上下文的递推稳定性，是极划算的工程硬约束。</p>
+</div>
+</details>
+
+<details class="thought-question">
+<summary>4. Cascade-3 与前代 Cascade-2 共用同一个预训练基座（Nemotron-3-Nano-30B-A3B-Base-BF16），却在 Terminal Bench 4.0（19.1）上远超 Qwen3.8 27B（3.3），同时在 HLE 无工具测试（15.4）上远逊于 Qwen3.8 27B（30.0）。这对“后训练环境 Scaling 的能力边界”说明了什么？</summary>
+<div class="thought-answer">
+<p>这组强烈反差揭示了 2026 年大模型演进的一条核心规律：<strong>大规模可验证执行环境 + RL/MOPD 后训练，可以极其剧烈地放大模型在“程序化搜索、试错纠错、工具交互”上的有效能力上限</strong>（让 3B 激活模型在终端排错上碾压 27B 稠密模型）；<strong>但后训练很难凭空突破基座预训练阶段刻入参数里的“静态长尾知识密度”天花板</strong>。因此，在算力与部署显存受限时，小激活 MoE + 百万环境 RL 非常适合做“带工具的行动型 Agent”，而无工具闭卷深推理依然高度受制于基座容量与预训练质量。</p>
+</div>
+</details>
+
+<details class="thought-question">
+<summary>5. 假如你的团队计划用 Cascade-3 替换现网 Claude Code 后端的云端大模型，在正式切流之前，针对本档案指出的“未披露盲区”，你应该设计哪三项内部验收测试？</summary>
+<div class="thought-answer">
+<p>（1）<strong>真实仓库多轮 Token 成本与延迟压测</strong>：由于官方未披露各基准的平均输出 Token 与交互轮数，需在自有代码库抽样 50–100 个历史 PR/Issue，实测开启/关闭 <code>truncate_history_thinking</code> 时的成功率、端到端耗时与显存并发上限；（2）<strong>前端与非 Python 栈专项回归</strong>：官方主表未披露前端与 3D 分数，且仓库内部技术栈可能偏小众，必须补测自身业务主力语言与框架的真实任务；（3）<strong>越权与危险命令安全护栏测试</strong>：鉴于其极强的终端操控（85.3）和网安能力（CyberGym 74.5）且官方尚未公开红队量化分，必须在沙箱里压测其面对破坏性 Shell 命令、越权访问凭证或模糊需求时的保守程度，并配齐外置命令审批拦截层。</p>
+</div>
+</details>
+
+---
+
+## 参考与核验链接
+
+- **NVIDIA 官方研究博客（2026-12-18）**：[Nemotron-Labs Cascade-3 — NVIDIA Research](https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/)
+- **Hugging Face 官方模型卡与权重**：[nvidia/Nemotron-Labs-Cascade-3-30B-A3B](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B)
+- **官方基座模型**：[nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16)
+- **前代系列合集**：[Nemotron-Cascade](https://huggingface.co/collections/nvidia/nemotron-cascade) · [Nemotron-Cascade-2](https://huggingface.co/collections/nvidia/nemotron-cascade-2)
+- **许可协议原文**：[OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)](https://openmdw.ai/license/1-1/)
