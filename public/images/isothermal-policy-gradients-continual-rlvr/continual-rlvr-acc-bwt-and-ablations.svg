@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Isothermal Policy Gradients：持续 RLVR 性能提升、反向抗遗忘与核心消融边界">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">Isothermal Policy Gradients：持续 RLVR 性能提升、反向抗遗忘与核心消融边界</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">跨 3 开源底座的 9,600 rollouts 实证对比、未见域 MBPP KL 保持力，以及单侧/局部/全局投影的逐项失败解剖</text>
+  <rect x="40" y="124" width="830" height="732" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="156" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">主序列持续学习实证：CD-3 → GSM8K → ARC + 未见任务 MBPP</text><line x1="58" y1="170" x2="852" y2="170" stroke="#e2e8f0" stroke-width="1.2"/><rect x="662" y="136" width="192" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="758.0" y="152.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">3 底座 × 9,600 rollouts</text>
+<text x="68.0" y="198.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">三阶段结束后的平均 ACC@1 (%)：L-IPG 稳定超越 GRPO 与 GRPO+KL</text>
+<rect x="64.0" y="212.0" width="782.0" height="310.0" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<line x1="136" y1="474" x2="806" y2="474" stroke="#334155" stroke-width="1.5"/>
+<line x1="136" y1="474" x2="136" y2="264" stroke="#334155" stroke-width="1.5"/>
+<line x1="136" y1="459.0" x2="806" y2="459.0" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+<text x="128.0" y="463.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#475569">40%</text>
+<line x1="136" y1="421.5" x2="806" y2="421.5" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+<text x="128.0" y="425.5" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#475569">45%</text>
+<line x1="136" y1="384.0" x2="806" y2="384.0" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+<text x="128.0" y="388.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#475569">50%</text>
+<line x1="136" y1="346.5" x2="806" y2="346.5" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+<text x="128.0" y="350.5" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#475569">55%</text>
+<line x1="136" y1="309.0" x2="806" y2="309.0" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+<text x="128.0" y="313.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#475569">60%</text>
+<line x1="136" y1="271.5" x2="806" y2="271.5" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+<text x="128.0" y="275.5" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#475569">65%</text>
+<rect x="175.0" y="385.2" width="44.0" height="88.8" rx="4" fill="#64748b" stroke="#64748b" stroke-width="1.4"/>
+<text x="197.0" y="379.2" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#64748b">49.84</text>
+<rect x="225.0" y="360.1" width="44.0" height="113.9" rx="4" fill="#d97706" stroke="#d97706" stroke-width="1.4"/>
+<text x="247.0" y="354.1" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#d97706">53.19</text>
+<rect x="275.0" y="314.4" width="44.0" height="159.6" rx="4" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<text x="297.0" y="308.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#2563eb">59.28</text>
+<text x="250.0" y="494.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Qwen2.5-1.5B</text>
+<text x="250.0" y="512.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#059669">vs GRPO +9.44 pp</text>
+<rect x="395.0" y="420.1" width="44.0" height="53.8" rx="4" fill="#64748b" stroke="#64748b" stroke-width="1.4"/>
+<text x="417.0" y="414.1" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#64748b">45.18</text>
+<rect x="445.0" y="410.3" width="44.0" height="63.7" rx="4" fill="#d97706" stroke="#d97706" stroke-width="1.4"/>
+<text x="467.0" y="404.3" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#d97706">46.49</text>
+<rect x="495.0" y="346.9" width="44.0" height="127.1" rx="4" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<text x="517.0" y="340.9" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#2563eb">54.95</text>
+<text x="470.0" y="494.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Qwen2.5-3B</text>
+<text x="470.0" y="512.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#059669">vs GRPO +9.77 pp</text>
+<rect x="615.0" y="339.1" width="44.0" height="134.9" rx="4" fill="#64748b" stroke="#64748b" stroke-width="1.4"/>
+<text x="637.0" y="333.1" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#64748b">55.99</text>
+<rect x="665.0" y="346.1" width="44.0" height="127.9" rx="4" fill="#d97706" stroke="#d97706" stroke-width="1.4"/>
+<text x="687.0" y="340.1" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#d97706">55.05</text>
+<rect x="715.0" y="299.8" width="44.0" height="174.2" rx="4" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<text x="737.0" y="293.8" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#2563eb">61.23</text>
+<text x="690.0" y="494.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Llama-3.2-3B</text>
+<text x="690.0" y="512.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#059669">vs GRPO +5.24 pp</text>
+<rect x="492.0" y="224.0" width="14.0" height="14.0" rx="3" fill="#64748b" stroke="#64748b" stroke-width="1.4"/>
+<text x="512.0" y="236.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">GRPO</text>
+<rect x="576.0" y="224.0" width="14.0" height="14.0" rx="3" fill="#d97706" stroke="#d97706" stroke-width="1.4"/>
+<text x="596.0" y="236.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">GRPO+KL</text>
+<rect x="682.0" y="224.0" width="14.0" height="14.0" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<text x="702.0" y="236.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2563eb">L-IPG (本文)</text>
+<text x="68.0" y="554.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">反向迁移 BWT@1（遗忘控制）与未见域 MBPP KL 漂移对比</text>
+<rect x="64.0" y="574.0" width="782.0" height="82.0" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="84.0" y="602.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Qwen2.5-1.5B</text>
+<text x="84.0" y="628.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#334155">• BWT@1: GRPO -9.23 pp → L-IPG +0.98 pp</text>
+<text x="455.0" y="628.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#334155">• GRPO+KL ACC@1: 53.19% (仍落后 -6.09 pp)</text>
+<rect x="64.0" y="666.0" width="782.0" height="82.0" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="84.0" y="694.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Qwen2.5-3B</text>
+<text x="84.0" y="720.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#334155">• ACC@1: +9.77 pp vs GRPO / +8.46 pp vs KL</text>
+<text x="455.0" y="720.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#334155">• 未见域 MBPP KL 漂移: 0.060 (vs 基线 0.471)</text>
+<rect x="64.0" y="758.0" width="782.0" height="82.0" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="84.0" y="786.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Llama-3.2-3B</text>
+<text x="84.0" y="812.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#334155">• ACC@8 跃升至 88.54% (保留长尾多路探索)</text>
+<text x="455.0" y="812.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#334155">• 未见域 MBPP KL 漂移: 0.005 (几乎零失真)</text>
+<rect x="894" y="124" width="666" height="732" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="914" y="156" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">消融解剖与诚实边界：为何只能用“全层双向”？</text><line x1="912" y1="170" x2="1542" y2="170" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1400" y="136" width="144" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1472.0" y="152.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#7c3aed">Qwen2.5-1.5B 消融</text>
+<text x="918.0" y="198.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.8" font-weight="700" fill="#0f172a">不同变体在 CD-3 → GSM8K → ARC 上的表现对比（ACC@1 / 机制诊断）</text>
+<rect x="918.0" y="218.0" width="618.0" height="62.0" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="932.0" y="240.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">L-IPG (标准全层双向)</text>
+<text x="932.0" y="262.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">ACC@1 最高；BWT +0.98 pp</text>
+<rect x="1230.0" y="236.0" width="230.0" height="18.0" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+<rect x="1230.0" y="236.0" width="209.8" height="18.0" rx="4" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<text x="1522.0" y="250.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">59.28%</text>
+<rect x="918.0" y="288.0" width="618.0" height="62.0" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="932.0" y="310.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">L-IPG + KL</text>
+<text x="932.0" y="332.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">最高 ACC@8 (86.72%)；最低 KL (0.016)</text>
+<rect x="1230.0" y="306.0" width="230.0" height="18.0" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+<rect x="1230.0" y="306.0" width="207.4" height="18.0" rx="4" fill="#0d9488" stroke="#0d9488" stroke-width="1.4"/>
+<text x="1522.0" y="320.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">58.60%</text>
+<rect x="918.0" y="358.0" width="618.0" height="62.0" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="932.0" y="380.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">G-IPG (全局不分层)</text>
+<text x="932.0" y="402.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">受各层尺度权重失衡拖累 (-4.89 pp)</text>
+<rect x="1230.0" y="376.0" width="230.0" height="18.0" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+<rect x="1230.0" y="376.0" width="192.5" height="18.0" rx="4" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="1522.0" y="390.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#7c3aed">54.39%</text>
+<rect x="918.0" y="428.0" width="618.0" height="62.0" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="932.0" y="450.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">L-IPG-Late (仅投影后段)</text>
+<text x="932.0" y="472.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">早期溢出失控，BWT 崩至 -18.65 pp</text>
+<rect x="1230.0" y="446.0" width="230.0" height="18.0" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+<rect x="1230.0" y="446.0" width="166.2" height="18.0" rx="4" fill="#d97706" stroke="#d97706" stroke-width="1.4"/>
+<text x="1522.0" y="460.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#d97706">46.97%</text>
+<rect x="918.0" y="498.0" width="618.0" height="62.0" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="932.0" y="520.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">L-IPG-1S (单侧投影)</text>
+<text x="932.0" y="542.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">放任正熵项引起熵爆炸 (H = 3.93)</text>
+<rect x="1230.0" y="516.0" width="230.0" height="18.0" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+<rect x="1230.0" y="516.0" width="137.9" height="18.0" rx="4" fill="#dc2626" stroke="#dc2626" stroke-width="1.4"/>
+<text x="1522.0" y="530.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#dc2626">38.96%</text>
+<rect x="918.0" y="568.0" width="618.0" height="62.0" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="932.0" y="590.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">GRPO + Ent (熵正则惩罚)</text>
+<text x="932.0" y="612.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">主动拉高熵严重干扰正确策略收敛</text>
+<rect x="1230.0" y="586.0" width="230.0" height="18.0" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+<rect x="1230.0" y="586.0" width="85.6" height="18.0" rx="4" fill="#dc2626" stroke="#dc2626" stroke-width="1.4"/>
+<text x="1522.0" y="600.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#dc2626">24.19%</text>
+<rect x="918.0" y="648.0" width="618.0" height="186.0" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="938.0" y="678.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#d97706">工程与实验边界核查（作者如实披露）</text>
+<text x="938.0" y="706.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">1. 额外计算代价：需多一次条件熵梯度反传，带来 +4% 至 +39%（均值 +24%）时间开销。</text>
+<text x="938.0" y="730.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">2. 任务顺序非对称（反向 ARC→GSM8K→CD-3）：L-IPG 虽仍保 BWT +3.03（vs -3.47）与</text>
+<text x="938.0" y="754.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">   ACC@8 84.11%，但最终 T3 Pass@1 低于正向（34.2% vs 57.7%），且受单随机种子约束。</text>
+<text x="938.0" y="778.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">3. 学习率耐受极限：在 Llama-3.2-3B 上将学习率推至 η = 1e-5 仍会出现训练失稳。</text>
+<text x="938.0" y="802.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">4. 统计检验口径：每组 400 prompt/task × B=8, G=8，采用 10,000 次 prompt 自助重采样。</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">来源：Jia et al. (2026), arXiv:2612.34288, Section 5–6, Tables 3–6, Figures 3–5</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-23</text>
+</svg>

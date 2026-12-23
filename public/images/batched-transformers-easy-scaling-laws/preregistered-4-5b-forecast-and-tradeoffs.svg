@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="4.5B 盲测精度与硬件墙上时间真相：如何看待 Batched Transformer 的实用边界">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">4.5B 盲测精度与硬件墙上时间真相：如何看待 Batched Transformer 的实用边界</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">左侧对比 8 种预测方法在 4.5B 盲测中的误差与算力账；右侧揭示等 Token 胜出背后的 GB200 等时间吞吐短板</text>
+  <rect x="40" y="124" width="750" height="732" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="156" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">4.5B 盲测预注册检验：2.4% 新算力的 BT-2 切片险胜传统 53% 梯子</text><line x1="58" y1="170" x2="772" y2="170" stroke="#e2e8f0" stroke-width="1.2"/><rect x="622" y="136" width="152" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="698.0" y="152.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">Table 2 &amp; Fig. 5</text>
+<text x="64.0" y="174.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">A. 在 4.5B 模型仅训练 1/3 时冻结预测文件，完训后单次盲测打分（实测 BT-16 = 2.08982 nats）</text>
+<line x1="310.0" y1="196" x2="310.0" y2="544" stroke="#e2e8f0" stroke-width="1"/>
+<text x="310.0" y="562.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#475569">2.07</text>
+<line x1="382.5" y1="196" x2="382.5" y2="544" stroke="#e2e8f0" stroke-width="1"/>
+<text x="382.5" y="562.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#475569">2.08</text>
+<line x1="455.0" y1="196" x2="455.0" y2="544" stroke="#e2e8f0" stroke-width="1"/>
+<text x="455.0" y="562.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#475569">2.09</text>
+<line x1="527.5" y1="196" x2="527.5" y2="544" stroke="#e2e8f0" stroke-width="1"/>
+<text x="527.5" y="562.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#475569">2.10</text>
+<line x1="600.0" y1="196" x2="600.0" y2="544" stroke="#e2e8f0" stroke-width="1"/>
+<text x="600.0" y="562.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#475569">2.11</text>
+<line x1="672.5" y1="196" x2="672.5" y2="544" stroke="#e2e8f0" stroke-width="1"/>
+<text x="672.5" y="562.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#475569">2.12</text>
+<line x1="745.0" y1="196" x2="745.0" y2="544" stroke="#e2e8f0" stroke-width="1"/>
+<text x="745.0" y="562.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#475569">2.13</text>
+<line x1="453.7" y1="192" x2="453.7" y2="546" stroke="#0d9488" stroke-width="2.4"/>
+<text x="449.7" y="190.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0d9488">BT-16 实测 2.0898</text>
+<line x1="480.5" y1="192" x2="480.5" y2="546" stroke="#334155" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="484.5" y="190.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#334155">Dense 实测 2.0935</text>
+<rect x="58.0" y="202.0" width="712.0" height="34.0" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="66.0" y="222.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">BT-2 切片×冻结比 (e) [新跑 2.4%]</text>
+<line x1="254.4" y1="218" x2="634.3" y2="218" stroke="#0d9488" stroke-width="2" opacity="0.45"/>
+<line x1="366.8" y1="218" x2="521.9" y2="218" stroke="#0d9488" stroke-width="5.5" opacity="0.85"/>
+<circle cx="444.3" cy="218" r="5.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>
+<text x="758.0" y="222.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0d9488">+1.3 mCE</text>
+<text x="66.0" y="262.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Dense 实测+红利 (d) [新跑 100%]</text>
+<line x1="428.0" y1="258" x2="499.1" y2="258" stroke="#2563eb" stroke-width="2" opacity="0.45"/>
+<line x1="450.5" y1="258" x2="476.6" y2="258" stroke="#2563eb" stroke-width="5.5" opacity="0.85"/>
+<circle cx="463.6" cy="258" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="758.0" y="262.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">-1.4 mCE</text>
+<text x="66.0" y="302.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">2D 律 K1 (仅作界限) [无新算力]</text>
+<circle cx="455.9" cy="298" r="5.5" fill="#64748b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="758.0" y="302.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#64748b">-0.3 mCE</text>
+<text x="66.0" y="342.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">2D 律 F4 (仅作界限) [无新算力]</text>
+<circle cx="431.8" cy="338" r="5.5" fill="#64748b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="758.0" y="342.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#64748b">+3.0 mCE</text>
+<text x="66.0" y="382.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">非嵌入 Dense 律+红利 (b') [106%]</text>
+<circle cx="505.9" cy="378" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<text x="758.0" y="382.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">-7.2 mCE</text>
+<text x="66.0" y="422.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">全预算 Dense 律+红利 (b) [106%]</text>
+<line x1="389.2" y1="418" x2="727.0" y2="418" stroke="#dc2626" stroke-width="2" opacity="0.45"/>
+<line x1="485.6" y1="418" x2="630.6" y2="418" stroke="#dc2626" stroke-width="5.5" opacity="0.85"/>
+<circle cx="558.1" cy="418" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="758.0" y="422.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">-14.4 mCE</text>
+<text x="66.0" y="462.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Dense 目标：非嵌入梯子 (a') [53%]</text>
+<line x1="486.6" y1="458" x2="559.1" y2="458" stroke="#d97706" stroke-width="2" opacity="0.45"/>
+<line x1="506.9" y1="458" x2="538.8" y2="458" stroke="#d97706" stroke-width="5.5" opacity="0.85"/>
+<circle cx="522.9" cy="458" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<text x="758.0" y="462.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">-5.8 mCE</text>
+<text x="66.0" y="502.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Dense 目标：全预算梯子 (a) [53%]</text>
+<line x1="398.2" y1="498" x2="752.0" y2="498" stroke="#dc2626" stroke-width="2" opacity="0.45"/>
+<line x1="498.9" y1="498" x2="651.2" y2="498" stroke="#dc2626" stroke-width="5.5" opacity="0.85"/>
+<circle cx="575.1" cy="498" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="758.0" y="502.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">-13.0 mCE</text>
+<rect x="64.0" y="586.0" width="702.0" height="248.0" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="84.0" y="616.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#d97706">审稿人视角的冷静审计：这份 1.3 mCE 精度背后有哪些必须说清的边界？</text>
+<text x="84.0" y="644.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">1. 误差带其实很宽：BT-2 切片的 68% 不确定性半宽高达 ±10.7 mCE（95% 达 ±26.2 mCE），</text>
+<text x="100.0" y="666.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">单次 4.5B 目标只验证了点估计极准，尚未证明其不确定性区间本身已完成紧致校准。</text>
+<text x="84.0" y="696.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">2. 总账算力并非零成本：虽然新跑 BT-2 仅花 2.4%，但若加上可复用的 4 车道校准网格</text>
+<text x="100.0" y="718.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">（13.9%）与运行中监控所需的 BT-1 彩排（13.7%），全套工作流总算力约占单次目标的 30%。</text>
+<text x="84.0" y="748.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">3. 监控灵敏度边界（17 次故障回放）：≥45 mCE 大故障在 20% 步数即被拦截，14–39 mCE</text>
+<text x="100.0" y="770.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">在 30%–90% 拦截，但 4–9 mCE 微小劣化有 2/3 漏网；必须使用“联合阈值”才实现 0 误报。</text>
+<text x="84.0" y="800.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#475569">4. 全部实验仅基于单一混合数据 ClimbMix 与约 20 tokens/param 射线，更长过训练待验证。</text>
+<rect x="812" y="124" width="748" height="732" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="832" y="156" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">等 Token 胜出 vs. 等 GPU 时间落后：算力效率的两面镜</text><line x1="830" y1="170" x2="1542" y2="170" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1376" y="136" width="168" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1460.0" y="152.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">Tables 1, 5, 17–19</text>
+<text x="836.0" y="174.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">A. 同 Token 对比：76M–4.5B 六尺度梯子上 BT-16 相对 Dense 的 Loss 净降幅 (mCE)</text>
+<rect x="865" y="237.6" width="64" height="122.4" rx="6" fill="#0d9488" opacity="0.88"/>
+<text x="897.0" y="227.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0d9488">-7.6</text>
+<text x="897.0" y="302.8" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">4.1%</text>
+<text x="897.0" y="378.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">76M</text>
+<text x="897.0" y="394.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#475569">(3.5B)</text>
+<rect x="977" y="266.6" width="64" height="93.4" rx="6" fill="#0d9488" opacity="0.88"/>
+<text x="1009.0" y="256.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0d9488">-5.8</text>
+<text x="1009.0" y="317.3" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">3.6%</text>
+<text x="1009.0" y="378.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">185M</text>
+<text x="1009.0" y="394.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#475569">(6.3B)</text>
+<rect x="1089" y="303.6" width="64" height="56.4" rx="6" fill="#0d9488" opacity="0.88"/>
+<text x="1121.0" y="293.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0d9488">-3.5</text>
+<text x="1121.0" y="335.8" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">2.8%</text>
+<text x="1121.0" y="378.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">604M</text>
+<text x="1121.0" y="394.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#475569">(16B)</text>
+<rect x="1201" y="289.1" width="64" height="70.9" rx="6" fill="#0d9488" opacity="0.88"/>
+<text x="1233.0" y="279.1" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0d9488">-4.4</text>
+<text x="1233.0" y="328.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">4.3%</text>
+<text x="1233.0" y="378.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">1.4B</text>
+<text x="1233.0" y="394.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#475569">(33B)</text>
+<rect x="1313" y="310.1" width="64" height="49.9" rx="6" fill="#0d9488" opacity="0.88"/>
+<text x="1345.0" y="300.1" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0d9488">-3.1</text>
+<text x="1345.0" y="339.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">3.6%</text>
+<text x="1345.0" y="378.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">2.7B</text>
+<text x="1345.0" y="394.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#475569">(61B)</text>
+<rect x="1425" y="300.4" width="64" height="59.6" rx="6" fill="#0d9488" opacity="0.88"/>
+<text x="1457.0" y="290.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0d9488">-3.7</text>
+<text x="1457.0" y="334.2" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">4.9%</text>
+<text x="1457.0" y="378.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">4.5B</text>
+<text x="1457.0" y="394.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#475569">(98.5B)</text>
+<line x1="845" y1="360" x2="1535" y2="360" stroke="#334155" stroke-width="1.5"/>
+<text x="850.0" y="418.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0d9488">跨尺度汇总（含种子噪声）：Paloma C4 领先 3.7 ± 0.7 mCE | WikiText-2 领先 5.3 ± 1.3 mCE；</text>
+<text x="850.0" y="438.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">但 6 项零样本下游准确率 &amp; MMLU 5-shot (-0.01±0.19) 无显著差异（符合几 mCE 的量化规律）。</text>
+<rect x="836.0" y="464.0" width="700.0" height="368.0" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="856.0" y="494.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#dc2626">B. 致命现实约束：GB200 等 GPU 墙上时间对比 (76M 10 paired seeds, Table 5 &amp; I.2)</text>
+<rect x="856.0" y="514.0" width="320.0" height="146.0" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="874.0" y="540.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#2563eb">Dense (16 层) @ 14.72 GPUh</text>
+<text x="874.0" y="568.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600" fill="#0f172a">完成步数：67,307 updates (+27%)</text>
+<text x="874.0" y="594.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#2563eb">最终 Loss：2.8953 nats</text>
+<text x="874.0" y="622.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">大矩阵乘法硬件利用率高，跑得快</text>
+<text x="874.0" y="642.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#2563eb">8 种形态对比中：Dense 全部胜出！</text>
+<rect x="1196.0" y="514.0" width="320.0" height="146.0" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="1214.0" y="540.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#dc2626">最优 BT-2 (16 层) @ 14.80 GPUh</text>
+<text x="1214.0" y="568.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600" fill="#0f172a">完成步数：53,105 updates</text>
+<text x="1214.0" y="594.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#dc2626">最终 Loss：2.9280 nats (+32.7 mCE)</text>
+<text x="1214.0" y="622.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#dc2626">95% CI：[29.3, 36.0] mCE 显著落后</text>
+<text x="1214.0" y="642.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">瓶颈：窄车道小 GEMM + 子层混合开销</text>
+<rect x="856.0" y="678.0" width="660.0" height="134.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="874.0" y="704.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">为什么 BT-16 在等 Token 下能赢，等墙上时间却输？下一步怎么解？</text>
+<text x="874.0" y="730.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">• 赢因（Appendix D）：不是因为 AdamH 逐车道归一化，而是因为每条车道保有独立残差流，</text>
+<text x="888.0" y="750.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">在峰值学习率阶段积累的更新噪声少了 2%（3.6 mCE，注意力和 FFN 分别降噪 9–11% 与 1–4%）。</text>
+<text x="874.0" y="776.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0d9488">• 解法：必须开发类似 Parallel Track Transformers (Wang et al., 2026) 的融合车道 Kernel 与批矩阵</text>
+<text x="888.0" y="796.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">并行算子，抹平单步延迟差距——否则该架构当前更适合做“缩微预测试验床”，而非直接替代吞吐基座。</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">数据来源：arXiv:2612.31170 Tables 1–2, 5, 17–23 &amp; Appendices D, G, H, I</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-23</text>
+</svg>

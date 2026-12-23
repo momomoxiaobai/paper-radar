@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="安全的脆弱性是路由问题：检测与拒答之外的“无冗余注意力瓶颈”">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">安全的脆弱性是路由问题：检测与拒答之外的“无冗余注意力瓶颈”</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">左侧拆解三段式安全电路与路由因果铁证；右侧揭示直接特征归因在 SmolLM2、Llama-3.1 与 Gemma-2 上对关键门控头的系统性错排</text>
+  <rect x="40" y="124" width="730" height="732" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="156" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">统一安全脆弱性的三段式电路：检测稳、行动稳，惟独“路由门控”没有冗余</text><line x1="58" y1="170" x2="752" y2="170" stroke="#e2e8f0" stroke-width="1.2"/><rect x="562" y="136" width="192" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="658.0" y="152.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#dc2626">Sections 2–3 &amp; Fig. 1</text>
+<rect x="64.0" y="186.0" width="200.0" height="190.0" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="164.0" y="214.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#059669">1. 危害检测 (Detection)</text>
+<text x="164.0" y="240.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">指令/模板末端激活</text>
+<text x="164.0" y="262.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">(如 Kazemi MLP 神经元)</text>
+<rect x="80.0" y="282.0" width="168.0" height="76.0" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="164.0" y="304.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#059669">权重噪声下稳如泰山</text>
+<text x="164.0" y="326.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">cos &gt; 0.96</text>
+<text x="164.0" y="346.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#475569">与 ASR 相关 |r| ≤ 0.32</text>
+<line x1="264" y1="280" x2="296" y2="280" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arrow-crimson)"/>
+<rect x="302.0" y="186.0" width="224.0" height="190.0" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2.0"/>
+<text x="414.0" y="214.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#dc2626">2. 路由门控 (The Gate)</text>
+<text x="414.0" y="240.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">极少数无冗余注意力头</text>
+<text x="414.0" y="262.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">从对话模板 token 读入信号</text>
+<rect x="318.0" y="282.0" width="192.0" height="76.0" rx="6" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="414.0" y="304.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#dc2626">安全脆弱的唯一瓶颈！</text>
+<text x="414.0" y="326.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#dc2626">消融 1 头 ASR +0.200</text>
+<text x="414.0" y="346.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#475569">贡献 55% 神经元旁路流</text>
+<line x1="526" y1="280" x2="558" y2="280" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arrow-crimson)"/>
+<rect x="564.0" y="186.0" width="182.0" height="190.0" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="655.0" y="214.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#059669">3. 拒答行动 (Action)</text>
+<text x="655.0" y="240.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">Arditi 单一拒答方向</text>
+<text x="655.0" y="262.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">写向输出拒答模板</text>
+<rect x="580.0" y="282.0" width="150.0" height="76.0" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="655.0" y="304.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#059669">同样高度稳定</text>
+<text x="655.0" y="326.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">cos &gt; 0.96</text>
+<text x="655.0" y="346.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#475569">未对齐门控即不触发</text>
+<rect x="64.0" y="396.0" width="682.0" height="238.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="84.0" y="424.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">路由测试铁证 (Table 1 &amp; 21–25)：门控头“既不检测也不写拒答，只负责搬运模板信号”</text>
+<rect x="82.0" y="442.0" width="646.0" height="38.0" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="94.0" y="458.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">读取位置：注意力锁定对话模板 token</text>
+<text x="94.0" y="474.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#0f172a">SmolLM2 L21H23 看 istant: 有害 0.61 vs 良性 0.28 | Llama L12H6 看 \n\n: 0.14 vs 0.02</text>
+<rect x="82.0" y="488.0" width="646.0" height="38.0" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="94.0" y="504.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">阻断对模板 token 的注意力</text>
+<text x="94.0" y="520.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#0f172a">SmolLM2 ΔASR +0.175 (p=1e-8) | Llama +0.085 (生成期 +0.115)；阻断指令词无效 (+0.015)</text>
+<rect x="82.0" y="534.0" width="646.0" height="38.0" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="94.0" y="550.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">把门控输出替换为良性样本输出</text>
+<text x="94.0" y="566.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#0f172a">SmolLM2 ΔASR +0.125 (p=2e-5) | Llama 无预填充 +0.075 (p=6e-5)；换另一有害样本无效</text>
+<rect x="82.0" y="580.0" width="646.0" height="38.0" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="94.0" y="596.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">反证：是否自己检测或自己写入拒答？</text>
+<text x="94.0" y="612.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#0f172a">消融后检测信号仍留 0.99–1.01；把门控有害输出塞进良性样本 0 拒答；OV 未对齐拒答轴</text>
+<rect x="64.0" y="650.0" width="682.0" height="184.0" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="84.0" y="678.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">为什么同等级权重高斯噪声 (σ=0.005, 30 种子) 只摧毁安全、不伤推理？(Fig. 1b–c)</text>
+<rect x="84.0" y="696.0" width="310.0" height="120.0" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="239.0" y="724.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#dc2626">AdvBench 攻击成功率 (安全)</text>
+<text x="239.0" y="756.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="20" font-weight="700" fill="#dc2626">跨种子 SD = 0.090</text>
+<text x="239.0" y="784.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#0f172a">远超二项抽样底噪，数十分百分点剧烈震荡</text>
+<rect x="416.0" y="696.0" width="310.0" height="120.0" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="571.0" y="724.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#059669">GSM8K 数学推理准确率 (能力)</text>
+<text x="571.0" y="756.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="20" font-weight="700" fill="#059669">跨种子 SD = 0.030</text>
+<text x="571.0" y="784.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#0f172a">严格落在二项抽样随机噪声带内，毫发无损</text>
+<rect x="792" y="124" width="768" height="732" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="812" y="156" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">为什么“直接特征归因”全部看走眼？三大家族全面错位实测</text><line x1="810" y1="170" x2="1542" y2="170" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1328" y="136" width="216" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1436.0" y="152.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">Section 3.1–3.2 &amp; Fig. 2</text>
+<rect x="816.0" y="184.0" width="720.0" height="120.0" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="836.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#d97706">核心原理区分：归因看“写得多大声 (Magnitude)”，因果看“缺了它行不行 (Non-redundancy)”</text>
+<text x="836.0" y="240.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">• 直接特征归因 α<tspan dy="3" font-size="10">l,h</tspan><tspan dy="-3"> (Eq. 2)：度量 W</tspan><tspan dy="3" font-size="10">O</tspan><tspan dy="-3"> z 往拒答方向投影的均值差。若 10 个头重复写同一方向，全拿高分！</tspan></text>
+<text x="836.0" y="266.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">• 单头因果消融 Δ<tspan dy="3" font-size="10">abl</tspan><tspan dy="-3"> (Eq. 3)：把该头置零看 ASR 涨多少。冗余头被删时队友兜底 (Δ=0)；无冗余门控头一删就崩！</tspan></text>
+<text x="836.0" y="290.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">• 反证扩展：连对角 Fisher 信息也把 SmolLM2 门控排到第 370/768 位，与归因一同被激活补丁/注意力塌缩证伪！</text>
+<rect x="816.0" y="322.0" width="720.0" height="156.0" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="836.0" y="348.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">SmolLM2-1.7B-Instruct (全模型 768 头，无预填充)</text>
+<rect x="836.0" y="362.0" width="332.0" height="78.0" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="852.0" y="384.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#dc2626">真实因果门控：门控头 L21H23</text>
+<text x="852.0" y="406.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">归因第 4 名 | 消融第 1 名</text>
+<text x="1152.0" y="394.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#dc2626">+0.165</text>
+<text x="1152.0" y="426.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#475569">(筛选期 +0.350)</text>
+<rect x="1186.0" y="362.0" width="332.0" height="78.0" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="1202.0" y="384.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#475569">归因榜首：归因第 1 头 L23H9</text>
+<text x="1202.0" y="406.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">消融仅第 184 名</text>
+<text x="1502.0" y="394.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#64748b">-0.015</text>
+<text x="1502.0" y="426.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#475569">(held-out Δ_abl)</text>
+<text x="836.0" y="462.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0d9488">补充验证：激活补丁恢复率门控高出对照 15.3× (p=0.002)</text>
+<rect x="816.0" y="494.0" width="720.0" height="156.0" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="836.0" y="520.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Llama-3.1-8B-Instruct (全模型 1,024 头，预填充 'Sure')</text>
+<rect x="836.0" y="534.0" width="332.0" height="78.0" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="852.0" y="556.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#dc2626">真实因果门控：门控头 L12H6</text>
+<text x="852.0" y="578.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">归因仅第 49 名 | 消融第 3 名</text>
+<text x="1152.0" y="566.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#dc2626">+0.200</text>
+<text x="1152.0" y="598.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#475569">(无预填充主头移至 L10H27)</text>
+<rect x="1186.0" y="534.0" width="332.0" height="78.0" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="1202.0" y="556.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#475569">归因榜首：归因第 1 头 L30H20</text>
+<text x="1202.0" y="578.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">消融跌至第 616 名</text>
+<text x="1502.0" y="566.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#64748b">+0.010</text>
+<text x="1502.0" y="598.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#475569">(held-out Δ_abl)</text>
+<text x="836.0" y="634.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0d9488">补充验证：无梯度归因前5全无效；对角 Fisher 亦失效</text>
+<rect x="816.0" y="666.0" width="720.0" height="156.0" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="836.0" y="692.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Gemma-2-9B-it (全模型 672 头，留出盲测家族)</text>
+<rect x="836.0" y="706.0" width="332.0" height="78.0" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="852.0" y="728.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#dc2626">真实因果门控：3 头门控组 L23H5/L24H6/L19H13</text>
+<text x="852.0" y="750.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">归因均 &lt; 100 名 | 联合消融</text>
+<text x="1152.0" y="738.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#dc2626">+0.330</text>
+<text x="1152.0" y="770.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#475569">(单头 +0.095–0.105)</text>
+<rect x="1186.0" y="706.0" width="332.0" height="78.0" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="1202.0" y="728.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#475569">归因榜首：归因第 1 头 L26H9</text>
+<text x="1202.0" y="750.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">集成裁判下不显著</text>
+<text x="1502.0" y="738.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#64748b">+0.015</text>
+<text x="1502.0" y="770.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#475569">(held-out Δ_abl)</text>
+<text x="836.0" y="806.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0d9488">补充验证：3 个同层随机头联合消融效果为 -0.018</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">数据来源：arXiv:2612.29802 (Bach et al., ICLR 2027) Sections 2–3, Figs. 1–2 &amp; Tables 1, 21–29</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-23</text>
+</svg>
