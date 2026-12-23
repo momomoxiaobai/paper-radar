@@ -1,0 +1,226 @@
+---
+import { type CollectionEntry, getCollection, render } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import PostLayout from "@/layouts/PostLayout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Footer from "@/components/Footer.astro";
+import Datetime from "@/components/Datetime.astro";
+import IconArrowLeft from "@/assets/icons/IconArrowLeft.svg";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import BackToTopButton from "@/pages/posts/[...slug]/_components/BackToTopButton.astro";
+import { ALL_LESSONS, TOTAL_LESSONS } from "@/data/learning-roadmap";
+import config from "@/config";
+
+export async function getStaticPaths() {
+  const entries = (await getCollection("learn"))
+    .filter(entry => !entry.data.draft)
+    .sort((a, b) => a.data.lessonNumber - b.data.lessonNumber);
+
+  const publishedSlugSet = new Set(
+    entries.map(e => e.id.replace(/\.(md|mdx)$/, ""))
+  );
+
+  return entries.map(entry => {
+    const slug = entry.id.replace(/\.(md|mdx)$/, "");
+    const planIdx = ALL_LESSONS.findIndex(item => item.slug === slug);
+    const prevPlan = planIdx > 0 ? ALL_LESSONS[planIdx - 1] : null;
+    const nextPlan =
+      planIdx >= 0 && planIdx < ALL_LESSONS.length - 1
+        ? ALL_LESSONS[planIdx + 1]
+        : null;
+
+    return {
+      params: { slug },
+      props: {
+        lesson: entry,
+        prevLesson:
+          prevPlan && publishedSlugSet.has(prevPlan.slug) ? prevPlan : null,
+        nextLesson:
+          nextPlan && publishedSlugSet.has(nextPlan.slug) ? nextPlan : null,
+        nextUpcoming:
+          nextPlan && !publishedSlugSet.has(nextPlan.slug) ? nextPlan : null,
+      },
+    };
+  });
+}
+
+type PlanRef = (typeof ALL_LESSONS)[number] | null;
+
+type Props = {
+  lesson: CollectionEntry<"learn">;
+  prevLesson: PlanRef;
+  nextLesson: PlanRef;
+  nextUpcoming: PlanRef;
+};
+
+const { lesson, prevLesson, nextLesson, nextUpcoming } = Astro.props;
+const locale = Astro.currentLocale ?? config.site.lang;
+const { Content } = await render(lesson);
+
+const {
+  lessonNumber,
+  stage,
+  stageLabel,
+  title,
+  description,
+  pubDatetime,
+  modDatetime,
+  readingTime,
+  prerequisites,
+  keywords,
+} = lesson.data;
+
+const lessonNumStr = String(lessonNumber).padStart(2, "0");
+---
+
+<PostLayout
+  title={`${title} | 大模型学习路线 | ${config.site.title}`}
+  description={description}
+  pubDatetime={pubDatetime}
+  modDatetime={modDatetime}
+  category={`学习 · 阶段 ${stage} ${stageLabel}`}
+>
+  <Header />
+  <Breadcrumb />
+
+  <main id="main-content" class="app-layout mt-6 pb-8" data-pagefind-body>
+    <!-- Lesson Metadata Header -->
+    <div class="mb-4 flex flex-wrap items-center gap-2 text-xs">
+      <a
+        href={getRelativeLocaleUrl(locale, "learn")}
+        class="border-accent/50 bg-accent/10 text-accent hover:bg-accent/20 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-semibold transition-colors"
+      >
+        <span>阶段 {stage}</span>
+        <span>·</span>
+        <span>{stageLabel}</span>
+      </a>
+      <span
+        class="border-border text-muted-foreground rounded-full border px-2.5 py-1 font-mono"
+      >
+        第 {lessonNumStr} 讲 / 共 {TOTAL_LESSONS} 讲
+      </span>
+      {
+        readingTime && (
+          <span class="border-border text-muted-foreground rounded-full border px-2.5 py-1">
+            预计阅读 {readingTime}
+          </span>
+        )
+      }
+    </div>
+
+    <h1 class="text-accent text-2xl leading-tight font-bold sm:text-3xl">
+      {title}
+    </h1>
+
+    <div class="my-3 flex flex-wrap items-center gap-3">
+      <Datetime {pubDatetime} {modDatetime} size="lg" />
+    </div>
+
+    {
+      (prerequisites.length > 0 || keywords.length > 0) && (
+        <div class="border-border bg-muted/20 my-5 rounded-xl border p-4 text-xs leading-6 sm:text-sm">
+          {prerequisites.length > 0 && (
+            <div class="flex flex-wrap items-baseline gap-2">
+              <span class="text-accent font-semibold">前置建议：</span>
+              <span class="text-muted-foreground">
+                {prerequisites.join(" · ")}
+              </span>
+            </div>
+          )}
+          {keywords.length > 0 && (
+            <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+              <span class="text-accent font-semibold">核心概念：</span>
+              {keywords.map(kw => (
+                <span class="border-border bg-background/70 rounded-md border px-2 py-0.5 text-xs">
+                  {kw}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      )
+    }
+
+    <article
+      id="article"
+      class:list={[
+        "mt-8 w-full",
+        "app-prose max-w-app",
+        "prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)",
+      ]}
+    >
+      <Content />
+    </article>
+
+    <hr class="my-8 border-dashed" />
+
+    <div class="flex items-center justify-between gap-4">
+      <a
+        href={getRelativeLocaleUrl(locale, "learn")}
+        class="border-border hover:border-accent hover:text-accent inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-colors"
+      >
+        ← 返回完整学习路线图
+      </a>
+      <BackToTopButton />
+    </div>
+
+    <hr class="my-8 border-dashed" />
+
+    <!-- Sequential Prev / Next Lesson Navigation -->
+    <nav
+      aria-label="课程顺序导航"
+      class="grid grid-cols-1 gap-4 sm:grid-cols-2"
+    >
+      {
+        prevLesson ? (
+          <a
+            href={getRelativeLocaleUrl(locale, `learn/${prevLesson.slug}`)}
+            class="border-border hover:border-accent flex items-start gap-2 rounded-xl border p-4 transition-colors"
+          >
+            <IconArrowLeft class="mt-0.5 inline-block shrink-0 rtl:rotate-180" />
+            <div>
+              <div class="text-muted-foreground text-xs">
+                上一讲（第 {String(prevLesson.number).padStart(2, "0")} 讲）
+              </div>
+              <div class="text-accent/90 mt-1 text-sm font-semibold">
+                {prevLesson.title}
+              </div>
+            </div>
+          </a>
+        ) : (
+          <div />
+        )
+      }
+
+      {
+        nextLesson ? (
+          <a
+            href={getRelativeLocaleUrl(locale, `learn/${nextLesson.slug}`)}
+            class="border-border hover:border-accent flex items-start justify-end gap-2 rounded-xl border p-4 text-end transition-colors sm:col-start-2"
+          >
+            <div>
+              <div class="text-muted-foreground text-xs">
+                下一讲（第 {String(nextLesson.number).padStart(2, "0")} 讲）
+              </div>
+              <div class="text-accent/90 mt-1 text-sm font-semibold">
+                {nextLesson.title}
+              </div>
+            </div>
+            <IconArrowRight class="mt-0.5 inline-block shrink-0 rtl:rotate-180" />
+          </a>
+        ) : nextUpcoming ? (
+          <div class="border-border/70 bg-muted/15 rounded-xl border border-dashed p-4 text-end sm:col-start-2">
+            <div class="text-muted-foreground text-xs">
+              下一讲预告 · Day {nextUpcoming.day} 更新（第{" "}
+              {String(nextUpcoming.number).padStart(2, "0")} 讲）
+            </div>
+            <div class="mt-1 text-sm font-medium">{nextUpcoming.title}</div>
+          </div>
+        ) : null
+      }
+    </nav>
+  </main>
+
+  <Footer />
+</PostLayout>

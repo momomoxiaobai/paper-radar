@@ -6,6 +6,7 @@ export default {
     posts: "文章",
     categories: "分类",
     tags: "标签",
+    learn: "学习",
     about: "关于",
     archives: "归档",
     search: "搜索",
@@ -48,6 +49,9 @@ export default {
     archivesDesc: "按时间浏览全部文章。",
     searchTitle: "搜索",
     searchDesc: "搜索论文、方法、模型与实验结果。",
+    learnTitle: "大模型学习路线",
+    learnDesc:
+      "从数学地基与神经网络出发，系统贯通 Transformer、Pretrain、SFT、RLVR、推理系统、评测与 Agent 工程；每日按序更新 2 讲，深入浅出讲清底层原理。",
   },
   a11y: {
     skipToContent: "跳到正文",

@@ -64,4 +64,23 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { posts, pages };
+export const LEARN_PATH = "src/content/learn";
+
+const learn = defineCollection({
+  loader: glob({ pattern: "[^_]*.{md,mdx}", base: `./${LEARN_PATH}` }),
+  schema: z.object({
+    lessonNumber: z.number().int().min(0),
+    stage: z.string(),
+    stageLabel: z.string(),
+    title: z.string(),
+    description: z.string(),
+    pubDatetime: z.date(),
+    modDatetime: z.date().optional().nullable(),
+    readingTime: z.string().optional(),
+    prerequisites: z.array(z.string()).default([]),
+    keywords: z.array(z.string()).default([]),
+    draft: z.boolean().optional(),
+  }),
+});
+
+export const collections = { posts, pages, learn };

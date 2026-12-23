@@ -4,6 +4,7 @@ export interface UIStrings {
     posts: string;
     categories: string;
     tags: string;
+    learn: string;
     about: string;
     archives: string;
     search: string;
@@ -58,6 +59,9 @@ export interface UIStrings {
 
     searchTitle: string;
     searchDesc: string;
+
+    learnTitle: string;
+    learnDesc: string;
   };
   a11y: {
     skipToContent: string;

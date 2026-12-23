@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="第 02 讲（图 2）：矩阵乘法的三种视角与 3 词 Attention QKᵀ 手算演练">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">第 02 讲（图 2）：矩阵乘法的三种视角与 3 词 Attention QKᵀ 手算演练</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">分别从内积、列组合、秩-1 外积吃透矩阵乘法，并用“猫 吃 鱼”手算出你的第一张 Self-Attention 分数矩阵</text>
+  <rect x="40" y="124" width="730" height="732" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="156" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">矩阵乘法 C = A B 的三种大师级视角（看懂它就看懂半部深度学习）</text><line x1="58" y1="170" x2="752" y2="170" stroke="#e2e8f0" stroke-width="1.2"/><rect x="642" y="136" width="112" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="698.0" y="152.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#7c3aed">同一运算 · 三种直觉</text>
+<rect x="68.0" y="194.0" width="674.0" height="200.0" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="88.0" y="224.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#2563eb">视角 1 · 行 × 列内积视角（逐元素打分）</text>
+<rect x="88.0" y="240.0" width="634.0" height="34.0" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="405.0" y="262.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f172a">C_{ij} = (A 的第 i 行) · (B 的第 j 列)</text>
+<text x="88.0" y="302.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#334155">• 最适合理解 Self-Attention 中的 Q Kᵀ：</text>
+<text x="88.0" y="328.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="400" fill="#334155">  第 i 个词的 Query 与第 j 个词的 Key 做点积，算出两者注意力原分！</text>
+<text x="88.0" y="354.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#334155">• 一次矩阵乘法同时算完句中所有词对（T × T）的相似度。</text>
+<rect x="68.0" y="412.0" width="674.0" height="200.0" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+<text x="88.0" y="442.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0d9488">视角 2 · 列的线性组合视角（按权重混合词意）</text>
+<rect x="88.0" y="458.0" width="634.0" height="34.0" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+<text x="405.0" y="480.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f172a">C 的第 j 列 = ∑_k B_{kj} · (A 的第 k 列)</text>
+<text x="88.0" y="520.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#334155">• 最适合理解 Attention 里的 P · V（注意力权重乘以 Value）：</text>
+<text x="88.0" y="546.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="400" fill="#334155">  每个输出词都是把所有词的 Value 向量，按刚刚算好的注意力概率加权混合！</text>
+<text x="88.0" y="572.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#334155">• 也可看作每一层线性变换把特征基重新按权重组合。</text>
+<rect x="68.0" y="630.0" width="674.0" height="200.0" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="88.0" y="660.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#7c3aed">视角 3 · 外积之和视角（秩-1 矩阵叠加）</text>
+<rect x="88.0" y="676.0" width="634.0" height="34.0" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="405.0" y="698.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f172a">A B = ∑_{k=1}^r (A 的第 k 列) ⊗ (B 的第 k 行)</text>
+<text x="88.0" y="738.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#334155">• 最适合理解 LoRA（ΔW = B A）与 SVD 低秩近似：</text>
+<text x="88.0" y="764.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="400" fill="#334155">  如果中间维度 r 很小（如 r = 8），整个大矩阵不过是 8 张极简“秩-1 纹理图”叠加！</text>
+<text x="88.0" y="790.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#334155">• 这也是第 03 讲 SVD 与第 35 讲 LoRA 的直接钥匙。</text>
+<rect x="794" y="124" width="766" height="732" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="814" y="156" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">手算实战：用 3 个词 × 2 维向量亲手算出 Q Kᵀ 注意力打分表</text><line x1="812" y1="170" x2="1542" y2="170" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1416" y="136" width="128" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1480.0" y="152.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">1 次乘法算完 9 对关系</text>
+<text x="822.0" y="198.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0f172a">假设句子为“猫 吃 鱼”（T=3），每个词用 2 维向量编码 [动作性, 动物/食物性]：</text>
+<rect x="822.0" y="222.0" width="236.0" height="178.0" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="940.0" y="248.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">Query 矩阵 Q [3, 2]</text>
+<text x="842.0" y="282.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">猫 (q₁)</text>
+<text x="1038.0" y="282.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#2563eb">[ 0,  2 ]</text>
+<text x="842.0" y="318.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">吃 (q₂)</text>
+<text x="1038.0" y="318.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#2563eb">[ 2,  1 ]</text>
+<text x="842.0" y="354.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">鱼 (q₃)</text>
+<text x="1038.0" y="354.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#2563eb">[ 0,  2 ]</text>
+<text x="1080.0" y="316.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#334155">×</text>
+<rect x="1102.0" y="222.0" width="434.0" height="178.0" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+<text x="1319.0" y="248.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0d9488">Key 转置矩阵 Kᵀ [2, 3]（每列代表一个被查词）</text>
+<text x="1210.0" y="282.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0d9488">猫(k₁)</text>
+<text x="1330.0" y="282.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0d9488">吃(k₂)</text>
+<text x="1450.0" y="282.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0d9488">鱼(k₃)</text>
+<rect x="1148.0" y="296.0" width="360.0" height="82.0" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
+<text x="1210.0" y="326.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#0f172a">0</text>
+<text x="1330.0" y="326.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#0f172a">2</text>
+<text x="1450.0" y="326.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#0f172a">1</text>
+<text x="1210.0" y="362.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#0f172a">2</text>
+<text x="1330.0" y="362.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#0f172a">0</text>
+<text x="1450.0" y="362.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#0f172a">2</text>
+<line x1="1177" y1="406" x2="1177" y2="444" stroke="#334155" stroke-width="2.6" marker-end="url(#arrow-slate)"/>
+<text x="1194.0" y="430.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#334155">逐行 × 逐列做点积 → 3×3 注意力分数矩阵 S = Q Kᵀ</text>
+<rect x="822.0" y="452.0" width="714.0" height="240.0" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="902.0" y="484.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#475569">Query \ Key</text>
+<text x="1082.0" y="484.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#475569">猫 k₁=(0,2)</text>
+<text x="1252.0" y="484.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#475569">吃 k₂=(2,0)</text>
+<text x="1422.0" y="484.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#475569">鱼 k₃=(1,2)</text>
+<text x="902.0" y="536.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">猫 q₁=(0,2)</text>
+<rect x="1004.0" y="504.0" width="154.0" height="52.0" rx="6" fill="#eff6ff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="1081.0" y="528.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0f172a">4</text>
+<text x="1081.0" y="547.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">0·0+2·2</text>
+<rect x="1174.0" y="504.0" width="154.0" height="52.0" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="1251.0" y="528.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0f172a">0</text>
+<text x="1251.0" y="547.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">0·2+2·0</text>
+<rect x="1344.0" y="504.0" width="154.0" height="52.0" rx="6" fill="#eff6ff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="1421.0" y="528.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0f172a">4</text>
+<text x="1421.0" y="547.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">0·1+2·2</text>
+<text x="902.0" y="596.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">吃 q₂=(2,1)</text>
+<rect x="1004.0" y="564.0" width="154.0" height="52.0" rx="6" fill="#f0fdfa" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="1081.0" y="588.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0f172a">2</text>
+<text x="1081.0" y="607.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">2·0+1·2</text>
+<rect x="1174.0" y="564.0" width="154.0" height="52.0" rx="6" fill="#eff6ff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="1251.0" y="588.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0f172a">4</text>
+<text x="1251.0" y="607.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">2·2+1·0</text>
+<rect x="1344.0" y="564.0" width="154.0" height="52.0" rx="6" fill="#fffbeb" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="1421.0" y="588.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0f172a">4</text>
+<text x="1421.0" y="607.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">2·1+1·2</text>
+<text x="902.0" y="656.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">鱼 q₃=(0,2)</text>
+<rect x="1004.0" y="624.0" width="154.0" height="52.0" rx="6" fill="#eff6ff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="1081.0" y="648.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0f172a">4</text>
+<text x="1081.0" y="667.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">0·0+2·2</text>
+<rect x="1174.0" y="624.0" width="154.0" height="52.0" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="1251.0" y="648.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0f172a">0</text>
+<text x="1251.0" y="667.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">0·2+2·0</text>
+<rect x="1344.0" y="624.0" width="154.0" height="52.0" rx="6" fill="#eff6ff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="1421.0" y="648.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0f172a">4</text>
+<text x="1421.0" y="667.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">0·1+2·2</text>
+<rect x="822.0" y="710.0" width="714.0" height="124.0" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="844.0" y="740.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#059669">手算完这一步，你就真正打通了 Self-Attention 的任督二脉：</text>
+<text x="844.0" y="768.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#0f172a">• 看第二行“吃”：它对“猫”得分 2、对“自己”得分 4、对“鱼”得分 4——因为“吃”既有动作也有食性！</text>
+<text x="844.0" y="794.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#334155">• 现实大模型只是把矩阵从 [3, 2] 放大成 [8192, 128]：GPU 靠一次高效 GEMM 乘法，瞬间算出</text>
+<text x="856.0" y="818.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="600" fill="#2563eb">6,700 万对词与词之间的关联强度，这就是 Transformer 甩开 RNN 串行计算十条街的秘密！</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">Paper Radar · 大模型学习路线 第 02 讲（数学地基）</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-23</text>
+</svg>

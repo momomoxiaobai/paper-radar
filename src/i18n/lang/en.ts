@@ -6,6 +6,7 @@ export default {
     posts: "Posts",
     categories: "Categories",
     tags: "Tags",
+    learn: "Learn",
     about: "About",
     archives: "Archives",
     search: "Search",
@@ -61,6 +62,10 @@ export default {
 
     searchTitle: "Search",
     searchDesc: "Search any article ...",
+
+    learnTitle: "LLM Learning Path",
+    learnDesc:
+      "A sequential, first-principles curriculum from math fundamentals to frontier LLM pretraining, post-training, inference, and agents.",
   },
   a11y: {
     skipToContent: "Skip to content",
