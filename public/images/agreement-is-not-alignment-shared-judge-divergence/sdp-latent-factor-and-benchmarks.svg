@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="SDP（共享裁判偏离度）：剥离人类评分噪声后，裁判共识中仍有 19%–48% 与人类无关">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">SDP（共享裁判偏离度）：剥离人类评分噪声后，裁判共识中仍有 19%–48% 与人类无关</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">通过 Spearman 去衰减校正建立三方潜相关比率，精确区分“人类自己没达成一致”与“LLM 裁判群体跑偏”</text>
+  <rect x="40" y="126" width="670" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">为什么“裁判之间高度一致”不等于“对齐人类”？</text><line x1="58" y1="172" x2="692" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="512.0" y="138" width="182.0" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="603.0" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">Sec 3 &amp; Appendix A.2</text>
+<rect x="64.0" y="192.0" width="622.0" height="88.0" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="82.0" y="218.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0d9488">情景 A：人类评委噪声大 (低 κ_hh)</text>
+<text x="82.0" y="242.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#0f172a">u_ir = b·d_i + e_ir，b 较小而真实共享偏误 w = 0</text>
+<text x="82.0" y="264.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">表现为 κ_jj &gt; κ_jh，但修正衰减后 SDP ≈ 0% (如 FRANK 3.0%)</text>
+<rect x="64.0" y="294.0" width="622.0" height="88.0" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="82.0" y="320.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#dc2626">情景 B：裁判共享系统性偏误 (w &gt; 0)</text>
+<text x="82.0" y="344.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#0f172a">u_ij = a·d_i + w·z_i + e_ij，全员共同读取非人类信号 z_i</text>
+<text x="82.0" y="366.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#dc2626">即便评委再干净或面板扩大到 100 个裁判，相关性封顶 √(1 - SDP/100)</text>
+<rect x="64.0" y="404.0" width="622.0" height="210.0" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="84.0" y="434.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#2563eb">Spearman 衰减修正与 SDP 定义 (四分/多格潜相关)</text>
+<text x="84.0" y="464.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">1. 用 Tetrachoric / Polychoric 潜相关消除不同评委打分宽严门槛 τ_r 差异</text>
+<text x="84.0" y="502.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">2. 去衰减评委-人类相关： <tspan font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" fill="#2563eb">rho* = rho<tspan baseline-shift="sub" font-size="10">jh</tspan> / sqrt(rho<tspan baseline-shift="sub" font-size="10">jj</tspan> * rho<tspan baseline-shift="sub" font-size="10">hh</tspan>) = a / sqrt(a<tspan baseline-shift="super" font-size="10">2</tspan> + w<tspan baseline-shift="super" font-size="10">2</tspan>)</tspan></text>
+<text x="84.0" y="540.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">3. 共享裁判偏离比例： <tspan font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" fill="#dc2626">SDP = 100 * (1 - rho*<tspan baseline-shift="super" font-size="10">2</tspan>) = 100 * w<tspan baseline-shift="super" font-size="10">2</tspan> / (a<tspan baseline-shift="super" font-size="10">2</tspan> + w<tspan baseline-shift="super" font-size="10">2</tspan>)</tspan></text>
+<text x="84.0" y="574.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0d9488">• 关键性质：人类噪声因子 b 在分子分母中完全约分消去!</text>
+<text x="84.0" y="598.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="400" fill="#475569">• 估计陷阱纠偏：成对比较仅随机取单向顺序 (防丢弃翻转拉低 SDP)；逐点保留独立评委槽位</text>
+<rect x="64.0" y="632.0" width="622.0" height="202.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="84.0" y="660.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#334155">识别边界与 MultiPref 对照验证 (Sec 5.3 &amp; Appendix A.2)</text>
+<text x="84.0" y="688.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">• 假设前提：人类评分员自身不共享系统性偏误 (否则 ρ_hh 虚高会伪装成 SDP)</text>
+<text x="84.0" y="714.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0f172a">• MultiPref 独立众包 vs 专家对照实验：</text>
+<text x="84.0" y="738.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#0d9488">  - 众包小组作为“伪面板”对专家组：SDP = 18.8% [0.0, 39.0] (4人全判集 0.0%)</text>
+<text x="84.0" y="762.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#dc2626">  - 6 个 LLM 裁判面板对专家组：SDP = 46.0% [31.8, 57.8] (显著高出 27–32 个百分点)</text>
+<text x="84.0" y="788.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#475569">• 抗污染击穿阈值 γ：五大显著任务需人类自身共享 15%–38% 偏误方能归零，</text>
+<text x="84.0" y="810.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#475569">  而 SummEval 残差实测人类共享偏误 γ ≈ 5%–6%，远不足以推翻 SDP 结论</text>
+<rect x="730" y="126" width="830" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="750" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">七大基准 (9 项评估单元) 六裁判面板 SDP 实测分布</text><line x1="748" y1="172" x2="1542" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1369.8" y="138" width="174.2" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1456.9" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#dc2626">Table 1, 3 &amp; Fig. 3</text>
+<text x="754.0" y="198.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#475569">六裁判：Claude Sonnet/Haiku 4.5、GPT OSS 120B/20B、Mistral Large、Nova Pro (T=0)</text>
+<text x="754.0" y="248.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#0f172a">pSQM 翻译质量 (&gt;=4)</text>
+<text x="754.0" y="268.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#64748b">ρ_jj=0.81  ρ_jh=0.42  ρ_hh=0.43</text>
+<rect x="965" y="234" width="360" height="24" rx="5" fill="#f1f5f9"/>
+<rect x="965" y="234" width="245.8" height="24" rx="5" fill="#dc2626"/>
+<line x1="1124.4" y1="246" x2="1273.1" y2="246" stroke="#0f172a" stroke-width="2"/>
+<line x1="1124.4" y1="240" x2="1124.4" y2="252" stroke="#0f172a" stroke-width="2"/>
+<line x1="1273.1" y1="240" x2="1273.1" y2="252" stroke="#0f172a" stroke-width="2"/>
+<text x="1339.0" y="251.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#dc2626">47.8% [31.0, 59.9]</text>
+<text x="754.0" y="312.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#0f172a">SummEval 连贯性 (&gt;=4)</text>
+<text x="754.0" y="332.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#64748b">ρ_jj=0.83  ρ_jh=0.58  ρ_hh=0.73</text>
+<rect x="965" y="298" width="360" height="24" rx="5" fill="#f1f5f9"/>
+<rect x="965" y="298" width="229.9" height="24" rx="5" fill="#dc2626"/>
+<line x1="1158.9" y1="310" x2="1229.9" y2="310" stroke="#0f172a" stroke-width="2"/>
+<line x1="1158.9" y1="304" x2="1158.9" y2="316" stroke="#0f172a" stroke-width="2"/>
+<line x1="1229.9" y1="304" x2="1229.9" y2="316" stroke="#0f172a" stroke-width="2"/>
+<text x="1339.0" y="315.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#dc2626">44.7% [37.7, 51.5]</text>
+<text x="754.0" y="376.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#0f172a">MultiPref 成对偏好</text>
+<text x="754.0" y="396.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#64748b">ρ_jj=0.66  ρ_jh=0.40  ρ_hh=0.44</text>
+<rect x="965" y="362" width="360" height="24" rx="5" fill="#f1f5f9"/>
+<rect x="965" y="362" width="226.8" height="24" rx="5" fill="#dc2626"/>
+<line x1="1144.0" y1="374" x2="1237.1" y2="374" stroke="#0f172a" stroke-width="2"/>
+<line x1="1144.0" y1="368" x2="1144.0" y2="380" stroke="#0f172a" stroke-width="2"/>
+<line x1="1237.1" y1="368" x2="1237.1" y2="380" stroke="#0f172a" stroke-width="2"/>
+<text x="1339.0" y="379.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#dc2626">44.1% [34.8, 52.9]</text>
+<text x="754.0" y="440.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#0f172a">SummEval 相关性 (&gt;=4)</text>
+<text x="754.0" y="460.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#64748b">ρ_jj=0.78  ρ_jh=0.50  ρ_hh=0.56</text>
+<rect x="965" y="426" width="360" height="24" rx="5" fill="#f1f5f9"/>
+<rect x="965" y="426" width="218.6" height="24" rx="5" fill="#dc2626"/>
+<line x1="1139.9" y1="438" x2="1224.7" y2="438" stroke="#0f172a" stroke-width="2"/>
+<line x1="1139.9" y1="432" x2="1139.9" y2="444" stroke="#0f172a" stroke-width="2"/>
+<line x1="1224.7" y1="432" x2="1224.7" y2="444" stroke="#0f172a" stroke-width="2"/>
+<text x="1339.0" y="443.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#dc2626">42.5% [34.0, 50.5]</text>
+<text x="754.0" y="504.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#0f172a">DialSummEval 相关性</text>
+<text x="754.0" y="524.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#64748b">ρ_jj=0.79  ρ_jh=0.52  ρ_hh=0.58</text>
+<rect x="965" y="490" width="360" height="24" rx="5" fill="#f1f5f9"/>
+<rect x="965" y="490" width="207.8" height="24" rx="5" fill="#d97706"/>
+<line x1="1122.9" y1="502" x2="1218.5" y2="502" stroke="#0f172a" stroke-width="2"/>
+<line x1="1122.9" y1="496" x2="1122.9" y2="508" stroke="#0f172a" stroke-width="2"/>
+<line x1="1218.5" y1="496" x2="1218.5" y2="508" stroke="#0f172a" stroke-width="2"/>
+<text x="1339.0" y="507.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#d97706">40.4% [30.7, 49.3]</text>
+<text x="754.0" y="568.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#0f172a">DialSummEval 连贯性</text>
+<text x="754.0" y="588.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#64748b">ρ_jj=0.87  ρ_jh=0.64  ρ_hh=0.60</text>
+<rect x="965" y="554" width="360" height="24" rx="5" fill="#f1f5f9"/>
+<rect x="965" y="554" width="112.1" height="24" rx="5" fill="#d97706"/>
+<line x1="1040.1" y1="566" x2="1113.1" y2="566" stroke="#0f172a" stroke-width="2"/>
+<line x1="1040.1" y1="560" x2="1040.1" y2="572" stroke="#0f172a" stroke-width="2"/>
+<line x1="1113.1" y1="560" x2="1113.1" y2="572" stroke="#0f172a" stroke-width="2"/>
+<text x="1339.0" y="571.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#d97706">21.8% [14.6, 28.8]</text>
+<text x="754.0" y="632.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#0f172a">REALSumm 事实单元</text>
+<text x="754.0" y="652.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#64748b">ρ_jj=0.98  ρ_jh=0.88  ρ_hh=0.94</text>
+<rect x="965" y="618" width="360" height="24" rx="5" fill="#f1f5f9"/>
+<rect x="965" y="618" width="96.7" height="24" rx="5" fill="#2563eb"/>
+<line x1="1048.8" y1="630" x2="1076.6" y2="630" stroke="#0f172a" stroke-width="2"/>
+<line x1="1048.8" y1="624" x2="1048.8" y2="636" stroke="#0f172a" stroke-width="2"/>
+<line x1="1076.6" y1="624" x2="1076.6" y2="636" stroke="#0f172a" stroke-width="2"/>
+<text x="1339.0" y="635.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">18.8% [16.3, 21.7]</text>
+<text x="754.0" y="696.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#0f172a">MT-Bench 成对对话</text>
+<text x="754.0" y="716.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#64748b">ρ_jj=0.85  ρ_jh=0.83  ρ_hh=0.88</text>
+<rect x="965" y="682" width="360" height="24" rx="5" fill="#f1f5f9"/>
+<rect x="965" y="682" width="40.1" height="24" rx="5" fill="#0d9488"/>
+<line x1="979.9" y1="694" x2="1028.8" y2="694" stroke="#0f172a" stroke-width="2"/>
+<line x1="979.9" y1="688" x2="979.9" y2="700" stroke="#0f172a" stroke-width="2"/>
+<line x1="1028.8" y1="688" x2="1028.8" y2="700" stroke="#0f172a" stroke-width="2"/>
+<text x="1339.0" y="699.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">7.8% [2.9, 12.4]</text>
+<text x="754.0" y="760.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#0f172a">FRANK 摘要事实一致性</text>
+<text x="754.0" y="780.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#64748b">ρ_jj=0.96  ρ_jh=0.83  ρ_hh=0.75</text>
+<rect x="965" y="746" width="360" height="24" rx="5" fill="#f1f5f9"/>
+<rect x="965" y="746" width="15.4" height="24" rx="5" fill="#0d9488"/>
+<line x1="966.5" y1="758" x2="997.9" y2="758" stroke="#0f172a" stroke-width="2"/>
+<line x1="966.5" y1="752" x2="966.5" y2="764" stroke="#0f172a" stroke-width="2"/>
+<line x1="997.9" y1="752" x2="997.9" y2="764" stroke="#0f172a" stroke-width="2"/>
+<text x="1339.0" y="763.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">3.0% [0.3, 6.4]</text>
+<text x="754.0" y="822.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#334155">对比警示：pSQM 原始 κ_hh 仅 0.08 看似全是人类噪声，去衰减后 SDP 高达 47.8%；而 FRANK κ 差距 0.20 实为人类噪声 (SDP 3.0%)</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">依据 arXiv:2612.36354 Sections 3 &amp; 5、Table 1、Table 3 及 Figure 3 绘制</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-24</text>
+</svg>

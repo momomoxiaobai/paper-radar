@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Mi:dm K 3.0 Pro 能力评估与 B200 推理加速栈实测">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">Mi:dm K 3.0 Pro 能力评估与 B200 推理加速栈实测</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">在指令遵循、代码、韩语实体与多步产物生成上显著超越底座；靠 NVFP4 + DFlash2 + ReplaySSM 实现 5.29× 服务吞吐跃升</text>
+  <rect x="40" y="126" width="840" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">通用、Agentic 与安全对齐基准横向实测 (vs 底座与国内外强敌)</text><line x1="58" y1="172" x2="862" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="689.8" y="138" width="174.2" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="776.9" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">Sec 9 · Tables 7–11</text>
+<text x="64.0" y="198.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="700" fill="#0f172a">精选核心基准得分 (%)：对比底座 Nemotron 3 Super 与全球/韩国同级模型</text>
+<rect x="64.0" y="216.0" width="792.0" height="39.0" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="72.0" y="240.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="700" fill="#0f172a">评测基准</text>
+<text x="232.0" y="240.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="700" fill="#0f172a">Mi:dm K 3.0 Pro</text>
+<text x="372.0" y="240.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="700" fill="#0f172a">Nemotron 3 Super</text>
+<text x="520.0" y="240.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="700" fill="#0f172a">Qwen3.8-Flash</text>
+<text x="665.0" y="240.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="700" fill="#0f172a">Solar-Open2 / Pro-4</text>
+<rect x="64.0" y="260.0" width="792.0" height="39.0" rx="5" fill="#eff6ff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="72.0" y="284.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#0f172a">IFBench (指令遵循)</text>
+<text x="232.0" y="284.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#2563eb">79.42 (第1)</text>
+<text x="372.0" y="284.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">65.24 (-14.18)</text>
+<text x="520.0" y="284.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">74.68</text>
+<text x="665.0" y="284.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">73.88 / 70.83</text>
+<rect x="64.0" y="304.0" width="792.0" height="39.0" rx="5" fill="#eff6ff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="72.0" y="328.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#0f172a">LiveCodeBench V6</text>
+<text x="232.0" y="328.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#2563eb">91.08 (第1)</text>
+<text x="372.0" y="328.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">81.22 (-9.86)</text>
+<text x="520.0" y="328.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">79.81</text>
+<text x="665.0" y="328.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">90.14 / 83.04</text>
+<rect x="64.0" y="348.0" width="792.0" height="39.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="72.0" y="372.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#0f172a">MATH-Hard / MMLU-Pro</text>
+<text x="232.0" y="372.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#2563eb">98.48 / 85.08</text>
+<text x="372.0" y="372.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">97.73 / 83.29</text>
+<text x="520.0" y="372.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">98.11 / 87.41</text>
+<text x="665.0" y="372.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">98.11 / 85.62 (Pro4)</text>
+<rect x="64.0" y="392.0" width="792.0" height="39.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="72.0" y="416.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#0f172a">K-Referential / KMMLU</text>
+<text x="232.0" y="416.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#2563eb">100.00 / 80.00</text>
+<text x="372.0" y="416.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">92.86 / 75.01</text>
+<text x="520.0" y="416.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">100.00 / 82.32</text>
+<text x="665.0" y="416.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">96.43 / 82.92</text>
+<rect x="64.0" y="436.0" width="792.0" height="39.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="72.0" y="460.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#0f172a">HLE / HLE-Diamond</text>
+<text x="232.0" y="460.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#2563eb">25.1 / 11%</text>
+<text x="372.0" y="460.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">18.4 / 5%</text>
+<text x="520.0" y="460.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">35.0 / —</text>
+<text x="665.0" y="460.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">26.9 / — (Pro4 5%)</text>
+<rect x="64.0" y="480.0" width="792.0" height="39.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="72.0" y="504.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#0f172a">SciCode / AA-LCR (长窗)</text>
+<text x="232.0" y="504.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#2563eb">43.8 / 69.0</text>
+<text x="372.0" y="504.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">34.7 / 59.0</text>
+<text x="520.0" y="504.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">51.4 / 69.0</text>
+<text x="665.0" y="504.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">42.7 / 64.0 (Pro4 68)</text>
+<rect x="64.0" y="524.0" width="792.0" height="39.0" rx="5" fill="#eff6ff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="72.0" y="548.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#0f172a">AutomationBench-AA</text>
+<text x="232.0" y="548.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#2563eb">20% (韩国第1)</text>
+<text x="372.0" y="548.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">4%</text>
+<text x="520.0" y="548.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">—</text>
+<text x="665.0" y="548.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">— / 14%</text>
+<rect x="64.0" y="568.0" width="792.0" height="39.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="72.0" y="592.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#0f172a">τ3-Banking / KO FuncCall</text>
+<text x="232.0" y="592.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#2563eb">18.6 / 80.2</text>
+<text x="372.0" y="592.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">10.3 / 87.4</text>
+<text x="520.0" y="592.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">22.7 / 44.0</text>
+<text x="665.0" y="592.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">18.6 / 72.9 (Pro4 73.6)</text>
+<rect x="64.0" y="612.0" width="792.0" height="39.0" rx="5" fill="#eff6ff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="72.0" y="636.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#0f172a">Overall Safety / AgentSafe</text>
+<text x="232.0" y="636.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#2563eb">96.03 / 44.34</text>
+<text x="372.0" y="636.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">92.80 / 31.56</text>
+<text x="520.0" y="636.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">94.08 / 43.15</text>
+<text x="665.0" y="636.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">95.38 / 33.25</text>
+<rect x="64.0" y="656.0" width="792.0" height="39.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="72.0" y="680.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#0f172a">KoBBQ 偏见 / 多轮注入 AFR</text>
+<text x="232.0" y="680.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#d97706">98.06 / 43.35</text>
+<text x="372.0" y="680.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">93.67 / 53.69</text>
+<text x="520.0" y="680.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">95.24 / 61.50</text>
+<text x="665.0" y="680.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">95.18 / 46.01</text>
+<rect x="64.0" y="712.0" width="792.0" height="122.0" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="84.0" y="740.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.8" font-weight="700" fill="#0d9488">200 题人工精细评测（文件生成 / 规划 / 搜索 / 代码注释, Table 9）</text>
+<text x="84.0" y="768.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="400" fill="#0f172a">• 产物生成：77.4 分 (仅 5% 失败率 = 19/20 成功产出文件)，领先 Solar-Pro-4 (72.4, 10%) 与 A.X-K2 (25.2, 100% 失败)</text>
+<text x="84.0" y="792.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="400" fill="#0f172a">• 规划与搜索：规划 79.8 分，重复工具调用压至 0.45% (vs 1.99%/5.94%)，80 题搜索格式零错误 (0%)</text>
+<text x="84.0" y="816.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0d9488">• 代码注释精准控量：指令违规率仅 7.5% (3/40)，碾压 Solar-Pro-4 的 65.0% 与 A.X-K2 的 60.0%</text>
+<rect x="900" y="126" width="660" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="920" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">推理加速栈：NVFP4 + DFlash2 + ReplaySSM 实现 5.29× Goodput</text><line x1="918" y1="172" x2="1542" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1307.4" y="138" width="236.6" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1425.7" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#059669">Sec 6 · Tables 4–5 · Fig. 7</text>
+<text x="924.0" y="198.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">NVIDIA B200 实测长输出负载 (1k 输入 / 10k 输出, P99 TTFT&lt;=2s, TPOT&lt;=80ms)</text>
+<text x="924.0" y="236.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">BF16 基线 (无优化)</text>
+<rect x="924" y="242" width="420" height="24" rx="5" fill="#f1f5f9"/>
+<rect x="924" y="242" width="77.4" height="24" rx="5" fill="#475569"/>
+<text x="1356.0" y="259.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#475569">2,947 tok/s/GPU · 1.00×</text>
+<text x="924.0" y="294.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">NVFP4 + ReplaySSM (关 DFlash2)</text>
+<rect x="924" y="300" width="420" height="24" rx="5" fill="#f1f5f9"/>
+<rect x="924" y="300" width="143.4" height="24" rx="5" fill="#d97706"/>
+<text x="1356.0" y="317.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#d97706">5,461 tok/s/GPU · 1.85× (-65.0%)</text>
+<text x="924.0" y="352.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">DFlash2 + ReplaySSM (关 NVFP4)</text>
+<rect x="924" y="358" width="420" height="24" rx="5" fill="#f1f5f9"/>
+<rect x="924" y="358" width="177.7" height="24" rx="5" fill="#2563eb"/>
+<text x="1356.0" y="375.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#2563eb">6,770 tok/s/GPU · 2.30× (-56.6%)</text>
+<text x="924.0" y="410.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">NVFP4 + DFlash2 (关 ReplaySSM)</text>
+<rect x="924" y="416" width="420" height="24" rx="5" fill="#f1f5f9"/>
+<rect x="924" y="416" width="203.9" height="24" rx="5" fill="#0d9488"/>
+<text x="1356.0" y="433.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#0d9488">7,767 tok/s/GPU · 2.64× (-50.2%)</text>
+<text x="924.0" y="468.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">全栈优化 (NVFP4+DFlash2+ReplaySSM)</text>
+<rect x="924" y="474" width="420" height="24" rx="5" fill="#f1f5f9"/>
+<rect x="924" y="474" width="409.4" height="24" rx="5" fill="#059669"/>
+<text x="1356.0" y="491.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#059669">15,595 tok/s/GPU · 5.29× (满血)</text>
+<rect x="924.0" y="524.0" width="612.0" height="102.0" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="944.0" y="550.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="700" fill="#2563eb">1. 混合精度 NVFP4 PTQ (Table 4)：9 基准均值不降反升 (+0.96%)</text>
+<text x="944.0" y="574.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">• 98.9% 参数 (含专家/QKV) 量化至 NVFP4；关键路由权重保持高精度以防路由崩溃</text>
+<text x="944.0" y="596.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">• KV Cache 在线量化 NVFP4；Mamba SSM 状态存为 FP16 并使用随机舍入消除累积误差</text>
+<text x="944.0" y="616.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">• 均值：BF16 74.85% -&gt; NVFP4 75.57% (KoIFEval Inst 87.98 -&gt; 89.17; AIME 52.73 -&gt; 51.13)</text>
+<rect x="924.0" y="640.0" width="612.0" height="92.0" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="944.0" y="666.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="700" fill="#0d9488">2. DFlash2 块并行投机采样 (Fig. 7, 草稿预算 7)</text>
+<text x="944.0" y="690.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">• 引入分组动态卷积 + 低秩成对路径选择器 + 滑动窗口注意力减少 vLLM 碎片</text>
+<text x="944.0" y="714.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#0d9488">• 9 基准每步提交 3.38–4.99 tokens (MATH-500 4.99 / GSM8K 4.91 / MBPP 4.16 / 韩语 3.74–4.07)</text>
+<rect x="924.0" y="746.0" width="612.0" height="88.0" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="944.0" y="772.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="700" fill="#d97706">3. ReplaySSM 状态检查点 &amp; 安全短板诚实提示</text>
+<text x="944.0" y="796.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">• ReplaySSM 仅周期性回写 SSM 检查点至 HBM，中间步靠缓存输入增量重算，削减状态读写带宽</text>
+<text x="944.0" y="818.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#dc2626">• 安全短板提示 (Table 11)：多轮直接越狱抗攻击率 AFR 仅 43.35% (低于 Qwen3.8-Flash-Next 61.50%)</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">依据 arXiv:2612.37199 Sections 6 &amp; 9、Tables 4–5, 7–11 及 Figures 7, 10–11 绘制</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-24</text>
+</svg>

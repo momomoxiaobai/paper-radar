@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="带 Span 预算的最大吞吐调度：非抢占 FPTAS 与可抢占 APX-Hardness 规约">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">带 Span 预算的最大吞吐调度：非抢占 FPTAS 与可抢占 APX-Hardness 规约</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">通过分离起止关键时刻集合修复既有动态规划缺陷导出 FPTAS；同时规约 DAG MaxDiCut 彻底封死可抢占 PTAS 路径</text>
+  <rect x="40" y="126" width="760" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">非抢占变体 (Non-Preemptive)：修补经典 DP 漏洞与 FPTAS 构造</text><line x1="58" y1="172" x2="782" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="570.8" y="138" width="213.2" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="677.4" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">arXiv:2612.36657 · Sec 3</text>
+<rect x="64.0" y="192.0" width="712.0" height="162.0" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="84.0" y="222.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.8" font-weight="700" fill="#2563eb">关键技术修正：拆开“有趣起止时刻集合” T_s 与 T_f（修复 Khandekar et al. 2015 Bug）</text>
+<text x="84.0" y="250.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">• 原定义将所有起止关键时间点混为同一集合；作者通过分离成两个非对称边界集合消除子问题越界：</text>
+<text x="84.0" y="278.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#334155">  - 有趣开始时刻 <tspan font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="600">T_s = { s_j = d_j - p_j, r_j | j ∈ J }   (|T_s| &lt;= 2n)</tspan></text>
+<text x="84.0" y="304.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#334155">  - 有趣结束时刻 <tspan font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="600">T_f = { r_j + p_i, s_j + p_i | i, j ∈ J }   (|T_f| &lt;= 2n^2)</tspan></text>
+<text x="84.0" y="332.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#2563eb">• 跨界作业集合 jobs(a, b, l) = {j ∈ J | p_j &lt;= l, f_j &gt; a, s_j &lt; b}：所有可行排程必与 [a, b) 相交</text>
+<rect x="64.0" y="372.0" width="712.0" height="236.0" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="84.0" y="400.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">最长作业拆分递推：猜出子问题最优解中最长作业 j 及其区间放置 [t, t+p_j)</text>
+<line x1="100" y1="456" x2="736" y2="456" stroke="#334155" stroke-width="2"/>
+<text x="100.0" y="444.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#334155">t1 ∈ T_f</text>
+<text x="736.0" y="444.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#334155">t2 ∈ T_s</text>
+<rect x="316.0" y="434.0" width="200.0" height="40.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="416.0" y="459.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2563eb">作业 j: [t, t + p_j), 耗预算 c(j,t)</text>
+<rect x="340.0" y="484.0" width="152.0" height="28.0" rx="5" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="416.0" y="502.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#059669">F(j,t) 零额外 span 免费搭车!</text>
+<rect x="106.0" y="484.0" width="200.0" height="34.0" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
+<text x="206.0" y="505.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0d9488">左子问题 [t1, t), k_L</text>
+<rect x="526.0" y="484.0" width="204.0" height="34.0" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
+<text x="628.0" y="505.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0d9488">右子问题 [t+p_j, t2), k-k_L-c</text>
+<text x="84.0" y="548.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#0f172a"><tspan font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="600" fill="#0f172a">W([t1,t2), l, k) = max [ g(F(j,t)) + W([t1,t), p_j, k_L) + W([t+p_j,t2), p_j, k-k_L-c(j,t)) ]</tspan></text>
+<text x="84.0" y="578.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">关键性质：jobs(t1, t2, p_j) 被严格划分为 F(j,t)、左子集、右子集三块互不相交集合 (无限并行)</text>
+<text x="84.0" y="598.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0d9488">对偶定义 G([t1, t2), l, e) 求达到收益 &gt;= e 所需最小 span，从而令收益可被截断缩放!</text>
+<rect x="64.0" y="626.0" width="224.0" height="206.0" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="176.0" y="654.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">基于预算 K 的 DP</text>
+<text x="176.0" y="690.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#2563eb">O(n^6 K^2)</text>
+<text x="176.0" y="722.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">状态数 O(n^4 K)</text>
+<text x="176.0" y="744.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">转移数 O(n^2 K)</text>
+<text x="176.0" y="774.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">预计算 g(jobs): O(n^5)</text>
+<text x="176.0" y="804.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">伪多项式精确解</text>
+<rect x="308.0" y="626.0" width="224.0" height="206.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
+<text x="420.0" y="654.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0d9488">基于总收益 G 的 DP</text>
+<text x="420.0" y="690.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#0d9488">O(n^6 G^2)</text>
+<text x="420.0" y="722.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">状态数 O(n^4 G)</text>
+<text x="420.0" y="744.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">转移数 O(n^2 G)</text>
+<text x="420.0" y="774.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">min span &lt;= K 求 max e</text>
+<text x="420.0" y="804.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">为 FPTAS 铺平道路</text>
+<rect x="552.0" y="626.0" width="224.0" height="206.0" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="664.0" y="654.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#059669">FPTAS (1 - ε) 近似</text>
+<text x="664.0" y="690.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#059669">O(n^10 / ε^2)</text>
+<text x="664.0" y="722.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">缩放因子 Q = ε·g_max/n</text>
+<text x="664.0" y="744.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500" fill="#0f172a">g'_j = floor(g_j / Q)</text>
+<text x="664.0" y="774.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500" fill="#0f172a">G' &lt;= n·g'_max &lt;= n^2/ε</text>
+<text x="664.0" y="804.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#059669">与背包同级完全多项式</text>
+<rect x="820" y="126" width="740" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="840" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">可抢占变体 (Preemptive) 计算复杂度与 APX-Hardness 规约</text><line x1="838" y1="172" x2="1542" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1307.4" y="138" width="236.6" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1425.7" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#dc2626">Sec 1 &amp; Appendix A (Thm. 3)</text>
+<rect x="844.0" y="192.0" width="692.0" height="146.0" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="864.0" y="222.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#dc2626">Theorem 3 · 即使所有收益均为 1 且时间轴线性于 n，可抢占 TSB 仍为 APX-hard！</text>
+<text x="864.0" y="250.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">• 推翻“可抢占问题或许存在 PTAS”的幻想：规约自 DAG 上的最大有向割 (MaxDiCut)</text>
+<text x="864.0" y="274.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#dc2626">• 因规约实例中预算 K = |V| 仅与 n 成多项式，进而彻底排除任何 O(poly(nK)) 的 PTAS (除非 P=NP)</text>
+<text x="864.0" y="300.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#475569">• 先前最佳 (Albers &amp; van der Heijden, WAOA 2026)：仅证明强 NP 难 + Ω(1/log K) 近似比</text>
+<text x="864.0" y="322.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0d9488">• 本文突破：补全 APX-hardness 下界 + 给出首个常数比近似算法 (时间复杂度 poly(nK))</text>
+<rect x="844.0" y="358.0" width="692.0" height="320.0" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="864.0" y="386.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">DAG MaxDiCut -&gt; 单位收益 TSB 规约构造细节 (Appendix A)</text>
+<text x="864.0" y="414.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#334155">输入：拓扑序 DAG G = (V, E), V = {1,...,n}；每个顶点 i 配一对相邻时隙 (a_i = 2i-1, b_i = 2i)，预算 K = |V|</text>
+<rect x="880.0" y="434.0" width="86.0" height="36.0" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="923.0" y="456.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">(a1, b1)</text>
+<rect x="1020.0" y="434.0" width="86.0" height="36.0" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="1063.0" y="456.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">(ai, bi)</text>
+<rect x="1220.0" y="434.0" width="86.0" height="36.0" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="1263.0" y="456.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">(aj, bj)</text>
+<rect x="1380.0" y="434.0" width="86.0" height="36.0" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="1423.0" y="456.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563eb">(an, bn)</text>
+<text x="984.0" y="456.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">...</text>
+<text x="1152.0" y="456.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">...</text>
+<text x="1338.0" y="456.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">...</text>
+<text x="864.0" y="496.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="600" fill="#0f172a">对每条有向边 (v_i -&gt; v_j)，构造 3 个窗口互不相交且总工时恰好等于 |V| 的单位收益作业：</text>
+<rect x="880.0" y="512.0" width="162.0" height="34.0" rx="5" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="961.0" y="533.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0d9488">[a1, a_i), p = i - 1</text>
+<rect x="1062.0" y="512.0" width="200.0" height="34.0" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="1162.0" y="533.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d97706">[b_i, a_j), p = j - i + 1</text>
+<rect x="1282.0" y="512.0" width="184.0" height="34.0" rx="5" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="1374.0" y="533.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0d9488">[b_j, b_n), p = |V| - j</text>
+<text x="864.0" y="574.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="400" fill="#0f172a">• 正向编码：若 i ∉ S 激活 a_i，若 i ∈ S 激活 b_i。割边 (i ∈ S, j ∉ S) 同时打开 b_i 与 a_j，3 个作业全完成 (+3)!</text>
+<text x="864.0" y="598.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="400" fill="#0f172a">• 反向解码：因三段总长已吃满全部预算 |V|，要完成同一边全部 3 个作业，三段开启时隙数必须一分不差，</text>
+<text x="864.0" y="620.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#dc2626">  从而强制满足 i ∈ S 且 j ∉ S！总吞吐 γ 与割大小 c 满足 γ = 2|E| + c &lt;= 9·opt(MaxDiCut)，保隙规约成立!</text>
+<text x="864.0" y="648.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#475569">  (因为随机二分法保证 MaxDiCut &gt;= |E|/4，故 2|E|+c &lt;= 9·opt，间隙转化常数有界)</text>
+<rect x="844.0" y="696.0" width="692.0" height="138.0" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="864.0" y="724.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#059669">两种变体的复杂度谱系对照</text>
+<text x="864.0" y="752.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="600" fill="#0f172a">• 非抢占 (Non-Preemptive)：弱 NP-hard -&gt; O(n^6 K^2) / O(n^6 G^2) 伪多项式精确解 -&gt; FPTAS O(n^10 / ε^2)</text>
+<text x="864.0" y="778.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="600" fill="#0f172a">• 可抢占 (Preemptive)：强 NP-hard + APX-hard (Thm. 3) -&gt; 不存在 PTAS -&gt; 本文给出 poly(nK) 常数比近似</text>
+<text x="864.0" y="804.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">• 核心分界直觉：可抢占虽放宽单作业连续性，却同时允许成百上千个短窗口零碎作业拼凑同一个时间预算，组合自由度爆炸</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">依据 arXiv:2612.36657 Section 3 &amp; Appendix A 绘制</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-24</text>
+</svg>

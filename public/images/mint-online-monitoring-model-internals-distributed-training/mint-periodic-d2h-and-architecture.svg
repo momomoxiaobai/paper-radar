@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="MINT 分布式训练内部状态在线监控架构与周期性 D2H 窗口调度">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">MINT 分布式训练内部状态在线监控架构与周期性 D2H 窗口调度</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">利用训练迭代的严格周期性，把 1.1 TB/s GPU 环缓存与 55 GB/s 自适应 PCIe 窗口搬运解耦，彻底规避通信抢占</text>
+  <rect x="40" y="126" width="1520" height="404" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">MINT 三步流水线：声明式信号 -&gt; 周期窗口异步搬运 -&gt; 上下文对齐重构</text><line x1="58" y1="172" x2="1542" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1307.4" y="138" width="236.6" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1425.7" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">arXiv:2612.29748 · Fig. 3–5</text>
+<rect x="64.0" y="192.0" width="390.0" height="314.0" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="82.0" y="222.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#2563eb">1. 声明式监控信号 (Signal YAML)</text>
+<text x="82.0" y="248.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#475569">用户只写输入查询、触发事件与数值变换：</text>
+<rect x="82.0" y="264.0" width="354.0" height="148.0" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="94.0" y="288.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500" fill="#334155">signals:</text>
+<text x="94.0" y="309.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500" fill="#334155"> - name: pathway_metric</text>
+<text x="94.0" y="330.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500" fill="#334155">   trigger: {event: validation_end}</text>
+<text x="94.0" y="351.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500" fill="#334155">   inputs: [merge_token_shards(router_logits)]</text>
+<text x="94.0" y="372.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500" fill="#334155">   transform: analysis:pathway_metric</text>
+<text x="94.0" y="393.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500" fill="#334155">   output: {table: pathway_metrics}</text>
+<text x="82.0" y="438.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">• 启动时自动推导所需 HookPoint 并开启</text>
+<text x="82.0" y="460.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">• 同一底层采样池可同时喂给多个上层分析</text>
+<text x="82.0" y="482.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">• 覆盖训练/验证/测试与 CUDA Graph 重放</text>
+<line x1="454" y1="348" x2="492" y2="348" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+<rect x="498.0" y="192.0" width="540.0" height="314.0" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="516.0" y="222.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0d9488">2. 解耦式 GPU 捕获与周期 D2H 调度</text>
+<text x="516.0" y="248.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#0f172a">核心矛盾：H100 GPU 内部拷贝 ~1.1 TB/s，但 PCIe D2H 仅 ~55 GB/s</text>
+<rect x="516.0" y="266.0" width="504.0" height="108.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
+<text x="532.0" y="290.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0d9488">Rank-Local 捕获与紧凑打包 (HookPoint + GPU Ring)</text>
+<text x="532.0" y="314.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">• 剥离 padding，仅打包被选中的 token 与路由专家输出</text>
+<text x="532.0" y="336.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">• 区分重计算 (recomputation) 丢弃重复值；写入有界 GPU Ring</text>
+<text x="532.0" y="358.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">• CUDA Graph 重放时通过流内 marker 推进 CPU 可见窗口计数器</text>
+<rect x="516.0" y="388.0" width="504.0" height="102.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
+<text x="532.0" y="412.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0d9488">Throughput 模式自适应学习窗口字节配额 (Byte Grant)</text>
+<text x="532.0" y="436.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">• 仅在 TX-free (无出站训练通信) 或依赖等待气泡内发起 D2H</text>
+<text x="532.0" y="458.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">• 按完成反馈在线二分/探测安全字节上限，无需离线 profiling</text>
+<text x="532.0" y="480.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#059669">• 实测 D2H 与关键通信重叠率从 92.71% 骤降至 7.76%</text>
+<line x1="1038" y1="348" x2="1076" y2="348" stroke="#0d9488" stroke-width="2.4" marker-end="url(#arrow-teal)"/>
+<rect x="1082.0" y="192.0" width="454.0" height="314.0" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="1100.0" y="222.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#7c3aed">3. 上下文携带存储与分布式重构</text>
+<text x="1100.0" y="248.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#475569">解决异步落盘乱序与 TP/PP/EP 张量碎片化：</text>
+<rect x="1100.0" y="266.0" width="418.0" height="108.0" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="1116.0" y="290.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#7c3aed">ClickHouse 四维上下文标签索引</text>
+<text x="1116.0" y="314.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#334155">• 携带 sample_index / attempt_id / invocation_id / shard_rank</text>
+<text x="1116.0" y="336.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">• 绝不混叠不同尝试 (retry)、微批次或重计算副本</text>
+<text x="1116.0" y="358.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#7c3aed">• 远程 ClickHouse 持久化仅增加 0.013% 端到端开销</text>
+<rect x="1100.0" y="388.0" width="418.0" height="102.0" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="1116.0" y="412.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#7c3aed">完备性检查 + 拓扑驱动张量还原</text>
+<text x="1116.0" y="436.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">• 核对各 rank expected_tensor_count 后才触发计算</text>
+<text x="1116.0" y="458.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">• 按 topology metadata 自动拼接分片、去重副本并复原</text>
+<text x="1116.0" y="480.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">  无权重加权的原始专家输出 (供 CKA 等直接比对)</text>
+<rect x="40" y="550" width="920" height="304" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="582" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">周期性训练通信气泡中的 D2H 窗口调度示意</text><line x1="58" y1="596" x2="942" y2="596" stroke="#e2e8f0" stroke-width="1.2"/><rect x="801.0" y="562" width="143.0" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="872.5" y="578.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">Fig. 2 &amp; Fig. 4</text>
+<text x="64.0" y="622.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Training (Rank 0):</text>
+<rect x="210.0" y="600.0" width="88.0" height="36.0" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="254.0" y="622.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">F0 (计算)</text>
+<rect x="304.0" y="600.0" width="64.0" height="36.0" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="336.0" y="622.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">Send</text>
+<rect x="374.0" y="600.0" width="88.0" height="36.0" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="418.0" y="622.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">F1 (计算)</text>
+<rect x="468.0" y="600.0" width="78.0" height="36.0" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="507.0" y="622.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#d97706">S/R (等收)</text>
+<rect x="552.0" y="600.0" width="88.0" height="36.0" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="596.0" y="622.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">B0 (反向)</text>
+<rect x="646.0" y="600.0" width="68.0" height="36.0" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="680.0" y="622.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#059669">Recv</text>
+<rect x="720.0" y="600.0" width="88.0" height="36.0" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="764.0" y="622.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">B1 (反向)</text>
+<rect x="814.0" y="600.0" width="118.0" height="36.0" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="873.0" y="622.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">All-Reduce</text>
+<text x="64.0" y="686.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#dc2626">Naive / Latency:</text>
+<rect x="298.0" y="664.0" width="130.0" height="34.0" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="363.0" y="686.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#dc2626">P1 撞上 Send! (92.7%重叠)</text>
+<rect x="804.0" y="664.0" width="128.0" height="34.0" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="868.0" y="686.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#dc2626">P2 撞上 All-Reduce!</text>
+<text x="64.0" y="748.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0d9488">MINT Throughput:</text>
+<rect x="468.0" y="726.0" width="78.0" height="34.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+<text x="507.0" y="748.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0d9488">P1 (Wait窗)</text>
+<rect x="646.0" y="726.0" width="68.0" height="34.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+<text x="680.0" y="748.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0d9488">P2 (TX-free)</text>
+<text x="64.0" y="804.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#475569">要点：PCIe 链路在训练期由计算节点间 NIC 流量突发占用；MINT 识别出“无出站传输 (TX-free)”与“阻塞等待配对接收 (Wait)”窗口，</text>
+<text x="64.0" y="828.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#475569">通过在线二分学习每窗口可容纳字节上限，在保持全图 CUDA Graph 重放的同时将监控额外耗时压低到千分之几。</text>
+<rect x="980" y="550" width="580" height="304" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="1000" y="582" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">Throughput vs Latency 模式实测权衡 (Qwen3-30B)</text><line x1="998" y1="596" x2="1542" y2="596" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1385.4" y="562" width="158.6" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1464.7" y="578.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#d97706">Fig. 10 &amp; Fig. 11</text>
+<rect x="996.0" y="612.0" width="548.0" height="40.0" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="1004.0" y="637.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">模式 / 配置</text>
+<text x="1215.0" y="637.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">训练开销</text>
+<text x="1315.0" y="637.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">P99 到 CPU 延迟</text>
+<text x="1455.0" y="637.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">PCIe 通信重叠</text>
+<rect x="996.0" y="658.0" width="548.0" height="40.0" rx="6" fill="#f0fdfa" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="1004.0" y="683.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">Throughput (CPU-ready)</text>
+<text x="1215.0" y="683.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">0.002%</text>
+<text x="1315.0" y="683.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="400" fill="#0f172a">863 ms</text>
+<text x="1455.0" y="683.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="400" fill="#0d9488">7.76%</text>
+<rect x="996.0" y="704.0" width="548.0" height="40.0" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="1004.0" y="729.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">Throughput + ClickHouse</text>
+<text x="1215.0" y="729.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">0.013%</text>
+<text x="1315.0" y="729.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="400" fill="#0f172a">4.18s (可见 5.61s)</text>
+<text x="1455.0" y="729.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="400" fill="#0d9488">7.76%</text>
+<rect x="996.0" y="750.0" width="548.0" height="40.0" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="1004.0" y="775.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">Latency (用于周期验证)</text>
+<text x="1215.0" y="775.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">1.228%</text>
+<text x="1315.0" y="775.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="400" fill="#0f172a">1.19 ms</text>
+<text x="1455.0" y="775.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="400" fill="#0f172a">92.71%</text>
+<text x="1004.0" y="822.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#d97706">验证期分摊：每 500 步跑 32 步验证，均摊到总训练周期仅占 0.017%–0.065%</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">依据 arXiv:2612.29748 Sections 3–4、Figures 2–5、Figure 10 &amp; Figure 11 绘制</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-24</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="可抢占 TSB 常数比近似算法：四叉树半覆盖、点火扩张与环形滑窗">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">可抢占 TSB 常数比近似算法：四叉树半覆盖、点火扩张与环形滑窗</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">在不分桶的前提下用 A/B 四叉树捕获 1/16 最优收益的 1/3 覆盖骨架，再通过 5 倍扩张与 1/10 滑窗稳稳拉回合法预算</text>
+  <rect x="40" y="126" width="1520" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">可抢占变体常数比近似算法三部曲：A/B 四叉树半覆盖 + 点火扩张 + 环形滑动窗</text><line x1="58" y1="172" x2="1542" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1315.2" y="138" width="228.8" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1429.6" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">Sec 4 · Fig. 1–2 &amp; Lemma 2</text>
+<rect x="64.0" y="190.0" width="1472.0" height="68.0" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="84.0" y="218.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">第 0 步：时间轴压缩 + 长短作业二分流 (耗时 poly(nK))</text>
+<text x="84.0" y="242.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#334155">1) 利用 [1] Lemma 1 将有效候选时隙压缩至 2nK 个；2) 长作业 (p_j &gt; K/2) 用现有精确解直接求解；3) 短作业 (p_j &lt;= K/2) 不再按长度分桶，而是全部一并送入下方三步流程 -&gt; 二者择优</text>
+<rect x="64.0" y="278.0" width="540.0" height="444.0" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="84.0" y="308.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#2563eb">Stage 1 · 四叉树 DP 求解双准则“半覆盖” (AHKT &amp; BHKT)</text>
+<text x="84.0" y="334.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">借用 Grandoni-Rothvoß (Highway) + Arora 二维随机移位思想：</text>
+<rect x="84.0" y="350.0" width="500.0" height="124.0" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="100.0" y="374.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">两类四叉树 (每内节点 4 子节点，均按时间序拼接):</text>
+<text x="100.0" y="398.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">• A-quad：每个叶子 v 在区间 I(v) 内开 1 个时隙 (rank l 含 4^l 个)</text>
+<text x="100.0" y="420.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">• B-quad：每个叶子 v 在区间 I(v) 内开 2 个时隙 (rank l 含 2·4^l 个)</text>
+<text x="100.0" y="444.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#2563eb">• 随机左侧填充 α 个虚拟强制时隙 (α ∈ {1..K'} / {1..2K'})</text>
+<text x="100.0" y="464.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">  并补充 β 个右侧虚拟时隙凑齐 4^L 或 2·4^L；遍历全部 α</text>
+<rect x="84.0" y="488.0" width="500.0" height="134.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
+<text x="100.0" y="512.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0d9488">半覆盖 (Hemi-cover) 几何条件 (Fig. 1–2):</text>
+<text x="100.0" y="536.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">定位包含 W_j 的最小节点 v (子区间 I(v1..v4))：</text>
+<text x="100.0" y="558.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0d9488">• 关键判定：第 2 个子节点 I(v2) ⊆ W_j 且所需工时 p_j &lt;= 3·|Z∩I(v2)|</text>
+<text x="100.0" y="580.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#334155">• 四叉树 DP 状态 gain(I, l)：O(T_hat^2 log K) 状态，O(n·T_hat^5 log K)</text>
+<text x="100.0" y="604.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2563eb">• 返回集合 (Y, Z)：|Z| &lt;= K 且每个 j ∈ Y 在 W_j 内有 &gt;= p_j / 3 个时隙!</text>
+<rect x="84.0" y="636.0" width="500.0" height="68.0" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="100.0" y="662.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#059669">Lemma 2 保底收益：g(Y) &gt;= (1 / 16) · opt</text>
+<text x="100.0" y="686.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#0f172a">随机挑 A/B 树 (1/2) × 按 δ mod 3 分情况命中最优好事件概率 &gt;= 1/8 = 1/16</text>
+<line x1="604" y1="500" x2="640" y2="500" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+<rect x="646.0" y="278.0" width="420.0" height="444.0" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="666.0" y="308.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0d9488">Stage 2 · 点火扩张 (Ignite &amp; Expand)</text>
+<text x="666.0" y="334.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">目标：把“每作业仅 1/3 覆盖”补齐到“100% 可调度”</text>
+<rect x="666.0" y="354.0" width="380.0" height="184.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
+<text x="684.0" y="382.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0d9488">算法步骤 (Sec 4.2)：</text>
+<text x="684.0" y="408.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="400" fill="#0f172a">初始化 Z_hat = Z，依次“点燃” Z 中每个时隙 q：</text>
+<text x="684.0" y="434.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="600" fill="#0d9488">  向 q 左侧寻找最近的 2 个未入选时隙加入 Z_hat</text>
+<text x="684.0" y="458.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="600" fill="#0d9488">  向 q 右侧寻找最近的 2 个未入选时隙加入 Z_hat</text>
+<text x="684.0" y="488.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="400" fill="#0f172a">因此每个 Z 中时隙最多衍生 4 个新时隙：</text>
+<text x="684.0" y="514.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#0d9488">|Z_hat| &lt;= 5 · |Z| &lt;= 5K</text>
+<rect x="666.0" y="556.0" width="380.0" height="148.0" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="684.0" y="584.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#059669">为什么 5 倍扩张一定补足所有 Y 作业？</text>
+<text x="684.0" y="610.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">• 若 W_j 已被 Z_hat 完全包住 -&gt; 显然满足</text>
+<text x="684.0" y="634.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">• 否则考察 W_j ∩ Z_hat 的极大连续区间 I1..Iq：</text>
+<text x="684.0" y="656.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">  前 q-1 段右侧扩张均落在 W_j 内，第 q 段左侧扩张</text>
+<text x="684.0" y="678.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#059669">  落在 W_j 内 -&gt; |Z_hat ∩ W_j| &gt;= 3|Z ∩ W_j| &gt;= p_j!</text>
+<line x1="1066" y1="500" x2="1102" y2="500" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+<rect x="1108.0" y="278.0" width="428.0" height="444.0" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="1128.0" y="308.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#7c3aed">Stage 3 · 环形滑动窗口压缩回预算 K</text>
+<text x="1128.0" y="334.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">目标：从 &lt;= 5K 个可用时隙中切回合法 K 个时隙</text>
+<rect x="1128.0" y="354.0" width="388.0" height="184.0" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="1146.0" y="382.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#7c3aed">算法步骤 (Sec 4.3)：</text>
+<text x="1146.0" y="408.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="400" fill="#0f172a">把 Z_hat 中的时隙从左到右排成长度为 |Z_hat| 的环，</text>
+<text x="1146.0" y="432.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="400" fill="#0f172a">对每个起点 q = 1,...,|Z_hat|，取连续 K 个时隙 Z_q：</text>
+<text x="1146.0" y="458.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">（若跨过末尾则绕回数组头部补齐 K 个）</text>
+<text x="1146.0" y="486.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="600" fill="#7c3aed">计算能在 Z_q 内完整排程的子集 Y_q，选取总收益</text>
+<text x="1146.0" y="512.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#7c3aed">最大的窗口 (Y', Z') 作为最终解！</text>
+<rect x="1128.0" y="556.0" width="388.0" height="148.0" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="1146.0" y="584.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#d97706">概率证明保证 &gt;= (1/10) g(Y) 收益：</text>
+<text x="1146.0" y="610.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">• 因为我们过滤了长作业，所有短作业 p_j &lt;= K/2</text>
+<text x="1146.0" y="634.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#0f172a">• 任一作业 j ∈ Y 在 Z_hat 上连续段至少宽 p_j，能把该</text>
+<text x="1146.0" y="656.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#d97706">  段完整装下的环形起点 q 至少有 K - p_j + 1 &gt;= K/2 个</text>
+<text x="1146.0" y="678.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#d97706">• 命中概率 &gt;= (K/2) / |Z_hat| &gt;= (K/2) / (5K) = 1/10!</text>
+<rect x="64.0" y="744.0" width="1472.0" height="90.0" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="84.0" y="774.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.8" font-weight="700" fill="#059669">最终总保证：短作业阶段获 (1/16) × (1/10) = 1/160 opt；与长作业精确解合并取最大值 -&gt; 首个绝对常数比 (poly(nK)) 近似算法！</text>
+<text x="84.0" y="804.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.3" font-weight="400" fill="#0f172a">• 为什么比此前 Ω(1/log K) 更好？以往工作对短作业按工时倍增分桶，每桶损失一个因子从而叠出 log K 退化；本文用四叉树半覆盖统一处理全部短作业！</text>
+<text x="84.0" y="824.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.3" font-weight="400" fill="#475569">• 作者坦诚：论文重点在突破可常数近似的存在性而非极限压低常数 160（引入更高阶树型与全中间子节点定义可进一步把常数大幅压小）。</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">依据 arXiv:2612.36657 Section 4、Figures 1–2 及 Lemma 2 绘制</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-24</text>
+</svg>
