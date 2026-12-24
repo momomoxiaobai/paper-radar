@@ -1,0 +1,260 @@
+---
+lessonNumber: 4
+stage: "01"
+stageLabel: 深度学习数学地基
+title: 第 04 讲 · 导数、偏导与矩阵求导：把梯度、雅可比与链式法则一次讲透
+description: 深度学习训练的本质就是“根据 Loss 反推百亿个参数各自该调大还是调小”，支撑这一切的数学引擎正是微积分与矩阵求导。本讲丢掉晦涩的符号恐惧，用“灵敏度”视角打通一元导数、多元梯度、雅可比矩阵与反向模式微分（VJP），再教你一招终身受用的“形状自动对齐铁律”，3 秒零记忆推出线性层 Y = XW + b 的全部反向传播公式！
+pubDatetime: 2026-12-24T13:40:00+08:00
+readingTime: 16 分钟
+prerequisites:
+  - 第 01 讲 · 向量、矩阵与线性变换
+  - 第 02 讲 · 矩阵乘法、点积与投影几何
+keywords:
+  - 导数与偏导数
+  - 梯度向量 Gradient
+  - 雅可比矩阵与 VJP
+  - 链式法则 Chain Rule
+  - 矩阵求导形状对齐法则
+---
+
+> [!NOTE]
+> **学习目标**：前三讲我们搞清楚了数据在神经网络里**往前算（前向传播）**的几何全貌。但大模型动辄百亿个权重参数，初始化时全是随机数，它怎么知道把每一个数字往大调还是往小调才能越答越准？这一讲我们彻底打通**求导、梯度与矩阵微积分**，让你一眼看透 PyTorch 那句神秘的 `loss.backward()` 背后全部的数学秘密。
+
+## 结论先行：30 秒掌握本讲核心直觉
+
+- **一切求导的本质就四个字——“灵敏度”**：导数回答的永远是同一个朴素问题——“如果我把某个输入轻轻拨动一点点 $\varepsilon$，最终输出会跟着变化几倍 $\varepsilon$？”
+- **梯度（Gradient）是指向山顶的指南针**：把所有参数的偏导数打包成一个与参数**形状完全相同**的向量/张量 $\nabla_\theta L$，它永远垂直于等高线并指向损失上升最快的方向；因此训练模型让损失变小，只需每步往**负梯度 $-\eta \nabla_\theta L$** 迈一步。
+- **为什么大模型不造雅可比矩阵（Jacobian），而只算 VJP？**：大模型输入参数高达 $10^{10}$ 维、最终标量 Loss 只有 $1$ 维；如果显式构造中间层的雅可比矩阵会直接炸穿几千 TB 显存。利用矩阵乘法结合律从右端标量 Loss 倒着算**向量-雅可比积（VJP）**，只需 **1 遍反向扫描**（约前向 2 倍算力）就能一次性拿齐百亿个参数的精确梯度！
+- **矩阵求导终极外挂（形状对齐铁律）**：不用死背任何矩阵求导公式手册！牢记两条铁律——① **标量对任意张量 $A$ 求导，梯度 $G_A$ 的形状必与 $A$ 严格一致**；② **前向做广播（Broadcast），反向必做求和（Sum）**——3 秒就能直接写出全连接层 $Y = XW + b$ 的全套反向梯度公式：$G_X = G_Y W^\top$、$G_W = X^\top G_Y$、$G_b = \sum_t (G_Y)_{t,:}$。
+
+---
+
+## 一、从导数到梯度再到雅可比：灵敏度的三级跳
+
+**本节导读：同样都在“求导”，为什么教科书一会儿叫导数、一会儿叫偏导、一会儿叫梯度、一会儿又冒出个雅可比矩阵？其实概念本身没有任何新花样，纯粹只是输入输出的维度从 1 维变成了多维！**
+
+我们可以把整个求导家族按“输入维度 $\to$ 输出维度”排成一张清晰无比的阶梯表：
+
+| 级别 | 映射类型 | 名称与记号 | 形状 | 物理直觉 |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | 标量 $\to$ 标量 | **一元导数** $f'(x) = \frac{df}{dx}$ | `[1]` | 曲线切线斜率：$x$ 增 $\varepsilon$，输出增 $f'(x)\varepsilon$ |
+| **2** | 向量 $\to$ 标量 | **偏导与梯度** $\nabla_{\mathbf{x}} f$ | `[n]` *(与输入同形)* | 地形罗盘：永远指向函数值**增长最快**的陡坡方向 |
+| **3** | 向量 $\to$ 向量 | **雅可比矩阵** $J = \frac{\partial \mathbf{y}}{\partial \mathbf{x}}$ | `[m × n]` | 全配对灵敏度表：$J_{ij} = \frac{\partial y_i}{\partial x_j}$ |
+| **4** | 矩阵/张量 $\to$ 标量 | **张量梯度** $\frac{\partial L}{\partial W}$ | 与 $W$ **严格同形** | 每个权重元素对最终 Loss 的独立贡献灵敏度 |
+
+### 1. 为什么梯度 $\nabla f$ 一定指向“最速上升方向”？
+
+这里立刻就能复用第 02 讲刚学过的**点积夹角公式**！设输入 $\mathbf{x} \in \mathbb{R}^n$ 沿着某个单位方向 $\mathbf{u}$（$\|\mathbf{u}\|=1$）迈出极小一步 $\varepsilon \mathbf{u}$，由多元一阶泰勒展开，函数值 $f$ 的变化量近似等于梯度与步进方向的点积：
+
+$$
+\Delta f = f(\mathbf{x} + \varepsilon \mathbf{u}) - f(\mathbf{x}) \approx \varepsilon \, (\nabla f(\mathbf{x}) \cdot \mathbf{u}) = \varepsilon \, \|\nabla f(\mathbf{x})\|\,\underbrace{\|\mathbf{u}\|}_{=1}\,\cos\theta
+$$
+
+请盯住最后的 $\cos\theta$！
+- 当步进方向 $\mathbf{u}$ 与梯度 $\nabla f$ **同向**（$\theta = 0^\circ, \cos\theta = +1$）时，$\Delta f$ 达到**正的最大值**——山坡爬升最快；
+- 当步进方向 $\mathbf{u}$ 与梯度 $\nabla f$ **完全反向**（$\theta = 180^\circ, \cos\theta = -1$）时，$\Delta f$ 达到**负的最大值**——下山最快！
+
+这就是深度学习最核心的更新方程——**梯度下降（Gradient Descent）**的完整几何证明：
+
+$$
+\theta_{\text{new}} = \theta_{\text{old}} - \eta \, \nabla_\theta L(\theta_{\text{old}})
+$$
+
+（其中 $\eta > 0$ 是学习率，决定每次下山迈多大的步子。）
+
+### 2. 雅可比矩阵的显存灾难，以及反向传播（VJP）的绝地反杀
+
+<figure>
+  <img src="/paper-radar/images/learn/04-derivatives-gradients-and-matrix-calculus/derivative-gradient-and-jacobian.svg" alt="一元导数、多元梯度、雅可比矩阵与反向模式微分 VJP 对比全景图" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：左面板对比导数、等高线梯度罗盘与 m×n 雅可比矩阵的几何与维度含义；右面板直观揭示深度学习“百亿输入 → 单一标量 Loss”的漏斗结构如何让反向模式 VJP 比正向模式 JVP 快出十亿倍，并且彻底免除构造巨型雅可比矩阵。</figcaption>
+</figure>
+
+**怎么看懂图 1**：看**左侧**建立“三个概念本质都是灵敏度”的统一认知；重点盯紧**右侧**那个从“百亿参数 $\theta$”一路收窄到“1 个标量 Loss”的漏斗！
+
+设想一个 3 层复合网络 $\mathbf{x} \xrightarrow{f_1} \mathbf{h}_1 \xrightarrow{f_2} \mathbf{h}_2 \xrightarrow{f_3} \mathbf{y} \xrightarrow{\text{Loss}} L \in \mathbb{R}$。如果按多元链式法则，把每一层的局部雅可比矩阵连乘起来：
+
+$$
+\frac{\partial L}{\partial \mathbf{x}} = \underbrace{\mathbf{g}^\top}_{1 \times m} \cdot \underbrace{J_3}_{m \times d_2} \cdot \underbrace{J_2}_{d_2 \times d_1} \cdot \underbrace{J_1}_{d_1 \times n}
+$$
+
+矩阵乘法满足**结合律**（括号怎么打结果一模一样，但计算量天差地别！）：
+- **从右往左乘（正向模式自动微分 / JVP）**：先算 $J_2 \cdot J_1$——每张雅可比矩阵尺寸动辄 $10^6 \times 10^6$，单存一张就要 4,000 TB 显存；哪怕每次只带入 1 个参数的切向量，70B 模型也要跑 **700 亿遍前向**才能拿齐所有梯度，彻底不可行！
+- **从左往右乘（反向模式自动微分 / VJP，即 Backpropagation）**：因为最左边 $\mathbf{g}^\top = \frac{\partial L}{\partial \mathbf{y}}$ 是一个 **$1 \times m$ 的单行向量**！先算 $\mathbf{g}_2^\top = \mathbf{g}^\top J_3$（结果还是一个向量！），再算 $\mathbf{g}_1^\top = \mathbf{g}_2^\top J_2$（依然是向量！），一路传到输入端——**全程从头到尾一个巨型雅可比矩阵都没造出来，仅仅 1 遍反向传播，就把 700 亿个参数的精确梯度一次算清！**
+
+这就是为什么 PyTorch / JAX 里每个神经网络算子只需手写一个轻量级的 `backward(grad_output)`（即 **Vector–Jacobian Product, VJP**），根本不需要计算完整雅可比矩阵。
+
+---
+
+## 二、链式法则的“接力棒”手算与分叉相加律
+
+**本节导读：把任何深不见底的 100 层大模型拆到原子粒度，反向传播不过是在不停重复两个小学算术动作——串联路径“相乘”，分叉汇聚“相加”。**
+
+<figure>
+  <img src="/paper-radar/images/learn/04-derivatives-gradients-and-matrix-calculus/matrix-calculus-shape-trick-and-chain-rule.svg" alt="复合函数链式法则手算接力棒与线性层 Y=XW+b 矩阵求导形状自动对齐铁律" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：左面板以 L = (2x+1)² 为例完整演示前向算值缓存与反向灵敏度接力相乘，并引出残差连接背后的分叉相加律；右面板演示神经网络核心算子 Y = XW + b 如何仅凭“梯度形状必与原张量一致”直接秒推全部三组矩阵梯度公式。</figcaption>
+</figure>
+
+**怎么看懂图 2**：先跟**左侧**把 $L = (2x+1)^2$ 在 $x=3$ 处的数字走一遍：前向从左往右算出 $x=3 \to u=7 \to L=49$，反向从右往左把局部导数 $2u=14$ 和 $2$ 相乘得 $28$；顺便留意最底下那句暗藏玄机的提示——算 $2u$ 的时候必须用到前向算出来的 `u = 7`，这就是为什么大模型**训练时显存占用远远大于推理（必须把每一层的中间激活值全存下来等反向用）**！再把目光移向**右侧**，那是全讲最实用的工程绝技。
+
+### 串联相乘、分叉相加：一切计算图通用的两条法则
+
+1. **串联路径相乘（单链复合）**：若 $L = g(u)$ 且 $u = h(x)$，则
+   $$
+   \frac{\partial L}{\partial x} = \frac{\partial L}{\partial u} \cdot \frac{\partial u}{\partial x}
+   $$
+   直觉：把 $x$ 轻轻拉动 $\varepsilon$，中间齿轮 $u$ 跟着转了 $\frac{\partial u}{\partial x}\varepsilon$，最终齿轮 $L$ 于是放大了 $\frac{\partial L}{\partial u} \cdot \frac{\partial u}{\partial x}\varepsilon$。
+2. **分叉路径相加（多分支汇聚）**：如果同一个变量 $x$ 同时送进两条支路 $u_1(x)$ 和 $u_2(x)$ 最后汇总成 $L(u_1, u_2)$，则反向传播经过汇合点时**把各支路传回来的梯度直接相加**：
+   $$
+   \frac{\partial L}{\partial x} = \frac{\partial L}{\partial u_1}\frac{\partial u_1}{\partial x} + \frac{\partial L}{\partial u_2}\frac{\partial u_2}{\partial x}
+   $$
+   **提前剧透残差连接（Residual Connection）的秘密**：在 Transformer 里每一层都写着 $y = x + F(x)$（$x$ 分叉成“直连抄近路”和“经过 $F$ 变换”两条路）。根据分叉相加律：
+   $$
+   \frac{\partial L}{\partial x} = \frac{\partial L}{\partial y} \cdot 1 + \frac{\partial L}{\partial y} \cdot \frac{\partial F(x)}{\partial x}
+   $$
+   哪怕深层网络里的 $\frac{\partial F}{\partial x}$ 缩得接近 0，旁边那个稳稳的 **`+ 1`** 也能像高速公路一样把顶层 Loss 的梯度毫发无损地直传到底层！
+
+---
+
+## 三、矩阵求导外挂：用“形状对齐铁律” 3 秒写出线性层全部梯度
+
+**本节导读：面对大模型最核心的线性层 $Y = XW + b$，很多教材动辄写满两页求和下标推导让人头晕目眩；其实只要懂线性代数的转置规律加上“梯度形状必与原张量相同”，3 秒内不可能写错！**
+
+给定单个全连接层（忽略批维度 $B$，只看序列长度 $T$）：
+- 输入矩阵 $X \in \mathbb{R}^{T \times d_{\text{in}}}$
+- 权重矩阵 $W \in \mathbb{R}^{d_{\text{in}} \times d_{\text{out}}}$
+- 偏置向量 $b \in \mathbb{R}^{d_{\text{out}}}$（按行广播加到每个词元上）
+- 输出矩阵 $Y = XW + \mathbf{1}_T b^\top \in \mathbb{R}^{T \times d_{\text{out}}}$
+
+现在反向传播已经从上面传回来了输出梯度 $G_Y = \frac{\partial L}{\partial Y} \in \mathbb{R}^{T \times d_{\text{out}}}$。我们要算出传给前一层的 $G_X$，以及用来更新参数的 $G_W$ 和 $G_b$。
+
+### 第 1 招：求输入梯度 $G_X = \frac{\partial L}{\partial X}$
+- **目标形状**：必须和 $X$ 一模一样，即 **`[T × d_in]`**。
+- **手头原料**：线性项只牵涉 $G_Y$（`[T × d_out]`）和 $W$（`[d_in × d_out]`）。
+- **怎么乘才能消掉中间的 `d_out` 并留下 `[T × d_in]`？** 世界上只有唯一一种拼法——把 $W$ 转置放到右边：
+  $$
+  G_X = \frac{\partial L}{\partial X} = G_Y \, W^\top \qquad \big([T \times d_{\text{out}}] \cdot [d_{\text{out}} \times d_{\text{in}}] = [T \times d_{\text{in}}]\big)
+  $$
+
+### 第 2 招：求权重梯度 $G_W = \frac{\partial L}{\partial W}$
+- **目标形状**：必须和 $W$ 一模一样，即 **`[d_in × d_out]`**。
+- **手头原料**：$X$（`[T × d_in]`）和 $G_Y$（`[T × d_out]`）。
+- **怎么乘才能消掉 `T` 并留下 `[d_in × d_out]`？** 唯一合法拼法——把 $X$ 转置放到左边：
+  $$
+  G_W = \frac{\partial L}{\partial W} = X^\top \, G_Y \qquad \big([d_{\text{in}} \times T] \cdot [T \times d_{\text{out}}] = [d_{\text{in}} \times d_{\text{out}}]\big)
+  $$
+  （用逐元素分量核验一下也完全严丝合缝：$Y_{t,j} = \sum_i X_{t,i} W_{i,j} + b_j \implies \frac{\partial L}{\partial W_{i,j}} = \sum_{t=1}^T \frac{\partial L}{\partial Y_{t,j}} \frac{\partial Y_{t,j}}{\partial W_{i,j}} = \sum_{t=1}^T X_{t,i} (G_Y)_{t,j} = (X^\top G_Y)_{i,j}$！）
+
+### 第 3 招：求偏置梯度 $G_b = \frac{\partial L}{\partial b}$
+- **目标形状**：必须和 $b$ 一模一样，即 **`[d_out]`**。
+- **广播反演口诀**：前向计算时，同一个 $b$ 被复制**广播（Broadcast）**加到了全部 $T$ 个词元行上（相当于分叉了 $T$ 条路径！）；根据**分叉相加律**，反向传播必沿被广播的维度 $T$ **求和（Sum）**：
+  $$
+  G_b = \frac{\partial L}{\partial b} = \sum_{t=1}^{T} (G_Y)_{t, :} \qquad \big([T \times d_{\text{out}}] \xrightarrow{\text{sum over } T} [d_{\text{out}}]\big)
+  $$
+
+**顺手算出一笔 GPU 算力神账（提前铺垫第 32 讲的 `6ND` 估算！）**：
+- 前向传播要做 **1 次** 大矩阵乘法：$XW$（`2 N` FLOPs/token）；
+- 反向传播要做 **2 次** 同等规模的大矩阵乘法：$G_Y W^\top$（传给前一层）和 $X^\top G_Y$（更新本层权重），合计 `4 N` FLOPs/token；
+- **两者相加恰好 `2N + 4N = 6N` FLOPs/token**——这就是全世界大模型训练算力估算铁公式 **`C ≈ 6ND`** 的直接数学出处！
+
+---
+
+## 四、极简 PyTorch 验证：手写线性层 VJP 对比 `torch.autograd`（误差为 0！）
+
+```python
+import torch
+
+torch.manual_seed(0)
+
+T, d_in, d_out = 4, 3, 5
+X = torch.randn(T, d_in, requires_grad=True)
+W = torch.randn(d_in, d_out, requires_grad=True)
+b = torch.randn(d_out, requires_grad=True)
+
+# 前向传播
+Y = X @ W + b
+# 假设最终标量损失是某种加权和（随机模拟上游传回来的任意 G_Y）
+upstream_weight = torch.randn(T, d_out)
+L = (Y * upstream_weight).sum()
+
+# 1. PyTorch 自动求导
+L.backward()
+
+# 2. 用我们 3 秒推出来的“形状对齐铁律”手算 VJP（此处 G_Y 正好等于 upstream_weight）
+G_Y = upstream_weight
+G_X_manual = G_Y @ W.T
+G_W_manual = X.T @ G_Y
+G_b_manual = G_Y.sum(dim=0)
+
+print("G_X 最大绝对误差:", (X.grad - G_X_manual).abs().max().item())
+print("G_W 最大绝对误差:", (W.grad - G_W_manual).abs().max().item())
+print("G_b 最大绝对误差:", (b.grad - G_b_manual).abs().max().item())
+```
+
+运行结果三行全都是 `0.0`（或浮点精度 `1e-7` 量级）——你刚刚用三行纯矩阵乘法，亲手复刻了 PyTorch 线性层 `nn.Linear` 底层反向传播的核心数学内核！
+
+---
+
+## 自测思考题
+
+<details class="thought-question">
+<summary>1. 设标量函数 $f(x_1, x_2) = x_1^2 + 3 x_1 x_2 + 2 x_2^2$。请手算出点 $(x_1, x_2) = (1, 2)$ 处的梯度向量 $\nabla f(1, 2)$；如果想让 $f$ 尽快变小，下一步应该往哪个向量方向移动？</summary>
+<div class="thought-answer">
+
+分别对两个变量求偏导（求其中一个时把另一个当常数）：
+- $\frac{\partial f}{\partial x_1} = 2 x_1 + 3 x_2 \implies$ 代入 $(1, 2)$ 得 $2(1) + 3(2) = 8$；
+- $\frac{\partial f}{\partial x_2} = 3 x_1 + 4 x_2 \implies$ 代入 $(1, 2)$ 得 $3(1) + 4(2) = 11$。
+
+因此梯度向量为 **$\nabla f(1, 2) = (8, 11)^\top$**，这是函数值上升最快的方向；要让 $f$ 尽快下降，必须沿着**负梯度方向 $(-8, -11)^\top$** 移动（例如取学习率 $\eta=0.01$，更新为 $(1 - 0.08,\, 2 - 0.11) = (0.92,\, 1.89)$）。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>2. 在大模型推理（Inference）时，我们只需要计算前向输出而不需要调 `loss.backward()`，为什么经常强调一定要套上 `with torch.no_grad():`？这和本讲哪个细节直接相关？</summary>
+<div class="thought-answer">
+
+看图 2 左侧的链式法则手算与线性层梯度 $G_W = X^\top G_Y$：**为了能在反向传播时算出每一层的局部导数，PyTorch 在默认前向计算时会悄悄把每一层庞大的中间输入激活张量 $X$、中间变量 $u$ 全部保存在 GPU 显存的计算图里**。推理阶段根本不会调 `.backward()`，如果不加 `torch.no_grad()`（或 `torch.inference_mode()`），这些用完即废的中间激活张量会白白占爆显存并拖慢执行速度；加上 `no_grad` 就是明确通知框架：“不需要为 VJP 留存任何前向缓存，算完一层立刻释放！”
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>3. 已知逐元素非线性激活函数 $Y = \mathrm{ReLU}(X) = \max(0, X)$，输入 $X \in \mathbb{R}^{T \times d}$，上游传回梯度 $G_Y \in \mathbb{R}^{T \times d}$。请不写雅可比矩阵，直接写出 $G_X$ 的极简 VJP 表达式！</summary>
+<div class="thought-answer">
+
+因为 ReLU 是逐元素独立作用（第 $i,j$ 个输出只取决于第 $i,j$ 个输入，跟其它位置毫不相干）：当 $X_{ij} > 0$ 时局部导数为 `1`，当 $X_{ij} \le 0$ 时局部导数为 `0`。因此根本不需要任何矩阵乘法，直接把上游梯度做一次逐元素门控相乘（Hadamard 积）：
+
+$$
+G_X = G_Y \odot \mathbb{I}(X > 0)
+$$
+
+也就是说，ReLU 在反向传播里就像一个单向开关阀门：前向大于 0 的位置梯度原样放行，前向小于等于 0 的位置梯度直接掐死归零！
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>4. 为什么说如果一个任务反过来是“只有 1 个标量输入（比如时间 $t$），却要同时输出 100 万个物理场网格点 $\mathbf{y}(t) \in \mathbb{R}^{10^6}$”，这时反向模式 VJP 反而惨败，应该改用正向模式 JVP？</summary>
+<div class="thought-answer">
+
+回顾结合律法则！梯度计算次数取决于**“漏斗哪一头更窄”**：
+- 深度学习训练是**输入极宽（$N=10^{10}$ 参数）、输出极窄（$M=1$ 标量 Loss）**，所以从窄的输出端倒推（VJP）只需 **1 遍**；
+- 当问题变成**输入极窄（$N=1$ 标量 $t$）、输出极宽（$M=10^6$ 网格点）**时，若还用反向 VJP 就得对 100 万个输出分别倒推 100 万遍；而改用**正向模式 JVP** 从最窄的 1 维输入端往右推，只需 **1 遍正向扫描**就能拿齐全部 100 万个输出对 $t$ 的导数 $\frac{d\mathbf{y}}{dt}$！
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>5. 挑战一下“形状对齐铁律”：在 3D 批处理张量 $X \in \mathbb{R}^{B \times T \times d_{\text{in}}}$ 乘以共享权重 $W \in \mathbb{R}^{d_{\text{in}} \times d_{\text{out}}}$ 得到 $Y = XW \in \mathbb{R}^{B \times T \times d_{\text{out}}}$ 时，权重梯度 $G_W$ 怎么处理多出来的批量维 $B$？</summary>
+<div class="thought-answer">
+
+前向传播时，同一个权重矩阵 $W$ 被**广播共享**给了批内的全部 $B$ 条句子！按照本讲第二条铁律——**“前向共享/广播，反向必求和”**——我们只需把每条句子 $b \in \{1, \dots, B\}$ 各自算出的 $[d_{\text{in}} \times T] \cdot [T \times d_{\text{out}}]$ 权重梯度沿着批次维 $B$ 全部累加起来（等价于把 $X$ 与 $G_Y$ 的前两维压平合并成 `[B·T, d_in]` 和 `[B·T, d_out]` 再做一次矩阵乘）：
+
+$$
+G_W = \sum_{b=1}^{B} X_b^\top \, (G_Y)_b \in \mathbb{R}^{d_{\text{in}} \times d_{\text{out}}}
+$$
+
+这就是为什么大 Batch Size 训练本质上是把更多样本的权重梯度求和平均，从而显著压低单步随机梯度噪声！
+
+</div>
+</details>

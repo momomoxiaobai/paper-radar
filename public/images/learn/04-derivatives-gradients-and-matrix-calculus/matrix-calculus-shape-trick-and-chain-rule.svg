@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="链式法则手算推演与线性层矩阵求导“形状自动对齐铁律”">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">链式法则手算推演与线性层矩阵求导“形状自动对齐铁律”</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">不用死记硬背矩阵微积分手册：抓住串联相乘、分叉相加与梯度形状必与原张量一致，3 秒推出全部线性层反向公式</text>
+  <rect x="40" y="126" width="680" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">一、链式法则（Chain Rule）：复合函数的“灵敏度接力棒”</text><line x1="58" y1="172" x2="702" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="397.2" y="138" width="306.8" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="550.6" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">手算 L = (2x + 1)² 在 x = 3 处的前向算值与反向回传</text>
+<rect x="64.0" y="192.0" width="632.0" height="310.0" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="84.0" y="222.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">把复合函数拆成两级小齿轮： x  ──(×2+1)──▶  u  ──(平方)──▶  L</text>
+<rect x="70.0" y="276.0" width="124.0" height="72.0" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="132.0" y="304.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#2563eb">输入 x</text>
+<text x="132.0" y="330.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">x = 3</text>
+<rect x="314.0" y="276.0" width="124.0" height="72.0" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+<text x="376.0" y="304.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0d9488">中间变量 u</text>
+<text x="376.0" y="330.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">u = 2x+1 = 7</text>
+<rect x="550.0" y="276.0" width="124.0" height="72.0" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="612.0" y="304.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#dc2626">损失 L</text>
+<text x="612.0" y="330.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">L = u² = 49</text>
+<line x1="194.0" y1="294.0" x2="312.0" y2="294.0" stroke="#2563eb" stroke-width="2.4"/>
+<polygon points="312.0,294.0 302.0,298.5 302.0,289.5" fill="#2563eb"/>
+<text x="253.0" y="282.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#2563eb">前向：×2 + 1</text>
+<line x1="438.0" y1="294.0" x2="548.0" y2="294.0" stroke="#2563eb" stroke-width="2.4"/>
+<polygon points="548.0,294.0 538.0,298.5 538.0,289.5" fill="#2563eb"/>
+<text x="493.0" y="282.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#2563eb">前向：u²</text>
+<line x1="548.0" y1="336.0" x2="438.0" y2="336.0" stroke="#dc2626" stroke-width="2.6"/>
+<polygon points="438.0,336.0 448.0,331.5 448.0,340.5" fill="#dc2626"/>
+<text x="493.0" y="362.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">局部导数 ∂L/∂u = 2u = 14</text>
+<line x1="312.0" y1="336.0" x2="194.0" y2="336.0" stroke="#dc2626" stroke-width="2.6"/>
+<polygon points="194.0,336.0 204.0,331.5 204.0,340.5" fill="#dc2626"/>
+<text x="253.0" y="362.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">局部导数 ∂u/∂x = 2</text>
+<rect x="88.0" y="396.0" width="584.0" height="86.0" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="380.0" y="424.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#dc2626">链式法则接力相乘：上游灵敏度 × 本步局部放大倍数</text>
+<text x="380.0" y="458.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a"><tspan font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" fill="#0f172a">∂L/∂x  =  (∂L/∂u) × (∂u/∂x)  =  14 × 2  =  28</tspan></text>
+<rect x="64.0" y="524.0" width="632.0" height="308.0" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="84.0" y="554.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#2563eb">链式法则的两条黄金定律（覆盖一切神经网络拓扑）</text>
+<text x="84.0" y="588.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">1. 串联路径【相乘】：若 x → u → L，输入动 ε 会把 u 拨动 2ε，进而把 L 拨动 14×2ε = 28ε！</text>
+<text x="100.0" y="614.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">手算验算：把 x 从 3 拨到 3.001，L = (7.002)² = 49.028004，ΔL/Δx ≈ 28.004，严丝合缝！</text>
+<text x="84.0" y="650.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">2. 分叉汇聚【相加】（多元全微分）：如果一个变量 x 同时流进两条分支（比如残差连接</text>
+<text x="100.0" y="674.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">y = x + F(x) 里的恒等分支和非线性分支），反向回传时直接把两条路传回来的梯度【相加】：</text>
+<text x="380.0" y="716.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0d9488"><tspan font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" fill="#0d9488">∂L/∂x  =  ∂L/∂y · (1 + ∂F/∂x)  =  ∂L/∂y + (∂L/∂y)·(∂F/∂x)</tspan></text>
+<text x="84.0" y="756.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#2563eb">• 这就是残差连接（第 13 讲）能让百层大模型梯度永远不死的高速公路秘密——</text>
+<text x="100.0" y="780.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">哪怕深层支路 ∂F/∂x 缩得极小，常数项 “1” 依然能把上游梯度原封不动直送底层！</text>
+<text x="84.0" y="810.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#d97706">• 提示：前向算值时必须缓存中间量 u=7，否则反向算 2u 就无米下锅——这就是训练显存主要来源！</text>
+<rect x="744" y="126" width="816" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="764" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">二、矩阵求导不死背：用“形状对齐铁律”3 秒写出线性层梯度</text><line x1="762" y1="172" x2="1542" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1112.4" y="138" width="431.6" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1328.2" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">核心算子 Y = XW + b · 已知上游梯度 G_Y = ∂L/∂Y，求 G_X, G_W, G_b</text>
+<rect x="768.0" y="192.0" width="768.0" height="118.0" rx="8" fill="#f1f5f9" stroke="#5eead4" stroke-width="1.4"/>
+<text x="788.0" y="220.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0d9488">前向传播形状账本（输入一批 T 个词元，每个词从 d_in 维映射到 d_out 维）</text>
+<rect x="796.0" y="238.0" width="128.0" height="54.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="860.0" y="262.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#2563eb">X</text>
+<text x="860.0" y="282.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0f172a">[T × d_in]</text>
+<text x="944.0" y="270.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#334155">×</text>
+<rect x="964.0" y="238.0" width="146.0" height="54.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="1037.0" y="262.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#7c3aed">W</text>
+<text x="1037.0" y="282.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0f172a">[d_in × d_out]</text>
+<text x="1130.0" y="270.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#334155">+</text>
+<rect x="1150.0" y="238.0" width="110.0" height="54.0" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+<text x="1205.0" y="262.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#d97706">b</text>
+<text x="1205.0" y="282.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0f172a">[d_out]</text>
+<text x="1282.0" y="270.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#334155">=</text>
+<rect x="1304.0" y="238.0" width="208.0" height="54.0" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="1408.0" y="262.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#dc2626">Y  (上游回传 G_Y)</text>
+<text x="1408.0" y="282.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">[T × d_out]</text>
+<rect x="768.0" y="330.0" width="768.0" height="140.0" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="788.0" y="358.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">1. 求输入梯度 G_X = ∂L/∂X（必须拼出与 X 相同的 [T × d_in]）</text>
+<text x="788.0" y="384.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#475569">手头原料：G_Y [T × d_out] 与 W [d_in × d_out]</text>
+<text x="788.0" y="414.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a"><tspan font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" fill="#0f172a">唯一合法拼法： G_X  =  G_Y · Wᵀ   →   [T × d_out] · [d_out × d_in]  =  [T × d_in] ✓</tspan></text>
+<text x="788.0" y="446.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0f172a">物理直觉：把输出端每个特征维的误差，沿着前向权重的转置倒灌回输入特征维（供前一层继续反向传播）</text>
+<rect x="768.0" y="488.0" width="768.0" height="140.0" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="788.0" y="516.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#7c3aed">2. 求权重梯度 G_W = ∂L/∂W（必须拼出与 W 相同的 [d_in × d_out]）</text>
+<text x="788.0" y="542.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#475569">手头原料：X [T × d_in] 与 G_Y [T × d_out]</text>
+<text x="788.0" y="572.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a"><tspan font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" fill="#0f172a">唯一合法拼法： G_W  =  Xᵀ · G_Y   →   [d_in × T] · [T × d_out]  =  [d_in × d_out] ✓</tspan></text>
+<text x="788.0" y="604.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0f172a">物理直觉：第 i 个输入特征和第 j 个输出误差在所有 T 个词元上同步越大，权重 W_ij 越该被强力修正（外积累加！）</text>
+<rect x="768.0" y="646.0" width="768.0" height="140.0" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="788.0" y="674.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#d97706">3. 求偏置梯度 G_b = ∂L/∂b（必须拼出与 b 相同的 [d_out]）</text>
+<text x="788.0" y="700.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#475569">手头原料：b 在前向时广播加到了所有 T 行上（分叉了 T 条路径！）</text>
+<text x="788.0" y="730.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a"><tspan font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" fill="#0f172a">分叉相加律： G_b  =  Σ_{t=1}^{T} (G_Y)_{t, :}   →   对 G_Y 沿词元维 T 求和得 [d_out] ✓</tspan></text>
+<text x="788.0" y="762.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0f172a">工程记忆口诀：【前向做广播（Broadcast），反向必做求和（Sum）】——这条对一切张量广播操作无一例外！</text>
+<rect x="768.0" y="800.0" width="768.0" height="34.0" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+<text x="1152.0" y="822.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0d9488">算力真相：前向 1 次矩阵乘（XW） + 反向 2 次矩阵乘（G_Y Wᵀ 与 Xᵀ G_Y） → 训练反向算力精确约等于前向 2 倍！</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">系统学习 · 第 04 讲（深度学习数学地基）教学图解 2</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-24</text>
+</svg>

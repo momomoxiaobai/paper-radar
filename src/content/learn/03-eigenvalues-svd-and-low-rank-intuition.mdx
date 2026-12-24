@@ -1,0 +1,236 @@
+---
+lessonNumber: 3
+stage: "01"
+stageLabel: 深度学习数学地基
+title: 第 03 讲 · 特征值、奇异值分解（SVD）与低秩直觉：为什么 LoRA 能用极少参数微调大模型？
+description: 告别把特征值和奇异值当成解特征多项式的死记硬背！本讲从“矩阵变换里唯一不转弯的骨架轴”讲起，用三步几何动画看透 SVD 如何把任意长方形权重矩阵拆解为“旋转 → 拉伸 → 再旋转”，通过小矩阵手算与 Eckart-Young 定理直接打通大模型前沿最核心的两个低秩引擎：参数高效微调 LoRA（ΔW = BA）与 DeepSeek MLA（KV Cache 低秩压缩）。
+pubDatetime: 2026-12-24T13:35:00+08:00
+readingTime: 16 分钟
+prerequisites:
+  - 第 01 讲 · 向量、矩阵与线性变换
+  - 第 02 讲 · 矩阵乘法、点积与投影几何
+keywords:
+  - 特征值与特征向量
+  - 奇异值分解 SVD
+  - 矩阵的秩 Rank
+  - 低秩近似 Eckart-Young
+  - LoRA 与 DeepSeek MLA
+---
+
+> [!NOTE]
+> **学习目标**：上一讲最后我们留了一个悬念——一个 `4096 × 4096` 的庞大矩阵（1,677 万参数），为什么改成 `[4096, 8] × [8, 4096]`（仅 6.5 万参数、不到原来的 `0.4%`）居然还能学会新技能？学完这一讲，你将用几何直觉彻底看透**特征值、奇异值分解（SVD）与低秩（Low-Rank）**的奥秘，以后无论看到 **LoRA**、**DeepSeek MLA** 还是论文里的 **有效秩（Effective Rank）坍塌**，一眼就能看穿底层骨架。
+
+## 结论先行：30 秒掌握本讲核心直觉
+
+- **特征向量是线性变换里“只拉伸、不转弯”的骨架轴**：把绝大多数向量乘以矩阵 $A$ 后，方向都会偏转；唯独沿着特征向量 $\mathbf{v}$ 方向的向量永远停留在同一条直线上，只按特征值 $\lambda$ 倍伸缩（$A\mathbf{v} = \lambda\mathbf{v}$）。
+- **SVD 是特征分解对任意长方形矩阵的终极推广**：大模型里 99% 的权重都是长方阵（如 `4096 × 11008`），没有特征值；但**任何 $m \times n$ 矩阵**都能唯一拆成 $A = U\Sigma V^\top$——几何上永远等价于**① 用 $V^\top$ 旋转对准输入主轴 $\to$ ② 用对角阵 $\Sigma$ 按奇异值 $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$ 沿轴拉伸 $\to$ ③ 用 $U$ 旋转到输出空间**。
+- **矩阵的“秩（Rank）”就是有效非零奇异值的个数**：SVD 能把大矩阵写成一叠按重要度排序的“秩-1 图层”之和 $A = \sum_{i=1}^r \sigma_i \mathbf{u}_i \mathbf{v}_i^\top$；如果后面的奇异值衰减得非常快，只保留前 $r$ 个图层（截断 SVD）就是数学上误差最小的压缩方式（Eckart–Young 定理）。
+- **直通大模型两大封神技术**：微调大模型时权重变化量 $\Delta W$ 的有效秩极低，所以 **LoRA** 冻结主干只学极窄的 $\Delta W = BA$ 就能省掉 99% 训练参数；多头注意力中各头的 Key/Value 存在大量冗余相关性，所以 **DeepSeek MLA** 先压成一个窄潜向量 $\mathbf{c}_t^{KV}$ 存显存，一口气砍掉超过 90% 的 KV Cache 占用！
+
+---
+
+## 一、特征值与特征向量：找到空间变形中的“定海神针”
+
+**本节导读：先别急着背 $\det(A - \lambda I) = 0$。回到第 01 讲“矩阵就是空间变形器”的画面，一眼就能看明白什么是特征向量，并用一个极简 $2 \times 2$ 矩阵亲手算出来。**
+
+当你拿一个方阵 $A \in \mathbb{R}^{n \times n}$ 去变换平面上的所有向量时，空间里的网格线会被整体拉长、压扁、旋转或倾斜。绝大多数向量 $\mathbf{x}$ 在乘完 $A$ 之后，新箭头 $A\mathbf{x}$ 的方向都会偏离原来的直线。
+
+但几乎每个变换里，都藏着几根极其特殊的非零方向 $\mathbf{v}$——经过 $A$ 一通揉捏之后，**它竟然完全没有转弯，只是原地变长或变短（或者反了个向）**：
+
+$$
+A \mathbf{v} = \lambda \mathbf{v} \qquad (\mathbf{v} \neq \mathbf{0})
+$$
+
+这根“绝不偏转的骨架轴” $\mathbf{v}$ 就是**特征向量（Eigenvector）**，而它原地伸缩的倍数 $\lambda$ 就是对应的**特征值（Eigenvalue）**：
+- $|\lambda| > 1$：沿着这个骨架轴，信息被**放大**；
+- $0 < |\lambda| < 1$：沿着这个骨架轴，信息被**压缩衰减**；
+- $\lambda = 0$：沿着这个方向的信息被**彻底拍扁归零（信息永久丢失）**！
+
+### 30 秒小数字手算：一眼验证特征向量
+
+来看一个极优雅的对称矩阵：
+
+$$
+A = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}
+$$
+
+1. **先拿一个普通向量 $\mathbf{x} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ 试试**：
+   $$
+   A\mathbf{x} = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}
+   $$
+   原本水平指着正右方，变换后翘起来了——方向发生偏转，所以 $(1, 0)^\top$ **不是**特征向量。
+2. **再试试两条对角线方向 $\mathbf{v}_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$ 和 $\mathbf{v}_2 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$**：
+   $$
+   A\mathbf{v}_1 = \begin{pmatrix} 3+1 \\ 1+3 \end{pmatrix} = \begin{pmatrix} 4 \\ 4 \end{pmatrix} = 4\,\mathbf{v}_1, \qquad
+   A\mathbf{v}_2 = \begin{pmatrix} 3-1 \\ 1-3 \end{pmatrix} = \begin{pmatrix} 2 \\ -2 \end{pmatrix} = 2\,\mathbf{v}_2
+   $$
+   太漂亮了！$\mathbf{v}_1$ 原地拉长了 **4 倍**（$\lambda_1 = 4$），$\mathbf{v}_2$ 原地拉长了 **2 倍**（$\lambda_2 = 2$），而且 $\mathbf{v}_1 \cdot \mathbf{v}_2 = 1\cdot 1 + 1\cdot(-1) = 0$——两条骨架轴**严格互相垂直（正交）**！
+
+顺带一提，当你把这套思路用到“连乘 80 层神经网络权重”（第 11 讲梯度消失/爆炸）时就会瞬间顿悟：如果每层矩阵的最大特征值都是 `1.2`，连乘 80 层就是 $1.2^{80} \approx 2{,}156{,}711$（梯度爆炸）；如果都是 `0.8`，连乘 80 层就是 $0.8^{80} \approx 1.7 \times 10^{-8}$（梯度消失）。
+
+---
+
+## 二、奇异值分解（SVD）：任意长方阵都是“旋转 $\to$ 拉伸 $\to$ 再旋转”
+
+**本节导读：特征分解虽然美，却有个致命短板——它只对“方阵（行=列）”生效；而大模型里的词嵌入 `[151936, 4096]` 和 FFN `[4096, 11008]` 全是长方阵！奇异值分解（SVD）正是打破方阵枷锁的万能瑞士军刀。**
+
+<figure>
+  <img src="/paper-radar/images/learn/03-eigenvalues-svd-and-low-rank-intuition/eigen-and-svd-geometry.svg" alt="特征向量只拉伸不转弯的几何直觉与奇异值分解 SVD 旋转-拉伸-再旋转三步几何图解" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：左面板展示 2×2 对称矩阵下普通向量偏转与正交特征向量“只伸缩不转弯”的几何差异；右面板将任意 m×n 矩阵的奇异值分解 A = UΣVᵀ 直观拆解为正交旋转 Vᵀ、坐标轴主干拉伸 Σ 与输出空间旋转 U 三步，并连接到秩-1 图层叠加视角。</figcaption>
+</figure>
+
+**怎么看懂图 1**：看**左边**先记住特征向量的铁律——绿色箭头 $\mathbf{v}_1$ 乘完 $A$ 依然死死贴在 $45^\circ$ 虚线上，而黄色普通向量直接弯成了红色箭头；再看**右边**四个连环小画框，这就是线性代数里最美的一条定理：**任何**一个实数矩阵 $A \in \mathbb{R}^{m \times n}$（不管多扁、多长、多奇形怪状），永远可以分解为三个矩阵的乘积：
+
+$$
+A = U \, \Sigma \, V^\top
+$$
+
+这三个矩阵分工极度纯粹，各司其职：
+1. **$V^\top \in \mathbb{R}^{n \times n}$（正交矩阵，只做刚体旋转/反射）**：它在输入空间里找到一组两两垂直的单位基准轴 $\mathbf{v}_1, \dots, \mathbf{v}_n$（叫做**右奇异向量**），把它们先旋转对齐到标准坐标轴上，**绝不改变任何向量的长度和夹角**。
+2. **$\Sigma \in \mathbb{R}^{m \times n}$（对角矩阵，唯一的拉伸放大器）**：主对角线上按从大到小排着一组非负实数 $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0$（叫做**奇异值，Singular Values**），其余位置全是 0。它把刚对齐的各个坐标轴分别拉长/压扁 $\sigma_i$ 倍——**输入空间的一个单位圆，经它一拉立刻变成一个长短半轴分别为 $\sigma_1, \sigma_2$ 的椭圆**！
+3. **$U \in \mathbb{R}^{m \times m}$（正交矩阵，输出空间旋转）**：再把拉好的椭圆刚体旋转摆放到输出空间里的正交主轴 $\mathbf{u}_1, \dots, \mathbf{u}_m$（**左奇异向量**）上。
+
+### 把第 02 讲的“外积视角”接进来：SVD 就是按重要度排序的“图层叠加”
+
+把 $A = U\Sigma V^\top$ 按第 02 讲学过的“矩阵乘法视角 3（秩-1 外积之和）”展开，瞬间得到深度学习里最有威力的一条公式：
+
+$$
+A = \sum_{i=1}^{r} \sigma_i \, \mathbf{u}_i \mathbf{v}_i^\top = \underbrace{\sigma_1 \mathbf{u}_1 \mathbf{v}_1^\top}_{\text{第 1 主干图层（最重要）}} + \underbrace{\sigma_2 \mathbf{u}_2 \mathbf{v}_2^\top}_{\text{第 2 细节图层}} + \dots + \underbrace{\sigma_r \mathbf{u}_r \mathbf{v}_r^\top}_{\text{最微弱末尾图层}}
+$$
+
+其中非零奇异值的个数 $r$，正是这个矩阵的 **秩（Rank）**！而且因为 $U, V$ 正交不改长度，整个矩阵包含的“总信息能量”（所有元素平方和，即 Frobenius 范数平方）恰好等于全部奇异值的平方和：
+
+$$
+\|A\|_F^2 = \sum_{i,j} A_{ij}^2 = \sigma_1^2 + \sigma_2^2 + \dots + \sigma_r^2
+$$
+
+**看懂这条能量公式，低秩压缩的门就彻底敞开了！** 假如一个 $1000 \times 1000$ 矩阵的前 10 个奇异值平方和就已经占了总能量的 `98%`，剩下 990 个奇异值全加起来才占 `2%`，你会花 100 倍存储空间去存那 `2%` 的噪声吗？
+
+---
+
+## 三、低秩直觉的封神战场：Eckart–Young 定理、LoRA 与 DeepSeek MLA
+
+**本节导读：如果你只允许用秩不超过 $r$ 的瘦矩阵去近似一个庞大权重矩阵，怎么压误差最小？Eckart–Young 定理一锤定音；而大模型实践者顺着这条线索，直接改写了微调（LoRA）与长文本推理（MLA）的成本曲线。**
+
+<figure>
+  <img src="/paper-radar/images/learn/03-eigenvalues-svd-and-low-rank-intuition/low-rank-compression-lora-mla.svg" alt="SVD 奇异值长尾衰减、Eckart-Young 低秩压缩与 LoRA 及 DeepSeek MLA 架构映射" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：左面板展示典型权重增量矩阵奇异值陡峭衰减与前 r 项截断的能量保留曲线及 4096×4096 参数账本；右面板直接映射 SVD 低秩分解如何催生两大工业标准——微调冻结主干的 LoRA（W0 + BA）与长上下文 KV Cache 压减超 90% 的 DeepSeek MLA。</figcaption>
+</figure>
+
+**怎么看懂图 2**：先看**左上方的奇异值柱状图与青色累积能量曲线**——奇异值往往呈悬崖式衰减，画一条红色截断线只留最前面 1/3 的主干奇异值，青色曲线就已经冲上 **98.1%**！接着看**右边上下两块架构图**：上面是 **LoRA**，把微调变化量强行约束在秩 $r=8$ 的狭长瓶颈里学习；下面是 **DeepSeek MLA**，把原本几十个注意力头塞满显存的 Key 和 Value，先通过低秩降维矩阵压成一根细小的潜向量 $\mathbf{c}_t^{KV}$ 存进显存，用的时候再升维还原！
+
+### 1. Eckart–Young–Mirsky 定理：截断 SVD 是数学上的最优压缩器
+
+假设你手里有一个满秩大矩阵 $A \in \mathbb{R}^{m \times n}$，想找一个秩不超过 $k$ 的矩阵 $\hat{A}$ 让近似误差 $\|A - \hat{A}\|_F$ 尽可能小。数学界最著名的 **Eckart–Young 定理** 证明：**你根本不用费劲去搜索，直接做 SVD 然后狠心砍掉第 $k+1$ 项往后的全部小奇异值，得到的截断矩阵就是全局唯一最优解**：
+
+$$
+A_k = \sum_{i=1}^{k} \sigma_i \mathbf{u}_i \mathbf{v}_i^\top = U_k \Sigma_k V_k^\top, \qquad \|A - A_k\|_F = \sqrt{\sigma_{k+1}^2 + \dots + \sigma_r^2}
+$$
+
+### 2. 前沿落地 ①：为什么 LoRA 能用不到 1% 的参数微调 70B 大模型？
+
+全量微调（Full Fine-Tuning）一个 70B 参数大模型时，不仅要更新每一层庞大的权重矩阵 $W_0 \in \mathbb{R}^{d \times d}$，优化器（AdamW）还要为每个参数多存好几倍的动量和方差状态，动辄吃掉上 TB 显存。
+
+但研究者（Aghajanyan et al., Hu et al.）对微调前后的权重差值 $\Delta W = W_{\text{ft}} - W_0$ 做完 SVD 后发现了一个惊人规律：**虽然预训练底座 $W_0$ 本身往往接近满秩（装满全人类通用知识），但把它适配到某个特定任务（写 SQL、角色对话、金融问答）所需要改动的那部分增量 $\Delta W$，其有效秩（Intrinsic Rank）却极其低！**
+
+于是 **LoRA（Low-Rank Adaptation）** 顺水推舟：既然 $\Delta W$ 事后做 SVD 也能压到秩 $r=8$ 或 $16$，不如**训练时就直接把 $\Delta W$ 写成两个瘦长低秩矩阵的乘积**：
+
+$$
+h = W_0 x + \Delta W x = W_0 x + \frac{\alpha}{r} B A x, \qquad A \in \mathbb{R}^{r \times d_{\text{in}}}, \; B \in \mathbb{R}^{d_{\text{out}} \times r}
+$$
+
+算一笔实打实的账（设 $d_{\text{in}} = d_{\text{out}} = 4096$）：
+- 原始权重矩阵 $W_0$：`4096 × 4096 = 16,777,216` 个参数；
+- LoRA（取秩 $r = 8$）：只需要训练 $A$（`8 × 4096`）和 $B$（`4096 × 8`），合计仅仅 **`65,536`** 个参数——**压缩了整整 `256` 倍（占原参数量 `0.39%`）**！
+- **推理期零额外耗时**：训练结束后，直接离线算一遍 $W_{\text{merged}} = W_0 + \frac{\alpha}{r} B A$ 合并回原矩阵，线上推理速度跟原模型一模一样！
+
+### 3. 前沿落地 ②：DeepSeek MLA 如何用低秩直觉拯救长上下文显存？
+
+在标准多头注意力（MHA）里，生成 128K 长文本时，模型必须把前面 128,000 个词在几十个注意力头里的 Key 向量和 Value 向量全部缓存进 GPU 显存（KV Cache），迅速把 80GB H100 撑爆。
+
+**DeepSeek-V2 / V3 提出的 MLA（Multi-Head Latent Attention）** 正是对准了“多头 K、V 投影之间存在极强低秩冗余”下手：在每个词元 $t$ 处，不直接存庞大的多头 $[K_t, V_t]$，而是先用一个下投影矩阵 $W^{DKV}$ 把隐状态 $\mathbf{h}_t \in \mathbb{R}^{7168}$ 压进一个极窄的**共享低秩潜向量**：
+
+$$
+\mathbf{c}_t^{KV} = W^{DKV} \mathbf{h}_t \in \mathbb{R}^{d_c} \qquad (d_c = 512 \ll 7168)
+$$
+
+显存里只缓存这根短短的 512 维潜向量 $\mathbf{c}_t^{KV}$（把 KV Cache 压缩超过 **90%**！）；到了算注意力时，再通过上投影矩阵 $W^{UK}, W^{UV}$ 恢复多头结构（更绝的是，利用矩阵乘法结合律，推理时连 $W^{UK}$ 都能提前吸收进 Query 权重里，连恢复计算都省了——第 21 讲我们会专门手推一遍）。
+
+此外，当你回看本站近期论文解读（如今天刚刚发布的 `MINT` 预训练内部监控），里面监测某层注意力是否崩溃所用的**有效秩（Effective Rank）与参与度率（PR）**，衡量的也正是激活矩阵奇异值谱分布是否健康、有没有突然塌缩成“只剩 1–2 个奇异值撑场面的低秩死水”！
+
+---
+
+## 四、极简 PyTorch 验证：亲手对随机矩阵做 SVD 截断压缩并验证 LoRA 参数账
+
+```python
+import torch
+
+torch.manual_seed(42)
+
+# 1. 验证 2x2 对称矩阵手算特征值与特征向量
+A_sym = torch.tensor([[3.0, 1.0], [1.0, 3.0]])
+eigvals, eigvecs = torch.linalg.eigh(A_sym)
+print("特征值 λ =", eigvals.tolist())           # [2.0, 4.0]
+print("正交检验 v1·v2 =", (eigvecs[:, 0] @ eigvecs[:, 1]).item())
+
+# 2. 构造一个带轻微噪声的低秩权重增量 ΔW (512 x 512，真实秩=8 + 噪声)
+true_B = torch.randn(512, 8)
+true_A = torch.randn(8, 512)
+delta_W = true_B @ true_A + 0.05 * torch.randn(512, 512)
+
+# 做 SVD 分解：delta_W = U @ diag(S) @ Vh
+U, S, Vh = torch.linalg.svd(delta_W, full_matrices=False)
+total_energy = (S ** 2).sum()
+
+for r in [2, 4, 8, 16]:
+    # 截断 SVD：仅保留前 r 个奇异值
+    approx = (U[:, :r] * S[:r]) @ Vh[:r, :]
+    energy_ratio = (S[:r] ** 2).sum() / total_energy
+    rel_err = torch.linalg.norm(delta_W - approx) / torch.linalg.norm(delta_W)
+    params_ratio = (r * (512 + 512)) / (512 * 512)
+    print(f"秩 r={r:2d} | 保留能量={energy_ratio*100:5.2f}% | 相对误差={rel_err*100:5.2f}% | 参数占比={params_ratio*100:4.2f}%")
+```
+
+跑一遍你会清晰看到：在 `r = 8` 处，仅仅用了 **`3.12%`** 的参数，保留能量瞬间跃升至 **`99.9%+`**，相对重构误差被压到仅剩 `1%` 出头的背景噪声！
+
+---
+
+## 自测思考题
+
+<details class="thought-question">
+<summary>1. 为什么在 LoRA 中，权重矩阵 $A$ 通常采用随机高斯初始化，而矩阵 $B$ 必须采用全零（`0`）初始化？如果把 $A$ 和 $B$ 都初始化为全零会怎么样？</summary>
+<div class="thought-answer">
+
+- **为什么 $B = 0$？** 在微调第 0 步刚开始时，我们要保证 $\Delta W = B A = 0$，这样模型初始输出与辛辛苦苦预训练好的底座 $W_0$ 100% 完全一致，不会一上来就用随机噪声把原本好端端的语言能力搅乱。
+- **为什么不能把 $A$ 和 $B$ 同时设成全零？** 提前剧透一下第 04 讲的链式求导：$\frac{\partial L}{\partial B} = G_Y (Ax)^\top$，而 $\frac{\partial L}{\partial A} = B^\top G_Y x^\top$。如果 $A$ 和 $B$ 全都是 0，你会发现第一步反向传播算出来的 $\frac{\partial L}{\partial B} = 0$ **且** $\frac{\partial L}{\partial A} = 0$——两边梯度全都死锁在 0，网络永远学不动！而让 $A$ 随机初始化、$B$ 为零时，第 1 步 $Ax \ne 0$，所以 $B$ 立刻拿到非零梯度开始更新；从第 2 步起 $B$ 也非零了，$A$ 也就跟着顺利活过来了。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>2. 如果把一个矩阵 $A$ 的所有元素同时乘以 2（变成 $2A$），它的左奇异向量 $U$、右奇异向量 $V$ 和奇异值 $\Sigma$ 各自会发生什么变化？</summary>
+<div class="thought-answer">
+
+$U$ 和 $V$ **完全不变**，而所有奇异值 $\sigma_i$ 全部**精确变为原来的 2 倍**（即 $2A = U (2\Sigma) V^\top$）。因为 $U$ 和 $V$ 只负责指示输入/输出的单位正交方向，整体放缩不改变主干方向，只把拉伸幅度统一乘 2。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>3. 有人说：“既然 LoRA 用 $r=8$ 就这么厉害，那我直接拿预训练好的大模型底座权重 $W_0$ 做截断 SVD 只留前 8 个奇异值，是不是就能把 70B 模型压缩成 0.3B 还不掉点？” 请反驳这个想法。</summary>
+<div class="thought-answer">
+
+**绝对行不通！** 这是初学者最容易混淆的两个对象：**底座权重 $W_0$** vs **微调增量 $\Delta W$**。
+预训练底座 $W_0$ 承载了从古今历史、多国语言到 Python 代码的全部世界知识，它的奇异值衰减非常缓慢（接近满秩），强行把 $W_0$ 砍到 $r=8$ 会瞬间摧毁 95% 以上的知识容量，模型立刻退化成胡言乱语。真正呈极端低秩分布的，是在已经掌握通用语言能力的基础上去学**单一领域格式或指令偏好时的增量变化 $\Delta W$**——就好比造一座大厦（$W_0$）需要成千上万根承重梁，但在大厦里改一下室内软装风格（$\Delta W$），只需要动极少数几个主控维度。
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>4. 为什么在大模型预训练监控里（例如监测表征坍塌 Representation Collapse），工程师特别害怕看到某层激活矩阵的奇异值分布突然变成“$\sigma_1$ 极大、$\sigma_2 \dots \sigma_d \approx 0$”？</summary>
+<div class="thought-answer">
+
+如果激活矩阵（形状 `[T, d]`，代表句子里 $T$ 个词的隐向量）的奇异值里只有 $\sigma_1$ 鹤立鸡群、其余全都趋近于 0，说明这个矩阵的**有效秩坍塌成了 1**！几何上意味着这层网络把原本丰富多彩的 $d$ 维语义空间拍扁成了一根一维直线——不管输入什么不同的词，经过这一层输出后全都沿着同一个方向排成一列，失去了区分不同概念的表达自由度。一旦浅层或中层出现这种秩坍塌，整个模型就会迅速陷入复读崩溃或彻底学不到复杂特征。
+
+</div>
+</details>
