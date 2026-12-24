@@ -3,348 +3,290 @@ lessonNumber: 4
 stage: "01"
 stageLabel: 深度学习数学地基
 title: 第 04 讲 · 导数、偏导与矩阵求导：把梯度、雅可比与链式法则一次讲透
-description: 不只停留在基础链式法则概念，本讲彻底打通深度学习求导的全部实战硬骨头：从灵敏度直觉、方向导数、二阶泰勒展开与海森矩阵（Hessian）手算，到正向 JVP vs 反向 VJP 的十亿倍算力鸿沟，再用“形状对齐铁律”秒推线性层 Y = XW + b 梯度与 6ND 算力由来；更进一步亲手推完大模型最高频的非线性算子梯度——Softmax 雅可比、Softmax + 交叉熵神奇化简（p - y）、Attention 反向链路以及数值梯度检验（中心差分）！
+description: 专为微积分零恐惧入门者打造的深度学习求导指南！从汽车时速表与爬山坡度讲起，一次配齐日常最常用的 5 个基础求导公式小抄，手把手演示二元偏导与“沿着负梯度下山”、复合函数链式法则“小齿轮接力手算”，用大白话看穿大模型为什么 1 遍反向传播就能算完百亿参数，最后教你一招超好用的“形状对齐法”，3 秒不死背就能写出全连接层的矩阵梯度！
 pubDatetime: 2026-12-24T13:40:00+08:00
-modDatetime: 2026-12-24T16:15:00+08:00
-readingTime: 30 分钟
+modDatetime: 2026-12-24T16:18:00+08:00
+readingTime: 22 分钟
 prerequisites:
   - 第 01 讲 · 向量、矩阵与线性变换
   - 第 02 讲 · 矩阵乘法、点积与投影几何
-  - 第 03 讲 · 特征值、SVD 与正定性
 keywords:
-  - 梯度、雅可比与海森矩阵
-  - 反向模式微分 VJP
-  - 矩阵求导形状对齐铁律
-  - Softmax+交叉熵梯度化简
-  - 中心差分数值梯度检验
+  - 导数与常用求导公式
+  - 偏导数与梯度下山
+  - 链式法则手算
+  - 雅可比与反向传播原理
+  - 线性层矩阵求导形状法则
 ---
 
 > [!NOTE]
-> **学习目标**：前三讲我们搞清楚了数据在神经网络里**往前算（前向传播）**的几何与硬件全貌。这一讲我们彻底征服深度学习的“学习引擎”——**多元微积分与矩阵求导**。学完这一讲，你不光彻底明白 `loss.backward()` 背后为什么只算 VJP、能 3 秒推出全连接层全部梯度，还能**自己手推海森矩阵判断鞍点、手推 Softmax + Cross-Entropy 联合梯度居然化简成极简的 $\mathbf{p} - \mathbf{y}$、追踪整套 Self-Attention 的反向传播形状，并掌握写自定义算子必用的中心差分梯度校验法！**
+> **学习目标**：前三讲我们学会了数据在模型里怎么**往前算**。但大模型刚建好时里面的几百亿个权重全是随机乱填的，它怎么知道把每个数调大一点还是调小一点才能答得更准？答案全在今天的**微积分与求导**里！不用怕大学高数里那些又臭又长的偏门积分——大模型训练真正用得上的微积分其实非常精炼，今天一节课带你全部打通并能亲手算出来。
 
-## 结论先行：30 秒掌握本讲核心知识框架
+## 结论先行：30 秒看清本讲要掌握的 5 个核心工具
 
-- **求导四级阶梯与二阶海森矩阵（Hessian）**：一阶梯度 $\nabla f$ 告诉你**哪个方向下坡最陡**；二阶偏导拼成的对称方阵**海森矩阵 $H$** 告诉你**山坡有多弯曲**——结合第 03 讲的谱定理，$H$ 特征值全正就是极小值碗底、有正有负就是鞍点、最大特征值决定了学习率不发散的上限！
-- **反向模式微分（VJP）是深度学习能训练的唯一原因**：大模型输入参数百亿维（$N \approx 10^{10}$）、输出 Loss 仅 `1` 维（$M = 1$）。利用矩阵乘法结合律从右端标量 Loss 往左乘**向量-雅可比积（VJP）**，完全不构造巨型雅可比矩阵，仅需 **1 遍反向扫描**（前向算力的 ~2 倍，导出 `6ND` 公式）即可拿齐全部参数梯度。
-- **矩阵求导不死背的三大工程铁律**：① **梯度形状必与原张量严格一致**（3 秒写出 $G_X = G_Y W^\top$、$G_W = X^\top G_Y$）；② **串联相乘、分叉相加**（残差连接 $y=x+F(x)$ 靠常数 `1` 建起梯度高速公路）；③ **前向广播/共享，反向必求和**（直接写出偏置与批处理梯度）。
-- **大模型核心算子的奇迹化简与防 Bug 校验**：Softmax 自身雅可比矩阵高达 $V \times V$，但和交叉熵损失一合并，复杂导数剧烈对消成惊人简洁的一行 **$\frac{\partial L}{\partial \mathbf{z}} = \mathbf{p} - \mathbf{y}$**；编写任何手写反向传播（如 Triton / CUDA Kernel）时，必须用 **$O(\varepsilon^2)$ 精度的中心差分**做数值梯度校验。
-
----
-
-## 一、灵敏度的四级阶梯：从导数、方向导数、梯度到海森矩阵
-
-**本节导读：先用“灵敏度”统一导数、偏导、梯度和雅可比矩阵，再进一步补齐一阶/二阶泰勒展开与海森矩阵（Hessian）手算，把第 03 讲的正定特征值直接和函数极值接通！**
-
-### 1. 求导家族维度全景表
-
-| 级别 | 映射类型 | 名称与记号 | 形状 | 物理直觉 |
-| :---: | :--- | :--- | :--- | :--- |
-| **1** | 标量 $\to$ 标量 | **一元导数** $f'(x)$ | `[1]` | 切线斜率：$x$ 增 $\varepsilon$，输出约增 $f'(x)\varepsilon$ |
-| **2** | 向量 $\to$ 标量 | **梯度** $\nabla_{\mathbf{x}} f$ | `[n]` *(与输入同形)* | 最速上升罗盘：垂直于等高线指向最陡上坡 |
-| **3** | 向量 $\to$ 向量 | **雅可比矩阵** $J = \frac{\partial \mathbf{y}}{\partial \mathbf{x}}$ | `[m × n]` | 全配对一阶灵敏度表：$J_{ij} = \frac{\partial y_i}{\partial x_j}$ |
-| **4** | 向量 $\to$ 标量（二阶） | **海森矩阵（Hessian）** $H = \nabla^2 f$ | `[n × n]` *(对称方阵)* | 局部曲率地形图：$H_{ij} = \frac{\partial^2 f}{\partial x_i \partial x_j}$ |
-
-*(避坑提醒：教材里偶尔有“分子布局 vs 分母布局”的转置符号之争。在深度学习工程里**彻底告别这种纠结**，永远采用**分母布局 / 形状同构约定**：标量 $L$ 对任意张量 $A$ 求导，结果的形状永远与 $A$ 完全一模一样！)*
-
-### 2. 方向导数、一阶与二阶泰勒展开（完整推导）
-
-给输入 $\mathbf{x} \in \mathbb{R}^n$ 施加一个微小步进向量 $\Delta\mathbf{x} = \varepsilon \mathbf{u}$（$\|\mathbf{u}\|_2 = 1$）。把多元函数在 $\mathbf{x}$ 附近做**二阶泰勒展开**：
-
-$$
-f(\mathbf{x} + \Delta\mathbf{x}) \approx f(\mathbf{x}) + \underbrace{\nabla f(\mathbf{x})^\top \Delta\mathbf{x}}_{\text{一阶斜率项（决定走向）}} + \underbrace{\frac{1}{2}\,\Delta\mathbf{x}^\top H(\mathbf{x})\,\Delta\mathbf{x}}_{\text{二阶曲率项（决定弯折与步长上限）}}
-$$
-
-1. **一阶项决定“朝哪走”**：沿着单位方向 $\mathbf{u}$ 的变化率（**方向导数**）为 $D_{\mathbf{u}} f = \nabla f \cdot \mathbf{u} = \|\nabla f\|_2 \cos\theta$。仅当 $\mathbf{u} = -\frac{\nabla f}{\|\nabla f\|_2}$（负梯度方向）时 $\cos\theta = -1$，下降最快！这就是梯度下降 $\theta_{\text{new}} = \theta_{\text{old}} - \eta \nabla_\theta L$ 的严格证明。
-2. **二阶项决定“步子能迈多大”与“到了哪种驻点”**：
-   - 当走到了梯度归零的驻点（$\nabla f(\mathbf{x}^*) = \mathbf{0}$），一阶项消失，周围地形完全由二次型 $\frac{1}{2}\Delta\mathbf{x}^\top H \Delta\mathbf{x}$ 主宰——套用第 03 讲谱定理：$H$ 特征值全正则是**局部极小值**、全负是**极大值**、有正有负则是**鞍点**！
-   - 更实用的是学习率上界：如果海森矩阵的最大特征值（最大曲率）为 $L_{\text{smooth}} = \lambda_{\max}(H)$，设更新步长 $\Delta\mathbf{x} = -\eta \nabla f$，代入二阶展开可见当 **$\eta > \frac{2}{\lambda_{\max}(H)}$** 时，二阶向上反弹项就会反超一阶下降项——**Loss 不降反炸（震荡发散）**！
-
-### 3. 手算二元函数梯度与海森矩阵
-
-来看函数 $f(x_1, x_2) = x_1^3 - 3x_1 + x_2^2$：
-- **一阶梯度**：$\nabla f = \begin{pmatrix}3x_1^2 - 3 \\ 2x_2\end{pmatrix}$。令 $\nabla f = \mathbf{0}$，解出两个驻点：**$P_1 = (1, 0)$** 与 **$P_2 = (-1, 0)$**；
-- **二阶海森矩阵**：对梯度两个分量再分别求偏导：
-  $$
-  H(x_1, x_2) = \begin{pmatrix} \frac{\partial^2 f}{\partial x_1^2} & \frac{\partial^2 f}{\partial x_1 \partial x_2} \\ \frac{\partial^2 f}{\partial x_2 \partial x_1} & \frac{\partial^2 f}{\partial x_2^2} \end{pmatrix} = \begin{pmatrix} 6x_1 & 0 \\ 0 & 2 \end{pmatrix}
-  $$
-- **一秒定性**：
-  - 在 $P_1 = (1, 0)$ 处，$H = \mathrm{diag}(6, 2)$，特征值全正（`6, 2`）$\implies$ **局部极小值**！
-  - 在 $P_2 = (-1, 0)$ 处，$H = \mathrm{diag}(-6, 2)$，特征值一负一正（`-6, 2`）$\implies$ **鞍点**！
+- **导数就是“灵敏度”**：回答一个最朴素的问题——“我把输入轻轻拨动一点点，输出会跟着变几倍？” 记住最常用的 **5 个基础求导公式**（常数、幂函数 $x^n$、指数 $e^x$、对数 $\ln x$、ReLU），就能搞定 90% 的神经网络推导。
+- **偏导与梯度 = 多维山谷里的“下山指南针”**：遇到多个参数时，锁住别人不动、每次只动一个参数算导数就是**偏导**；把所有偏导排成一个向量就是**梯度 $\nabla f$**——它永远指向最陡的上坡，所以让误差变小永远往**负梯度方向**迈步！
+- **链式法则 = 一串小齿轮的“倍率接力相乘”**：神经网络像一串齿轮连在一起，总灵敏度就是把每一级小齿轮的放大倍数依次相乘；如果路径分叉成两条，再把两条路传回来的结果相加。
+- **为什么大模型不列“雅可比大表”，而用反向传播？**：因为大模型输入参数有百亿个、最终误差（Loss）只有 **`1` 个数字**！从这 1 个误差倒着往前算，只需 1 遍就能拿齐百亿个参数的调整方向。
+- **矩阵求导偷懒神技（形状对齐法）**：不用背任何晦涩的矩阵微积分手册！记住**“算出来的梯度形状，必须和原矩阵一模一样”**，3 秒就能拼出线性层 $Y = XW + b$ 的全部梯度公式。
 
 ---
 
-## 二、为什么不造雅可比矩阵？反向模式微分（VJP）的十亿倍算力奇迹
+## 一、导数直觉与 5 个必须随身携带的基础求导公式
 
-**本节导读：理解 PyTorch / JAX 自动微分引擎的核心——仅仅是换了一下矩阵连乘的括号位置，就把百亿参数训练从“宇宙毁灭也算不完”变成只需 1 遍反向扫描！**
+**本节导读：先用生活直觉搞懂导数的含义，再把深度学习里天天会撞见的 5 个最简单求导公式整理成一张随身小抄——以后看到它们不用查表直接秒出！**
 
-<figure>
-  <img src="/paper-radar/images/learn/04-derivatives-gradients-and-matrix-calculus/derivative-gradient-and-jacobian.svg" alt="一元导数、多元梯度、雅可比矩阵与反向模式微分 VJP 对比全景图" width="1600" height="900" loading="lazy" />
-  <figcaption>图 1：左面板对比导数、等高线梯度罗盘与 m×n 雅可比矩阵的几何与维度含义；右面板直观揭示深度学习“百亿输入 → 单一标量 Loss”的漏斗结构如何让反向模式 VJP 比正向模式 JVP 快出十亿倍，并且彻底免除构造巨型雅可比矩阵。</figcaption>
-</figure>
+### 1. 导数到底在量什么？
 
-**怎么看懂图 1**：盯紧右侧那个极度不对称的漏斗——输入端有 $N \approx 10^{10}$ 个权重参数，经过几十层变换，最终输出端坍缩成仅仅 **`1` 个标量 Loss**！对 3 层链式复合函数 $\mathbf{x} \xrightarrow{f_1} \mathbf{h}_1 \xrightarrow{f_2} \mathbf{h}_2 \xrightarrow{f_3} \mathbf{y} \xrightarrow{\text{Loss}} L$：
+想象你在开车，仪表盘上的**瞬间时速**就是路程对时间的导数；想象你在爬山，脚下山坡的**陡峭程度（切线斜率）**就是海拔对水平距离的导数。
 
-$$
-\frac{\partial L}{\partial \mathbf{x}} = \underbrace{\mathbf{g}^\top}_{1 \times m} \cdot J_3 \cdot J_2 \cdot J_1
-$$
+放到大模型训练里，把横轴当成某个权重参数 $w$，把纵轴当成模型的答题错误率（Loss）$L(w)$。导数 $L'(w)$ 测量的就是**灵敏度**：
+- **$L'(w) > 0$（正斜率，上坡）**：把 $w$ 调大一点，错误率会跟着**变高** $\implies$ 所以我们应该把 $w$ **调小一点**！
+- **$L'(w) < 0$（负斜率，下坡）**：把 $w$ 调大一点，错误率反而会**降低** $\implies$ 所以我们应该把 $w$ **调大一点**！
+- **$L'(w) = 0$（平地）**：可能已经走到山谷最低点了，暂停大步移动！
 
-- **正向模式（JVP，从右往左乘）**：每次只能推进一个输入方向的导数，求齐 70B 参数要跑 700 亿遍前向；若显式算中间矩阵 $J_2 J_1$，一张 $10^6 \times 10^6$ 雅可比需要 4,000 TB 显存；
-- **反向模式（VJP，从左往右乘）**：利用最左端 $\mathbf{g}^\top$ 是行向量的结构优势，逐层算 $(((\mathbf{g}^\top J_3) J_2) J_1)$，每一步都是轻量级的**向量-雅可比积（Vector–Jacobian Product）**，**仅 1 遍反向扫描就一次性拿齐全部 70B 个参数的精确梯度！**
+### 2. 深度学习最常用的 5 个基础求导公式小抄
+
+高数课本里有一百个求导公式，但学深度学习和大模型，前期把下面这 **5 个** 记熟就完全够横着走了：
+
+| 函数 $f(x)$ | 导数 $f'(x)$ | 简单手算例子 | 大模型里在哪遇到它？ |
+| :--- | :--- | :--- | :--- |
+| **常数** $c$ | $0$ | $(5)' = 0$ | 固定超参数或常数偏移，怎么调都不变 |
+| **幂函数** $x^n$ | $n \cdot x^{n-1}$ | $(x^2)' = 2x,\;\; (x^3)' = 3x^2$ | 平方误差损失 MSE：$(y - \hat{y})^2$ |
+| **自然指数** $e^x$ | $e^x$ *(最神奇：求导后等于自己!)* | $(e^x)' = e^x$ | 把分数变成概率的 **Softmax** 函数 |
+| **自然对数** $\ln x$ | $\dfrac{1}{x}$ | 在 $x=0.5$ 处导数为 $2$ | 语言模型的核心损失函数 **交叉熵 $-\ln p$** |
+| **分段开关 ReLU** $\max(0, x)$ | $x>0$ 为 $1$；$x<0$ 为 $0$ | 输入 `3` 导数是 `1`，输入 `-2` 导数是 `0` | 神经网络里最经典的非线性激活开关 |
+
+*(额外附送两条小学就能懂的加减规则：**加法拆开分别求导** $(f+g)' = f'+g'$；**前面乘的常数直接照抄** $(3x^2)' = 3\cdot 2x = 6x$！)*
 
 ---
 
-## 三、链式法则接力棒与线性层“形状对齐铁律”
+## 二、偏导数与梯度：从一条线走到多维山谷，怎么找下山最快的路？
 
-**本节导读：一切复杂计算图的反向传播都只遵守两条原子规则（串联相乘、分叉相加）；而面对神经网络最庞大的线性层 $Y = XW + b$，靠“形状对齐铁律”3 秒就能零记忆推全公式，同时顺手推导出著名的 `6ND` 算力公式！**
+**本节导读：现实中的模型不可能只有 1 个参数，而是同时有 $w_1, w_2, \dots, w_n$ 成千上万个参数。本节手把手带你算一次二元函数的偏导与梯度，看懂“梯度下降”怎么走下山。**
+
+假设一个简单的误差地形同时取决于两个参数 $x$ 和 $y$：
+
+$$
+f(x, y) = x^2 + 2y^2
+$$
+
+这在三维空间里就像一个椭圆形的大碗，最低点在原点 $(0, 0)$。现在你站在山坡上的点 $(3, 1)$ 处（此时高度 $f(3, 1) = 3^2 + 2\cdot 1^2 = 11$），怎么求每个方向有多陡？
+
+**偏导数（Partial Derivative，记作 $\partial$）的秘诀只有六个字——“管一个，冻其他”！**
+1. **对 $x$ 求偏导 $\frac{\partial f}{\partial x}$**：把 $y$ 当成冻住不变的普通数字（常数求导等于 `0`！），只对 $x^2$ 求导：
+   $$
+   \frac{\partial f}{\partial x} = 2x + 0 = 2x \quad \xrightarrow{\text{代入 }(3, 1)} \quad 2 \times 3 = \mathbf{6}
+   $$
+2. **对 $y$ 求偏导 $\frac{\partial f}{\partial y}$**：把 $x$ 当成冻住不变的常数，只对 $2y^2$ 求导：
+   $$
+   \frac{\partial f}{\partial y} = 0 + 4y = 4y \quad \xrightarrow{\text{代入 }(3, 1)} \quad 4 \times 1 = \mathbf{4}
+   $$
+
+把这两个偏导数按顺序打包成一根向量，就得到了鼎鼎大名的 **梯度（Gradient）**：
+
+$$
+\nabla f(3, 1) = \begin{pmatrix} \frac{\partial f}{\partial x} \\ \frac{\partial f}{\partial y} \end{pmatrix} = \begin{pmatrix} 6 \\ 4 \end{pmatrix}
+$$
+
+**梯度有一条极其美妙的几何性质（对照图 1 左中面板）**：梯度向量 $(6, 4)$ 永远垂直于地形等高线，直指**上坡最陡**的方向！因此，想让高度（误差）降得最快，只要**反着梯度走一小步**——这就是整个深度学习最核心的**梯度下降（Gradient Descent）**：
+
+$$
+\text{新参数} = \text{旧参数} - \eta \cdot \text{梯度}
+$$
+
+我们来走一步试试（取学习率 $\eta = 0.1$，代表步子迈多大）：
+- 新位置：$(3, 1) - 0.1 \times (6, 4) = (3 - 0.6,\; 1 - 0.4) = \mathbf{(2.4,\; 0.6)}$；
+- 算一下新位置的高度：$f(2.4, 0.6) = 2.4^2 + 2\times 0.6^2 = 5.76 + 0.72 = \mathbf{6.48}$！
+你看，只迈了轻轻一步，误差就从 `11` 一下子滑降到了 `6.48`，离谷底 $(0, 0)$ 更近了一大截！
+
+---
+
+## 三、复合函数与链式法则：把深层网络拆成一串“小齿轮”
+
+**本节导读：真实神经网络是一层套一层的复合函数，直接求导看起来很吓人。链式法则告诉我们：别一口吞下整台机器，只要把每一级小齿轮的放大倍数算出来，一路乘在一起就行了！**
 
 <figure>
   <img src="/paper-radar/images/learn/04-derivatives-gradients-and-matrix-calculus/matrix-calculus-shape-trick-and-chain-rule.svg" alt="复合函数链式法则手算接力棒与线性层 Y=XW+b 矩阵求导形状自动对齐铁律" width="1600" height="900" loading="lazy" />
-  <figcaption>图 2：左面板以 L = (2x+1)² 为例完整演示前向算值缓存与反向灵敏度接力相乘，并引出残差连接背后的分叉相加律；右面板演示神经网络核心算子 Y = XW + b 如何仅凭“梯度形状必与原张量一致”直接秒推全部三组矩阵梯度公式。</figcaption>
+  <figcaption>图 1：左面板用 L = (2x+1)² 一步步演示前向算值与反向链式相乘（以及两条支路汇聚时的相加规则）；右面板展示怎么用极简的“形状对齐法”3 秒写出线性层 Y = XW + b 的全套梯度。</figcaption>
 </figure>
 
-**怎么看懂图 2**：左侧先看懂串联相乘（$14 \times 2 = 28$）与残差连接的分叉相加律（$\frac{\partial L}{\partial x} = \frac{\partial L}{\partial y}(1 + \frac{\partial F}{\partial x})$，常数 `1` 保梯度不死），并注意到算 $2u$ 必须缓存前向的 $u=7$（训练显存大头来源）；右侧直接掌握线性层 VJP 三连推！
+**怎么看懂图 1 左侧**：我们来手算一个两层嵌套函数 $L = (2x + 1)^2$ 在 $x = 3$ 处的导数。把它拆成两个极简小步骤：
+- **第 1 个齿轮**：$u = 2x + 1$
+- **第 2 个齿轮**：$L = u^2$
 
-### 1. 线性层 $Y = XW + \mathbf{1}_T b^\top$ 三组梯度的 3 秒推导与分量证明
+1. **先从左往右“前向算值”**（就像模型做推理）：
+   - $x = 3 \implies u = 2(3) + 1 = \mathbf{7} \implies L = 7^2 = \mathbf{49}$。
+2. **再从右往左“反向传导数”**（把灵敏度像接力棒一样传回来）：
+   - 先看第 2 个齿轮 $L = u^2$：套小抄里的幂函数公式，导数是 $2u = 2 \times 7 = \mathbf{14}$（意味着 $u$ 动 1 点，$L$ 跟着动 14 点）；
+   - 再看第 1 个齿轮 $u = 2x + 1$：导数是 $\mathbf{2}$（意味着 $x$ 动 1 点，$u$ 跟着动 2 点）；
+   - **链式法则（Chain Rule）**：把两级放大倍数直接相乘！
+     $$
+     \frac{\partial L}{\partial x} = \frac{\partial L}{\partial u} \times \frac{\partial u}{\partial x} = 14 \times 2 = \mathbf{28}
+     $$
+3. **拿计算器验算一下！** 把 $x$ 从 `3` 轻轻拨动 `0.001` 变成 `3.001`，新结果 $L = (2\times 3.001 + 1)^2 = 7.002^2 = 49.028004$，增加了 `0.028004`，刚好是 `0.001` 的 **28 倍**！
 
-给定 $X \in \mathbb{R}^{T \times d_{\text{in}}}$、$W \in \mathbb{R}^{d_{\text{in}} \times d_{\text{out}}}$、$b \in \mathbb{R}^{d_{\text{out}}}$，已知上游梯度 $G_Y = \frac{\partial L}{\partial Y} \in \mathbb{R}^{T \times d_{\text{out}}}$：
-
-1. **输入梯度 $G_X$**（必与 $X$ 同形 `[T × d_in]`）：原料为 `G_Y [T × d_out]` 与 `W [d_in × d_out]`，唯一合法拼法：
-   $$
-   G_X = G_Y \, W^\top
-   $$
-2. **权重梯度 $G_W$**（必与 $W$ 同形 `[d_in × d_out]`）：原料为 `X [T × d_in]` 与 `G_Y [T × d_out]`，唯一合法拼法：
-   $$
-   G_W = X^\top \, G_Y
-   $$
-   *(严格分量核验：$Y_{t,j} = \sum_i X_{t,i} W_{i,j} + b_j \implies \frac{\partial L}{\partial W_{i,j}} = \sum_{t=1}^T (G_Y)_{t,j} X_{t,i} = (X^\top G_Y)_{i,j}$ ✓)*
-3. **偏置梯度 $G_b$**（必与 $b$ 同形 `[d_out]`）：前向广播加到 $T$ 行 $\implies$ 反向沿 $T$ 维求和：
-   $$
-   G_b = \sum_{t=1}^{T} (G_Y)_{t, :}
-   $$
-
-### 2. 顺手证明全球大模型训练算力铁公式 $C \approx 6ND$
-
-对任意含 $N$ 个线性层参数的大模型处理 $D$ 个训练词元：
-- **前向传播**：1 次矩阵乘 $XW$，耗费 **$2ND$** FLOPs；
-- **反向传播**：2 次同等规模矩阵乘（$G_Y W^\top$ 传给下层 + $X^\top G_Y$ 算参数梯度），耗费 **$4ND$** FLOPs；
-- **总计**：$2ND + 4ND = \mathbf{6ND}$ FLOPs！如果开启了显存救星“梯度检查点（Activation Checkpointing / 重计算，第 32 讲）”，相当于反向时额外重跑一遍前向，总算力就变成 **$8ND$**！
+**再补上一条超级好记的搭档规则——分叉汇聚就相加**：
+如果同一个变量 $x$ 同时兵分两路（比如大模型里常见的残差连接 $y = x + F(x)$，一条直通抄近路、一条穿过网络 $F$），反向回传经过分叉口时，只需把**两条支路各自传回来的梯度直接加起来**就行！这不仅直观，还解释了为什么残差连接能让深层网络梯度一路畅通无阻。
 
 ---
 
-## 四、进阶硬骨头手推：Softmax + Cross-Entropy 奇迹化简与 Attention 反向链路
+## 四、雅可比矩阵与反向传播：为什么大模型 1 遍就能算完百亿参数？
 
-**本节导读：光会推线性层还不足以自己手写 Transformer 反向传播。本节亲手攻克大模型里最容易把人劝退的两大非线性梯度——Softmax 交叉熵联合梯度，以及整套 Self-Attention 矩阵链路的反向求导！**
+**本节导读：既然学会了单个数字的导数和向量的梯度，当神经网络中间一层把“一条向量”变成“另一条向量”时，导数长什么样？PyTorch 的 `loss.backward()` 到底帮你省了多大的力气？**
 
-### 1. Softmax 的雅可比矩阵，以及它与交叉熵碰撞后的“惊天化简”
+<figure>
+  <img src="/paper-radar/images/learn/04-derivatives-gradients-and-matrix-calculus/derivative-gradient-and-jacobian.svg" alt="一元导数、多元梯度、雅可比矩阵与反向传播高效原理全景图" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：左面板梳理从 1D 导数、梯度向量到 m×n 雅可比矩阵的升级阶梯；右面板直观展示大模型“输入参数百亿、输出 Loss 仅 1 个数”的漏斗结构，解释为什么从右边 Loss 倒着往回算（反向传播）比从左边往右算快十亿倍。</figcaption>
+</figure>
 
-大模型在词表 $V$ 维输出原始分数 logits $\mathbf{z} = (z_1, \dots, z_V)^\top$，先过 Softmax 变成概率分布 $\mathbf{p}$，再对真实正确词 $y^*$（独热向量 $\mathbf{y}$）算负对数似然交叉熵损失 $L$：
-
-$$
-p_i = \frac{e^{z_i}}{\sum_{k=1}^{V} e^{z_k}}, \qquad L = -\sum_{k=1}^{V} y_k \ln p_k = -\ln p_{y^*}
-$$
-
-**第一步：先求 Softmax 自身的局部偏导 $\frac{\partial p_i}{\partial z_j}$**（利用商求导法则 $\big(\frac{u}{v}\big)' = \frac{u'v - uv'}{v^2}$）：
-- 当 **$i = j$**（对自身求导）：
-  $$
-  \frac{\partial p_i}{\partial z_i} = \frac{e^{z_i} \sum_k e^{z_k} - e^{z_i}\cdot e^{z_i}}{(\sum_k e^{z_k})^2} = p_i (1 - p_i)
-  $$
-- 当 **$i \ne j$**（对别的词求导）：
-  $$
-  \frac{\partial p_i}{\partial z_j} = \frac{0 - e^{z_i}\cdot e^{z_j}}{(\sum_k e^{z_k})^2} = -p_i p_j
-  $$
-两式可用克罗内克记号 $\delta_{ij}$（$i=j$ 取 1，否则取 0）统一写成极美的表达式：
-$$
-\frac{\partial p_i}{\partial z_j} = p_i(\delta_{ij} - p_j)
-$$
-
-**第二步：套上链式法则求交叉熵损失 $L = -\ln p_{y^*}$ 对任意 $z_j$ 的梯度！**
-- 注意 $\frac{\partial L}{\partial p_{y^*}} = -\frac{1}{p_{y^*}}$，于是：
-  - 若 $j = y^*$（正确答案位置）：$\frac{\partial L}{\partial z_{y^*}} = \left(-\frac{1}{p_{y^*}}\right) \cdot p_{y^*}(1 - p_{y^*}) = \mathbf{p_{y^*} - 1}$；
-  - 若 $j \ne y^*$（所有错误词位置）：$\frac{\partial L}{\partial z_j} = \left(-\frac{1}{p_{y^*}}\right) \cdot (-p_{y^*} p_j) = \mathbf{p_j}$！
-
-把这两种情况拼回向量形式，复杂的指数和分母竟全部灰飞烟灭，化简成了整个深度学习里最优雅的一行公式：
-
-$$
-\frac{\partial L}{\partial \mathbf{z}} = \mathbf{p} - \mathbf{y}
-$$
-
-**直觉美到令人窒息**：
-- 假如正确词的预测概率只有 $p_{y^*} = 0.2$，那它的梯度就是 $0.2 - 1 = -0.8$（负梯度更新 $+\eta\cdot 0.8$，**狠狠拉高正确词的 logit**！）；
-- 假如某个错误词被误猜出了 $p_j = 0.5$，它的梯度就是 $+0.5$（负梯度更新 $-\eta\cdot 0.5$，**狠狠压低错误词的 logit**！）；
-- 当模型完美预测（$\mathbf{p} = \mathbf{y}$），梯度精确为 **$\mathbf{0}$**，停止折腾！
-- 更重要的是工程数值稳定性：单独算完 Softmax 再算 `log` 容易出现 `log(0) = -inf` 导致梯度变 `NaN`，所以 PyTorch 把两者融合成 `F.cross_entropy(logits, target)`，直接用 $\mathbf{p} - \mathbf{y}$ 避开除以 $p_{y^*}$ 的零除风险！
-
-### 2. 实战演练：一口气写出 Self-Attention 的反向 VJP 形状链路
-
-设单头注意力前向三步（忽略 $\sqrt{d_k}$ 常量因子）：
-1. $S = Q K^\top$（`[T, d] × [d, T] -> [T, T]`）
-2. $P = \mathrm{softmax}_{\text{row}}(S)$（`[T, T] -> [T, T]`）
-3. $O = P V$（`[T, T] × [T, d] -> [T, d]`）
-
-现给定上游梯度 $G_O \in \mathbb{R}^{T \times d}$，逆序连用三招“形状对齐铁律”+ Softmax VJP：
-1. **穿过 $O = PV$**：
-   $$
-   G_P = G_O V^\top \in \mathbb{R}^{T\times T}, \qquad G_V = P^\top G_O \in \mathbb{R}^{T\times d}
-   $$
-2. **穿过逐行 Softmax $P = \mathrm{softmax}(S)$**：利用刚刚证出的 $\frac{\partial p_i}{\partial s_j} = p_i(\delta_{ij} - p_j)$，对每一行 $\mathbf{p}$ 和上游梯度行 $\mathbf{g}_p$ 做 VJP，无需构造任何 $T\times T$ 雅可比，只需一行逐元素运算：
-   $$
-   (\mathbf{g}_s)_j = \sum_i (\mathbf{g}_p)_i p_i(\delta_{ij} - p_j) = p_j \Big( (\mathbf{g}_p)_j - \sum_i (\mathbf{g}_p)_i p_i \Big)
-   $$
-   写成向量就是 **$\mathbf{g}_s = \mathbf{p} \odot \big(\mathbf{g}_p - (\mathbf{g}_p \cdot \mathbf{p})\big)$**（这就是 FlashAttention 反向核函数里著名的 $D_i = \sum_k dO_{ik} O_{ik} = \mathbf{g}_p \cdot \mathbf{p}$ 标量项！）；
-3. **穿过 $S = Q K^\top$**：
-   $$
-   G_Q = G_S K \in \mathbb{R}^{T \times d}, \qquad G_K = G_S^\top Q \in \mathbb{R}^{T \times d}
-   $$
-你刚刚在短短 6 行公式里，亲手写完了整套 Self-Attention 的全部反向传播内核！
+**怎么看懂图 2**：
+- 看**左下角**：如果一层网络输入 $n$ 个数、输出 $m$ 个数，把每个输出对每个输入的偏导都列全，就会变成一张 `m 行 × n 列` 的大表格——数学上叫 **雅可比矩阵（Jacobian Matrix）**。
+- 看**右半边（核心秘密！）**：大模型里单层激活经常有几十万个数字，如果真要把完整雅可比表格算出来存进显存，显卡早就炸穿了！但请盯住神经网络的整体外形——它是一个极端的**大漏斗**：
+  - **左边入口**：几百亿个模型权重参数；
+  - **右边出口**：所有误差汇总成**唯一 1 个标量数字（Loss）**！
+- 如果你傻傻地从左边入口往右算（每次动 1 个参数看看 Loss 怎么变），700 亿参数就得跑 **700 亿遍**模型！
+- 但如果我们反过来，从最窄的右边出口（那 1 个 Loss）出发，利用链式法则**倒着往左边一步一步传梯度**（专业名叫**反向传播 Backpropagation / VJP**），每一层只需要把上游传回来的那一小条梯度向量乘一下就传给前一层——**压根不用造出庞大的雅可比表格，只跑 1 遍反向扫描，就把 700 亿个参数的梯度全部一次算齐！**
 
 ---
 
-## 五、写自定义算子的终极保险：数值梯度检验（中心差分）
+## 五、矩阵求导不死背：用“形状对齐法” 3 秒写出线性层全部梯度
 
-**本节导读：当你以后自己手写自定义 CUDA / Triton 算子或复杂 Loss 的 `backward()` 时，怎么 100% 确信解析公式没写漏一个负号或转置？答案是用极简的“中心差分”做黑盒验算！**
+**本节导读：很多初学者一看到论文里对矩阵求导 $\frac{\partial L}{\partial W}$ 就发怵。其实不用背任何复杂公式手册，只要记住一条铁律——“算出来的梯度，形状必须和原来的矩阵一模一样”——你 3 秒就能把最常用的全连接层梯度推出来！**
 
-由一阶泰勒展开，求某分量 $\frac{\partial L}{\partial x_i}$ 有两种有限差分近似：
-- **单侧前向差分**：$\frac{L(x_i + \varepsilon) - L(x_i)}{\varepsilon} = f'(x_i) + \mathbf{O(\varepsilon)}$（误差只有一阶）；
-- **双侧中心差分（推荐！）**：把正负泰勒展开 $L(x+\varepsilon) = L + \varepsilon f' + \frac{\varepsilon^2}{2} f'' + \frac{\varepsilon^3}{6} f'''$ 与 $L(x-\varepsilon) = L - \varepsilon f' + \frac{\varepsilon^2}{2} f'' - \frac{\varepsilon^3}{6} f'''$ 两式一减，**二阶项 $\frac{\varepsilon^2}{2}f''$ 完美抵消**：
-  $$
-  \frac{\partial L}{\partial x_i} \approx \frac{L(\mathbf{x} + \varepsilon \mathbf{e}_i) - L(\mathbf{x} - \varepsilon \mathbf{e}_i)}{2\varepsilon} + \mathbf{O(\varepsilon^2)}
-  $$
-在 **FP64（`torch.float64`）** 下取 $\varepsilon = 10^{-6}$，误差高达 $10^{-12}$ 量级！PyTorch 官方内置的 `torch.autograd.gradcheck` 底层跑的正是这条中心差分公式。
+回看图 1 右半边，考虑大模型里最核心的线性层计算（输入一句 $T$ 个词，把每个词从 $d_{\text{in}}$ 维变成 $d_{\text{out}}$ 维）：
+
+$$
+Y = X W + b
+$$
+
+各部分形状非常清楚：
+- 输入矩阵 $X$：`[T × d_in]`
+- 权重矩阵 $W$：`[d_in × d_out]`
+- 偏置向量 $b$：`[d_out]`（广播加到每一行上）
+- 输出矩阵 $Y$：`[T × d_out]`
+
+现在反向传播已经从上一层传回来了输出梯度 $G_Y = \frac{\partial L}{\partial Y}$（形状当然和 $Y$ 一样，也是 **`[T × d_out]`**）。接下来我们只用“拼积木对形状”，一口气推出其余三个梯度：
+
+1. **求输入梯度 $G_X$（传给前一层继续反向传播）**：
+   - 目标形状必须和 $X$ 一样：**`[T × d_in]`**；
+   - 手里只有 `G_Y [T × d_out]` 和 `W [d_in × d_out]`；
+   - 怎么相乘才能消掉中间的 `d_out` 并留下 `[T × d_in]`？**只有唯一一种合法拼法**——把 $W$ 转置放到右边！
+     $$
+     G_X = G_Y \, W^\top \qquad \big([T \times d_{\text{out}}] \times [d_{\text{out}} \times d_{\text{in}}] = [T \times d_{\text{in}}]\big)
+     $$
+2. **求权重梯度 $G_W$（用来更新这层的权重参数！）**：
+   - 目标形状必须和 $W$ 一样：**`[d_in × d_out]`**；
+   - 手里只有 `X [T × d_in]` 和 `G_Y [T × d_out]`；
+   - 怎么相乘才能消掉 `T` 并留下 `[d_in × d_out]`？**只有唯一一种合法拼法**——把 $X$ 转置放到左边！
+     $$
+     G_W = X^\top \, G_Y \qquad \big([d_{\text{in}} \times T] \times [T \times d_{\text{out}}] = [d_{\text{in}} \times d_{\text{out}}]\big)
+     $$
+3. **求偏置梯度 $G_b$**：
+   - 前向计算时，同一个 $b$ 被复制（广播）加到了全部 $T$ 个词上（相当于分叉了 $T$ 条路！）；
+   - 按照第 3 节的**“分叉汇聚就相加”**法则，反向只需把 `G_Y` 沿着词元维 $T$ **全加起来**，刚好得到 `[d_out]` 形状：
+     $$
+     G_b = \sum_{t=1}^{T} (G_Y)_{t,:}
+     $$
+
+是不是神奇到拍案叫绝？完全不用死记硬背，以后只要碰到线性层求导，摆出矩阵形状一拼，3 秒钟绝不会写错！
 
 ---
 
-## 六、综合 PyTorch 实战实验：手写线性层 / Softmax-CE / Attention VJP + 中心差分校验
+## 六、20 行新手友好 PyTorch 上手练习：手算结果全用代码秒验！
 
 ```python
 import torch
-import torch.nn.functional as F
 
+# 1. 验证二元偏导与梯度下降一步下山：f(x, y) = x^2 + 2*y^2 在 (3, 1)
+x = torch.tensor(3.0, requires_grad=True)
+y = torch.tensor(1.0, requires_grad=True)
+f = x**2 + 2 * y**2
+f.backward()
+print(f"1. (3,1)处梯度: df/dx={x.grad.item()}, df/dy={y.grad.item()} (手算应为 6, 4)")
+
+# 2. 验证链式法则手算：L = (2x + 1)^2 在 x = 3
+x2 = torch.tensor(3.0, requires_grad=True)
+u = 2 * x2 + 1
+L_chain = u**2
+L_chain.backward()
+print(f"2. 链式法则 dL/dx = {x2.grad.item()} (手算应为 14 × 2 = 28)")
+
+# 3. 验证“形状对齐法”写出的线性层梯度与 PyTorch 自动求导完全一致！
 torch.manual_seed(0)
-dtype = torch.float64  # 用双精度做高精度梯度检验
+X = torch.randn(4, 3, requires_grad=True)
+W = torch.randn(3, 5, requires_grad=True)
+b = torch.randn(5, requires_grad=True)
+G_Y = torch.randn(4, 5)  # 模拟从上层传回来的输出梯度
 
-# 实验 1：验证线性层 Y = XW + b 手推 VJP
-T, d_in, d_out = 4, 3, 5
-X = torch.randn(T, d_in, dtype=dtype, requires_grad=True)
-W = torch.randn(d_in, d_out, dtype=dtype, requires_grad=True)
-b = torch.randn(d_out, dtype=dtype, requires_grad=True)
-up = torch.randn(T, d_out, dtype=dtype)
-L = ((X @ W + b) * up).sum()
-L.backward()
-print("=== 实验 1：线性层形状对齐 VJP 误差 ===")
-print("G_X 误差:", (X.grad - up @ W.T).abs().max().item())
-print("G_W 误差:", (W.grad - X.T @ up).abs().max().item())
-print("G_b 误差:", (b.grad - up.sum(dim=0)).abs().max().item())
+Y = X @ W + b
+(Y * G_Y).sum().backward()  # 让 PyTorch 自动算一遍
 
-# 实验 2：验证 Softmax + Cross-Entropy 联合梯度 == p - y
-print("\n=== 实验 2：Softmax + 交叉熵梯度化简 p - y 验证 ===")
-logits = torch.randn(6, 10, dtype=dtype, requires_grad=True)
-target = torch.tensor([2, 0, 9, 4, 1, 7])
-loss_ce = F.cross_entropy(logits, target, reduction="sum")
-loss_ce.backward()
-p = F.softmax(logits.detach(), dim=-1)
-y_onehot = F.one_hot(target, num_classes=10).to(dtype)
-print("F.cross_entropy 与 (p - y) 最大误差:", (logits.grad - (p - y_onehot)).abs().max().item())
+# 用我们 3 秒推出来的公式手算一遍
+G_X_manual = G_Y @ W.T
+G_W_manual = X.T @ G_Y
+G_b_manual = G_Y.sum(dim=0)
 
-# 实验 3：验证整套 Self-Attention 6 行手推 VJP（完全不调用 autograd！）
-print("\n=== 实验 3：完整 Self-Attention 反向传播 VJP 误差 ===")
-Q = torch.randn(4, 6, dtype=dtype, requires_grad=True)
-K = torch.randn(4, 6, dtype=dtype, requires_grad=True)
-V = torch.randn(4, 6, dtype=dtype, requires_grad=True)
-G_O = torch.randn(4, 6, dtype=dtype)
-
-S = Q @ K.T
-P = F.softmax(S, dim=-1)
-O = P @ V
-(O * G_O).sum().backward()
-
-# 手写 3 步反向 VJP
-G_P = G_O @ V.detach().T
-G_V_man = P.detach().T @ G_O
-dot_pg = (G_P * P.detach()).sum(dim=-1, keepdim=True)
-G_S = P.detach() * (G_P - dot_pg)
-G_Q_man = G_S @ K.detach()
-G_K_man = G_S.T @ Q.detach()
-print("G_Q 误差:", (Q.grad - G_Q_man).abs().max().item(),
-      "| G_K 误差:", (K.grad - G_K_man).abs().max().item(),
-      "| G_V 误差:", (V.grad - G_V_man).abs().max().item())
-
-# 实验 4：中心差分数值梯度校验（检验 Q[1, 2] 偏导）
-eps = 1e-6
-def attn_loss(q_mat):
-    return (F.softmax(q_mat @ K.detach().T, dim=-1) @ V.detach() * G_O).sum()
-
-q_plus, q_minus = Q.detach().clone(), Q.detach().clone()
-q_plus[1, 2] += eps
-q_minus[1, 2] -= eps
-num_grad = (attn_loss(q_plus) - attn_loss(q_minus)) / (2 * eps)
-print("\n=== 实验 4：中心差分校验 Q[1, 2] ===")
-print(f"解析梯度={G_Q_man[1, 2].item():.10f} | 数值梯度={num_grad.item():.10f} | 误差={abs(G_Q_man[1,2]-num_grad).item():.2e}")
+print("3. 形状对齐法 vs PyTorch 误差:",
+      f"G_X={(X.grad - G_X_manual).abs().max().item():.1e},",
+      f"G_W={(W.grad - G_W_manual).abs().max().item():.1e},",
+      f"G_b={(b.grad - G_b_manual).abs().max().item():.1e}")
 ```
+
+运行后三项误差全都是 `0.0`（或极微小的浮点尾数 `1e-7`）——说明你已经真正摸到了 PyTorch 自动求导底层最核心的脉搏！
 
 ---
 
-## 分梯度自测思考题
+## 循序渐进自测练习题
 
 <details class="thought-question">
-<summary>1. 【梯度与海森手算】设标量函数 $f(x_1, x_2) = x_1^2 + 3 x_1 x_2 + 2 x_2^2$。请手算：(a) 在点 $(1, 2)$ 处的梯度 $\nabla f(1, 2)$ 与沿单位方向 $\mathbf{u} = (0.6, 0.8)^\top$ 的方向导数；(b) 完整海森矩阵 $H$，并利用特征值判断原点 $(0, 0)$ 是极小值还是鞍点？</summary>
+<summary>1. 【基础求导小抄演练】利用第一节的 5 个常用公式，心算出下面 3 个函数在指定点处的导数：<br />(a) $f(x) = 3x^2 + 4x + 7$ 在 $x = 2$；<br />(b) $g(x) = \ln(x)$ 在 $x = 0.25$；<br />(c) $h(x) = \mathrm{ReLU}(x)$ 在 $x = 5$ 与 $x = -3$。</summary>
 <div class="thought-answer">
 
-- **(a)** $\frac{\partial f}{\partial x_1} = 2x_1 + 3x_2$，$\frac{\partial f}{\partial x_2} = 3x_1 + 4x_2 \implies \nabla f(1, 2) = \mathbf{(8, 11)^\top}$。沿 $\mathbf{u}=(0.6, 0.8)^\top$ 的方向导数为 $\nabla f \cdot \mathbf{u} = 8\times 0.6 + 11\times 0.8 = 4.8 + 8.8 = \mathbf{13.6}$。
-- **(b)** 海森矩阵为 $H = \begin{pmatrix}2 & 3 \\ 3 & 4\end{pmatrix}$。算行列式：$\det(H) = 2\times 4 - 3\times 3 = -1 < 0$！因为行列式等于两特征值之积 $\lambda_1 \lambda_2 = -1 < 0$，无需解方程立知两特征值**必为一正一负**——因此原点 $(0, 0)$ 是**鞍点**而非极小值！
+- **(a)** $f'(x) = 6x + 4 + 0$，代入 $x=2$ 得 $6(2) + 4 = \mathbf{16}$；
+- **(b)** $g'(x) = 1/x$，代入 $x=0.25$ 得 $1 / 0.25 = \mathbf{4}$（注意：概率越小，对数损失的斜率越陡，说明模型答得越离谱，惩罚拉回的力度越大！）；
+- **(c)** $x=5 > 0$ 时导数为 **`1`**；$x=-3 < 0$ 时导数为 **`0`**。
 
 </div>
 </details>
 
 <details class="thought-question">
-<summary>2. 【训练 vs 推理显存差距】为什么微调一个 7B 模型常常需要 60GB+ 显存，而推理同一个 7B 模型只需约 15GB？请结合本讲的 `G_W = Xᵀ G_Y` 与 `with torch.no_grad():` 说明核心物理原因。</summary>
+<summary>2. 【偏导与迈步下山】给定二元函数 $f(x, y) = 2x^2 + xy + y^2$。请手算出点 $(1, 2)$ 处的梯度向量 $\nabla f(1, 2)$；如果学习率 $\eta = 0.1$，沿着负梯度走一步后新坐标在哪里？</summary>
 <div class="thought-answer">
 
-除了优化器状态（AdamW 需要额外存动量与方差）之外，关键一刀来自**前向激活缓存**：为了在反向传播时算出每一层的 $G_W = X^\top G_Y$ 以及非线性导数（如 ReLU 的 $\mathbb{I}(X>0)$、Softmax 的 $P$），框架必须在整个前向扫描过程中把每一层庞大的中间输入激活 $X$ 全部死死扣留在显存里，直到反向传播走到该层才能释放。推理阶段加上 `torch.no_grad()` 后，算完一层激活立刻丢弃复用显存，因此显存暴减！
+- 对 $x$ 求偏导（把 $y$ 当常数）：$\frac{\partial f}{\partial x} = 4x + y \implies$ 代入 $(1, 2)$ 得 $4(1) + 2 = \mathbf{6}$；
+- 对 $y$ 求偏导（把 $x$ 当常数）：$\frac{\partial f}{\partial y} = x + 2y \implies$ 代入 $(1, 2)$ 得 $1 + 2(2) = \mathbf{5}$；
+- 梯度为 $\nabla f(1, 2) = (6, 5)$。沿负梯度走一步（$\eta = 0.1$）：$(1 - 0.6,\; 2 - 0.5) = \mathbf{(0.4,\; 1.5)}$！
 
 </div>
 </details>
 
 <details class="thought-question">
-<summary>3. 【逐元素 VJP 实战】写出 Swish / SiLU 激活函数 $y = x \cdot \sigma(x)$（其中 $\sigma(x) = \frac{1}{1+e^{-x}}$ 满足 $\sigma'(x) = \sigma(x)(1-\sigma(x))$，现代大模型 SwiGLU 的核心引擎！）的一元导数 $\frac{dy}{dx}$，并写出收到上游梯度 $G_Y$ 时的逐元素 VJP 表达式。</summary>
+<summary>3. 【链式法则接力手算】把复合函数 $L = (3x - 2)^3$ 拆成 $u = 3x - 2$ 和 $L = u^3$ 两步，手算出在 $x = 1$ 处的前向结果 $u, L$ 和反向导数 $\frac{\partial L}{\partial x}$。</summary>
 <div class="thought-answer">
 
-套用乘积求导法则 $(uv)' = u'v + uv'$：
-$$
-\frac{dy}{dx} = \sigma(x) + x \, \sigma(x)(1 - \sigma(x)) = \sigma(x)\big(1 + x(1 - \sigma(x))\big) = y + \sigma(x)(1 - y)
-$$
-由于它是逐元素独立运算，收到上游梯度 $G_Y$ 后，VJP 直接是逐元素 Hadamard 积：$G_X = G_Y \odot \big(Y + \sigma(X)(1 - Y)\big)$（完全无需构造雅可比矩阵！）。
+- **前向**：$x = 1 \implies u = 3(1) - 2 = \mathbf{1} \implies L = 1^3 = \mathbf{1}$；
+- **反向**：$\frac{\partial L}{\partial u} = 3u^2 = 3(1)^2 = 3$，$\frac{\partial u}{\partial x} = 3$；
+- **接力相乘**：$\frac{\partial L}{\partial x} = 3 \times 3 = \mathbf{9}$！
 
 </div>
 </details>
 
 <details class="thought-question">
-<summary>4. 【Softmax 梯度温度效应】如果我们在计算 Softmax 前把 logits 除以温度 $\tau$（即 $\mathbf{p} = \mathrm{softmax}(\mathbf{z}/\tau)$），交叉熵损失 $L = -\ln p_{y^*}$ 对原始 $\mathbf{z}$ 的梯度会变成什么？这给知识蒸馏里的“高温软标签梯度缩放 $\tau^2$”埋下了什么伏笔？</summary>
+<summary>4. 【形状对齐法实战】假设输入矩阵 $X$ 的形状是 `[8, 16]`，权重 $W$ 的形状是 `[16, 32]`，输出 $Y = XW$（`[8, 32]`）。现在上游传回梯度 $G_Y$ 形状为 `[8, 32]`。请立刻写出 $G_X$ 和 $G_W$ 的计算表达式以及它们各自的形状。</summary>
 <div class="thought-answer">
 
-令 $\tilde{\mathbf{z}} = \mathbf{z}/\tau$，按链式法则直接多乘一个局部导数 $\frac{\partial \tilde{\mathbf{z}}}{\partial \mathbf{z}} = \frac{1}{\tau}$：
-$$
-\frac{\partial L}{\partial \mathbf{z}} = \frac{1}{\tau}(\mathbf{p}_\tau - \mathbf{y})
-$$
-当温度 $\tau$ 很高（如知识蒸馏里取 $\tau = 4$ 或 $10$）时，不仅外面直接缩了 $1/\tau$，里面的概率差 $(\mathbf{p}_\tau - \mathbf{q}_\tau)$ 也会因为高温分布变得平缓而再缩约 $1/\tau$——总梯度幅值骤降了约 $1/\tau^2$！因此经典知识蒸馏论文（Hinton et al.）特意在蒸馏损失前乘上 **$\tau^2$**，正是为了抵消这两个 $1/\tau$ 因子，保持梯度量级不随温度坍塌（第 37 讲详解）！
+- $G_X = G_Y W^\top$：形状为 `[8, 32] × [32, 16]` = **`[8, 16]`**（与 $X$ 一致 ✓）；
+- $G_W = X^\top G_Y$：形状为 `[16, 8] × [8, 32]` = **`[16, 32]`**（与 $W$ 一致 ✓）。
 
 </div>
 </details>
 
 <details class="thought-question">
-<summary>5. 【JVP vs VJP 选型】如果有一个科学计算任务只有 1 个标量输入（时间 $t$），却要同时输出 100 万个流场网格点 $\mathbf{y}(t) \in \mathbb{R}^{10^6}$，为什么此时应该抛弃反向模式 VJP 而改用正向模式 JVP？</summary>
+<summary>5. 【大白话懂工程】为什么大模型在做“训练（Training）”时占的显存常常是“推理聊天（Inference）”的好几倍？结合本讲图 1 里算链式法则 $2u$ 的那个细节想一想！</summary>
 <div class="thought-answer">
 
-结合律括号永远应该**从维度最窄的一端开始乘**！深度学习训练输入 $10^{10}$ 维、输出 $1$ 维，所以从右端反向 VJP 只需 1 遍；而流场问题反过来是输入 $1$ 维、输出 $10^6$ 维，若用 VJP 需要倒推 100 万遍，改用正向 JVP 从最窄的 1 维输入端往右推，只需 **1 遍正向扫描**就能拿齐全部 100 万个导数！
-
-</div>
-</details>
-
-<details class="thought-question">
-<summary>6. 【批处理与张量广播反演】在 3D 批处理线性层 $Y = X W$（$X \in \mathbb{R}^{B \times T \times d_{\text{in}}},\; W \in \mathbb{R}^{d_{\text{in}} \times d_{\text{out}}}$）中，如果损失定义的是对全部 $B \times T$ 个词元取**平均**（`reduction="mean"`）而不是求和，那么上游梯度 $G_Y$ 与最终权重梯度 $G_W$ 会如何变化？如果我们在显存不够时用“梯度累积（Gradient Accumulation）4 步等效 4 倍大 Batch”，每小步的损失为什么要先除以 4？</summary>
-<div class="thought-answer">
-
-- 当损失取平均 $L = \frac{1}{BT}\sum_{b,t} \ell_{b,t}$ 时，上游梯度 $G_Y$ 相比求和版本整体缩小了 $\frac{1}{BT}$ 倍，经 $G_W = \sum_{b=1}^B X_b^\top (G_Y)_b$ 累加后，得到的权重梯度精确是全部 $BT$ 个词元梯度的均值。
-- **梯度累积必除 $K$ 原因**：PyTorch 多次调用 `.backward()` 会把新梯度**累加**进 `param.grad`（等价于求 $K$ 个微批均值之和，总幅值放大了 $K$ 倍！）。只有把每个微批的 `loss / K` 再调用 `.backward()`，累计 $K$ 步后的总梯度才与一次性跑 `K × micro_batch` 算出来的平均梯度在数学上比特级等价！
+回头看图 1 左侧的 $L = (2x+1)^2$：在反向传播算 $\frac{\partial L}{\partial u} = 2u$ 时，必须用到前向传播刚算出来的中间数字 **`u = 7`**！同样，算线性层权重梯度 $G_W = X^\top G_Y$ 时，也必须用到前向时的输入矩阵 **$X$**！
+所以**训练时**必须把几十层网络前向算出来的全部中间结果统统存进显存里等着反向用；而**纯聊天推理时**根本不做反向传播，算完一层立刻把中间结果扔掉腾显存（也就是 PyTorch 代码里常见的 `with torch.no_grad():`），所以显存省了一大截！
 
 </div>
 </details>

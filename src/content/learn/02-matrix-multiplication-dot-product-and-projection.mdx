@@ -3,195 +3,176 @@ lessonNumber: 2
 stage: "01"
 stageLabel: 深度学习数学地基
 title: 第 02 讲 · 矩阵乘法、点积与投影几何：从向量夹角直接看懂 Attention 的核心运算
-description: 为什么大模型耗掉 90% 以上 GPU 算力的运算全都是矩阵乘法？本讲不仅带你用几何投影理解点积与柯西–施瓦茨不等式、手算正交投影矩阵与 Gram–Schmidt 正交化分解，还系统掌握矩阵乘法的三种高阶视角、分块矩阵乘法（张量并行 TP 与 FlashAttention Tiling 的数学根基）、精确 2mkn FLOPs 与计算强度账本（彻底搞懂 Prefill 算力受限 vs Decode 带宽受限），并亲手算完 3 词 Attention QKᵀ 分数矩阵与 √d_k 方差缩放证明！
+description: 初学者零恐惧吃透深度学习最核心的计算引擎！本讲从“电影口味匹配”和“推箱子做功”两个生活例子讲清点积与余弦相似度、用影子画面手算向量投影，手把手走通矩阵乘法“左行乘右列”形状口诀、三种实用视角与三条防错运算规则（为什么顺序不能乱换、转置要倒序），最后亲手算完你的第一张 3 词 Attention 注意力打分表，并用抛硬币直觉轻松看懂为什么必须除以 √d_k！
 pubDatetime: 2026-12-23T14:20:00+08:00
-modDatetime: 2026-12-24T16:05:00+08:00
-readingTime: 26 分钟
+modDatetime: 2026-12-24T16:14:00+08:00
+readingTime: 22 分钟
 prerequisites:
   - 第 01 讲 · 向量、矩阵与线性变换
 keywords:
-  - 点积与柯西施瓦茨不等式
-  - 正交投影与 Gram-Schmidt
-  - 矩阵乘法三种视角与分块乘法
-  - QKᵀ 注意力与 √d_k 缩放
-  - 2mkn FLOPs 与计算强度
+  - 点积与余弦相似度
+  - 几何投影直觉
+  - 矩阵乘法与形状规则
+  - 矩阵运算三大铁律
+  - QKᵀ 注意力打分与 √d_k
 ---
 
 > [!NOTE]
-> **学习目标**：上一讲我们掌握了向量空间、范数、矩阵变换与张量内存步幅。这一讲我们深挖大模型消耗 90% 以上 GPU 算力的核心引擎——**点积、正交投影与矩阵乘法**。学完这一讲，你不光能亲手算出 Transformer 自注意力（Self-Attention）的 $QK^\top$ 并严格证明 $\sqrt{d_k}$ 缩放，还能彻底掌握**正交投影分解（残差流与 Muon 前置）**、**分块矩阵乘法（张量并行 TP 与 FlashAttention 的数学合法性）**，以及**精确到每条指令的 $2mkn$ FLOPs 与 GPU 算力/带宽账本**。
+> **学习目标**：上一讲我们配齐了向量加减、算长度、矩阵转置和三维张量的基础工具箱。这一讲我们攻克大模型里出现频率最高的两个运算——**点积（Dot Product）**和**矩阵乘法（Matrix Multiplication）**。学完这一讲，你不光能熟练手算任意小矩阵乘法、记住绝不踩坑的形状与转置规则，还能拿笔亲手算出 Transformer 自注意力（Self-Attention）最核心的那张相关性打分表！
 
-## 结论先行：30 秒掌握本讲核心知识框架
+## 结论先行：30 秒看清本讲要掌握的 5 个核心技能
 
-- **点积与柯西–施瓦茨不等式**：代数上逐位相乘相加（$\mathbf{a}^\top \mathbf{b}$），几何上精确等于 $\|\mathbf{a}\|\|\mathbf{b}\|\cos\theta$；由 $|\cos\theta|\le 1$ 立刻导出整个分析学基石**柯西–施瓦茨不等式** $|\mathbf{a}\cdot\mathbf{b}| \le \|\mathbf{a}\|\|\mathbf{b}\|$，它也是余弦相似度严格落在 $[-1, 1]$ 的数学保障。
-- **正交投影把向量一刀拆成“平行信息 + 垂直残差”**：向量 $\mathbf{a}$ 在 $\mathbf{b}$ 上的投影向量 $\mathrm{proj}_{\mathbf{b}}(\mathbf{a}) = \frac{\mathbf{b}\mathbf{b}^\top}{\|\mathbf{b}\|^2}\mathbf{a}$ 与残差 $\mathbf{a} - \mathrm{proj}_{\mathbf{b}}(\mathbf{a})$ 严格垂直；连续套用这一步就是 **Gram–Schmidt 正交化**，能从任意线性无关向量构造出完美正交基。
-- **矩阵乘法的三种高阶视角 + 分块乘法**：(1) **行×列内积**对应 $QK^\top$ 两两打分；(2) **列/行线性组合**对应注意力汇总 $PV$；(3) **秩-1 外积之和**直通第 03 讲 SVD 与 LoRA；而**分块矩阵乘法**直接保证了千卡 **张量并行（TP）** 与 **FlashAttention 分块 Tiling** 的数学精确等价！
-- **GPU 性能账本（$2mkn$ FLOPs 与算术强度）**：一次 `[m, k] × [k, n]` 矩阵乘精确耗时 $2mkn$ 次浮点运算；大模型 **Prefill（大矩阵×矩阵 GEMM）算术强度极高、吃满算力**，而 **Decode（向量×矩阵 GEMV）算术强度跌至接近 1、死卡显存带宽**！
+- **点积是“匹配度打分器”**：把两根向量的对应数字相乘再全加起来（$\sum a_i b_i$），几何上刚好等于 $\|\mathbf{a}\|\|\mathbf{b}\|\cos\theta$——方向越一致分数越高，互相垂直（无关）为 `0`，方向相反为负数。
+- **余弦相似度 = 排除长度干扰的纯夹角打分**：把点积除以两根向量各自的长度，结果永远落在 `[-1, 1]` 之间；搜索“哪段话最像用户提问”时靠它防止长文档占便宜。
+- **投影是把一根向量拆成“影子 + 垂直剩余”**：想知道向量 $\mathbf{a}$ 在方向 $\mathbf{b}$ 上占了多大成分，算一次点积就能把影子向量算出来。
+- **矩阵乘法必背口诀与 3 条铁律**：尺寸 `[m, k] × [k, n] = [m, n]`（中间数字必须相同，乘完消掉留外圈）；记住**顺序不能乱换（$AB \ne BA$）**、**括号可以随便换（结合律）**、**转置要倒序（$(AB)^\top = B^\top A^\top$）**。
+- **提前解锁 Attention 核心运算与 $\sqrt{d_k}$**：`Q @ Kᵀ` 其实就是把句子里所有词两两做一次点积打分；维度越高、求和越容易数字变大，所以除以 $\sqrt{d_k}$ 让分数稳在温和范围内。
 
 ---
 
-## 一、点积、柯西–施瓦茨不等式与高维方差缩放 $\sqrt{d_k}$
+## 一、点积（Dot Product）：生活里的“匹配度打分表”与几何投影
 
-**本节导读：先建立点积的代数/几何等价与柯西–施瓦茨不等式，再严格推导出为什么高维随机向量点积必须除以 $\sqrt{d_k}$ 才不会把 Softmax 梯度瞬间杀死。**
+**本节导读：别被“内积”这种学术名字唬住——你其实早就用过点积！本节用两个生活例子打通点积的代数算式与几何夹角。**
 
-### 1. 点积的双重面孔与柯西–施瓦茨不等式
+### 1. 生活例子：电影口味匹配打分
 
-给定两个 $d$ 维向量 $\mathbf{a}, \mathbf{b} \in \mathbb{R}^d$，它们的**点积（Dot / Inner Product）**定义与几何等价式为：
+假设我们用 3 个维度 `[科幻, 搞笑, 恐怖]` 给人的口味和电影属性打分：
+- 你的口味向量：$\mathbf{a} = (5,\; 3,\; 0)$（超爱科幻、喜欢搞笑、不看恐怖）
+- 电影《星际喜剧》：$\mathbf{b} = (4,\; 5,\; 0)$
+- 电影《午夜凶铃》：$\mathbf{c} = (0,\; 0,\; 5)$
 
-$$
-\mathbf{a} \cdot \mathbf{b} = \mathbf{a}^\top \mathbf{b} = \sum_{i=1}^{d} a_i b_i = \|\mathbf{a}\|_2\,\|\mathbf{b}\|_2\,\cos\theta
-$$
+怎么算你和一部电影的“总匹配分”？把每个维度的分数**对应相乘再全加起来**：
+- 你和《星际喜剧》的点积：$\mathbf{a} \cdot \mathbf{b} = 5\times 4 + 3\times 5 + 0\times 0 = \mathbf{35}$（绝配！）
+- 你和《午夜凶铃》的点积：$\mathbf{a} \cdot \mathbf{c} = 5\times 0 + 3\times 0 + 0\times 5 = \mathbf{0}$（毫无交集！）
 
-形象类比就是物理学里的**推箱子做功**：有效分力正是把 $\mathbf{a}$ 垂直投射到 $\mathbf{b}$ 上的**有向投影长度 $\|\mathbf{a}\|_2\cos\theta$**：
-- $\mathbf{a}\cdot\mathbf{b} > 0$（锐角）：方向协同；
-- $\mathbf{a}\cdot\mathbf{b} = 0$（$90^\circ$）：**正交（Orthogonal）**，两条特征相互独立；
-- $\mathbf{a}\cdot\mathbf{b} < 0$（钝角）：语义排斥对立。
-
-把几何式两端取绝对值，因为 $|\cos\theta| \le 1$，立刻白捡一条在概率论、优化理论和注意力分析里天天出现的神级不等式——**柯西–施瓦茨不等式（Cauchy–Schwarz Inequality）**：
+写成一般数学公式，对两根 $d$ 维向量 $\mathbf{a}$ 和 $\mathbf{b}$，**点积（Dot Product）**就是：
 
 $$
-|\mathbf{a} \cdot \mathbf{b}| \le \|\mathbf{a}\|_2 \, \|\mathbf{b}\|_2
+\mathbf{a} \cdot \mathbf{b} = \mathbf{a}^\top \mathbf{b} = a_1 b_1 + a_2 b_2 + \dots + a_d b_d = \sum_{i=1}^{d} a_i b_i
 $$
 
-等号成立当且仅当 $\mathbf{a}$ 与 $\mathbf{b}$ 共线（方向完全相同或相反）。两边同除 $\|\mathbf{a}\|_2\|\mathbf{b}\|_2$，不仅保证了**余弦相似度** $\cos\theta = \frac{\mathbf{a}\cdot\mathbf{b}}{\|\mathbf{a}\|_2\|\mathbf{b}\|_2}$ 永远严格被锁死在 $[-1, 1]$，还能一步推出**三角不等式**：
+### 2. 几何含义：推箱子做功与三种夹角
+
+在几何画板上，这个“相乘再相加”算出来的数，竟然精确等于两根箭头的**长度之积 × 夹角余弦**：
 
 $$
-\|\mathbf{a} + \mathbf{b}\|_2^2 = \|\mathbf{a}\|_2^2 + 2\mathbf{a}\cdot\mathbf{b} + \|\mathbf{b}\|_2^2 \le \|\mathbf{a}\|_2^2 + 2\|\mathbf{a}\|_2\|\mathbf{b}\|_2 + \|\mathbf{b}\|_2^2 = (\|\mathbf{a}\|_2 + \|\mathbf{b}\|_2)^2
+\mathbf{a} \cdot \mathbf{b} = \|\mathbf{a}\|\,\|\mathbf{b}\|\,\cos\theta
 $$
 
-即 $\|\mathbf{a} + \mathbf{b}\|_2 \le \|\mathbf{a}\|_2 + \|\mathbf{b}\|_2$（两边之和大于等于第三边的高维版本）。
+就像你斜着拉一根绳子推箱子：真正让箱子往前走的有效分力，正是把 $\mathbf{a}$ 垂直投射到前进方向 $\mathbf{b}$ 上的**影子长度 $\|\mathbf{a}\|\cos\theta$**！因此光看点积的正负号就能立刻判断两根箭头的相对方向：
+- **点积 $> 0$**（夹角 $< 90^\circ$）：方向大致相同，语义相近；
+- **点积 $= 0$**（夹角 $= 90^\circ$）：两根向量**互相垂直（正交）**，两条特征井水不犯河水；
+- **点积 $< 0$**（夹角 $> 90^\circ$）：方向大致相反，语义对立。
 
 <figure>
   <img src="/paper-radar/images/learn/02-matrix-multiplication-dot-product-and-projection/dot-product-projection-and-cosine.svg" alt="向量点积投影几何、余弦相似度以及高维随机向量点积方差随维度放大图" width="1600" height="900" loading="lazy" />
-  <figcaption>图 1：点积的几何投影含义与正交/反向三种情形（左），以及高维向量点积标准差随 √d 爆炸的定量演示——直接引出 Self-Attention 的 1/√d_k 缩放因子（右）。</figcaption>
+  <figcaption>图 1：点积的几何投影含义与正交/反向三种情形（左），以及高维向量点积标准差随 √d 增大的直观演示——引出 Self-Attention 除以 √d_k 的原因（右）。</figcaption>
 </figure>
 
-**怎么看懂图 1**：**左侧**把 $\mathbf{a}$ 向 $\mathbf{b}$ 做垂直投影，青色加粗线段就是有效投影 $\|\mathbf{a}\|\cos\theta$；**右侧**展示随着维度 $d$ 从 $1$ 涨到 $512$，独立标准随机向量的点积标准差如何按 $\sqrt{d}$ 线性扩张到 `22.6`，直接触发 Softmax 梯度消失危机。
-
-### 2. 严格推导：为什么 Transformer Attention 必须除以 $\sqrt{d_k}$？
-
-设单个注意力头里的查询向量 $\mathbf{q}$ 和键向量 $\mathbf{k}$ 都是 $d_k$ 维向量，各分量近似独立、均值 $0$、方差 $1$。计算点积 $s = \sum_{i=1}^{d_k} q_i k_i$ 的均值与方差：
-
-$$
-\begin{aligned}
-\mathbb{E}[q_i k_i] &= \mathbb{E}[q_i]\,\mathbb{E}[k_i] = 0, \\
-\mathrm{Var}(q_i k_i) &= \mathbb{E}[(q_i k_i)^2] - (\mathbb{E}[q_i k_i])^2 = \mathbb{E}[q_i^2]\,\mathbb{E}[k_i^2] = 1 \times 1 = 1, \\
-\mathrm{Var}(s) &= \sum_{i=1}^{d_k} \mathrm{Var}(q_i k_i) = d_k \implies \mathrm{Std}(s) = \sqrt{d_k}
-\end{aligned}
-$$
-
-如果 $d_k = 128$，原始点积标准差就是 $\sqrt{128} \approx 11.3$，随便就能蹦出 `+25` 或 `-20`。过 Softmax 时 $e^{25} \approx 7.2 \times 10^{10}$ 会让最大一项瞬间吃掉 `99.9999%` 概率，其余位置梯度全部归零（Softmax 饱和）！把点积除以 $\sqrt{d_k}$ 后：
-
-$$
-\mathrm{Var}\!\left(\frac{\mathbf{q}\cdot\mathbf{k}}{\sqrt{d_k}}\right) = \frac{1}{d_k}\,\mathrm{Var}(\mathbf{q}\cdot\mathbf{k}) = 1
-$$
-
-无论头维度是 64、128 还是 256，缩放后的 logits 永远稳定在单位方差附近。顺便思考一个进阶问题：**如果头维度本身是固定的，但输入分布方差因为训练后期权重膨胀变成了 $\sigma^2 \gg 1$ 怎么办？** 仅靠静态常量 $\sqrt{d_k}$ 已经压不住了——这就是为什么 Qwen3、Gemma-2/3 等新一代大模型会额外在点积前加上 **QK-Norm**（对 $\mathbf{q}, \mathbf{k}$ 先做 RMSNorm 把方差强行拉回 1，第 12 讲详解）！
+**怎么看懂图 1**：**左边**画出了向量 $\mathbf{a}$ 垂直到 $\mathbf{b}$ 上的青色影子线段，以及锐角、直角、钝角三种情况；**右边**展示了一个重要现象——当向量维度从 16 涨到 512，点积的波动范围会越来越宽，后面第 5 节马上用超简单的方法把它讲透。
 
 ---
 
-## 二、正交投影矩阵与 Gram–Schmidt 正交化：把任意向量拆成“信号 + 正交残差”
+## 二、余弦相似度与简单投影：搜索排名的核心秘密
 
-**本节导读：只知道“投影长度”还不够，在特征消融（如机械可解释性抹除某方向）、最小二乘拟合和正交化优化器里，我们需要把投影写成显式向量和显式矩阵 $P$。**
+**本节导读：点积虽然好用，但容易被“特别长的向量”占便宜。本节用一个小例子对比点积和余弦相似度，再手算一个最直观的二维“影子投影”。**
 
-### 1. 向量投影公式与正交分解定理
+### 1. 为什么搜索“最相似的文章”要用余弦相似度？
 
-要把向量 $\mathbf{a}$ 垂直投影到非零向量 $\mathbf{b}$ 所在的直线上，投影向量 $\mathbf{p}$ 的方向就是单位向量 $\hat{\mathbf{b}} = \frac{\mathbf{b}}{\|\mathbf{b}\|_2}$，长度是 $\|\mathbf{a}\|_2\cos\theta = \frac{\mathbf{a}\cdot\mathbf{b}}{\|\mathbf{b}\|_2}$，两者一乘：
+假设你有三根向量：$\mathbf{a} = (1, 1)$（用户提问），$\mathbf{b} = (2, 2)$（完美匹配的短答案），$\mathbf{c} = (10, 0)$（跑偏了一半但数值特别大的长文本）。
+- **直接比点积**：$\mathbf{a}\cdot\mathbf{b} = 4$，而 $\mathbf{a}\cdot\mathbf{c} = 10$ —— 跑偏的 $\mathbf{c}$ 居然反超了！
+- **换成余弦相似度（除以两根向量各自的长度）**：
+  $$
+  \cos\theta = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|\,\|\mathbf{b}\|} \in [-1, 1]
+  $$
+  - $\cos(\mathbf{a}, \mathbf{b}) = \frac{4}{\sqrt{2}\times\sqrt{8}} = \frac{4}{4} = \mathbf{1.0}$（100% 同方向满分！）
+  - $\cos(\mathbf{a}, \mathbf{c}) = \frac{10}{\sqrt{2}\times 10} \approx \mathbf{0.707}$（立刻现出原形！）
+
+把上一讲学过的**单位向量归一化**联系起来看就更爽了：**如果提前把所有向量都除以自己长度变成单位向量（$\|\mathbf{a}\|=\|\mathbf{b}\|=1$），那点积和余弦相似度就完全变成同一个式子了！** 这就是所有向量数据库（RAG 检索）标准做法的底层逻辑。
+
+### 2. 手算一次“影子投影”：把向量拆成顺路分量 + 垂直分量
+
+假如太阳从正上方垂直照下来，向量 $\mathbf{a} = (2, 3)$ 落在方向 $\mathbf{b} = (1, 1)$ 上的**影子向量 $\mathbf{p}$** 是多少？公式非常直观（先算点积占比，再乘方向 $\mathbf{b}$）：
 
 $$
-\mathbf{p} = \mathrm{proj}_{\mathbf{b}}(\mathbf{a}) = \left(\frac{\mathbf{a}^\top \mathbf{b}}{\mathbf{b}^\top \mathbf{b}}\right)\mathbf{b} = \underbrace{\left(\frac{\mathbf{b}\mathbf{b}^\top}{\mathbf{b}^\top \mathbf{b}}\right)}_{P \in \mathbb{R}^{d \times d}} \mathbf{a}
+\mathbf{p} = \frac{\mathbf{a} \cdot \mathbf{b}}{\mathbf{b} \cdot \mathbf{b}} \, \mathbf{b}
 $$
 
-盯紧括号里那个 **秩-1 投影矩阵 $P = \frac{\mathbf{b}\mathbf{b}^\top}{\|\mathbf{b}\|_2^2}$**！它拥有两条标志性的代数指纹：
-1. **对称性**：$P^\top = P$；
-2. **幂等性（Idempotent）**：$P^2 = P$——直观到爆：一个点已经被垂直拍扁到直线上之后，你再拍一次它纹丝不动！
+代入数字 3 秒算出：
+- $\mathbf{a}\cdot\mathbf{b} = 2\times 1 + 3\times 1 = 5$，$\mathbf{b}\cdot\mathbf{b} = 1^2 + 1^2 = 2$；
+- 影子向量 $\mathbf{p} = \frac{5}{2}(1, 1) = \mathbf{(2.5,\; 2.5)}$；
+- 剩下的垂直分量 $\mathbf{r} = \mathbf{a} - \mathbf{p} = (2-2.5,\; 3-2.5) = \mathbf{(-0.5,\; 0.5)}$。
 
-接着定义**正交残差（Orthogonal Residual）** $\mathbf{r} = \mathbf{a} - \mathbf{p} = (I - P)\mathbf{a}$。轻松验算：
-$$
-\mathbf{r}^\top \mathbf{b} = \mathbf{a}^\top \mathbf{b} - \frac{\mathbf{a}^\top \mathbf{b}}{\mathbf{b}^\top \mathbf{b}}(\mathbf{b}^\top \mathbf{b}) = 0 \implies \mathbf{r} \perp \mathbf{b}
-$$
-**这就完成了正交分解**：任何向量 $\mathbf{a}$ 都能唯一拆成“沿着 $\mathbf{b}$ 的分量 $\mathbf{p}$”加上“彻底剥离了 $\mathbf{b}$ 影响的垂直残差 $\mathbf{r}$”！
-
-> [!TIP]
-> **直连前沿机械可解释性（Direction Ablation / 越狱消融）**：近年的大模型安全研究发现，大模型的“拒绝回答（Refusal）”机制往往对应激活空间里一根特定方向 $\hat{\mathbf{d}}$。怎么在不破坏模型其他能力的情况下抹除这条方向？只需在每层前向传播里对隐状态执行一次**正交投影残差操作** $\mathbf{h} \leftarrow \mathbf{h} - (\mathbf{h}\cdot\hat{\mathbf{d}})\hat{\mathbf{d}} = (I - \hat{\mathbf{d}}\hat{\mathbf{d}}^\top)\mathbf{h}$，就能精准把沿着 $\hat{\mathbf{d}}$ 的信号清零！
-
-### 2. 手算实战：Gram–Schmidt 正交化（两步把歪斜基掰成正交基）
-
-给你两根不垂直的向量 $\mathbf{a}_1 = \begin{pmatrix}3\\4\end{pmatrix}$、$\mathbf{a}_2 = \begin{pmatrix}1\\0\end{pmatrix}$，怎么构造出张成同一平面的标准正交基 $\{\mathbf{q}_1, \mathbf{q}_2\}$？
-1. **第一步（标准化第 1 根）**：$\|\mathbf{a}_1\|_2 = 5 \implies \mathbf{q}_1 = \frac{1}{5}\begin{pmatrix}3\\4\end{pmatrix} = \begin{pmatrix}0.6\\0.8\end{pmatrix}$；
-2. **第二步（从 $\mathbf{a}_2$ 里减去它在 $\mathbf{q}_1$ 上的投影，再归一化）**：
-   - 先算投影系数：$\mathbf{a}_2 \cdot \mathbf{q}_1 = 1\times 0.6 + 0\times 0.8 = 0.6$；
-   - 减去平行分量得垂直残差：$\mathbf{r}_2 = \mathbf{a}_2 - 0.6\,\mathbf{q}_1 = \begin{pmatrix}1\\0\end{pmatrix} - \begin{pmatrix}0.36\\0.48\end{pmatrix} = \begin{pmatrix}0.64\\-0.48\end{pmatrix}$；
-   - 算残差长度 $\|\mathbf{r}_2\|_2 = \sqrt{0.64^2 + (-0.48)^2} = 0.8$，除以长度得 **$\mathbf{q}_2 = \begin{pmatrix}0.8\\-0.6\end{pmatrix}$**！
-3. **验算**：$\mathbf{q}_1 \cdot \mathbf{q}_2 = 0.6\times 0.8 + 0.8\times(-0.6) = 0$，且 $\|\mathbf{q}_1\|_2 = \|\mathbf{q}_2\|_2 = 1$！这就是大名鼎鼎的 **QR 分解**（$A = QR$）背后的核心算法。
+验算一下：$\mathbf{p} \cdot \mathbf{r} = 2.5\times(-0.5) + 2.5\times 0.5 = 0$ —— 影子和剩余部分**严格垂直**！这意味着任何一根向量，都能干净利落地拆成“跟目标方向一致的部分”和“跟目标方向彻底无关的部分”。
 
 ---
 
-## 三、矩阵乘法 $C = AB$ 的三种视角、代数律与分块矩阵乘法
+## 三、矩阵乘法全攻略：形状口诀、手算示例与 3 条防踩坑铁律
 
-**本节导读：同样一个 $C = AB$，掌握三种视角能读懂模型公式，而掌握“分块矩阵乘法”则能直接看透千卡分布式张量并行（TP）和 FlashAttention 硬件加速的数学根基！**
+**本节导读：矩阵乘法并不是把两张表格对应格子相乘！本节从零教会你最稳妥的手算法、三种理解视角，以及写代码最容易出错的 3 条运算规则。**
 
-设 $A \in \mathbb{R}^{m \times r}$、$B \in \mathbb{R}^{r \times n}$，结果 $C = AB \in \mathbb{R}^{m \times n}$。
+### 1. 先背死最稳的形状匹配口诀
 
-### 1. 三种大师级视角
+设左矩阵 $A$ 是 **`m 行 × k 列`**，右矩阵 $B$ 是 **`k 行 × n 列`**：
+- **能不能乘？** 看挨在一起的中间两个数字——**左矩阵的列数，必须严格等于右矩阵的行数**（都是 `k`），否则根本不能乘！
+- **乘出来是什么形状？** 中间的 `k` 消掉，留下外圈的 **`m 行 × n 列`**！
 
-1. **视角 1：行 × 列内积视角（逐个打分表）**
-   $$
-   C_{ij} = \mathbf{a}_{i,:} \cdot \mathbf{b}_{:,j} = \sum_{k=1}^{r} A_{ik} B_{kj}
-   $$
-   $A$ 是 $m$ 位考官（行），$B$ 是 $n$ 位考生（列），一口气填满 $m \times n$ 两两成绩单——**直接对应 Self-Attention 的 $Q K^\top$**！
-2. **视角 2：列/行线性组合视角（按配方调鸡尾酒）**
-   $$
-   \mathbf{c}_{:,j} = \sum_{k=1}^{r} B_{kj}\, \mathbf{a}_{:,k}, \qquad \mathbf{c}_{i,:} = \sum_{k=1}^{r} A_{ik}\, \mathbf{b}_{k,:}
-   $$
-   结果矩阵的每一行，都是把 $B$ 的所有行按 $A$ 对应那一行的权重加权混合——**直接对应 Attention 的 $P V$（按注意力概率加权混合所有词的 Value）**！
-3. **视角 3：外积之和视角（把大矩阵拆成 $r$ 张秩-1 图层）**
-   $$
-   A B = \sum_{k=1}^{r} \mathbf{a}_{:,k}\, \mathbf{b}_{k,:}
-   $$
-   一列 `[m, 1]` 乘以一行 `[1, n]` 拼出一张秩-1 完整图层，$AB$ 就是 $r$ 张基础图层的叠加——**直接通向第 03 讲 SVD 与 LoRA ($\Delta W = BA$)**！
+$$
+\underbrace{A}_{[m \times \mathbf{k}]} \times \underbrace{B}_{[\mathbf{k} \times n]} = \underbrace{C}_{[m \times n]}
+$$
+
+### 2. 亲手算完一个 `2 × 3` 乘 `3 × 2` 的小例子
+
+怎么填结果矩阵 $C$ 里的第 $i$ 行、第 $j$ 列那个格子？一句话：**拿左矩阵 $A$ 的第 $i$ 行，跟右矩阵 $B$ 的第 $j$ 列做一次点积！**
+
+$$
+\begin{pmatrix} 1 & 2 & 3 \\ 4 & 0 & 1 \end{pmatrix}_{2 \times 3}
+\begin{pmatrix} 2 & 1 \\ 0 & 3 \\ 1 & 0 \end{pmatrix}_{3 \times 2}
+=
+\begin{pmatrix}
+1\cdot 2 + 2\cdot 0 + 3\cdot 1 & 1\cdot 1 + 2\cdot 3 + 3\cdot 0 \\
+4\cdot 2 + 0\cdot 0 + 1\cdot 1 & 4\cdot 1 + 0\cdot 3 + 1\cdot 0
+\end{pmatrix}
+=
+\begin{pmatrix} 5 & 7 \\ 9 & 4 \end{pmatrix}_{2 \times 2}
+$$
+
+跟着核对一下右上角那个 `7`：左边第 1 行 `(1, 2, 3)` 和右边第 2 列 `(1, 3, 0)` 对应相乘相加 $1\times 1 + 2\times 3 + 3\times 0 = 7$，是不是一下子就稳了？
+
+### 3. 矩阵乘法的三种实用视角（看懂大模型公式的万能钥匙）
+
+同样一个 $C = AB$，除了刚才的“左行乘右列”，在大模型里还会频繁用到另外两种看它的方式（对照图 2 左面板）：
+1. **视角 1 · 内积打分表**：把 $A$ 的每一行当考官、$B$ 的每一列当考生，一次性算出所有人的两两匹配分——**对应 Attention 里的 $QK^\top$**！
+2. **视角 2 · 按权重调配混合**：$C$ 的每一行，其实是把 $B$ 的所有行按照 $A$ 对应那一行的数字当权重比例混合出来的——**对应 Attention 算完概率 $P$ 后乘以值矩阵 $PV$**（把句子里所有词的信息按注意力比例混合成新词向量）！
+3. **视角 3 · 小图层叠加（外积之和）**：拿 $A$ 的第 1 列乘 $B$ 的第 1 行拼出一张极简图层，再把 $k$ 张这样的小图层叠在一起——**直接通向下一讲的“用极少参数微调大模型的 LoRA”**！
 
 <figure>
   <img src="/paper-radar/images/learn/02-matrix-multiplication-dot-product-and-projection/three-views-of-matmul-and-attention-example.svg" alt="矩阵乘法的三种视角及 3 词猫吃鱼 QK^T 注意力分数矩阵手算图解" width="1600" height="900" loading="lazy" />
   <figcaption>图 2：矩阵乘法的内积、列混合、秩-1 外积三种核心视角（左），以及用“猫 吃 鱼” 3 个 2 维词向量手算出第一张 3×3 Self-Attention 相似度矩阵（右）。</figcaption>
 </figure>
 
-**怎么看懂图 2**：左图把同一次矩阵乘拆出三种脑内画面，右图紧接着给出 3 词 Attention 的完整手算实例。
+**怎么看懂图 2**：左面三张卡片帮你建立多视角直觉，右面紧接着就是我们下一节要手算的“猫 吃 鱼”注意力实战！
 
-### 2. 必须刻进 DNA 的三条代数铁律
+### 4. 新手必背的 3 条防踩坑运算规则
 
-- **不满足交换律**：通常 $AB \ne BA$（线性变换先后顺序不可互换）；
-- **满足结合律**：$(AB)C = A(BC)$——**极其重要！** 换一下括号顺序结果完全不变，但计算量可能差出一百万倍（第 03 讲 DeepSeek MLA 权重吸收、第 04 讲反向传播 VJP、以及线性注意力从 $O(L^2 d)$ 降到 $O(L d^2)$ 全靠结合律换括号！）；
-- **转置穿脱律（穿袜子脱鞋法则）**：
-  $$
-  (AB)^\top = B^\top A^\top, \qquad (AB)^{-1} = B^{-1} A^{-1}
-  $$
-  先穿袜子再穿鞋，脱的时候必须先脱鞋再脱袜子——转置和求逆都要把乘积顺序**倒过来**！
-
-### 3. 分块矩阵乘法（Block Matrix Multiplication）：千卡并行与 FlashAttention 的数学合法性
-
-把两个大矩阵像切豆腐一样按兼容边界切成子块，例如：
-
-$$
-A = \begin{pmatrix} A_1 & A_2 \end{pmatrix}, \qquad B = \begin{pmatrix} B_1 \\ B_2 \end{pmatrix} \implies AB = A_1 B_1 + A_2 B_2
-$$
-
-或者把右矩阵按列切开：
-
-$$
-A \begin{pmatrix} B_1 & B_2 \end{pmatrix} = \begin{pmatrix} A B_1 & A B_2 \end{pmatrix}
-$$
-
-**这寥寥两行分块公式，直接撑起了现代大模型基础设施的两座大山**：
-1. **Megatron-LM 张量并行（Tensor Parallelism，第 31 讲）**：一层巨大的 FFN 有两个连续矩阵乘 $Y = \sigma(X W_1) W_2$。把 $W_1 = [W_{1,a} \mid W_{1,b}]$ **按列切两半**分到 GPU 0 和 GPU 1 各自算 $H_a = \sigma(XW_{1,a})$ 和 $H_b = \sigma(XW_{1,b})$（因为逐元素激活互不干扰，完全零通信！）；再把 $W_2 = \begin{pmatrix} W_{2,a} \\ W_{2,b} \end{pmatrix}$ **按行切两半**，两张卡分别算 $H_a W_{2,a}$ 和 $H_b W_{2,b}$，最后做一次 **`AllReduce` 相加**就精确还原出 $H_a W_{2,a} + H_b W_{2,b} = Y$！
-2. **GPU 矩阵分块计算（Tiling）与 FlashAttention（第 32 讲）**：GPU 芯片上的高速 SRAM 只有几十 MB，装不下整张 `8192 × 8192` 的注意力矩阵。全靠分块矩阵乘法，把 $Q, K, V$ 切成 $128 \times 128$ 的小豆腐块（Tiles）分批搬进 SRAM 算完再累加，既保证数学结果比特级等价，又省掉了几十 GB 的显存读写！
+普通数字乘法习惯了 $3 \times 5 = 5 \times 3$，到了矩阵世界一定要当心这 3 条规矩：
+1. **绝对不能随便交换顺序（$AB \ne BA$）**：
+   - 生活类比：先“向右转 $90^\circ$”再“往前走 1 步”，和先“往前走 1 步”再“向右转 $90^\circ$”，最后站在房间里的位置完全不同！在神经网络里，矩阵乘法的先后顺序就是一层一层计算的次序，顺序不能颠倒。
+2. **括号可以随便换（结合律：$(AB)C = A(BC)$）**：
+   - 只要不改变 $A, B, C$ 从左到右的顺序，先算前两个还是先算后两个，结果**一模一样**！但算起来快慢可能差上百倍（比如后面算连乘 `[1000, 10] × [10, 1000] × [1000, 10]` 时，先乘后两个只需要算极小的 `10×10` 矩阵！）。
+3. **整体转置要“倒序”（穿袜子脱鞋法则）**：
+   $$
+   (AB)^\top = B^\top A^\top
+   $$
+   记住口诀：**先穿袜子再穿鞋，脱的时候必须先脱鞋再脱袜子**！这个公式在推导第 04 讲反向传播梯度时会经常用到。
 
 ---
 
 ## 四、手算实战：亲手算出你的第一张 Self-Attention 分数矩阵
 
-**本节导读：不写一行框架代码，拿笔用 3 个词 × 2 维向量完成一次从 $Q, K$ 到注意力分数 $S = QK^\top$ 的完整矩阵乘法，体会 GPU Tensor Core 每天干的活。**
+**本节导读：不写一行复杂框架代码，用 3 个词 × 2 维向量体会一次矩阵乘法如何让句子里的每个词同时找到彼此的关联，再轻松搞懂除以 $\sqrt{d_k}$ 的秘密。**
 
-输入一句 3 个词的话：**“猫 吃 鱼”**（$T = 3$）。经过线性投影得到二维特征 `[动作性, 动物/食性]` 下的 $Q, K \in \mathbb{R}^{3 \times 2}$：
+假设输入一句话只有 3 个词：**“猫 吃 鱼”**（$T = 3$）。每个词有 2 维特征 `[动作性, 动物/食性]`，经过投影得到查询矩阵 $Q \in \mathbb{R}^{3 \times 2}$ 与键矩阵 $K \in \mathbb{R}^{3 \times 2}$：
 
 $$
 Q = \begin{pmatrix}
@@ -209,7 +190,7 @@ K = \begin{pmatrix}
 \begin{matrix}\leftarrow \text{猫} \\ \leftarrow \text{吃} \\ \leftarrow \text{鱼}\end{matrix}
 $$
 
-将 $K$ 转置为 $K^\top \in \mathbb{R}^{2 \times 3}$，执行一次矩阵乘法 $S = Q K^\top$：
+现在要让句中**每个词都问一遍所有词**：“你跟我有多相关？” 两个矩阵都是 `3 × 2`，直接乘形状对不上，所以把右边的 $K$ **转置**成 `2 × 3` 的 $K^\top$，做一次矩阵乘法 $S = Q K^\top$：
 
 $$
 S = Q K^\top =
@@ -236,156 +217,116 @@ S = Q K^\top =
 \end{pmatrix}
 $$
 
-看第 2 行（“吃”）：它对“猫”的关联分是 `2`、对自身 `4`、对“鱼” `4`——成功抓住了动作的主语和宾语！下一步除以 $\sqrt{d_k} = \sqrt{2} \approx 1.414$、逐行做 Softmax 变成加和为 `1` 的概率矩阵 $P$，再按**视角 2**乘以 $V$，就完成了整套 Self-Attention！
+看看这张刚算出来的 `3 × 3` 分数表（第 $i$ 行第 $j$ 列 = 第 $i$ 个词对第 $j$ 个词的关注度）：
+- **第 2 行（“吃”）**：对“猫”分数是 `2`、对“吃”自身 `4`、对“鱼”也是 `4`——动作“吃”成功同时关联到了主语“猫”和宾语“鱼”！
+- **第 1 行（“猫”）和第 3 行（“鱼”）**：互相关注分数高达 `4`，而跟纯动作维度的关联低得多！
+
+### 通俗看懂：为什么 Attention 算完 $QK^\top$ 还要除以 $\sqrt{d_k}$？
+
+拿一个最直观的比喻：**抛硬币算总分**。假设正面 `+1` 分、反面 `-1` 分：
+- 只抛 **1 次**，你的得分只在 `-1` 到 `+1` 之间，很温和；
+- 连续抛 **100 次**把得分全加起来，虽然平均还是 `0`，但随随便便就能波动到 `+15` 或 `-18`（统计学规律：把 $d_k$ 个独立随机小数字加在一起，总分的典型波动幅度会放大 **$\sqrt{d_k}$ 倍**！）。
+
+高维向量算点积 $q_1 k_1 + q_2 k_2 + \dots + q_{d_k} k_{d_k}$ 正是在把 $d_k$ 个随机小乘积全加在一起！当维度 $d_k = 128$ 时，点积分数动不动就飙到 `+25` 或 `-20`。等会儿把这么极端的分数送进 Softmax 算百分比权重时（指数函数 $e^{25}$ 是个天文数字！），最大那一项会直接吃掉 `99.9999%` 的注意力，其他词全变成 `0`，模型就没法平滑学习了。
+
+解决办法特别简单——**把点积温柔地除以 $\sqrt{d_k}$**，把分数波动重新拉回温和的 `1` 左右：
+
+$$
+\text{Scaled Score} = \frac{Q K^\top}{\sqrt{d_k}}
+$$
+
+这就是 Transformer 经典公式里那个看似神秘的分母 $\sqrt{d_k}$ 的全部真相！
 
 ---
 
-## 五、算力与显存硬核账本：$2mkn$ FLOPs、GEMM vs GEMV 与 Roofline 直觉
-
-**本节导读：同样是矩阵乘法，为什么大模型首字处理（Prefill）能跑满 GPU 算力，而一个字一个字往外蹦（Decode）时 GPU 利用率常常不到 5%？本节用两行小学算数把硬件瓶颈算得明明白白。**
-
-### 1. 一次矩阵乘法究竟要做多少次浮点运算（FLOPs）？
-
-计算 $C = A B$（$A \in \mathbb{R}^{m \times k},\; B \in \mathbb{R}^{k \times n}$）：
-- 结果矩阵 $C$ 共有 **$m \times n$** 个元素；
-- 每个元素是两个 $k$ 维向量的点积，需要 **$k$ 次乘法 + $(k-1)$ 次加法 $\approx 2k$ 次浮点运算**；
-- 因此整次矩阵乘法的总浮点运算量精确约等于：
-
-$$
-\mathrm{FLOPs}(A_{m\times k} \cdot B_{k \times n}) \approx 2 m k n
-$$
-
-### 2. 算术强度（Arithmetic Intensity）：一眼拆穿 Prefill vs Decode 的天壤之别
-
-现代 GPU（如 H100）的计算速度快得惊人（BF16 算力 `989 TFLOPS`），但从显存 HBM 搬数据到计算核的带宽相对慢得多（`3.35 TB/s`）。两者一除，得出 H100 的**算力/带宽拐点（Ridge Point）**：
-$$\frac{989 \times 10^{12} \text{ FLOP/s}}{3.35 \times 10^{12} \text{ Byte/s}} \approx \mathbf{295 \text{ FLOPs/Byte}}$$
-也就是说：**从显存每搬进 1 字节数据，你至少要做 295 次浮点运算，才配把 GPU 算力喂饱！** 低于这个数值，计算核就在干等显存送数据（**Memory-Bound 显存带宽受限**）。
-
-现在对比大模型推理的两个阶段（假设权重矩阵 $W$ 是 `4096 × 4096`，BF16 占 `2 × 4096 × 4096 ≈ 33.6 MB`）：
-1. **Prefill 阶段（一次并行吞下 $m = 1024$ 个输入词元，矩阵×矩阵 GEMM）**：
-   - 搬运数据量：权重 `33.6 MB` + 输入输出约 `16.8 MB` $\approx 50.4\text{ MB}$；
-   - 计算量：$2 \times 1024 \times 4096 \times 4096 \approx 34.4\text{ GFLOPs}$；
-   - **算术强度** $\approx 34.4\times 10^9 / 50.4\times 10^6 \approx \mathbf{682 \text{ FLOPs/Byte}} \gg 295$ —— **妥妥的 Compute-Bound（算力受限），GPU 火力全开！**
-2. **Decode 阶段（batch=1 每次只吐 $m = 1$ 个新词，向量×矩阵 GEMV）**：
-   - 搬运数据量：为了算这 1 个词，照样得把整张 `33.6 MB` 权重从 HBM 完整搬一遍！
-   - 计算量：$2 \times 1 \times 4096 \times 4096 \approx 33.6\text{ MFLOPs}$；
-   - **算术强度** $\approx 33.6\times 10^6 / 33.6\times 10^6 = \mathbf{1.0 \text{ FLOPs/Byte}} \ll 295$ —— **极端 Memory-Bound！99% 的时间 GPU 都在等显存把权重搬进来！**
-
-你看，仅仅用一条 $2mkn$ 矩阵乘法账本，你就已经彻底悟透了为什么 **Continuous Batching（凑大 $m$）**、**权重量化（把 2 字节压成 0.5 字节的 NVFP4）** 和 **投机解码（一次前向同时验证 5–7 个草稿词把 $m$ 从 1 变 7）** 是大模型推理加速的三大圣杯！
-
----
-
-## 六、综合 PyTorch 验证实验：Attention 手算、正交投影分解与张量并行分块验证
+## 五、20 行新手友好 PyTorch 上手练习
 
 ```python
 import torch
+import torch.nn.functional as F
 
-torch.manual_seed(0)
+# 1. 点积 vs 余弦相似度（验证为什么长向量会在点积里占便宜）
+a = torch.tensor([1.0, 1.0])
+b = torch.tensor([2.0, 2.0])   # 和 a 完全同方向
+c = torch.tensor([10.0, 0.0])  # 方向偏了 45°，但特别长
+print("1. 点积: a·b =", (a @ b).item(), "| a·c =", (a @ c).item())
+print("   余弦相似度: cos(a,b) =", f"{F.cosine_similarity(a, b, dim=0).item():.3f}",
+      "| cos(a,c) =", f"{F.cosine_similarity(a, c, dim=0).item():.3f}")
 
-# 1. 验证“猫 吃 鱼”手算 QK^T 与高维方差放大
+# 2. 验证矩阵乘法顺序不能乱换 (AB != BA) 与转置倒序 (AB)^T = B^T A^T
+A = torch.tensor([[1.0, 2.0], [0.0, 1.0]])
+B = torch.tensor([[0.0, -1.0], [1.0, 0.0]])
+print("2. AB == BA ?", torch.equal(A @ B, B @ A))
+print("   (AB)^T == B^T A^T ?", torch.allclose((A @ B).T, B.T @ A.T))
+
+# 3. 亲手验证“猫 吃 鱼” QK^T 打分与除以 sqrt(d_k) 的稳幅效果
 Q = torch.tensor([[0.0, 2.0], [2.0, 1.0], [0.0, 2.0]])
 K = torch.tensor([[0.0, 2.0], [2.0, 0.0], [1.0, 2.0]])
-print("=== 1. 手算验证 QK^T ===\n", Q @ K.T)
+print("3. 手算验证 QK^T:\n", Q @ K.T)
 
 for d in [16, 128, 512]:
-    q, k = torch.randn(10000, d), torch.randn(10000, d)
+    q, k = torch.randn(5000, d), torch.randn(5000, d)
     raw = (q * k).sum(dim=-1)
     scaled = raw / (d ** 0.5)
-    print(f"d={d:3d} | 原始点积 Std={raw.std():.2f} (理论 √d={d**0.5:.2f}) | 缩放后 Std={scaled.std():.2f}")
-
-# 2. 验证正交投影矩阵 P 的幂等性 (P^2 = P) 与残差正交性 (r ⊥ b)
-print("\n=== 2. 正交投影与 Gram-Schmidt 验证 ===")
-a = torch.tensor([1.0, 0.0])
-b = torch.tensor([3.0, 4.0])
-P = torch.outer(b, b) / (b @ b)
-p = P @ a
-r = a - p
-print("P^2 == P 误差:", (P @ P - P).abs().max().item())
-print("投影 p =", p.tolist(), "| 正交残差 r =", r.tolist(), "| 验证 r·b =", f"{(r @ b).item():.6f}")
-
-# 3. 验证 Megatron-LM 风格分块张量并行 (列切 W1 + 行切 W2) 与完整计算完全等价
-print("\n=== 3. 分块矩阵乘法（张量并行 TP）精确等价验证 ===")
-X = torch.randn(4, 16)
-W1 = torch.randn(16, 32)
-W2 = torch.randn(32, 16)
-
-# 单卡完整前向：Y = ReLU(X W1) W2
-Y_full = torch.relu(X @ W1) @ W2
-
-# 模拟 2 卡张量并行：W1 按列切，W2 按行切，中间完全无需通信，最后 AllReduce 相加
-W1_a, W1_b = W1.chunk(2, dim=1)  # 各 [16, 16]
-W2_a, W2_b = W2.chunk(2, dim=0)  # 各 [16, 16]
-Y_gpu0 = torch.relu(X @ W1_a) @ W2_a
-Y_gpu1 = torch.relu(X @ W1_b) @ W2_b
-Y_tp = Y_gpu0 + Y_gpu1
-print("2 卡张量并行 vs 单卡完整计算最大误差:", (Y_full - Y_tp).abs().max().item())
+    print(f"   维度 d={d:3d} | 原始点积波动={raw.std():.2f} | 除以 √d 后={scaled.std():.2f}")
 ```
 
 ---
 
-## 分梯度自测思考题
+## 循序渐进自测练习题
 
 <details class="thought-question">
-<summary>1. 【形状与维度】已知 $Q$ 形状为 `[B, H, T, d_k]`，$K$ 形状为 `[B, H, T, d_k]`，$V$ 形状为 `[B, H, T, d_v]`。写出计算 $S = Q K^\top$ 和 $O = \mathrm{softmax}(S/\sqrt{d_k}) V$ 时各步的精确输出形状，并用 `torch.einsum` 写出这两步。</summary>
+<summary>1. 【点积与夹角手算】已知三根向量 $\mathbf{u} = (2, 1, -1)$、$\mathbf{v} = (1, 1, 3)$、$\mathbf{w} = (-4, -2, 2)$。分别计算 $\mathbf{u}\cdot\mathbf{v}$ 和 $\mathbf{u}\cdot\mathbf{w}$，判断它们各自是同向、垂直还是反向？</summary>
 <div class="thought-answer">
 
-- $S = Q K^\top$：将 `K` 最后两维转置成 `[B, H, d_k, T]`，与 `Q` 相乘消去 `d_k`，得 **`[B, H, T, T]`**；`einsum` 写法：`torch.einsum("bhtd,bhsd->bhts", Q, K)`。
-- $O = P V$：概率矩阵 $P$ 形状为 `[B, H, T, T]`，乘以 `V` (`[B, H, T, d_v]`) 消去第二个 `T` 维（即被关注词元维 `s`），得 **`[B, H, T, d_v]`**；`einsum` 写法：`torch.einsum("bhts,bhsv->bhtv", P, V)`。
+- $\mathbf{u}\cdot\mathbf{v} = 2\times 1 + 1\times 1 + (-1)\times 3 = 2 + 1 - 3 = \mathbf{0}$ $\implies$ 两者**严格垂直（正交）**！
+- $\mathbf{u}\cdot\mathbf{w} = 2\times(-4) + 1\times(-2) + (-1)\times 2 = -8 - 2 - 2 = \mathbf{-12}$ $\implies$ 注意 $\mathbf{w} = -2\mathbf{u}$，两者**完全反方向**（余弦相似度等于 `-1.0`）！
 
 </div>
 </details>
 
 <details class="thought-question">
-<summary>2. 【正交投影手算】给定向量 $\mathbf{a} = (2, 3, 1)^\top$ 和方向 $\mathbf{b} = (1, 1, 0)^\top$，请手算：(a) $\mathbf{a}$ 投射到 $\mathbf{b}$ 上的投影向量 $\mathbf{p}$；(b) 从 $\mathbf{a}$ 中彻底剥离 $\mathbf{b}$ 方向后剩下的正交残差 $\mathbf{r}$；(c) 检验 $\|\mathbf{p}\|_2^2 + \|\mathbf{r}\|_2^2$ 是否精确等于 $\|\mathbf{a}\|_2^2$（高维勾股定理）。</summary>
+<summary>2. 【矩阵乘法形状判定】假设有四个矩阵：$A$ (`3 × 4`)、$B$ (`4 × 2`)、$C$ (`2 × 3`)、$D$ (`3 × 5`)。请问：(a) $AB$ 能乘吗？形状多少？(b) $BA$ 能乘吗？(c) $A B C D$ 连乘完最终形状是多少？</summary>
 <div class="thought-answer">
 
-- **(a)** $\mathbf{a}\cdot\mathbf{b} = 2\cdot 1 + 3\cdot 1 + 1\cdot 0 = 5$，$\|\mathbf{b}\|_2^2 = 1^2 + 1^2 + 0^2 = 2$，所以：
+- **(a)** `[3, 4] × [4, 2]` 中间都是 `4`，**能乘**，结果形状 **`[3, 2]`**；
+- **(b)** `[4, 2] × [3, 4]` 中间是 `2` 和 `3` 对不上，**不能乘**！
+- **(c)** 顺着消去中间相同维度：`[3, 4] × [4, 2] × [2, 3] × [3, 5]` $\to$ 最终留下最外两头的 **`[3, 5]`**！
+
+</div>
+</details>
+
+<details class="thought-question">
+<summary>3. 【矩阵手算】亲手算一下 $\begin{pmatrix} 1 & 3 \\ 2 & 0 \end{pmatrix} \begin{pmatrix} 2 & -1 \\ 1 & 4 \end{pmatrix}$ 的结果，再把两个矩阵调换顺序算一遍，亲自验证 $AB \ne BA$。</summary>
+<div class="thought-answer">
+
+- **$AB$**：
   $$
-  \mathbf{p} = \frac{5}{2}\begin{pmatrix}1\\1\\0\end{pmatrix} = \begin{pmatrix}2.5\\2.5\\0\end{pmatrix}
+  \begin{pmatrix} 1\cdot 2 + 3\cdot 1 & 1\cdot(-1) + 3\cdot 4 \\ 2\cdot 2 + 0\cdot 1 & 2\cdot(-1) + 0\cdot 4 \end{pmatrix} = \begin{pmatrix} 5 & 11 \\ 4 & -2 \end{pmatrix}
   $$
-- **(b)** $\mathbf{r} = \mathbf{a} - \mathbf{p} = (2-2.5,\; 3-2.5,\; 1-0)^\top = (-0.5,\; 0.5,\; 1)^\top$。验证正交：$\mathbf{r}\cdot\mathbf{b} = -0.5 + 0.5 + 0 = 0$。
-- **(c)** $\|\mathbf{p}\|_2^2 = 6.25 + 6.25 = 12.5$，$\|\mathbf{r}\|_2^2 = 0.25 + 0.25 + 1 = 1.5$，两者之和 $12.5 + 1.5 = 14$，而 $\|\mathbf{a}\|_2^2 = 2^2 + 3^2 + 1^2 = 14$——高维勾股定理严丝合缝！
+- **$BA$**：
+  $$
+  \begin{pmatrix} 2\cdot 1 + (-1)\cdot 2 & 2\cdot 3 + (-1)\cdot 0 \\ 1\cdot 1 + 4\cdot 2 & 1\cdot 3 + 4\cdot 0 \end{pmatrix} = \begin{pmatrix} 0 & 6 \\ 9 & 3 \end{pmatrix}
+  $$
+果然完全不一样！
 
 </div>
 </details>
 
 <details class="thought-question">
-<summary>3. 【结合律算力奇迹】假设你要连乘三个矩阵 $A \in \mathbb{R}^{10000 \times 64}$、$B \in \mathbb{R}^{64 \times 10000}$、$C \in \mathbb{R}^{10000 \times 64}$（这正是长度 $L=10000$、特征维 $d=64$ 的线性注意力 $Q K^\top V$！）。对比 $(AB)C$ 与 $A(BC)$ 的总 FLOPs，相差多少倍？</summary>
+<summary>4. 【影子投影手算】求向量 $\mathbf{a} = (4, 2)$ 垂直投射到横轴方向 $\mathbf{b} = (2, 0)$ 上的影子向量 $\mathbf{p}$ 以及垂直剩余向量 $\mathbf{r}$。</summary>
 <div class="thought-answer">
 
-利用 $2mkn$ 公式手算：
-- **先算 $(AB)$ 再乘 $C$**：$AB$ 得到巨型 $10000 \times 10000$ 矩阵，耗时 $2 \times 10000 \times 64 \times 10000 = 1.28 \times 10^{10}$ FLOPs；再乘 $C$ 又耗时 $2 \times 10000 \times 10000 \times 64 = 1.28 \times 10^{10}$；总计 **$2.56 \times 10^{10}$ FLOPs**（且中间矩阵要占数百 MB 显存！）。
-- **先算 $(BC)$ 再左乘 $A$**：$BC$ 仅仅是一个迷你 $64 \times 64$ 矩阵，耗时 $2 \times 64 \times 10000 \times 64 = 8.192 \times 10^7$；再乘 $A$ 耗时 $2 \times 10000 \times 64 \times 64 = 8.192 \times 10^7$；总计仅 **$1.638 \times 10^8$ FLOPs**！
-- **两者计算量整整相差 `156` 倍**！这就是标准 Softmax Attention 为什么被 $O(L^2)$ 卡死（因为中间插了非线性 `softmax` 破坏了结合律，无法先算 $K^\top V$），而线性注意力（第 23 讲）只要去掉或核化 Softmax 就能用结合律瞬间把复杂度打成 $O(L)$ 的根本秘密！
+代入投影公式：$\mathbf{a}\cdot\mathbf{b} = 4\times 2 + 2\times 0 = 8$，$\mathbf{b}\cdot\mathbf{b} = 2^2 + 0^2 = 4$，所以影子 $\mathbf{p} = \frac{8}{4}(2, 0) = \mathbf{(4, 0)}$，垂直剩余 $\mathbf{r} = (4, 2) - (4, 0) = \mathbf{(0, 2)}$。直觉也一眼能验证：点 `(4, 2)` 落在横轴上的影子本来就是 `(4, 0)`，竖直高度就是 `(0, 2)`！
 
 </div>
 </details>
 
 <details class="thought-question">
-<summary>4. 【点积 vs 余弦相似度陷阱】向量 $\mathbf{a} = (1, 1)$、$\mathbf{b} = (2, 2)$、$\mathbf{c} = (10, 0)$。请问谁和 $\mathbf{a}$ 的点积更大？谁和 $\mathbf{a}$ 的余弦相似度更大？给 RAG 向量检索系统什么直接启示？</summary>
+<summary>5. 【衔接下一讲低秩直觉】回忆矩阵乘法视角 3（小图层叠加）：一个 `1000 × 1000` 的大表格需要存 `100 万` 个数字；如果它刚好能写成 `[1000, 10] × [10, 1000]` 两个瘦长表格相乘，一共只需要存多少个数字？省了多少倍空间？</summary>
 <div class="thought-answer">
 
-- **点积**：$\mathbf{a}\cdot\mathbf{b} = 4$，$\mathbf{a}\cdot\mathbf{c} = 10$，$\mathbf{c}$ 凭借超长模长在点积上轻松反杀！
-- **余弦相似度**：$\cos(\mathbf{a}, \mathbf{b}) = 1.0$（方向 100% 相同），而 $\cos(\mathbf{a}, \mathbf{c}) = \frac{10}{\sqrt{2}\times 10} = \frac{1}{\sqrt{2}} \approx 0.707$，$\mathbf{b}$ 完胜！
-- **RAG 启示**：未做 L2 归一化的嵌入向量若直接用点积检索，容易被“模长异常偏大”的模板文档霸榜；一旦在入库前把所有向量统一 L2 归一化（$\|\mathbf{v}\|_2 = 1$），点积就和余弦相似度完全等价，既防模长作弊，又能直接跑最快的硬件内积指令（MIPS）。
-
-</div>
-</details>
-
-<details class="thought-question">
-<summary>5. 【硬件带宽直觉】在 Decode 阶段（batch=1），如果把一个 `4096 × 4096` 权重矩阵从 BF16（2 字节）量化成 NVFP4（0.5 字节），该层理论计算量（FLOPs）变了吗？为什么单卡生成速度反而能接近翻倍甚至提速 3–4 倍？</summary>
-<div class="thought-answer">
-
-矩阵维度没变，**理论浮点运算次数 $2 \times 1 \times 4096 \times 4096$ 一点也没减少**！但正如第五节算术强度账本所示，batch=1 的 Decode 是极端的 **Memory-Bound（显存带宽受限）**，GPU 计算单元 99% 的时间都在发呆等 HBM 传权重。从 BF16 压成 NVFP4 把每次必须从显存搬进芯片的权重字节数**直接砍掉 4 倍**（从 33.6 MB 缩到 8.4 MB），彻底击中真正瓶颈，所以实际吐字吞吐大幅跃升！
-
-</div>
-</details>
-
-<details class="thought-question">
-<summary>6. 【衔接第 03 讲】回顾矩阵乘法视角 3（秩-1 外积叠加）：如果把一个 `4096 × 4096` 矩阵改写成 `[4096, 16] × [16, 4096]`，它不仅省了 128 倍存储空间，算一次 `[1, 4096] × ΔW` 时 FLOPs 也省了多少倍？</summary>
-<div class="thought-answer">
-
-直接算 `[1, 4096] × [4096, 4096]` 需要 $2 \times 1 \times 4096 \times 4096 \approx 3.35 \times 10^7$ FLOPs；若利用**结合律**拆成 `([1, 4096] × [4096, 16]) × [16, 4096]`，第一步 $2 \times 1 \times 4096 \times 16$，第二步 $2 \times 1 \times 16 \times 4096$，合计仅 $2.62 \times 10^5$ FLOPs——**计算量同样精确暴降 `128` 倍！** 这意味着就算在线上把多个不同用户的 LoRA 旁路同时挂载（Multi-LoRA Serving）而不合并进主权重，额外计算开销也几乎可以忽略不计。
+两个瘦长矩阵各自有 $1000 \times 10 = 10{,}000$ 个数字，合在一起一共只需要 **`20,000`** 个数字——比原来的 `100 万` 整整省了 **`50` 倍**存储空间！下一讲我们就专门揭秘：什么样的大矩阵真的能拆成这么瘦的两个矩阵而不丢失核心信息！
 
 </div>
 </details>

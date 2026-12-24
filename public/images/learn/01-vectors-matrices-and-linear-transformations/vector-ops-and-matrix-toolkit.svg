@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="初学者必备：向量日常运算、矩阵核心部件与 4 种基础几何变换">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">初学者必备：向量日常运算、矩阵核心部件与 4 种基础几何变换</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">一次配齐线代入门最常用的实用工具箱——不堆生僻术语，每张小卡片都是后面看懂神经网络和写代码的积木块</text>
+  <rect x="40" y="126" width="492" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">一、向量日常四大工具：加减、数乘与算长度</text><line x1="58" y1="172" x2="514" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="326.2" y="138" width="189.8" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="421.1" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">不用背抽象定义，拿两个简单二维箭头一眼看懂</text>
+<rect x="62.0" y="192.0" width="448.0" height="254.0" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<line x1="92.0" y1="408.0" x2="480.0" y2="408.0" stroke="#334155" stroke-width="1.4"/>
+<polygon points="480.0,408.0 470.9,412.1 470.9,403.9" fill="#334155"/>
+<line x1="136.0" y1="434.0" x2="136.0" y2="210.0" stroke="#334155" stroke-width="1.4"/>
+<polygon points="136.0,210.0 140.1,219.1 131.9,219.1" fill="#334155"/>
+<line x1="256" y1="348" x2="316" y2="228" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="196" y1="288" x2="316" y2="228" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="136.0" y1="408.0" x2="256.0" y2="348.0" stroke="#2563eb" stroke-width="2.8"/>
+<polygon points="256.0,348.0 249.7,355.7 246.0,348.4" fill="#2563eb"/>
+<line x1="136.0" y1="408.0" x2="196.0" y2="288.0" stroke="#0d9488" stroke-width="2.8"/>
+<polygon points="196.0,288.0 195.6,298.0 188.3,294.3" fill="#0d9488"/>
+<line x1="136.0" y1="408.0" x2="316.0" y2="228.0" stroke="#dc2626" stroke-width="3.2"/>
+<polygon points="316.0,228.0 312.4,237.3 306.7,231.6" fill="#dc2626"/>
+<text x="268.0" y="354.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">a = (2, 1)</text>
+<text x="204.0" y="282.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">b = (1, 2)</text>
+<text x="326.0" y="232.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#dc2626">a + b = (3, 3)</text>
+<text x="324.0" y="254.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#475569">首尾相接合成新箭头!</text>
+<rect x="62.0" y="462.0" width="448.0" height="108.0" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="80.0" y="492.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">1. 加减与线性组合（调配方）</text>
+<text x="80.0" y="520.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#0f172a">a + b 对应坐标相加；c1·a + c2·b 就是按比例调配</text>
+<text x="80.0" y="548.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="600" fill="#334155">例：2·(2,1) + (1,2) = (5, 4)  （神经网络每层都在做！）</text>
+<rect x="62.0" y="586.0" width="448.0" height="108.0" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="80.0" y="616.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0d9488">2. 算长度（模长 ||v||）与两点距离</text>
+<text x="80.0" y="644.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#0f172a">勾股定理推广：||(3, 4)|| = √(3² + 4²) = 5</text>
+<text x="80.0" y="672.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="600" fill="#334155">两个词的语义距离 = ||v_猫 - v_狗||（越近越像！）</text>
+<rect x="62.0" y="710.0" width="448.0" height="108.0" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="80.0" y="740.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#7c3aed">3. 归一化为单位向量（只留方向）</text>
+<text x="80.0" y="768.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#0f172a">把向量除以自己的长度：v_hat = v / ||v||，长度恒为 1</text>
+<text x="80.0" y="796.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="600" fill="#334155">例：(3, 4) ÷ 5 = (0.6, 0.8)  （检索比相似度超常用！）</text>
+<rect x="554" y="126" width="492" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="574" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">二、矩阵日常四大部件：转置、单位、对角与加偏置</text><line x1="572" y1="172" x2="1028" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="762.2" y="138" width="267.8" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="896.1" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">看懂论文与 PyTorch 代码天天出现的 4 种高频矩阵操作</text>
+<rect x="576.0" y="192.0" width="448.0" height="146.0" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="594.0" y="222.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">① 转置（Transpose, Aᵀ）：把“行”和“列”对调</text>
+<text x="594.0" y="250.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0f172a">原来 [2 行 × 3 列] 的表格，横竖一翻转变成 [3 行 × 2 列]</text>
+<text x="594.0" y="280.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#334155">[[1, 2, 3], [4, 5, 6]]ᵀ  →  [[1, 4], [2, 5], [3, 6]]</text>
+<text x="594.0" y="312.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#2563eb">用途：让两个矩阵尺寸对齐以便相乘（下一讲 Attention 必用！）</text>
+<rect x="576.0" y="352.0" width="448.0" height="146.0" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="594.0" y="382.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0d9488">② 单位矩阵（Identity, I）：矩阵世界里的数字“1”</text>
+<text x="594.0" y="410.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0f172a">主对角线全是 1、其余全是 0；任何向量乘以 I 都原封不动</text>
+<text x="594.0" y="440.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#334155">I = [[1, 0], [0, 1]]  →  I · x = x  (不变换)</text>
+<text x="594.0" y="472.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#0d9488">用途：大模型的残差连接（原信号直通通道）本质就是加个 I</text>
+<rect x="576.0" y="512.0" width="448.0" height="146.0" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="594.0" y="542.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#7c3aed">③ 对角矩阵（Diagonal）：逐维独立缩放旋钮</text>
+<text x="594.0" y="570.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0f172a">只有主对角线有数，把每个坐标轴各自拉长/压扁，互不串门</text>
+<text x="594.0" y="600.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#334155">[[2, 0], [0, 0.5]] · (x1, x2)  =  (2·x1, 0.5·x2)</text>
+<text x="594.0" y="632.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#7c3aed">用途：归一化层（LayerNorm/RMSNorm）里逐维调节特征权重</text>
+<rect x="576.0" y="672.0" width="448.0" height="146.0" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="594.0" y="702.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#d97706">④ 广播加偏置（Broadcasting）：一整张表每行同加一个向量</text>
+<text x="594.0" y="730.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0f172a">句子有 T 个词 [T, d]，偏置只有 1 个向量 [d]，相加时自动复制 T 份</text>
+<text x="594.0" y="760.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#334155">[T, d] + [d]  →  每一行词向量都加上同一份偏置 b</text>
+<text x="594.0" y="792.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#d97706">小规律：写代码时只要两张表右端维度相等或一方为 1，即可自动对齐</text>
+<rect x="1068" y="126" width="492" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="1088" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">三、矩阵当“空间变形器”：4 种最常见动作一览</text><line x1="1086" y1="172" x2="1542" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1237.2" y="138" width="306.8" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1390.6" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#7c3aed">记住口诀：矩阵两列 = 原横轴 (1,0) 和纵轴 (0,1) 的新位置</text>
+<rect x="1090.0" y="192.0" width="448.0" height="146.0" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="1108.0" y="222.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">1. 拉伸 / 压缩（Scaling）</text>
+<text x="1108.0" y="250.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">[[2, 0], [0, 0.5]]</text>
+<text x="1108.0" y="280.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#475569">横向拉长 2 倍，纵向压扁一半</text>
+<rect x="1374.0" y="210.0" width="146.0" height="110.0" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<line x1="1388" y1="276" x2="1508" y2="276" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="1444" y1="218" x2="1444" y2="312" stroke="#e2e8f0" stroke-width="1.2"/>
+<rect x="1444" y="250" width="26" height="26" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="1444" y="263" width="52" height="13" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="1108.0" y="312.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#2563eb">面积变 2×0.5 = 1 倍</text>
+<rect x="1090.0" y="352.0" width="448.0" height="146.0" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="1108.0" y="382.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0d9488">2. 逆时针旋转 90°（Rotation）</text>
+<text x="1108.0" y="410.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">[[0, -1], [1, 0]]</text>
+<text x="1108.0" y="440.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#475569">形状大小完全不变，整体转 90°</text>
+<rect x="1374.0" y="370.0" width="146.0" height="110.0" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<line x1="1388" y1="436" x2="1508" y2="436" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="1444" y1="378" x2="1444" y2="472" stroke="#e2e8f0" stroke-width="1.2"/>
+<rect x="1444" y="410" width="26" height="26" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="1418" y="410" width="26" height="26" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+<text x="1108.0" y="472.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0d9488">长度角度完全不变（保形变换！）</text>
+<rect x="1090.0" y="512.0" width="448.0" height="146.0" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="1108.0" y="542.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#7c3aed">3. 向右推斜（Shear 错切）</text>
+<text x="1108.0" y="570.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">[[1, 1], [0, 1]]</text>
+<text x="1108.0" y="600.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#475569">底边不动，正方形推成平行四边形</text>
+<rect x="1374.0" y="530.0" width="146.0" height="110.0" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<line x1="1388" y1="596" x2="1508" y2="596" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="1444" y1="538" x2="1444" y2="632" stroke="#e2e8f0" stroke-width="1.2"/>
+<rect x="1444" y="570" width="26" height="26" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="3 3"/>
+<polygon points="1444,596 1470,596 1496,570 1470,570" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="1108.0" y="632.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#7c3aed">直线仍直、平行仍平行</text>
+<rect x="1090.0" y="672.0" width="448.0" height="146.0" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="1108.0" y="702.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#dc2626">4. 压扁降维（Projection 投影）</text>
+<text x="1108.0" y="730.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">[[1, 0], [0, 0]]</text>
+<text x="1108.0" y="760.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#475569">把 2D 平面拍扁到横轴，丢掉纵坐标</text>
+<rect x="1374.0" y="690.0" width="146.0" height="110.0" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<line x1="1388" y1="756" x2="1508" y2="756" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="1444" y1="698" x2="1444" y2="792" stroke="#e2e8f0" stroke-width="1.2"/>
+<rect x="1444" y="730" width="26" height="26" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="1444" y1="756" x2="1470" y2="756" stroke="#dc2626" stroke-width="4.5"/>
+<text x="1108.0" y="792.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#dc2626">二维变一维，丢掉的信息找不回</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">系统学习 · 第 01 讲（深度学习数学地基）基础工具箱图解</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-24</text>
+</svg>
