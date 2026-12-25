@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="LevUCB 下游评估与偏置拆解：Text、Code 与 Math 全面领先">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">LevUCB 下游评估与偏置拆解：Text、Code 与 Math 全面领先</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">1.1B Llama trained on 100B tokens (40% CC selection) plus length bias &amp; FastLev ablations</text>
+  <rect x="36" y="116" width="744" height="716" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="56" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">1.1B Llama (100B Tokens) 文本与跨领域 BPB 实测对比</text><line x1="54" y1="162" x2="762" y2="162" stroke="#e2e8f0" stroke-width="1.2"/><rect x="574.2" y="128" width="189.8" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="669.1" y="144.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">Section 4.2 · Table 1</text>
+<text x="64.0" y="184.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">CommonCrawl 按 40% 比例筛选并混配代码/数学预训练：BPB x 100 越低越好，Text Mean 越高越好</text>
+<rect x="64.0" y="206.0" width="688.0" height="38.0" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="72.0" y="230.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#2563eb">方法 / 筛选器</text>
+<text x="313.0" y="230.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#2563eb">Text Acc (%)</text>
+<text x="443.0" y="230.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#2563eb">Code BPB*100</text>
+<text x="573.0" y="230.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#2563eb">Math BPB*100</text>
+<text x="688.0" y="230.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#2563eb">综合排名</text>
+<rect x="64.0" y="252.0" width="688.0" height="42.0" rx="8" fill="#FFFFFF" stroke="#cbd5e1" stroke-width="1.0"/>
+<text x="72.0" y="278.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">Random 40%</text>
+<text x="327.0" y="278.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">42.34</text>
+<text x="459.0" y="278.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">62.35</text>
+<text x="589.0" y="278.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">75.60</text>
+<text x="702.0" y="278.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">8.67</text>
+<rect x="64.0" y="300.0" width="688.0" height="42.0" rx="8" fill="#FFFFFF" stroke="#cbd5e1" stroke-width="1.0"/>
+<text x="72.0" y="326.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">DCLM-fastText (纯质量)</text>
+<text x="327.0" y="326.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">44.44</text>
+<text x="459.0" y="326.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">61.73</text>
+<text x="589.0" y="326.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">74.61</text>
+<text x="702.0" y="326.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">4.33</text>
+<rect x="64.0" y="348.0" width="688.0" height="42.0" rx="8" fill="#FFFFFF" stroke="#cbd5e1" stroke-width="1.0"/>
+<text x="72.0" y="374.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">Quad (聚类级探索)</text>
+<text x="327.0" y="374.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">44.67</text>
+<text x="459.0" y="374.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">61.50</text>
+<text x="589.0" y="374.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">75.08</text>
+<text x="702.0" y="374.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">3.67</text>
+<rect x="64.0" y="396.0" width="688.0" height="42.0" rx="8" fill="#FFFFFF" stroke="#cbd5e1" stroke-width="1.0"/>
+<text x="72.0" y="422.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">DataMask (动态强化重加权)</text>
+<text x="327.0" y="422.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">44.63</text>
+<text x="459.0" y="422.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">61.56</text>
+<text x="589.0" y="422.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">75.15</text>
+<text x="702.0" y="422.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">4.00</text>
+<rect x="64.0" y="444.0" width="688.0" height="42.0" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="72.0" y="470.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#059669">LevUCB + DCLM-fastText</text>
+<text x="327.0" y="470.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#059669">45.06</text>
+<text x="459.0" y="470.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#059669">61.43</text>
+<text x="589.0" y="470.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#059669">74.50</text>
+<text x="702.0" y="470.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#059669">1.67</text>
+<rect x="64.0" y="492.0" width="688.0" height="42.0" rx="8" fill="#FFFFFF" stroke="#cbd5e1" stroke-width="1.0"/>
+<text x="72.0" y="518.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">Qurater-edu (纯质量)</text>
+<text x="327.0" y="518.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">44.52</text>
+<text x="459.0" y="518.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">61.62</text>
+<text x="589.0" y="518.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">74.23</text>
+<text x="702.0" y="518.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#0f172a">3.67</text>
+<rect x="64.0" y="540.0" width="688.0" height="42.0" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="72.0" y="566.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#059669">LevUCB + Qurater-edu</text>
+<text x="327.0" y="566.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#059669">45.04</text>
+<text x="459.0" y="566.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#059669">61.47</text>
+<text x="589.0" y="566.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#059669">73.55</text>
+<text x="702.0" y="566.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#059669">1.67</text>
+<rect x="64.0" y="600.0" width="688.0" height="206.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="86.0" y="632.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.8" font-weight="700" fill="#0f172a">关键结果解读：为什么样本级探索尤其拉高 Code 与 Math？</text>
+<text x="86.0" y="664.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">• DCLM 家族上：Text Mean 从 44.44% -&gt; 45.06% (+0.62pp)，Code BPB 下降 0.30，全面超越 Quad 与 DataMask</text>
+<text x="86.0" y="696.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">• Qurater 家族上：Math BPB 从 74.23 -&gt; 73.55 (-0.68 排名第 1)，避免纯教育分类器挤占推理形态语料</text>
+<text x="86.0" y="728.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="600" fill="#059669">• 在两套完全不同的质量分类器上均录得 1.67 平均排名，且无需跨集群 RL 策略或外部参考模型损失</text>
+<text x="86.0" y="760.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">• 核心优势在于把“质量门槛”与“语义新颖度”写进同一单轮排序函数，不引入额外训练环</text>
+<rect x="810" y="116" width="754" height="716" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="830" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">特征诊断：长度偏置归因、Vendi 多样性与消融趋势</text><line x1="828" y1="162" x2="1546" y2="162" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1249.0" y="128" width="299.0" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1398.5" y="144.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">Section 4.3 &amp; 5 · Fig. 3–6, Table 4</text>
+<rect x="838.0" y="180.0" width="698.0" height="224.0" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+<text x="860.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0d9488">平均文档长度变化（Table 4）：长度偏置究竟来自谁？</text>
+<text x="1048.0" y="258.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0f172a">Random 基线</text>
+<rect x="1062.0" y="240.0" width="215.7" height="24.0" rx="5" fill="#475569" stroke="#475569" stroke-width="0"/>
+<text x="1287.7" y="258.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#475569">839 tokens</text>
+<text x="1048.0" y="296.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0f172a">FastLev (仅杠杆探索)</text>
+<rect x="1062.0" y="278.0" width="228.3" height="24.0" rx="5" fill="#0d9488" stroke="#0d9488" stroke-width="0"/>
+<text x="1300.3" y="296.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0d9488">888 tokens</text>
+<text x="1048.0" y="334.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0f172a">LevUCB (DCLM-fastText)</text>
+<rect x="1062.0" y="316.0" width="301.6" height="24.0" rx="5" fill="#2563eb" stroke="#2563eb" stroke-width="0"/>
+<text x="1373.6" y="334.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#2563eb">1173 tokens</text>
+<text x="1048.0" y="372.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0f172a">DCLM-fastText (纯质量)</text>
+<rect x="1062.0" y="354.0" width="309.9" height="24.0" rx="5" fill="#d97706" stroke="#d97706" stroke-width="0"/>
+<text x="1381.9" y="372.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#d97706">1205 tokens</text>
+<rect x="838.0" y="422.0" width="698.0" height="178.0" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="860.0" y="454.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#2563eb">机制拆解结论</text>
+<text x="860.0" y="488.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.3" font-weight="400" fill="#0f172a">• 单独使用杠杆探索 FastLev 仅略微拉长文档 (839 -&gt; 888)，1173 的长文档倾向主要继承自 DCLM-fastText (1205)</text>
+<text x="860.0" y="520.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.3" font-weight="400" fill="#0f172a">• 若对嵌入先做 PCA 白化或移除长度相关主分量，可在不丢失语义新颖度下进一步解耦格式偏置</text>
+<text x="860.0" y="552.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.3" font-weight="400" fill="#475569">• 与 FastLev 对比显示，无质量约束的纯探索会放大高熵长尾噪声，必须保留顶部 rho 截断门控</text>
+<rect x="838.0" y="618.0" width="698.0" height="188.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="860.0" y="650.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#d97706">工程落地与超参边界</text>
+<text x="860.0" y="684.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">• 唯一依赖的稠密嵌入：Qwen3-Embedding-0.6B (d=1024)；若换成更大维度向量，G_n^{-1} 维护代价呈 O(d^2) 增长</text>
+<text x="860.0" y="716.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">• 质量与探索的权重未实现跨阶段自适应退火，目前靠固定 90% 重合度校准 beta，适合静态预训练混配</text>
+<text x="860.0" y="748.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">• 目标池按分批 (batch/dump) 构建，可自然分布式并行于多块 GPU 上运行</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">来源：Ma et al. (arXiv:2612.38774) Section 4.2–5, Tables 1 &amp; 4</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-25</text>
+</svg>

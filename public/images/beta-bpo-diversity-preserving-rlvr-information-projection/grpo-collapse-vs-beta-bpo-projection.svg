@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="betaBPO 原理与实现：用 Bregman 信息投影终结 RLVR 多样性坍缩">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">betaBPO 原理与实现：用 Bregman 信息投影终结 RLVR 多样性坍缩</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">Eliminating Softmax-PG rich-get-richer mode collapse via ridge leverage inverse probability proxy</text>
+  <rect x="36" y="116" width="744" height="716" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="56" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">信息几何诊断：为什么 GRPO 必然制造正答案“马太坍缩”</text><line x1="54" y1="162" x2="762" y2="162" stroke="#e2e8f0" stroke-width="1.2"/><rect x="480.6" y="128" width="283.4" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="622.3" y="144.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">Section 4 · Prop. 4.1 &amp; Lemma 4.1</text>
+<rect x="64.0" y="180.0" width="688.0" height="178.0" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+<text x="86.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#059669">目标均值下的最优 KL 信息投影 (Prop. 4.1)</text>
+<text x="86.0" y="242.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.3" font-weight="400" fill="#0f172a">给定二元奖励流形 M_q = {pi : E_pi[r] = q}，唯一 KL 信息投影 min KL(pi || pi_0) 解析解：</text>
+<rect x="86.0" y="258.0" width="644.0" height="44.0" rx="8" fill="#FFFFFF" stroke="#6ee7b7" stroke-width="1.2"/>
+<text x="408.0" y="286.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f172a">pi^{KL,q}(y) = (q / q_0) * pi_0(y)  [对正确解] ;  ((1-q)/(1-q_0)) * pi_0(y)  [对错误解]</text>
+<text x="86.0" y="328.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.3" font-weight="600" fill="#059669">理想性质：对所有正确解严格保留参考策略的条件比例 rho_0，实现高通过率下的零模式坍缩</text>
+<rect x="64.0" y="376.0" width="688.0" height="198.0" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.6"/>
+<text x="86.0" y="408.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#dc2626">GRPO 梯度流的隐式“富者愈富”动力学 (Lemma 4.1)</text>
+<rect x="86.0" y="428.0" width="644.0" height="44.0" rx="8" fill="#FFFFFF" stroke="#fca5a5" stroke-width="1.2"/>
+<text x="408.0" y="456.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#dc2626">d(z_i - z_j) / dt = (1 - q) * (pi_i - pi_j) &gt; 0   （只要 i, j 同为正确解且 pi_i &gt; pi_j！）</text>
+<text x="86.0" y="500.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.3" font-weight="400" fill="#0f172a">• 因为 Softmax-PG 梯度额外乘了一项局部概率因子 pi_i，概率越大的正确轨迹被推得越快</text>
+<text x="86.0" y="532.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.3" font-weight="400" fill="#0f172a">• 即使多个解法同样满分，GRPO 仍单调挤压次高概率模态，迫使全部采样质量坍缩至单一模板</text>
+<rect x="64.0" y="592.0" width="688.0" height="214.0" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="86.0" y="624.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#2563eb">beta-Bregman 投影流如何消去 pi_i 偏置？ (Section 5)</text>
+<rect x="86.0" y="642.0" width="644.0" height="42.0" rx="8" fill="#FFFFFF" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="408.0" y="668.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#2563eb">dz_{beta, i} / dt = pi_{beta, i}^{1 - beta} * (r_i - b_beta(pi_beta))</text>
+<text x="86.0" y="712.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.3" font-weight="400" fill="#0f172a">• beta = 0：退化为标准 GRPO（正答案间隙加速扩张）</text>
+<text x="86.0" y="742.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.3" font-weight="700" fill="#2563eb">• beta = 1：精准消去 pi_i^{1-1} = 1，所有正确解 Logit 同速抬升 -&gt; 沿信息投影轨迹收敛至 pi^{KL, q}</text>
+<text x="86.0" y="772.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.3" font-weight="400" fill="#475569">• beta &gt; 1：甚至逆转优势，主动扶持稀疏弱势正确模式（如 beta = 1.5）</text>
+<rect x="810" y="116" width="754" height="716" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="830" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">面向大模型的 betaBPO 工程实现（Alg. 2–3：岭杠杆率密度代理）</text><line x1="828" y1="162" x2="1546" y2="162" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1342.6" y="128" width="205.4" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1445.3" y="144.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">Section 5.2 · Lemma B.1</text>
+<rect x="838.0" y="180.0" width="698.0" height="102.0" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="860.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#2563eb">Step 1：提取组内每条回答的隐层语义向量 h_g</text>
+<text x="860.0" y="246.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">对于同一 prompt 采样出的 G 条回答，取末层最终 token 隐藏状态并进行 L2 归一化（同 RepExp）</text>
+<line x1="1187.0" y1="282.0" x2="1187.0" y2="316.0" stroke="#2563eb" stroke-width="2.4"/>
+<polygon points="1187.0,316.0 1182.9,306.9 1191.1,306.9" fill="#2563eb"/>
+<rect x="838.0" y="316.0" width="698.0" height="102.0" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+<text x="860.0" y="348.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0d9488">Step 2：构造语义协方差并求岭杠杆率 l_g（连续概率逆代理）</text>
+<text x="860.0" y="382.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">Sigma = lambda I_d + sum_n h_n h_n^T；计算 l_g = h_g^T Sigma^{-1} h_g（Lemma B.1: l_g -&gt; 1 / (N pi_hat)）</text>
+<line x1="1187.0" y1="418.0" x2="1187.0" y2="452.0" stroke="#0d9488" stroke-width="2.4"/>
+<polygon points="1187.0,452.0 1182.9,442.9 1191.1,442.9" fill="#0d9488"/>
+<rect x="838.0" y="452.0" width="698.0" height="102.0" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="860.0" y="484.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#7c3aed">Step 3：构造 beta 加权优势并即插即用替换 GRPO Advantage</text>
+<text x="860.0" y="518.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">先求 beta 基线 b_hat_beta，再设 A_tilde = stopgrad(zeta*(zeta^{beta-1} A^beta - mu))</text>
+<line x1="1187.0" y1="554.0" x2="1187.0" y2="588.0" stroke="#7c3aed" stroke-width="2.4"/>
+<polygon points="1187.0,588.0 1182.9,578.9 1191.1,578.9" fill="#7c3aed"/>
+<rect x="838.0" y="588.0" width="698.0" height="102.0" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+<text x="860.0" y="620.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#059669">Step 4：直接送入标准 PPO / GRPO Clipping Loss 更新策略</text>
+<text x="860.0" y="654.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">无需维护参考密度模型或高方差重要性采样比；额外算力仅为一个小尺寸 (d x d) 矩阵求逆</text>
+<rect x="838.0" y="718.0" width="698.0" height="88.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="860.0" y="750.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">表格还原定理 (Lemma B.1)：当 h_g 取独热指示向量时，zeta_g 精确退化为 1 / pi_hat(y_g)</text>
+<text x="860.0" y="778.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#475569">这在连续隐空间语义相似度与离散序列频率之间架起严格数学桥梁</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">来源：Hou et al. (arXiv:2612.38168) Section 4–5, Prop. 4.1, Lemma 4.1 &amp; Algorithms 2–3</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-25</text>
+</svg>

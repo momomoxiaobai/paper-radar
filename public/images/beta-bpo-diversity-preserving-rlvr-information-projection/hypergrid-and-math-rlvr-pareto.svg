@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Hyper-Grid 与数学 RLVR 实测：保住多解覆盖同时抬升 Pass@K 上限">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">Hyper-Grid 与数学 RLVR 实测：保住多解覆盖同时抬升 Pass@K 上限</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">betaBPO preserves 3.8/4 grid modes and raises Qwen3-8B AIME Pass@512 to 81.4% (+6.5pp)</text>
+  <rect x="36" y="116" width="744" height="716" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="56" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">Hyper-Grid 四峰分布：保住全部四个解而非单点梭哈</text><line x1="54" y1="162" x2="762" y2="162" stroke="#e2e8f0" stroke-width="1.2"/><rect x="574.2" y="128" width="189.8" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="669.1" y="144.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">Section 6.1 · Table 1</text>
+<text x="64.0" y="182.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.3" font-weight="400" fill="#0f172a">二维 8x8 网格共 4 个对称最高奖赏角点（理想均匀策略每个角点约 25% 概率，KL 最低）：</text>
+<rect x="64.0" y="216.0" width="688.0" height="78.0" rx="10" fill="#f1f5f9" stroke="#dc2626" stroke-width="1.6"/>
+<text x="86.0" y="246.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.8" font-weight="700" fill="#dc2626">GRPO (标准基线)</text>
+<text x="86.0" y="274.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">捕获峰值数：1.1 +/- 0.3 / 4   |   分布形态：95.9% 坍缩到单个角落</text>
+<text x="730.0" y="246.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#dc2626">KL = 1.86</text>
+<rect x="64.0" y="310.0" width="688.0" height="78.0" rx="10" fill="#f1f5f9" stroke="#d97706" stroke-width="1.6"/>
+<text x="86.0" y="340.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.8" font-weight="700" fill="#d97706">IPS-GRPO (直接重要性加权)</text>
+<text x="86.0" y="368.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">捕获峰值数：高方差抖动   |   分布形态：奖励受损 (仅 1.412)</text>
+<text x="730.0" y="340.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#d97706">难收敛</text>
+<rect x="64.0" y="404.0" width="688.0" height="78.0" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+<text x="86.0" y="434.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.8" font-weight="700" fill="#059669">betaBPO (本文方法)</text>
+<text x="86.0" y="462.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">捕获峰值数：3.8 +/- 0.4 / 4   |   分布形态：21.6% – 29.3% 均匀覆盖</text>
+<text x="730.0" y="434.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#059669">2.591 (最优) / KL 0.59</text>
+<rect x="64.0" y="514.0" width="688.0" height="292.0" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="86.0" y="546.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.8" font-weight="700" fill="#2563eb">直观对比：为什么同样满分，betaBPO 的采样上限高得多？</text>
+<text x="86.0" y="580.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="600" fill="#0f172a">• 策略分布可视化 (4 个高奖赏峰角点)：</text>
+<text x="150.0" y="772.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">Peak 1</text>
+<rect x="112.0" y="615.7" width="34.0" height="134.3" rx="4" fill="#dc2626" stroke="#dc2626" stroke-width="0"/>
+<rect x="154.0" y="709.0" width="34.0" height="41.0" rx="4" fill="#059669" stroke="#059669" stroke-width="0"/>
+<text x="129.0" y="609.7" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#dc2626">95.9%</text>
+<text x="171.0" y="703.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#059669">29.3%</text>
+<text x="310.0" y="772.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">Peak 2</text>
+<rect x="272.0" y="747.1" width="34.0" height="2.9" rx="4" fill="#dc2626" stroke="#dc2626" stroke-width="0"/>
+<rect x="314.0" y="714.9" width="34.0" height="35.1" rx="4" fill="#059669" stroke="#059669" stroke-width="0"/>
+<text x="289.0" y="741.1" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#dc2626">2.1%</text>
+<text x="331.0" y="708.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#059669">25.1%</text>
+<text x="470.0" y="772.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">Peak 3</text>
+<rect x="432.0" y="748.3" width="34.0" height="1.7" rx="4" fill="#dc2626" stroke="#dc2626" stroke-width="0"/>
+<rect x="474.0" y="716.4" width="34.0" height="33.6" rx="4" fill="#059669" stroke="#059669" stroke-width="0"/>
+<text x="449.0" y="742.3" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#dc2626">1.2%</text>
+<text x="491.0" y="710.4" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#059669">24.0%</text>
+<text x="630.0" y="772.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a">Peak 4</text>
+<rect x="592.0" y="748.9" width="34.0" height="1.1" rx="4" fill="#dc2626" stroke="#dc2626" stroke-width="0"/>
+<rect x="634.0" y="719.8" width="34.0" height="30.2" rx="4" fill="#059669" stroke="#059669" stroke-width="0"/>
+<text x="609.0" y="742.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#dc2626">0.8%</text>
+<text x="651.0" y="713.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#059669">21.6%</text>
+<text x="86.0" y="795.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#475569">红柱 = GRPO（单峰垄断）；绿柱 = betaBPO（几乎完美的 KL 信息投影四峰均衡）</text>
+<rect x="810" y="116" width="754" height="716" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="830" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">数学竞赛 RLVR 实测 (AIME 25/26 &amp; BeyondAIME)：Pass@K 与前沿帕累托</text><line x1="828" y1="162" x2="1546" y2="162" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1256.8" y="128" width="291.2" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1402.4" y="144.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#059669">Section 6.2 · Fig. 3–6, Tables 2–3</text>
+<rect x="838.0" y="180.0" width="698.0" height="90.0" rx="12" fill="#f1f5f9" stroke="#059669" stroke-width="1.6"/>
+<text x="860.0" y="214.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.8" font-weight="700" fill="#0f172a">Qwen3-4B (Pass@1024 平均正确率)</text>
+<text x="860.0" y="246.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">领先次佳基线 (57.3%) +3.8 个百分点</text>
+<text x="1514.0" y="236.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="24" font-weight="700" fill="#059669">61.1%</text>
+<rect x="838.0" y="286.0" width="698.0" height="90.0" rx="12" fill="#f1f5f9" stroke="#2563eb" stroke-width="1.6"/>
+<text x="860.0" y="320.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.8" font-weight="700" fill="#0f172a">Qwen3-8B (Pass@512 平均正确率)</text>
+<text x="860.0" y="352.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">领先次佳基线 (74.9%) +6.5 个百分点</text>
+<text x="1514.0" y="342.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="24" font-weight="700" fill="#2563eb">81.4%</text>
+<rect x="838.0" y="392.0" width="698.0" height="90.0" rx="12" fill="#f1f5f9" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="860.0" y="426.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.8" font-weight="700" fill="#0f172a">Qwen2.5-Math-1.5B + MaxRL 正交叠加</text>
+<text x="860.0" y="458.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">相对单用 MaxRL (0.633/0.667) 再涨 +6.6~10pp</text>
+<text x="1514.0" y="448.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="24" font-weight="700" fill="#7c3aed">0.733</text>
+<rect x="838.0" y="514.0" width="698.0" height="154.0" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+<text x="860.0" y="546.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.8" font-weight="700" fill="#0d9488">Token 级 KL(P_trained || P_base) vs Pass@1 帕累托前沿</text>
+<text x="860.0" y="580.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">• 在不施加显式 KL 惩罚项的情况下，betaBPO (beta in {1.0, 1.5}) 严格支配 GRPO 与熵正则基线：</text>
+<text x="860.0" y="612.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">  同等 Pass@1 下保持更低的 Token 级 KL 偏移；同等 KL 偏移下释放明显更高的 Pass@K 搜索上限</text>
+<text x="860.0" y="644.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0d9488">• 训练机制互补：MaxRL 重加权跨题分布 (Prompt 级)，betaBPO 保护单题多解法 (Response 级)，两者叠加有效</text>
+<rect x="838.0" y="684.0" width="698.0" height="122.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="860.0" y="714.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.2" font-weight="700" fill="#d97706">适用边界（实验范围说明）</text>
+<text x="860.0" y="744.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="400" fill="#0f172a">• 论文主验证集中于 1.5B–8B 数学推理；在 70B+ 多轮工具调用中，末态 h_g 能否区分过程仍待验证</text>
+<text x="860.0" y="772.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="400" fill="#475569">• 正则超参 beta 过大 (&gt;1.5) 会反过来压低高频高确定性路径权重，拖慢 Pass@1 收敛</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">来源：Hou et al. (arXiv:2612.38168) Section 6.1–6.2, Tables 1–3 &amp; Figures 3–6</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-25</text>
+</svg>

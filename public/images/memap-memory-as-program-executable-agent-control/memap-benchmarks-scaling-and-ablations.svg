@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="MemAP 实验全景：性能、Token 成本、干扰鲁棒性与严格消融">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">MemAP 实验全景：性能、Token 成本、干扰鲁棒性与严格消融</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">WebArena 61.9%/68.7%, -48.4% tokens, 0.3% repeated errors &amp; 89.5% poisoning recovery</text>
+  <rect x="36" y="116" width="744" height="716" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="56" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">真实网页基准与效率实测：以一半 Token 成本刷出最高成功率</text><line x1="54" y1="162" x2="762" y2="162" stroke="#e2e8f0" stroke-width="1.2"/><rect x="488.4" y="128" width="275.6" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="626.2" y="144.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#059669">Section 4.1–4.3 · Tables 1–2, 11</text>
+<text x="64.0" y="182.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">WebArena 全集 (812 题, 6 大域) 成功率与每成功任务 Token 消耗对比：</text>
+<text x="244.0" y="230.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">ReAct (GPT-4o)</text>
+<rect x="258.0" y="212.0" width="300.0" height="26.0" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.0"/>
+<rect x="258.0" y="212.0" width="46.1" height="26.0" rx="5" fill="#475569" stroke="#475569" stroke-width="0"/>
+<text x="570.0" y="230.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="400" fill="#475569">12.3%</text>
+<text x="244.0" y="274.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">A-MEM (GPT-4o)</text>
+<rect x="258.0" y="256.0" width="300.0" height="26.0" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.0"/>
+<rect x="258.0" y="256.0" width="103.9" height="26.0" rx="5" fill="#d97706" stroke="#d97706" stroke-width="0"/>
+<text x="570.0" y="274.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="400" fill="#d97706">27.7%  |  218.5k tok</text>
+<text x="244.0" y="318.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">ASI (GPT-4o)</text>
+<rect x="258.0" y="300.0" width="300.0" height="26.0" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.0"/>
+<rect x="258.0" y="300.0" width="110.2" height="26.0" rx="5" fill="#d97706" stroke="#d97706" stroke-width="0"/>
+<text x="570.0" y="318.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="400" fill="#d97706">29.4%</text>
+<text x="244.0" y="362.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">AWM (GPT-4o)</text>
+<rect x="258.0" y="344.0" width="300.0" height="26.0" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.0"/>
+<rect x="258.0" y="344.0" width="133.1" height="26.0" rx="5" fill="#2563eb" stroke="#2563eb" stroke-width="0"/>
+<text x="570.0" y="362.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="400" fill="#2563eb">35.5%</text>
+<text x="244.0" y="406.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">WALT (使用 GPT-5!)</text>
+<rect x="258.0" y="388.0" width="300.0" height="26.0" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.0"/>
+<rect x="258.0" y="388.0" width="187.9" height="26.0" rx="5" fill="#7c3aed" stroke="#7c3aed" stroke-width="0"/>
+<text x="570.0" y="406.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="400" fill="#7c3aed">50.1%  (强模型落后 MemAP 4o!)</text>
+<text x="244.0" y="450.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">NesyProAct (GPT-4o)</text>
+<rect x="258.0" y="432.0" width="300.0" height="26.0" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.0"/>
+<rect x="258.0" y="432.0" width="218.2" height="26.0" rx="5" fill="#0d9488" stroke="#0d9488" stroke-width="0"/>
+<text x="570.0" y="450.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="400" fill="#0d9488">58.2%  |  242.4k tok</text>
+<text x="244.0" y="494.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0f172a">MemAP (GPT-4o)</text>
+<rect x="258.0" y="476.0" width="300.0" height="26.0" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.0"/>
+<rect x="258.0" y="476.0" width="232.1" height="26.0" rx="5" fill="#059669" stroke="#059669" stroke-width="0"/>
+<text x="570.0" y="494.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#059669">61.9%  |  125.1k tok (-48.4%)</text>
+<text x="244.0" y="538.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0f172a">MemAP (GPT-5)</text>
+<rect x="258.0" y="520.0" width="300.0" height="26.0" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.0"/>
+<rect x="258.0" y="520.0" width="257.6" height="26.0" rx="5" fill="#059669" stroke="#059669" stroke-width="0"/>
+<text x="570.0" y="538.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#059669">68.7%  (3轮均值 68.4 +/- 0.8)</text>
+<rect x="64.0" y="574.0" width="688.0" height="232.0" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="86.0" y="606.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.8" font-weight="700" fill="#2563eb">在线真环境与跨站迁移（零样本迁移至从未见过的线上商城）</text>
+<text x="86.0" y="640.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">• Online-Mind2Web (300 个实时网页)：MemAP 达 32.3%，显著优于 NesyProAct (27.0%) 与 ASI (16.0%)</text>
+<text x="86.0" y="672.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">• WebArena Shopping 迁移至真实 Amazon (39 题)：MemAP 25.6% (12.8 步) vs A-MEM 15.4%</text>
+<text x="86.0" y="704.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">• WebArena Shopping 迁移至真实 Target (36 题)：MemAP 19.4% (12.2 步) vs A-MEM 11.1%</text>
+<text x="86.0" y="738.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="600" fill="#059669">• 稳定性验证：3 次独立随机运行结果分别为 61.7 +/- 0.1% (GPT-4o) 与 68.4 +/- 0.8% (GPT-5)</text>
+<rect x="810" y="116" width="754" height="716" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="830" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">机制硬验证：抗干扰扩库、零复犯约束与投毒自愈</text><line x1="828" y1="162" x2="1546" y2="162" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1241.2" y="128" width="306.8" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1394.6" y="144.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">Section 4.4 &amp; App. · Tables 3, 13–14</text>
+<rect x="838.0" y="180.0" width="698.0" height="98.0" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="860.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#2563eb">干扰扩库压力测试 (59 -&gt; 2,325 干扰项)</text>
+<text x="860.0" y="246.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">Hit@5 仅微降至 0.84 (-14pp)；稠密向量 RAG 跌至 0.51 (-29pp)，A-MEM 腰斩至 0.42</text>
+<rect x="838.0" y="294.0" width="698.0" height="98.0" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+<text x="860.0" y="326.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#059669">GitLab 反复踩坑测试 (62 分支 / 17 先验冲突点)</text>
+<text x="860.0" y="360.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">重复犯错率压低至 0.3% / 1.2% —— 相比 A-MEM (10.6% / 30.6%) 实现 25 倍级防呆压制</text>
+<rect x="838.0" y="408.0" width="698.0" height="98.0" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="860.0" y="440.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#7c3aed">89.5% 恶意标签投毒自愈实验 (Table 14)</text>
+<text x="860.0" y="474.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">故意翻转初始记忆成败标签使初始成功率崩至 23.3%，ReflectLLM 经过 3 轮进化回升至 88.3%</text>
+<rect x="838.0" y="526.0" width="698.0" height="280.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="860.0" y="558.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">全量核心模块消融表 (Table 3)：拿掉任何一个算子都会大幅垮掉</text>
+<rect x="860.0" y="582.0" width="654.0" height="33.0" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.2"/>
+<text x="876.0" y="604.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0f172a">完整 MemAP 基准（对照子集）</text>
+<text x="1496.0" y="604.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#059669">基准</text>
+<rect x="860.0" y="622.0" width="654.0" height="33.0" rx="6" fill="#FFFFFF" stroke="#dc2626" stroke-width="1.2"/>
+<text x="876.0" y="644.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0f172a">移除图感知检索 (w/o Retrieval)</text>
+<text x="1496.0" y="644.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#dc2626">-26.1 pp</text>
+<rect x="860.0" y="662.0" width="654.0" height="33.0" rx="6" fill="#FFFFFF" stroke="#dc2626" stroke-width="1.2"/>
+<text x="876.0" y="684.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0f172a">移除参数反思演化 (w/o Evolution)</text>
+<text x="1496.0" y="684.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#dc2626">-24.4 pp</text>
+<rect x="860.0" y="702.0" width="654.0" height="33.0" rx="6" fill="#FFFFFF" stroke="#dc2626" stroke-width="1.2"/>
+<text x="876.0" y="724.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0f172a">移除确定性硬约束门控 (w/o Constraint)</text>
+<text x="1496.0" y="724.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#dc2626">-23.4 pp</text>
+<rect x="860.0" y="742.0" width="654.0" height="33.0" rx="6" fill="#FFFFFF" stroke="#d97706" stroke-width="1.2"/>
+<text x="876.0" y="764.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0f172a">移除价值/新颖度打分 (w/o Scoring)</text>
+<text x="1496.0" y="764.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#d97706">-17.0 pp</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">来源：Tang et al. (arXiv:2612.38570) Section 4, Tables 1–3 &amp; Tables 11–14</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-25</text>
+</svg>

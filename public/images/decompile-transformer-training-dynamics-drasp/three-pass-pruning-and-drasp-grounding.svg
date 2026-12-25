@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="从黑盒权重到可执行 D-RASP：三阶段因果剪枝与谓词接地">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">从黑盒权重到可执行 D-RASP：三阶段因果剪枝与谓词接地</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">Decompilation via 3-pass Monte Carlo edge pruning + LLM predicate fitting across 20x Pythia scales</text>
+  <rect x="36" y="116" width="744" height="716" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="56" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">阶段一：三阶段可微因果剪枝与反编译管线</text><line x1="54" y1="162" x2="762" y2="162" stroke="#e2e8f0" stroke-width="1.2"/><rect x="597.6" y="128" width="166.4" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="680.8" y="144.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">Section 3 · Fig. 1</text>
+<rect x="64.0" y="180.0" width="688.0" height="114.0" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+<text x="86.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#2563eb">Pass 1：残差连边剪枝 (Residual Edges)</text>
+<text x="86.0" y="240.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#0f172a">对每条 attn/MLP 输出连边学习门控 z，Monte Carlo 采样 p = sigma(z) 二元掩码</text>
+<text x="86.0" y="266.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#475569">移除冗余块间通道，保留重构目标任务行为所需的最小信息主干</text>
+<line x1="408.0" y1="294.0" x2="408.0" y2="328.0" stroke="#2563eb" stroke-width="2.5"/>
+<polygon points="408.0,328.0 403.9,318.9 412.1,318.9" fill="#2563eb"/>
+<rect x="64.0" y="328.0" width="688.0" height="114.0" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.6"/>
+<text x="86.0" y="360.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0d9488">Pass 2：值路径剪枝 (Value Paths)</text>
+<text x="86.0" y="388.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#0f172a">仅保留通过 Pass 1 的激活连边，进一步对每个 attention head 的 V/O 通路做结构化稀疏化</text>
+<text x="86.0" y="414.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#475569">把多头混叠的值传递剥离为离散的前序 token 读写路径</text>
+<line x1="408.0" y1="442.0" x2="408.0" y2="476.0" stroke="#0d9488" stroke-width="2.5"/>
+<polygon points="408.0,476.0 403.9,466.9 412.1,466.9" fill="#0d9488"/>
+<rect x="64.0" y="476.0" width="688.0" height="114.0" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.6"/>
+<text x="86.0" y="508.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#7c3aed">Pass 3：双线性 QK 分解 (Bilinear QK: rot vs pass)</text>
+<text x="86.0" y="536.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#0f172a">将注意力打分拆分为带 RoPE 旋转分量 (rot) 与跨位置直通分量 (pass) 并折叠学习常数</text>
+<text x="86.0" y="562.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#475569">严格保留 &gt;= 95% 任务预测匹配（LEGO 任务为 90%）下的最稀疏子回路</text>
+<rect x="64.0" y="628.0" width="688.0" height="178.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="86.0" y="660.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0f172a">实操稳定性设计（Appendix A）</text>
+<text x="86.0" y="690.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#0f172a">• 全程在 float32 精度下优化边掩码，避免低精度下梯度噪声淹没弱稀疏路径</text>
+<text x="86.0" y="720.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#0f172a">• 剪掉的参数或边并非归零，而是用学习到的数据集均值偏置常数 (folded constants) 替代</text>
+<text x="86.0" y="750.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#475569">• 只保留能复现原模型至少 95%（LEGO 为 90%）输出选择的最稀疏回路用于后续符号对齐</text>
+<rect x="810" y="116" width="754" height="716" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="830" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">阶段二：冻结 LLM 谓词接地与跨尺度结构重现</text><line x1="828" y1="162" x2="1546" y2="162" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1358.2" y="128" width="189.8" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1453.1" y="144.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#059669">Section 3–6 · Table 1</text>
+<rect x="838.0" y="180.0" width="698.0" height="224.0" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+<text x="860.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#059669">注意力头布尔谓词回归拟合</text>
+<text x="860.0" y="244.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#0f172a">由冻结 LLM (Claude Opus 5.5) 提出候选 Python 谓词 p(x, i, j) in {0, 1}，最小化分布散度：</text>
+<rect x="860.0" y="260.0" width="654.0" height="48.0" rx="8" fill="#FFFFFF" stroke="#6ee7b7" stroke-width="1.2"/>
+<text x="1187.0" y="290.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="600" fill="#0f172a">Q_w(j | i, x) = softmax( w_p * p(x, i, j) + w_0 * 1[j = 0] ),  L(w) = mean KL(P || Q_w)</text>
+<text x="860.0" y="338.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">准入阈值：必须满足正相关权重 w_p &gt; 0 且替换后的端到端任务损失增量 Cost_sub &lt;= 0.02</text>
+<text x="860.0" y="368.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#475569">产物：以 D-RASP 程序片段形式输出可读符号规则（如 prev_token、induction、main_subject）</text>
+<rect x="838.0" y="424.0" width="698.0" height="382.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="860.0" y="456.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">Pythia 五个参数尺度 (70m -&gt; 1.4b, 20x) 的 D-RASP 核心角色对齐</text>
+<text x="860.0" y="484.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#475569">同一组语义谓词以高度一致的“相对层深顺序”反复涌现（70m 与 1.4b 为未见留出尺度）：</text>
+<rect x="860.0" y="510.0" width="654.0" height="48.0" rx="8" fill="#FFFFFF" stroke="#2563eb" stroke-width="1.5"/>
+<text x="878.0" y="539.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">1. prev_token (前驱词拷贝)</text>
+<text x="1165.0" y="539.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">最浅层率先形成，将前一位置状态写入残差流</text>
+<rect x="860.0" y="570.0" width="654.0" height="48.0" rx="8" fill="#FFFFFF" stroke="#0d9488" stroke-width="1.5"/>
+<text x="878.0" y="599.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0d9488">2. attend_latest_person (最近人物绑定)</text>
+<text x="1165.0" y="599.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">早中层出现，跟踪篇章实体引用链</text>
+<rect x="860.0" y="630.0" width="654.0" height="48.0" rx="8" fill="#FFFFFF" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="878.0" y="659.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#7c3aed">3. attend_main_subject (主句主语锁定)</text>
+<text x="1165.0" y="659.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">中层汇聚，负责主谓一致与长距句法依赖</text>
+<rect x="860.0" y="690.0" width="654.0" height="48.0" rx="8" fill="#FFFFFF" stroke="#d97706" stroke-width="1.5"/>
+<text x="878.0" y="719.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#d97706">4. attend_clause_subject (从句主语对齐)</text>
+<text x="1165.0" y="719.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">中高层次形成，处理嵌套从句核心指代</text>
+<text x="1187.0" y="786.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#059669">各尺度间转移矩阵 Total Variation 距离均显著低于同深度随机基线对照</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">来源：Hu (arXiv:2612.38070) Section 3–6, Figure 1 &amp; Table 1</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-25</text>
+</svg>

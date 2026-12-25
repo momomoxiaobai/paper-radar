@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="条件概率与贝叶斯更新：缩小样本空间与用新线索修正概率">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">条件概率与贝叶斯更新：缩小样本空间与用新线索修正概率</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">第 06 讲图 1 · 条件概率是对事件表格做“行切片”；贝叶斯把先验信念乘以线索似然得到后验结论</text>
+  <rect x="40" y="126" width="740" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">一、联合概率 vs 条件概率：给定已知前提，把世界缩小到那一行</text><line x1="58" y1="172" x2="762" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="566.4" y="138" width="197.6" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="665.2" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">P(B|A) = P(A,B) / P(A)</text>
+<text x="64.0" y="198.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">生活例子：统计 100 天的天气与是否带伞（方格里是天数）</text>
+<rect x="64.0" y="218.0" width="692.0" height="240.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="260.0" y="250.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">带伞 (B)</text>
+<text x="450.0" y="250.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#475569">没带伞 (not B)</text>
+<text x="640.0" y="250.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#334155">边缘合计</text>
+<rect x="80.0" y="270.0" width="660.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.0"/>
+<text x="96.0" y="312.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#2563eb">下雨 (A)</text>
+<text x="260.0" y="312.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#2563eb">24 天 (P=0.24)</text>
+<text x="450.0" y="312.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="600" fill="#475569">6 天 (P=0.06)</text>
+<text x="640.0" y="312.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#2563eb">30 天 (P=0.30)</text>
+<rect x="80.0" y="356.0" width="660.0" height="74.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="96.0" y="398.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">晴天 (not A)</text>
+<text x="260.0" y="398.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="600" fill="#0f172a">14 天 (P=0.14)</text>
+<text x="450.0" y="398.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="600" fill="#475569">56 天 (P=0.56)</text>
+<text x="640.0" y="398.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#334155">70 天 (P=0.70)</text>
+<rect x="64.0" y="474.0" width="692.0" height="168.0" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="84.0" y="504.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0d9488">条件概率 P(带伞 | 下雨) 到底怎么算？就是“拿刀只留下雨那一行”！</text>
+<text x="84.0" y="534.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">• 在全体 100 天里，既下雨又带伞的联合概率是 P(A, B) = 24 / 100 = 0.24。</text>
+<text x="84.0" y="562.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">• 一旦确定“今天下雨 (A 已发生)”，宇宙总样本瞬间从 100 天缩小成 30 天！</text>
+<text x="84.0" y="592.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0d9488">• P(带伞 | 下雨) = 24 / 30 = 0.24 / 0.30 = 80%（远远高于总体的 38%!）</text>
+<text x="84.0" y="622.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">• 链式乘法法则：P(A, B) = P(A) × P(B | A) —— 先发生 A，再以 A 为前提发生 B。</text>
+<rect x="64.0" y="658.0" width="692.0" height="176.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="84.0" y="688.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">直通大模型：为什么说 LLM 本质上是一台“条件概率链机器”？</text>
+<text x="84.0" y="718.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">生成一句完整回答 (w1, w2, w3, ...) 的联合概率，被严格拆成一串条件概率：</text>
+<rect x="84.0" y="734.0" width="652.0" height="42.0" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="410.0" y="760.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#2563eb">P(w1, w2, w3) = P(w1) · P(w2 | w1) · P(w3 | w1, w2)</text>
+<text x="84.0" y="804.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#059669">每次吐出下一个词时，前面的 Prompt 和已生成的词全都是“缩小样本空间的已知前提”！</text>
+<rect x="804" y="126" width="756" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="824" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">二、贝叶斯定理：拿到新线索后，怎么理性修正你的判断？</text><line x1="822" y1="172" x2="1542" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1315.2" y="138" width="228.8" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1429.6" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#7c3aed">P(H|E) = P(E|H)P(H) / P(E)</text>
+<text x="828.0" y="198.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">经典防坑算例：收到一封带“中奖”二字的邮件，它真的是垃圾邮件的概率有多大？</text>
+<rect x="828.0" y="218.0" width="708.0" height="114.0" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="848.0" y="246.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#2563eb">1. 先验概率 Prior：平时所有邮件里，垃圾邮件本来占多少？</text>
+<text x="848.0" y="276.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" fill="#0f172a">• 假设垃圾邮件占 20%：P(垃圾) = 0.20</text>
+<text x="848.0" y="304.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#475569">• 正常邮件占 80%：P(正常) = 0.80  （先验很重要，别忽略基础比例!）</text>
+<line x1="1182.0" y1="332.0" x2="1182.0" y2="360.0" stroke="#7c3aed" stroke-width="2.3"/>
+<polygon points="1182.0,360.0 1177.9,350.9 1186.1,350.9" fill="#7c3aed"/>
+<rect x="828.0" y="362.0" width="708.0" height="114.0" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="848.0" y="390.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#d97706">2. 似然度 Likelihood：新线索“包含词：中奖”在两类邮件里多常见？</text>
+<text x="848.0" y="420.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" fill="#0f172a">• 垃圾邮件里出现“中奖”的概率：P(中奖 | 垃圾) = 0.60  (很常见)</text>
+<text x="848.0" y="448.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="400" fill="#475569">• 正常邮件里出现“中奖”的概率：P(中奖 | 正常) = 0.05  (偶尔也有)</text>
+<line x1="1182.0" y1="476.0" x2="1182.0" y2="504.0" stroke="#7c3aed" stroke-width="2.3"/>
+<polygon points="1182.0,504.0 1177.9,494.9 1186.1,494.9" fill="#7c3aed"/>
+<rect x="828.0" y="506.0" width="708.0" height="200.0" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="848.0" y="534.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#059669">3. 贝叶斯更新 Posterior：按联合概率比例重新归一化！</text>
+<text x="848.0" y="566.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#dc2626">• 既垃圾又含“中奖”：0.20 × 0.60 = 0.12  (占全邮件 12%)</text>
+<text x="848.0" y="594.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" fill="#2563eb">• 既正常又含“中奖”：0.80 × 0.05 = 0.04  (占全邮件  4%)</text>
+<text x="848.0" y="622.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" fill="#334155">• 含“中奖”邮件总比例 P(中奖) = 0.12 + 0.04 = 0.16</text>
+<rect x="848.0" y="640.0" width="668.0" height="48.0" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
+<text x="1182.0" y="670.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#059669">后验 P(垃圾 | 中奖) = 0.12 / 0.16 = 75.0%  (从 20% 跃升到 75%!)</text>
+<rect x="828.0" y="724.0" width="708.0" height="110.0" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="848.0" y="754.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#7c3aed">为什么理解贝叶斯能直接看懂“ICL 上下文学习”与“对齐约束”？</text>
+<text x="848.0" y="784.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">• 预训练学到的是全局先验 P(知识)；给模型塞几条 Few-shot 示例，就像给它输入线索 E，</text>
+<text x="848.0" y="810.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#0f172a">  模型在注意力里把概率暗中推向后验 P(意图 | 示例)——而 KL 惩罚则防止偏离先验太远！</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">Paper Radar 系统学习课程 · Stage 01 第 06 讲（自编 100 天天气表与垃圾邮件手算示例）</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-25</text>
+</svg>

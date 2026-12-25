@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Sage-NCP-Preview-9B 模型档案（上）：三阶段概念架构与 20T 开源谱系">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">Sage-NCP-Preview-9B 模型档案（上）：三阶段概念架构与 20T 开源谱系</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">8/16/8 Latent Concept architecture (3:1 Gated DeltaNet + MLA + Self/Cross-MUDD) trained on 20T tokens</text>
+  <rect x="36" y="116" width="780" height="716" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="56" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">Sage-NCP-Preview-9B 已验证源码架构 (HF Config &amp; Code vs 前置报告)</text><line x1="54" y1="162" x2="798" y2="162" stroke="#e2e8f0" stroke-width="1.2"/><rect x="508.8" y="128" width="291.2" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="654.4" y="144.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">config.json · modeling_sage_ncp.py</text>
+<text x="64.0" y="180.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#d97706">严格区分：下方 8 / 16 / 8 与 3:1 GDN+MLA 均来自 2026-12 发布的 9B 实仓代码与配置；与 2609.10715 7B 原型有所演化！</text>
+<rect x="64.0" y="204.0" width="724.0" height="114.0" rx="11" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+<text x="84.0" y="232.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.2" font-weight="700" fill="#0d9488">Stage 1: Token Encoder (8 层, chunk_size = 4)</text>
+<text x="84.0" y="260.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="400" fill="#0f172a">每 4 个连续 Token 压入潜在概念槽；3:1 Gated DeltaNet (16 QK / 32 V, dim 128) + MLA</text>
+<text x="84.0" y="288.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.3" font-weight="400" fill="#475569">Self-MUDD 四流多源残差连接 (Q/K/V/R, ZeroCenteredRMSNorm, block_size=4)</text>
+<line x1="426.0" y1="318.0" x2="426.0" y2="344.0" stroke="#0d9488" stroke-width="2.3"/>
+<polygon points="426.0,344.0 421.9,334.9 430.1,334.9" fill="#0d9488"/>
+<rect x="64.0" y="344.0" width="724.0" height="114.0" rx="11" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="84.0" y="372.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.2" font-weight="700" fill="#d97706">VQ Concept Codebook &amp; Merge (概念量化编码器)</text>
+<text x="84.0" y="400.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="400" fill="#0f172a">32 组独立码本 x 128 码字 x 128 维；9B 实仓 config.json 使用 raw_logits 合并模式</text>
+<text x="84.0" y="428.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.3" font-weight="400" fill="#475569">注：前置论文 2609.10715 (OLMo-7B 原型) 采用的是 softmax 模式 — 两者已发生工程演进</text>
+<line x1="426.0" y1="458.0" x2="426.0" y2="484.0" stroke="#d97706" stroke-width="2.3"/>
+<polygon points="426.0,484.0 421.9,474.9 430.1,474.9" fill="#d97706"/>
+<rect x="64.0" y="484.0" width="724.0" height="114.0" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="84.0" y="512.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.2" font-weight="700" fill="#2563eb">Stage 2: Concept Predictor (16 层, 在概念粒度自回归预测)</text>
+<text x="84.0" y="540.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="400" fill="#0f172a">核心算力主体 (占据一半层数！)：仅在缩减 4 倍序列长度的概念空间上做长程语义推理</text>
+<text x="84.0" y="568.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.3" font-weight="400" fill="#475569">注：9B 实仓为 8 / 16 / 8 配比；而 2609.10715 原型论文采用 16 / 8 / 16 配比</text>
+<line x1="426.0" y1="598.0" x2="426.0" y2="624.0" stroke="#2563eb" stroke-width="2.3"/>
+<polygon points="426.0,624.0 421.9,614.9 430.1,614.9" fill="#2563eb"/>
+<rect x="64.0" y="624.0" width="724.0" height="114.0" rx="11" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="84.0" y="652.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.2" font-weight="700" fill="#7c3aed">Stage 3: Token Decoder + Cross-MUDD (8 层, 恢复逐 Token 生成)</text>
+<text x="84.0" y="680.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="400" fill="#0f172a">联合解码端先验与上层预测概念状态 (Cross-MUDD CRC, block=4)，并行/自回归输出 248,320 词表</text>
+<text x="84.0" y="708.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.3" font-weight="400" fill="#475569">MLA 配置 (index % 4 == 3)：24 头, q_lora=1536, kv_lora=512, qk_dim=192+64, v_dim=256</text>
+<rect x="64.0" y="764.0" width="724.0" height="46.0" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="426.0" y="792.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.8" font-weight="700" fill="#0f172a">总参数量 8.90B | hidden_size=4096 | intermediate=12288 | vocab=248,320 | YaRN 32x -&gt; 262,144 上下文</text>
+<rect x="846" y="116" width="718" height="716" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="866" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">20T 开源检查点谱系与“已披露 / 未披露”审计边界</text><line x1="864" y1="162" x2="1546" y2="162" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1272.4" y="128" width="275.6" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1410.2" y="144.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#059669">HF Releases · 2026-12-22 ~ 12-24</text>
+<rect x="874.0" y="180.0" width="662.0" height="260.0" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+<text x="896.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.8" font-weight="700" fill="#059669">18 个全开源 Checkpoint 演化链 (Apache-2.0)</text>
+<rect x="896.0" y="234.0" width="618.0" height="38.0" rx="7" fill="#FFFFFF" stroke="#0d9488" stroke-width="1.3"/>
+<text x="910.0" y="258.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0d9488">2026-12-22</text>
+<text x="1008.0" y="258.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">1. 预训练 2T–20T (12 点)</text>
+<text x="1270.0" y="258.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#475569">Muon + Adam，原生 8,192 上下文</text>
+<rect x="896.0" y="282.0" width="618.0" height="38.0" rx="7" fill="#FFFFFF" stroke="#2563eb" stroke-width="1.3"/>
+<text x="910.0" y="306.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">2026-12-22</text>
+<text x="1008.0" y="306.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">2. PretrainMerge -&gt; Midtrain -&gt; Base</text>
+<text x="1270.0" y="306.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#475569">68k/76k/92k 退火均值；Base-Long 扩至 256K (YaRN)</text>
+<rect x="896.0" y="330.0" width="618.0" height="38.0" rx="7" fill="#FFFFFF" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="910.0" y="354.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#7c3aed">2026-12-22</text>
+<text x="1008.0" y="354.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">3. Base-Agentic</text>
+<text x="1270.0" y="354.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#475569">Agent 导向长程中训增强分支</text>
+<rect x="896.0" y="378.0" width="618.0" height="38.0" rx="7" fill="#FFFFFF" stroke="#059669" stroke-width="1.3"/>
+<text x="910.0" y="402.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#059669">2026-12-23</text>
+<text x="1008.0" y="402.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">4. Instruct / Agent / Blender (无 RL!)</text>
+<text x="1270.0" y="402.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#475569">FP32 加权融合 Base-Agentic 上的 4 个 SFT 检查点</text>
+<rect x="874.0" y="458.0" width="662.0" height="168.0" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="896.0" y="490.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.8" font-weight="700" fill="#dc2626">明确尚未披露的信息边界（禁止脑补外推）</text>
+<text x="896.0" y="524.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">• 缺失 1：20T 预训练语料精确构成比例、数据源清洗管线与中训阶段配比</text>
+<text x="896.0" y="554.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">• 缺失 2：4 个 SFT 检查点的具体数据集规模、任务构成与 FP32 融合精确权重</text>
+<text x="896.0" y="584.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">• 缺失 3：9B 训练中 NCP 损失权重 (alpha/beta) 及后续 RLVR 对齐路线图（当前 SFT-only）</text>
+<rect x="874.0" y="644.0" width="662.0" height="162.0" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="896.0" y="676.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#d97706">推理工程避坑警告：HF 源码 vs 生产引擎实现差异！</text>
+<text x="896.0" y="710.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#dc2626">• 实仓 modeling_sage_ncp.py 中参考推理强制设 use_cache=False，每生成一 token 都重算全前缀！</text>
+<text x="896.0" y="742.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">• 仅适用验证正确性；真实部署必须使用已合入 KV + GDN 状态缓存的 LMDeploy (ac53d180) 或 vLLM (#77392)</text>
+<text x="896.0" y="774.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="400" fill="#475569">• Blender 变体仅以权重分支形式发布，具体与 Instruct/Agent 的定量对比表暂未在主表展开</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">来源：internlm/Sage-NCP-Preview-9B HF 仓库 (2026-12-22~24)、config.json 与 arXiv:2609.10715</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-25</text>
+</svg>

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="信息熵、交叉熵、PPL 与 BPB 全家桶：把猜词成本换成公平的模型评测指标">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">信息熵、交叉熵、PPL 与 BPB 全家桶：把猜词成本换成公平的模型评测指标</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">第 05 讲图 2 · 信息熵 = 最低平均提问次数；交叉熵 = 模型实际猜词成本；BPB = 消除分词器作弊的统一尺子</text>
+  <rect x="40" y="126" width="740" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">一、信息熵 H(P)：平均问几个“是/否”问题才能猜出答案？</text><line x1="58" y1="172" x2="762" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="582.0" y="138" width="182.0" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="673.0" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">H(P) = -sum p log2 p</text>
+<rect x="64.0" y="192.0" width="692.0" height="266.0" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="84.0" y="222.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#2563eb">情况 A：四个词完全等概率 [0.25, 0.25, 0.25, 0.25] —— 最不确定</text>
+<rect x="310.0" y="240.0" width="200.0" height="34.0" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="410.0" y="262.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Q1: 在 {A, B} 里吗?</text>
+<line x1="350.0" y1="274.0" x2="210.0" y2="314.0" stroke="#2563eb" stroke-width="2"/>
+<polygon points="210.0,314.0 217.7,307.6 219.9,315.4" fill="#2563eb"/>
+<line x1="470.0" y1="274.0" x2="610.0" y2="314.0" stroke="#2563eb" stroke-width="2"/>
+<polygon points="610.0,314.0 600.1,315.4 602.3,307.6" fill="#2563eb"/>
+<text x="262.0" y="294.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#059669">是</text>
+<text x="558.0" y="294.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#dc2626">否</text>
+<rect x="116.0" y="316.0" width="188.0" height="32.0" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="210.0" y="337.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Q2: 是 A 吗?</text>
+<rect x="516.0" y="316.0" width="188.0" height="32.0" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="610.0" y="337.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Q2: 是 C 吗?</text>
+<rect x="68.0" y="376.0" width="84.0" height="30.0" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="110.0" y="396.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">A (2问)</text>
+<rect x="228.0" y="376.0" width="84.0" height="30.0" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="270.0" y="396.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">B (2问)</text>
+<rect x="468.0" y="376.0" width="84.0" height="30.0" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="510.0" y="396.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">C (2问)</text>
+<rect x="628.0" y="376.0" width="84.0" height="30.0" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="670.0" y="396.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">D (2问)</text>
+<line x1="170.0" y1="348.0" x2="120.0" y2="374.0" stroke="#334155" stroke-width="1.5"/>
+<polygon points="120.0,374.0 126.2,366.2 130.0,373.4" fill="#334155"/>
+<line x1="240.0" y1="348.0" x2="265.0" y2="374.0" stroke="#334155" stroke-width="1.5"/>
+<polygon points="265.0,374.0 255.7,370.2 261.6,364.6" fill="#334155"/>
+<line x1="570.0" y1="348.0" x2="520.0" y2="374.0" stroke="#334155" stroke-width="1.5"/>
+<polygon points="520.0,374.0 526.2,366.2 530.0,373.4" fill="#334155"/>
+<line x1="640.0" y1="348.0" x2="665.0" y2="374.0" stroke="#334155" stroke-width="1.5"/>
+<polygon points="665.0,374.0 655.7,370.2 661.6,364.6" fill="#334155"/>
+<text x="84.0" y="440.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#2563eb">平均问题数 H(P) = 4 × 0.25 × 2 = 2.00 bits（所有可能里最大熵！）</text>
+<rect x="64.0" y="476.0" width="692.0" height="266.0" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="84.0" y="506.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#059669">情况 B：高度偏科 [0.50, 0.25, 0.125, 0.125] —— 优先问大概率词</text>
+<rect x="200.0" y="524.0" width="180.0" height="32.0" rx="7" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="290.0" y="545.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Q1: 是 A (50%)?</text>
+<line x1="240.0" y1="556.0" x2="150.0" y2="596.0" stroke="#059669" stroke-width="2"/>
+<polygon points="150.0,596.0 156.7,588.6 160.0,596.0" fill="#059669"/>
+<line x1="340.0" y1="556.0" x2="440.0" y2="596.0" stroke="#334155" stroke-width="2"/>
+<polygon points="440.0,596.0 430.0,596.4 433.0,588.8" fill="#334155"/>
+<rect x="90.0" y="598.0" width="120.0" height="32.0" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
+<text x="150.0" y="619.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#059669">A (只需1问!)</text>
+<rect x="360.0" y="598.0" width="170.0" height="32.0" rx="7" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="445.0" y="619.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Q2: 是 B (25%)?</text>
+<line x1="400.0" y1="630.0" x2="320.0" y2="668.0" stroke="#059669" stroke-width="1.8"/>
+<polygon points="320.0,668.0 326.5,660.4 330.0,667.8" fill="#059669"/>
+<line x1="490.0" y1="630.0" x2="570.0" y2="668.0" stroke="#334155" stroke-width="1.8"/>
+<polygon points="570.0,668.0 560.0,667.8 563.5,660.4" fill="#334155"/>
+<rect x="260.0" y="670.0" width="120.0" height="30.0" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
+<text x="320.0" y="690.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#059669">B (2问)</text>
+<rect x="510.0" y="670.0" width="224.0" height="30.0" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="622.0" y="690.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#475569">Q3 区分 C / D (各3问)</text>
+<text x="84.0" y="728.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#059669">平均问题数 H(P) = 0.5×1 + 0.25×2 + 0.125×3 + 0.125×3 = 1.75 bits（省了提问次数!）</text>
+<rect x="64.0" y="762.0" width="692.0" height="72.0" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="84.0" y="792.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">直觉总结：熵就是“世界本身的最低猜词成本”。</text>
+<text x="84.0" y="818.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#475569">真实语言越有规律、下个词越容易猜，信息熵 H(P) 就越低；纯随机乱码熵最高。</text>
+<rect x="804" y="126" width="756" height="728" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="824" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">二、从 Loss 到工业界指标：交叉熵 -&gt; PPL -&gt; BPB 全链路换算</text><line x1="822" y1="172" x2="1542" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1377.6" y="138" width="166.4" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1460.8" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#d97706">Model Eval Metrics</text>
+<rect x="828.0" y="194.0" width="708.0" height="148.0" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="848.0" y="224.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#7c3aed">Step 1 · 交叉熵损失 CE Loss (训练日记每天盯的数字)</text>
+<text x="848.0" y="254.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">CE(P, Q) = H(P) + D_KL(P || Q)  [自然对数底 e，单位 nats]</text>
+<text x="848.0" y="282.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">• 真实答案永远是唯一 1 个词（独热分布 H(P)=0），所以 CE = -ln q(真词)。</text>
+<text x="848.0" y="308.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#475569">• 一句话的平均 Loss 就是整句话每个位置 -ln q(w_t) 的平均值（例如 Loss = 2.0）。</text>
+<line x1="1182.0" y1="342.0" x2="1182.0" y2="374.0" stroke="#d97706" stroke-width="2.5"/>
+<polygon points="1182.0,374.0 1177.9,364.9 1186.1,364.9" fill="#d97706"/>
+<rect x="828.0" y="376.0" width="708.0" height="174.0" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="848.0" y="406.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#d97706">Step 2 · 困惑度 Perplexity (PPL = exp(Loss))</text>
+<text x="848.0" y="436.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0f172a">物理意义：“等价于模型每一步都在几个完全等概率的候选词里举棋不定”</text>
+<rect x="848.0" y="456.0" width="158.0" height="76.0" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
+<text x="927.0" y="480.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#475569">Loss = 0.00</text>
+<text x="927.0" y="502.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#059669">PPL = 1.0</text>
+<text x="927.0" y="522.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#0f172a">100% 确定不困惑</text>
+<rect x="1016.0" y="456.0" width="158.0" height="76.0" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="1095.0" y="480.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#475569">Loss = 1.39</text>
+<text x="1095.0" y="502.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#2563eb">PPL = 4.0</text>
+<text x="1095.0" y="522.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#0f172a">像 4 选 1 掷骰子</text>
+<rect x="1184.0" y="456.0" width="158.0" height="76.0" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+<text x="1263.0" y="480.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#475569">Loss = 2.30</text>
+<text x="1263.0" y="502.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#d97706">PPL = 10.0</text>
+<text x="1263.0" y="522.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#0f172a">像 10 选 1 猜词</text>
+<rect x="1352.0" y="456.0" width="158.0" height="76.0" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<text x="1431.0" y="480.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#475569">Loss = 10.8</text>
+<text x="1431.0" y="502.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#dc2626">PPL = 50000</text>
+<text x="1431.0" y="522.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#0f172a">5万词表纯瞎蒙</text>
+<line x1="1182.0" y1="550.0" x2="1182.0" y2="582.0" stroke="#2563eb" stroke-width="2.5"/>
+<polygon points="1182.0,582.0 1177.9,572.9 1186.1,572.9" fill="#2563eb"/>
+<rect x="828.0" y="584.0" width="708.0" height="250.0" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="848.0" y="614.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#2563eb">Step 3 · 跨模型公平尺子：Bits-Per-Byte (BPB)</text>
+<text x="848.0" y="644.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#dc2626">防坑警告：为什么不同分词器的模型（如 Llama vs Qwen）严禁直接比 PPL？</text>
+<text x="848.0" y="672.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">• 同样的中文段落，分词器 A 切成 100 个短 token，分词器 B 切成 60 个长词；</text>
+<text x="848.0" y="696.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">• 切得越碎，单个短 token 越容易猜（Loss 和 PPL 虚低!），但这不代表模型更聪明！</text>
+<rect x="848.0" y="718.0" width="668.0" height="54.0" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="868.0" y="742.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2563eb">公平解法 BPB = (所有 token 交叉熵之和 / ln 2) / 原始文本总字节数 (Bytes)</text>
+<text x="868.0" y="762.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">把分母从“各有各切法的 token 数”统一成物理绝对不变的“UTF-8 字节数”！</text>
+<text x="848.0" y="804.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#059669">记住：读预训练评测论文时，跨家族比 BPB，同分词器内部才能比 PPL / Loss。</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">Paper Radar 系统学习课程 · Stage 01 第 05 讲（信息论与预训练评测标准换算）</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-25</text>
+</svg>

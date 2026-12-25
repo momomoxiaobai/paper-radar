@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="古德哈特海市蜃楼（上）：前沿 Agent Verifier 的精度瓶颈与秩反转">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">古德哈特海市蜃楼（上）：前沿 Agent Verifier 的精度瓶颈与秩反转</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">Evaluation of 20 agent benchmarks (~50k rollouts) reveals precision/recall imbalance flips rankings</text>
+  <rect x="36" y="116" width="744" height="716" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="56" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">20 个前沿 Agent 基准验证器体检：Precision vs Recall 与秩保真度</text><line x1="54" y1="162" x2="762" y2="162" stroke="#e2e8f0" stroke-width="1.2"/><rect x="511.8" y="128" width="252.2" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="637.9" y="144.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#dc2626">Section 3 · Fig. 1–3, Table 2</text>
+<text x="64.0" y="182.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#0f172a">总规模：~50,000 次轨迹 (核心矩阵 29,877 次，12 主力模型 x 20 基准)，Macro 均值 P = 79.8%, R = 68.7%, tau = +0.49</text>
+<rect x="120.0" y="224.0" width="590.0" height="390.0" rx="10" fill="#FFFFFF" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="562.5" y="226.0" width="145.5" height="95.5" rx="4" fill="#ecfdf5" stroke="none" stroke-width="0"/>
+<line x1="562.5" y1="224" x2="562.5" y2="614" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6,4" />
+<line x1="120" y1="321.5" x2="710" y2="321.5" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6,4" />
+<text x="570.5" y="246.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#059669">高保真区 (P&gt;=80, R&gt;=80): 仅 7/20</text>
+<text x="570.5" y="266.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#059669">且同时 tau&gt;=0.50: 仅 5/20!</text>
+<text x="134.0" y="600.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#dc2626">双低区：排名严重反转</text>
+<text x="415.0" y="640.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#475569">官方 Verifier Precision (%)  [20%  -------------------  80%  -------&gt;  100%]</text>
+<text x="106.0" y="419.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#475569">Recall (%)</text>
+<circle cx="673.1" cy="263.0" r="7" fill="#059669" stroke="#FFFFFF" stroke-width="2" />
+<text x="663.1" y="267.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#059669">TB Science v0.1 (tau +0.98)</text>
+<circle cx="680.5" cy="277.6" r="7" fill="#059669" stroke="#FFFFFF" stroke-width="2" />
+<text x="670.5" y="281.6" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#059669">HLE-Diamond (+0.95)</text>
+<circle cx="614.1" cy="253.2" r="7" fill="#059669" stroke="#FFFFFF" stroke-width="2" />
+<text x="604.1" y="257.2" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#059669">SWE-bench Verified (+0.89)</text>
+<circle cx="600.1" cy="237.2" r="7" fill="#d97706" stroke="#FFFFFF" stroke-width="2" />
+<text x="590.1" y="252.2" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#d97706">SWE-bench Pro (P=85.1, R=97.3, +0.29)</text>
+<circle cx="696.7" cy="350.8" r="7" fill="#dc2626" stroke="#FFFFFF" stroke-width="2" />
+<text x="686.7" y="354.8" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#dc2626">LiveCodeBench (P=98.2, R~74, -0.03)</text>
+<circle cx="459.2" cy="438.5" r="7" fill="#d97706" stroke="#FFFFFF" stroke-width="2" />
+<text x="471.2" y="442.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#d97706">Multi-SWE-bench JS (+0.00)</text>
+<circle cx="263.8" cy="567.7" r="7" fill="#dc2626" stroke="#FFFFFF" stroke-width="2" />
+<text x="275.8" y="571.7" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#dc2626">Harvey LAB (39.5, 29.5, tau=-0.31)</text>
+<rect x="64.0" y="656.0" width="688.0" height="150.0" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="86.0" y="686.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#dc2626">核心触目数字：39 次名次硬反转 (Hard Flips) &amp; 21 个漏网生产漏洞</text>
+<text x="86.0" y="718.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">• 仅 LiveCodeBench (10 次反转) 与 Harvey LAB (25 次反转) 就制造了 35 次头尾错位，3 个基准 tau &lt;= 0</text>
+<text x="86.0" y="748.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">• 198 个 SWE-bench 官方金补丁中检出 21 个确诊生产 bug (含 CVE-2025-27112)，上游修复率高 7.0 倍 (57.9% vs 8.3%)</text>
+<text x="86.0" y="778.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#475569">• Oracle 基准准确率约 94%：沙箱 Agent 验证 + 人类专家复核（71% 双向一致，23% 高置信 ~90%，6% 低置信 ~74%）</text>
+<rect x="810" y="116" width="754" height="716" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="830" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">扭曲机制揭秘：严格恒等式与三类典型崩溃</text><line x1="828" y1="162" x2="1546" y2="162" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1295.8" y="128" width="252.2" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1421.9" y="144.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">Section 2 &amp; 3.2–3.4 · Eq. (1)</text>
+<rect x="838.0" y="180.0" width="698.0" height="128.0" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+<text x="860.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#2563eb">评测失真会计恒等式（决定排行榜保真度的真正因子）</text>
+<rect x="860.0" y="228.0" width="654.0" height="42.0" rx="8" fill="#FFFFFF" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="1187.0" y="254.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0f172a">p_official(i) = p_oracle(i) * ( R_i / P_i )</text>
+<text x="860.0" y="294.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">当 Recall 与 Precision 的比值 R_i / P_i 随模型家族、代码风格或格式偏好变化时，排行榜即告失真！</text>
+<rect x="838.0" y="326.0" width="698.0" height="142.0" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="860.0" y="358.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.2" font-weight="700" fill="#dc2626">崩溃 1：高 Precision 也会排错 — LiveCodeBench (P = 98.2%, tau = -0.03)</text>
+<text x="860.0" y="394.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">GPT-6.2 Astra 在 Oracle 上以 100% 夺冠，但因使用 sys.stdin.buffer 与官方 m</text>
+<text x="860.0" y="422.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">ock io.StringIO 冲突，Recall 骤降至 68%，榜单暴跌 11 名至第 12！</text>
+<rect x="838.0" y="486.0" width="698.0" height="142.0" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="860.0" y="518.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.2" font-weight="700" fill="#d97706">崩溃 2：高 Recall/低 Precision 压缩梯度 — SWE-bench Pro (85.1% P, 97.3% R, tau = +0.29)</text>
+<text x="860.0" y="554.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">宽松测试放出大量假阳性：Oracle 原本 72.5%–94.0% 的 22pp 明显差距（43 对模型可分）</text>
+<text x="860.0" y="582.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">，在官方榜上被压缩成 91%–97.5% 的 7pp，抹平 37/43 对模型区分度！</text>
+<rect x="838.0" y="646.0" width="698.0" height="142.0" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="860.0" y="678.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.2" font-weight="700" fill="#7c3aed">崩溃 3：系统性逆排 + Cost-vs-Pass 前沿污染 — Harvey LAB (tau = -0.31)</text>
+<text x="860.0" y="714.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">Oracle 领先的前 4 模型被完全打翻（GPT-6.3 Astra 92% -&gt; 官方 15% 第 10；GPT-6.2 Astr</text>
+<text x="860.0" y="742.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#0f172a">a 82% -&gt; 12.5% 第 12）；同时把 Astra/Sol 在成本-性能帕累托前沿拉低 22–25pp</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">来源：Fidian Team (arXiv:2612.39507) Section 2–3, Figures 1–3 &amp; Eq. (1)</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-25</text>
+</svg>
