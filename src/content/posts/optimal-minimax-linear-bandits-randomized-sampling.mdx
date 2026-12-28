@@ -1,0 +1,190 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-28T08:30:00+08:00
+title: "线性赌博机终结 12 年遗憾鸿沟：StaGS 与 RaGS 如何用单次线性 Oracle 追平 O(d√n) 下界"
+featured: false
+draft: false
+category: classic-algorithms
+tags:
+  - 经典算法
+  - 在线学习
+  - 线性赌博机
+  - Thompson Sampling
+  - 遗憾界
+description: "Aditya Gopalan 提出 StaGS（翻倍阶段）与 RaGS（随机重启）两套类 Thompson 采样算法，无需“乐观概率下界”和方差膨胀，仅需每轮 1 次线性优化 Oracle + O(d²) 算力，在任意紧凸动作集上达成零对数因子 O((1+σ)d√n) 极小极大最优遗憾。"
+paper:
+  title: "Efficient Randomized Sampling for Linear Bandits with Optimal Minimax Regret"
+  venue: "arXiv (arXiv:2612.40460)"
+  paperUrl: https://arxiv.org/abs/2612.40460
+  pdfUrl: https://arxiv.org/pdf/2612.40460
+  score: 95
+  scoreNote: "首次在任意紧凸动作集上以单次线性优化 Oracle 与 O(d²) 复杂度同时砍掉 √d 膨胀因子和 log n 因子，精妙的“两重抵消 + 高斯分部积分去 log”证明堪比教科书典范。"
+---
+
+> [!NOTE]
+> 本文解读在线学习与经典赌博机理论里程碑论文（32 页）*Efficient Randomized Sampling for Linear Bandits with Optimal Minimax Regret*（arXiv 提交日期 `2026-12-24`），作者 Aditya Gopalan（印度科学理工学院 IISc）。原始论文：[arXiv:2612.40460](https://arxiv.org/abs/2612.40460)，PDF：[2612.40460.pdf](https://arxiv.org/pdf/2612.40460)。纯理论算法论文，无公开代码仓库。另论文 Section 5.1 如实披露了 AI 工具辅助设计与撰写声明。
+
+## 结论先行：30 秒看懂全文核心要点
+
+1. **关闭持续十余年的计算-统计鸿沟**：在任意固定紧凸动作集 $\mathcal{K} \subset \mathbb{R}^d$（$\|x\|_2 \le 1, \|\theta^\star\|_2 \le 1$）与条件 $\sigma$-次高斯噪声下，此前算力高效的线性 Thompson Sampling（TS）必须把采样方差膨胀 $\tilde{O}(\sqrt{d})$ 倍，遗憾停在 $\tilde{O}(d^{3/2}\sqrt{n})$；而能追平 $\Omega(d\sqrt{n})$ 下界的 `OFUL` 联合最大化却属 **NP-hard**。本文的 **StaGS** 与 **RaGS** 首次用 **每轮仅 1 次线性优化 Oracle + $O(d^2)$ 算力与存储** 精准达成 **$\mathbb{E}_{\theta^\star}[R_n] \le C(1+\sigma)d\sqrt{n}$**（无任何 $\log n$ 因子、无需预知视野 $n$！）。
+2. **核心算法绝招：把「更新均值」和「更新协方差」彻底解耦**：传统线性 TS 每观察一个回报就立刻重中心化采样均值，导致设计矩阵与噪声强耦合。**StaGS** 按翻倍长度 $n_j = d^2 \cdot 2^j$ 冻结均值并每期重置回归；**RaGS** 则在每轮末抛一枚独立硬币 **$p_t = \frac{2}{t + d^2 + 1}$** 决定是否刷新均值，并配合 Sherman-Morrison 因子折扣更新 `L ← (3I+L)/4`，在期望意义上精确复刻翻倍日程（$p_t(t+D) = 2$）。
+3. **两重精妙抵消彻底抛弃「乐观概率下界 $p_0$」**：不丢弃凸性余项（优化增益 $A(\theta_t) = J(\theta_t) - \langle x^\star, \theta_t\rangle \ge 0$），通过围绕 $\theta^\star$ 的反射中点技巧，**第一重抵消**在同一回合内直接消去未知最优方向项 $\langle x^\star, e_j\rangle$；**第二重抵消**利用冻结期内的条件高斯凸比较（Lemma 2），让本阶段累积的负势能 $-4 n_j \mathbb{E}[P(V_{j,\text{end}})]$ 恰好吞掉下一阶段全部估计误差 $2 n_j \mathbb{E}[P(V_{j,\text{end}})]$！
+4. **用「高斯秩-1 下降引理」把最后的 $\sqrt{\log n}$ 也连根拔起**：标准椭圆势引理盲目对待动作序列，必然多吐出一个 $\sqrt{\log(1+m/d)}$；作者抓住“本阶段动作恰好最大化同一高斯扰动支撑函数”，用高斯分部积分证明每步秩-1 更新使支撑函数期望下降 **$D_i - D_{i+1} \ge \frac{y_i^3}{80 d^2}$**（Lemma 3），经阈值积分收尾直接得 $8\sqrt{10}\,d\sqrt{m}$——彻底消灭对数因子！
+5. **诚实标出常数与适用边界**：作者坦承未优化常数项（证明给到 StaGS $C=1800$、RaGS $C=4100$），且目前仅覆盖**固定紧凸动作集**与**频率期望遗憾**；推广至时变上下文动作集 $\mathcal{K}_t$ 和高概率集中界仍是公开难题。
+
+## 一句话结论
+
+**过去大家以为 Thompson Sampling 想在一般动作集上保证最优，就必须靠“膨胀方差赌乐观”；Aditya Gopalan 证明真正关键的反而是“忍住别每步都改均值”——只要冻结均值、留住优化增益并做两次对偶抵消，最朴素的单次线性采样就足以无对数地撞上 $\Omega(d\sqrt{n})$ 信息论极限。**
+
+---
+
+## 问题背景：为什么 `OFUL` 算不动，而标准线性 TS 偏偏多出 $\sqrt{d}\log n$？
+
+**本节导读：先快速重温 Abeille & Lazaric (2017) 的经典分解，你会立刻看穿旧分析到底在哪里把 $\sqrt{d}$ 因子和 $\log n$ 因子“白白扔掉了”。**
+
+在随机线性赌博机里，第 $t$ 轮从固定紧凸集 $\mathcal{K} \subset \mathbb{R}^d$ 选动作 $X_t$，获得回报 $Y_t = \langle X_t, \theta^\star\rangle + W_t$（$W_t$ 条件均值 0、$\sigma$-次高斯），目标是最小化累积期望遗憾 $R_n = \sum_{t=1}^n \bigl(J(\theta^\star) - \langle X_t, \theta^\star\rangle\bigr)$，其中 $J(u) = \max_{x \in \mathcal{K}} \langle x, u\rangle$ 是 $\mathcal{K}$ 的支撑函数。
+
+信息论下界早已确立：即使在单位球上，当 $n \ge d^2$ 时任何策略都有 $\Omega(d\sqrt{n})$ 最坏期望遗憾。但在算法侧，两大阵营始终鱼与熊掌不可兼得：
+- **乐观置信界（OFUL）**：达到 $\tilde{O}(d\sqrt{n})$，但需联合优化 $(x, \theta)$ 过置信椭球，即便在简单多胞体上也属 **NP-hard**。
+- **线性 Thompson Sampling（Agrawal & Goyal 2014 / Abeille & Lazaric 2017）**：每轮只需调用 **1 次**线性优化 Oracle $x(\theta_t) \in \arg\max_{x \in \mathcal{K}} \langle x, \theta_t\rangle$，算力极优雅；但经典分解把遗憾硬拆成两半：
+  $$
+  r_t = \underbrace{J(\theta^\star) - J(\theta_t)}_{r_t^{\text{TS}}} + \underbrace{\langle X_t, \theta_t - \theta^\star\rangle}_{r_t^{\text{RLS}}}
+  $$
+  为了控制 $r_t^{\text{TS}}$ 里的未知最优方向 $\|x^\star\|_{V_t^{-1}}$，Abeille & Lazaric 被迫将采样方差膨胀 $\tilde{O}(\sqrt{d})$ 倍来凑出“采样乐观概率 $p_0 > 0$”，直接令误差半径 $\Gamma_t = \tilde{O}(\sqrt{d}\beta_t) = \tilde{O}(d)$，叠加椭圆势引理 $\tilde{O}(\sqrt{dn})$，最终卡在 **$\tilde{O}(d^{3/2}\sqrt{n})$**！
+
+---
+
+## 核心方法与关键机制：两重抵消、StaGS 与 RaGS
+
+**本节导读：全篇最迷人的地方在于“每一行算法都是从证明不等式里反推出来的”——先保留优化增益推出 StaGS 翻倍日程，再把阶段势能写成逐轮望远镜精确推出 RaGS 的抛硬币概率 $p_t = 2/(t+D)$。**
+
+<figure>
+  <img src="/paper-radar/images/optimal-minimax-linear-bandits-randomized-sampling/stags-rags-two-cancellations.svg" alt="StaGS 与 RaGS 两重抵消机制、双算法对照与 Lemma 3 去 log 原理" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：解开 12 年遗憾鸿沟的两重抵消直觉（上），StaGS 与 RaGS 双算法精确对比表（左下），以及 Lemma 3–4 如何用高斯秩-1 下降引理彻底消除 √log n 因子（右下）。依据 arXiv:2612.40460 Algorithms 1–2、Theorems 1–2 与 Lemmas 3–4 绘制。</figcaption>
+</figure>
+
+**怎么看懂图 1**：从上往左看就能打通任督二脉——旧方法之所以亏掉 $\sqrt{d}$，是因为把 $r_t^{\text{TS}}$ 和 $r_t^{\text{RLS}}$ 分开取绝对值上界，白白扔掉了负号项；本文先用反射中点在**单回合内**把 $\langle x^\star, e_j\rangle$ 消成 0（中卡），再用翻倍阶段长度在**跨回合间**把估计误差 $\Psi(e_{j+1})$ 彻底吞掉（右卡），最后靠右下角的 Lemma 3 顺手砍掉椭圆势引理残留的 $\sqrt{\log n}$。
+
+### 3.1 第一重抵消：保留优化增益与 Fenchel 对偶函数 $\Phi(u)$
+
+保留支撑函数线性化里的非负余项 $A(\theta_t) := J(\theta_t) - \langle x^\star, \theta_t\rangle \ge 0$，并记 $e_j = h_j - \theta^\star$、$g_t = V_t^{-1/2} G_t$（$\theta_t = \theta^\star + e_j + \eta g_t$）、$D_x = x - x^\star$、$\Delta_x = \langle x^\star - x, \theta^\star\rangle$。
+
+**精妙的反射中点**：构造 $\theta_t$ 关于 $\theta^\star$ 的对称伙伴 $\theta^\star - e_j$，两者的中点 $\frac{\theta_t + (\theta^\star - e_j)}{2} = \theta^\star + \frac{\eta}{2} g_t$ **精确消除了误差 $e_j$**！由 $A$ 的凸性立刻得：
+
+$$
+A(\theta_t) \ge 2 A\!\left(\theta^\star + \frac{\eta}{2} g_t\right) - A(\theta^\star - e_j)
+$$
+
+代回 $\mathbb{E}_t r_t^{\text{TS}}$ 与 $r_t^{\text{RLS}} = \eta\langle g_t, X_t\rangle + \langle x^\star, e_j\rangle + \langle e_j, D_{X_t}\rangle$ 相加——**未知方向项 $\langle x^\star, e_j\rangle$ 一负一正精确归零！** 再引入中心化遗憾之半的 Fenchel 共轭函数：
+
+$$
+\Phi(u) := \max_{x \in \mathcal{K}}\left\{\langle u, D_x\rangle - \frac{\Delta_x}{2}\right\}, \qquad \Psi(u) := \Phi(u) + \Phi(-u)
+$$
+
+利用 Fenchel–Young 不等式 $\langle e_j, D_{X_t}\rangle \le \Phi(e_j) + r_t/2$，立刻收束成极其干净的**单回合核心不等式**（取 $\eta = 4\kappa$，势函数 $P(V) := \mathbb{E}_G \Phi(\kappa V^{-1/2} G)$，对齐量 $\gamma_t := \mathbb{E}_t\langle g_t, X_t\rangle$）：
+
+$$
+\frac{1}{2}\mathbb{E}_t r_t \le 4\kappa \gamma_t + \Psi(e_j) - 4 P(V_t)
+$$
+
+### 3.2 第二重抵消：为什么必须「冻结均值」且「翻倍阶段」？
+
+在自适应赌博机里，如果 $V_{j,\text{end}}$ 依赖噪声 $W_t$，就无法把估计误差 $e_{j+1}$ 和干净的高斯噪声做比较。**冻结均值后，整个阶段内动作序列 $X_1,\dots,X_m$ 只靠新抽的高斯 $G_t$ 决定！** 因此可以条件于整个设计矩阵保留 $W_t$ 的条件次高斯性，逐轮倒序用一维高斯凸比较引理（Lemma 1）将 $W_t$ 替换为 $2\sigma Z_t$，再将正则偏置对称化（$\sqrt{\pi/2} Z_0$），只要 $\kappa = \max\{\sqrt{\pi/2}, 2\sigma\}$ 就得（Lemma 2）：
+
+$$
+\mathbb{E}[\Psi(e_{j+1})] \le 2\,\mathbb{E}[P(V_{j,\text{end}})]
+$$
+
+由于 $P(V)$ 关于 Loewner 偏序单调非增（$V_t \preceq V_{j,\text{end}} \implies P(V_t) \ge P(V_{j,\text{end}})$），完成长度为 $n_j$ 的第 $j$ 阶段累积了至少 **$4 n_j \mathbb{E}[P(V_{j,\text{end}})]$** 的负势能，恰恰能抵消下一阶段最多 **$2 n_j$** 轮使用 $h_{j+1}$ 的误差 **$2 n_j \cdot 2\mathbb{E}[P(V_{j,\text{end}})]$**！这就**自然导出了翻倍日程 $n_{j+1} = 2 n_j$**（初始 $n_0 = d^2$），全期求和只剩：
+
+$$
+\mathbb{E}[R_n] \le 2\min\{d^2, n\} + 8\kappa \sum_{t=1}^n \mathbb{E}[\gamma_t]
+$$
+
+### 3.3 去掉最后的 $\sqrt{\log n}$：高斯秩-1 下降引理（Lemmas 3–4）
+
+如果直接套椭圆势引理，会多出 $\sqrt{\log(1+m/d)}$。作者转而利用一个只有采样动作自己满足的结构——$u = v(\tilde{G}) = L X_i$ 正是支撑函数 $f_V(z) = J(a + Lz) - J(a)$ 的次梯度！通过高斯分部积分与正则化逆矩阵 $B = (M + \lambda I_d)^{-1}$（$\lambda = (\gamma/d)^2$），Lemma 3 证出每次秩-1 更新带来的期望支撑值下降：
+
+$$
+D_f := \mathbb{E}\bigl[f(G) - f(T_1(u)G)\bigr] \ge \frac{\gamma^3}{80 d^2}, \qquad T_1(u) = (I_d + uu^\top)^{-1/2}
+$$
+
+于是 $0 \le D_i \le y_i$ 且 $D_i - D_{i+1} \ge \frac{y_i^3}{80 d^2}$。任选阈值 $\delta > 0$，把 $y_i \le \delta + 80 d^2 \frac{D_i - D_{i+1}}{\max\{\delta, D_i\}^2}$ 求和积分得 $m\delta + 160 d^2/\delta$，取 $\delta = \sqrt{160}\,d/\sqrt{m}$ 即得无对数的 **$8\sqrt{10}\,d\sqrt{m}$**！由于阶段长度几何翻倍，$\sum \sqrt{m_j} \le (3+\sqrt{2})\sqrt{n}$，最终证得 **Theorem 1: $\mathbb{E}[R_n] \le C(1+\sigma)d\sqrt{n}$**！
+
+### 3.4 RaGS：把翻倍阶段变成优雅的「势能望远镜」
+
+<figure>
+  <img src="/paper-radar/images/optimal-minimax-linear-bandits-randomized-sampling/linear-bandits-landscape-and-telescoping.svg" alt="线性赌博机遗憾版图对比、RaGS 势能望远镜推导与常数边界" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：一般紧凸动作集线性赌博机算力 vs 遗憾演进版图（左上），RaGS 伯努利重启概率 p_t = 2/(t+D) 的望远镜推导（右上），以及理论常数与适用边界评估（下）。依据 arXiv:2612.40460 Sections 1.1, 4.2, 5 与 Appendices A–B 绘制。</figcaption>
+</figure>
+
+**怎么看懂图 2**：右上角五步推导是整篇最赏心悦目的数学魔术！不想分阶段清零重置？那就定义时间加权势能 $L_t = w_t \mathbb{E}[\Psi(e_t)]$，每轮末以概率 $p_t$ 换成候选均值 $M_t$。要求系数同时满足 $1 + w_{t+1}(1 - p_t) = w_t$ 和 $2 w_{t+1} p_t - 4 = 0$，唯一闭式解竟然就是 **$w_t = t + D - 1$** 和 **$p_t = \frac{2}{t + D}$**（$D = d^2 + 1$）！同时，重启时只需按 $L \leftarrow (3I_d + L)/4$、$b \leftarrow b/(1+\|b\|_2)$ 做 $O(d^2)$ 因子折扣，无需 $O(d^3)$ 矩阵开方，就能保证初始条件 $I_d \preceq U \preceq 4I_d, \|b_0\|_2 \le 1$ 永远成立（仅需将 $\kappa$ 略升为 $\max\{3\sqrt{\pi/2}, 2\sigma\}$）。
+
+---
+
+## 局限与风险
+
+1. **常数项偏大尚未紧化**：附录明确交代未优化常数——`StaGS` 证明常数 $C = 1,800$，`RaGS` 为 $C = 4,100$；且 `η = 4κ` 最低也在 `5.01`（`RaGS` 达 `15.04`），在短中期实战里探索幅度远比经验版未膨胀 TS 保守。
+2. **仅限固定动作集 $\mathcal{K}$**：目前未涵盖每轮动作集时变的上下文线性赌博机（Contextual Linear Bandits），作者已列为首要开放问题。
+3. **仅保期望遗憾**：未给出不依赖置信水平调参的高概率遗憾集中界（High-probability regret）。
+4. **未解答“经典无膨胀 TS”本身是否最优**：对于一般紧凸集，不改均值刷新频率、不膨胀方差的标准 TS 能否达到 $\tilde{O}(d\sqrt{n})$ 依然悬而未决（已知在误设先验且 $\|\theta^\star\| = \Theta(\sqrt{d})$ 时可能线性爆炸，见 Hamidi & Bayati 2020）。
+
+---
+
+## 工程启示
+
+- **算法思想比直接抄超参更重要**：线上做高维推荐、超参搜索或在线 Prompt/Routing 选择时，如果每拿到一条带噪回报就立刻刷新均值，探索分布会迅速被早期幸运样本污染（自确认偏差）。借鉴 StaGS/RaGS **“滞后/分批刷新均值，但实时收缩协方差矩阵”** 的解耦结构，能用极低算力显著提高统计稳定性。
+- **Sherman-Morrison 因子更新技巧（Algorithm 2）可直接复用**：维持 $LL^\top = V^{-1}$ 时，秩-1 更新 $L \leftarrow L - \frac{(Lu)u^\top}{a(1+a)}$（$a=\sqrt{1+u^\top u}$）和折扣 $L \leftarrow (3I+L)/4$ 把每轮开销死锁在 $O(d^2)$，彻底绕开 $O(d^3)$ 求逆与 Cholesky 分解。
+
+---
+
+## 推荐分与理由
+
+**推荐分：95 / 100**。理由：这是一篇绝对顶会级的理论宝石——问题极其经典、定理极其干净（零 $\log n$、单 Oracle、无需知道视野 $n$）、证明里的两次抵消和高斯分部积分去 $\log$ 技巧令人拍案叫绝。扣分仅在于未做常数紧化与实验仿真，且暂未覆盖上下文时变动作集。
+
+---
+
+## 思考题
+
+<details class="thought-question">
+<summary>1. 为什么经典 Abeille & Lazaric (2017) 分析无法避开 Õ(√d) 的方差膨胀，而 StaGS 却能把探索尺度降到仅与噪声 σ 有关的常数 κ？</summary>
+<div class="thought-answer">
+经典分析把 <code>r_t^TS = J(θ*) - J(θ_t)</code> 单独拿出来放缩，因为不知道最优方向 <code>x*</code> 在哪，只好强迫采样模型 <code>θ_t</code> 以常数概率 <code>p_0 > 0</code> 击败真模型 <code>θ*</code>（乐观性），在 <code>d</code> 维空间里为了保住这个概率必须把采样椭球放大 <code>√d</code> 倍。StaGS 则利用 <code>r_t^TS</code> 内部的凸性余项 <code>A(θ_t)</code> 与反射中点技巧，直接在回合内抵消了 <code>⟨x*, e_j⟩</code>，根本不需要“乐观事件”发生！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>2. 为什么 StaGS 必须“在阶段内冻结采样均值 h_j”？如果每一轮都用最新 RLS 估计 h_t 代替 h_j，证明中哪一步会立刻失效？</summary>
+<div class="thought-answer">
+会直接摧毁 <strong>Lemma 2（高斯凸比较引理）</strong>的前提！因为如果每轮刷新均值，动作 <code>X_i</code> 的选择就依赖前面轮次的回报噪声 <code>W_1,...,W_&#123;i-1&#125;</code>；一旦我们在证明里对完整设计矩阵 <code>(X_1,...,X_m)</code> 取条件，噪声 <code>W_i</code> 就不再保持条件零均值与 <code>σ</code>-次高斯性，无法逐轮用独立高斯变量 <code>2σZ_i</code> 替换。冻结均值确保设计仅由独立高斯探索噪声产生，彻底斩断了这种统计耦合。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>3. 直观解释 RaGS 里的伯努利重启概率 p_t = 2 / (t + d² + 1)：一个在 t 轮被选中的候选均值，它期望会被连续使用多少轮？它怎么等价于 StaGS 的翻倍日程？</summary>
+<div class="thought-answer">
+正文 Section 4.2.1 算出了一个极漂亮的裂项相消：条件于第 <code>t</code> 轮硬币正面（换新均值），它一直撑到第 <code>s > t</code> 轮仍不被替换的概率是 <code>(t+D-1)(t+D) / [(s+D-2)(s+D-1)]</code>，对所有 <code>s > t</code> 求和恰好等于 <strong><code>t + D</code> 轮</strong>！因此第 <code>t</code> 轮候选的无条件期望使用次数为 <code>p_t · (t+D) = 2</code>，而相邻重启间隔的期望长度满足 <code>E[τ_&#123;j+1&#125; - τ_j] = 2^j D</code>——在期望意义上精确复刻了 StaGS 的几何翻倍阶段！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>4. 为什么 RaGS 重启时要把逆精度因子按 L ← (3I_d + L)/4 打折，而不是直接清零重置为 L = I_d（像 StaGS 那样）？</summary>
+<div class="thought-answer">
+其实直接重置 <code>L = I_d, b = 0</code> 同样满足 Lemma 5 的不变量 <code>I_d ⪯ U ⪯ 4I_d, ‖b_0‖₂ ≤ 1</code>！作者之所以采用温和折扣 <code>L ← (3I+L)/4</code>，是为了在理论上演示可以<strong>保留上一阶段有界的历史信息</strong>而不至于每次重启都完全丢掉过去积累的曲率，同时证明只需 <code>O(d²)</code> 矩阵加权就能维持奇异值落在 <code>[1/2, 1]</code>，无需昂贵的 <code>O(d³)</code> 矩阵开方。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>5. 为什么传统椭圆势引理会残留一个 √(log n) 因子，而 Lemma 3（高斯秩-1 更新下降引理）却能把它彻底消除？</summary>
+<div class="thought-answer">
+椭圆势引理（Elliptical Potential Lemma）是一个“盲目”的最坏界：它对<strong>任意</strong>动作序列都成立，因此不得不允许算法持续挑正交方向慢慢把行列式从 1 拉升到 <code>(1+m/d)^d</code>，产生 <code>log(1+m/d)</code>。而 Lemma 3 利用了 <code>X_i</code> 恰恰是当前高斯扰动支撑函数的<strong>最大化点（次梯度）</strong>，只要预期探索对齐量 <code>y_i</code> 还大，这一次秩-1 更新就必定剧烈压扁支撑函数的期望值（下降至少 <code>y_i³ / 80d²</code>），从而把总和积分收敛成一个与 <code>m</code> 的对数完全无关的有限常数 <code>2/δ</code>！
+</div>
+</details>
+
+---
+
+## 原始链接与核验信息
+
+- **论文页面**：[arXiv:2612.40460](https://arxiv.org/abs/2612.40460)（提交日期：`2026-12-24`）
+- **PDF 原文**：[2612.40460.pdf](https://arxiv.org/pdf/2612.40460)
+- **代码仓库**：纯理论算法论文，无公开代码仓库链接（frontmatter 不设 `codeUrl`）。

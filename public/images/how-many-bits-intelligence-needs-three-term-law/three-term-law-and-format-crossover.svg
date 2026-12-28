@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="智能需要多少比特：三项主定律与 INT4/FP4 双片相变">
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">智能需要多少比特：三项主定律与 INT4/FP4 双片相变</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">解耦浮点累加漂移（Q32 定点）后，将格式效率、Fisher 曲率注水与决策边界翻转统一进一条零拟合参数方程</text>
+  <rect x="40" y="126" width="1520" height="210" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">三项第一性原理主定律：智能到底需要多少比特？（Q32 消除计算漂移 KL_compute ≡ 0）</text><line x1="58" y1="172" x2="1542" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1394.8" y="138" width="149.2" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1469.4" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">Theorem 3 · Eq. (10)</text>
+<rect x="64.0" y="186.0" width="1472.0" height="66.0" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="800.0" y="227.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="22" font-weight="700" fill="#0f172a">b* (M, ε)  =   ½ log₂( C_fmt )   +   ½ log₂( N · λ̃(M) )   +   log₂( κ_corr(M) / ε )</text>
+<rect x="64.0" y="264.0" width="480.0" height="58.0" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="78.0" y="286.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">Term 1 · 算术格式效率</text>
+<text x="530.0" y="286.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#475569">C_fmt（S=1 / S=2 位平面）</text>
+<text x="78.0" y="309.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">FP4_E2M1 在 S=1 平滑分布胜 +0.8–3.3 dB； 但双片无空洞 Radix-16 INT4 全胜 +4.8–12.3 dB</text>
+<rect x="560.0" y="264.0" width="480.0" height="58.0" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+<text x="574.0" y="286.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0d9488">Term 2 · Fisher 曲率注水</text>
+<text x="1026.0" y="286.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#475569">λ̃(M) = 几何均值（KKT 最优分配）</text>
+<text x="574.0" y="309.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">相比均匀位宽省下 Jensen 间隙 Δb_alloc = ½ log₂(λ̄ / λ̃)（实测 0.44–1.19 bits）</text>
+<rect x="1056.0" y="264.0" width="480.0" height="58.0" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+<text x="1070.0" y="286.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#7c3aed">Term 3 · 决策边界密度</text>
+<text x="1522.0" y="286.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#475569">κ_corr(M) / ε（翻转率约束）</text>
+<text x="1070.0" y="309.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">准确率误差 O(KL) 掩盖翻转； 样本级翻转按 O(KL^{1/2}) 慢速衰减！</text>
+<rect x="40" y="356" width="860" height="502" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">Term 1 实测：S=1 vs S=2 点积 SQNR 相变（H128 旋转, G=128, E8M0）</text><line x1="58" y1="402" x2="882" y2="402" stroke="#e2e8f0" stroke-width="1.2"/><rect x="758.0" y="368" width="126.0" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="821.0" y="384.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">Table 1 · K=4096</text>
+<line x1="110" y1="764.0" x2="855" y2="764.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100.0" y="768.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="400" fill="#64748b">0</text>
+<line x1="110" y1="718.3" x2="855" y2="718.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100.0" y="722.3" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="400" fill="#64748b">10</text>
+<line x1="110" y1="672.6" x2="855" y2="672.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100.0" y="676.6" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="400" fill="#64748b">20</text>
+<line x1="110" y1="626.9" x2="855" y2="626.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100.0" y="630.9" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="400" fill="#64748b">30</text>
+<line x1="110" y1="581.1" x2="855" y2="581.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100.0" y="585.1" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="400" fill="#64748b">40</text>
+<line x1="110" y1="535.4" x2="855" y2="535.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100.0" y="539.4" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="400" fill="#64748b">50</text>
+<line x1="110" y1="489.7" x2="855" y2="489.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100.0" y="493.7" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="400" fill="#64748b">60</text>
+<line x1="110" y1="444.0" x2="855" y2="444.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100.0" y="448.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="400" fill="#64748b">70</text>
+<text x="64.0" y="604.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">SQNR (dB)</text>
+<line x1="110" y1="444" x2="110" y2="764" stroke="#334155" stroke-width="1.3"/>
+<line x1="110" y1="764" x2="855" y2="764" stroke="#334155" stroke-width="1.3"/>
+<rect x="128.0" y="704.2" width="26" height="59.8" rx="3" fill="#60a5fa"/>
+<rect x="157.0" y="694.2" width="26" height="69.8" rx="3" fill="#f59e0b"/>
+<rect x="186.0" y="590.6" width="26" height="173.4" rx="3" fill="#0d9488"/>
+<text x="199.0" y="585.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0d9488">37.9</text>
+<rect x="215.0" y="614.0" width="26" height="150.0" rx="3" fill="#ef4444"/>
+<text x="228.0" y="609.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="500" fill="#ef4444">32.8</text>
+<text x="184.5" y="784.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#0f172a">Gaussian</text>
+<text x="184.5" y="800.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="400" fill="#64748b">H128</text>
+<rect x="277.0" y="699.5" width="26" height="64.5" rx="3" fill="#60a5fa"/>
+<rect x="306.0" y="692.9" width="26" height="71.1" rx="3" fill="#f59e0b"/>
+<rect x="335.0" y="590.5" width="26" height="173.5" rx="3" fill="#0d9488"/>
+<text x="348.0" y="585.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0d9488">38.0</text>
+<rect x="364.0" y="613.6" width="26" height="150.4" rx="3" fill="#ef4444"/>
+<text x="377.0" y="608.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="500" fill="#ef4444">32.9</text>
+<text x="333.5" y="784.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#0f172a">Laplace</text>
+<text x="333.5" y="800.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="400" fill="#64748b">H128</text>
+<rect x="426.0" y="707.0" width="26" height="57.0" rx="3" fill="#60a5fa"/>
+<rect x="455.0" y="691.8" width="26" height="72.2" rx="3" fill="#f59e0b"/>
+<rect x="484.0" y="587.3" width="26" height="176.7" rx="3" fill="#0d9488"/>
+<text x="497.0" y="582.3" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0d9488">38.7</text>
+<rect x="513.0" y="609.1" width="26" height="154.9" rx="3" fill="#ef4444"/>
+<text x="526.0" y="604.1" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="500" fill="#ef4444">33.9</text>
+<text x="482.5" y="784.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#0f172a">Student-t(3)</text>
+<text x="482.5" y="800.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="400" fill="#64748b">H128</text>
+<rect x="575.0" y="683.5" width="26" height="80.5" rx="3" fill="#60a5fa"/>
+<rect x="604.0" y="689.1" width="26" height="74.9" rx="3" fill="#f59e0b"/>
+<rect x="633.0" y="567.3" width="26" height="196.7" rx="3" fill="#0d9488"/>
+<text x="646.0" y="562.3" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0d9488">43.0</text>
+<rect x="662.0" y="602.3" width="26" height="161.7" rx="3" fill="#ef4444"/>
+<text x="675.0" y="597.3" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="500" fill="#ef4444">35.4</text>
+<text x="631.5" y="784.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#0f172a">Outlier</text>
+<text x="631.5" y="800.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="400" fill="#64748b">1%×100</text>
+<rect x="724.0" y="589.1" width="26" height="174.9" rx="3" fill="#60a5fa"/>
+<rect x="753.0" y="631.0" width="26" height="133.0" rx="3" fill="#f59e0b"/>
+<rect x="782.0" y="468.1" width="26" height="295.9" rx="3" fill="#0d9488"/>
+<text x="795.0" y="463.1" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0d9488">64.7</text>
+<rect x="811.0" y="499.1" width="26" height="264.9" rx="3" fill="#ef4444"/>
+<text x="824.0" y="494.1" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="500" fill="#ef4444">57.9</text>
+<text x="780.5" y="784.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#0f172a">Ch-Out</text>
+<text x="780.5" y="800.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="400" fill="#64748b">1ch×50</text>
+<rect x="110" y="818" width="14" height="14" rx="3" fill="#60a5fa"/>
+<text x="130.0" y="830.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#334155">S=1 Hole-Free INT4</text>
+<rect x="300" y="818" width="14" height="14" rx="3" fill="#f59e0b"/>
+<text x="320.0" y="830.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#334155">S=1 FP4_E2M1</text>
+<rect x="490" y="818" width="14" height="14" rx="3" fill="#0d9488"/>
+<text x="510.0" y="830.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#334155">S=2 Hole-Free INT4</text>
+<rect x="680" y="818" width="14" height="14" rx="3" fill="#ef4444"/>
+<text x="700.0" y="830.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#334155">S=2 FP4Ad (额外 scale)</text>
+<rect x="920" y="356" width="640" height="502" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="940" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">为何 FP4_E2M1 双片合成失效？（Proposition 1）</text><line x1="938" y1="402" x2="1542" y2="402" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1424.5" y="368" width="119.5" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1484.2" y="384.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#dc2626">15² = 225 &lt; 256</text>
+<rect x="944.0" y="424.0" width="592.0" height="132.0" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+<text x="964.0" y="452.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#dc2626">鸽巢障碍（Pigeonhole Obstruction）</text>
+<text x="964.0" y="480.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">• FP4_E2M1 把一个编码浪费在 -0 上 → 仅剩 15 个不同取值</text>
+<text x="964.0" y="506.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#0f172a">• 任意固定移位/双线性双片组合：最多表示 15² = 225 &lt; 256 种数值</text>
+<text x="964.0" y="532.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#334155">• 覆盖全部 256 个 INT8 整数：FP4 需 S=3 (9 MACs) vs INT4 仅 4 MACs</text>
+<rect x="944.0" y="574.0" width="592.0" height="126.0" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+<text x="964.0" y="602.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#059669">无空洞 Radix-16 INT4 位平面双射（Eq. 2）</text>
+<text x="964.0" y="630.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.6" font-weight="600" fill="#0f172a">• Plane 0 有符号补码 q^(0) ∈ [-8, 7]  +  Plane 1 无符号 q^(1) ∈ [0, 15]</text>
+<text x="964.0" y="656.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">• 16 × 16 = 256 个连续整数零空洞！128 元素恰好 64B（单 cache line）</text>
+<text x="964.0" y="682.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#059669">• O(1) 零拷贝截断至 Plane 0 需加 +0.5s 偏移：SQNR 2.65 → 23.58 dB</text>
+<rect x="944.0" y="718.0" width="592.0" height="118.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="964.0" y="746.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#2563eb">Mode 1：Q32 结合律定点数累加（KL_compute ≡ 0）</text>
+<text x="964.0" y="774.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="400" fill="#0f172a">• E8M0 纯 2 的幂缩放 → 跨块对齐只需 int64/int128 位移，零舍入</text>
+<text x="964.0" y="800.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="600" fill="#334155">• 在 TP∈{1,2,4,8} 与 CPU/GPU 重放间实现 0 字节差异</text>
+<text x="964.0" y="824.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="500" fill="#64748b">• 19/19 RTL 模块与 29/29 Yosys SAT 形式化等价验证通过</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">依据 Keyao Zhang (arXiv:2612.40897, 2026-12-24) Theorem 3、Proposition 1、Tables 1–2 与 Fig. 1 绘制。</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-28</text>
+</svg>

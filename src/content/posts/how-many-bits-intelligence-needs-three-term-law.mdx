@@ -1,0 +1,238 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-28T08:00:00+08:00
+title: "智能到底需要多少比特？一条连接位平面算术、Fisher 注水与决策翻转的三项第一性原理定律"
+featured: false
+draft: false
+category: pretrain-eval
+tags:
+  - 预训练评测
+  - 量化评测
+  - Scaling Law
+  - Fisher 信息
+  - 决策翻转
+description: "解耦浮点累加漂移（Q32 定点, KL_compute ≡ 0）后，论文导出了零拟合参数的三项主定律 b*(M, ε)，揭开 FP4 与无空洞 Radix-16 INT4 的双片相变，并在 6 款开源 LLM × 14,042 道 MMLU 上精确验证 F_corr ∝ √KL。"
+paper:
+  title: "How Many Bits Does Intelligence Need? A Three-Term First-Principles Law Connecting Bit-Plane Arithmetic, Fisher Water-Filling, and Decision Flips"
+  venue: "arXiv (arXiv:2612.40897)"
+  paperUrl: https://arxiv.org/abs/2612.40897
+  pdfUrl: https://arxiv.org/pdf/2612.40897
+  score: 94
+  scoreNote: "将量化评测里纠缠已久的浮点累加漂移、格式编码效率、层敏感度与样本级翻转统一成一条可证伪、零拟合参数的三项方程，并给出了诚实的 S=1/S=2 相变边界与 7nm 系统能耗盈亏点。"
+---
+
+> [!NOTE]
+> 本文解读预训练评测与量化理论方向论文 *How Many Bits Does Intelligence Need? A Three-Term First-Principles Law Connecting Bit-Plane Arithmetic, Fisher Water-Filling, and Decision Flips*（arXiv 提交日期 `2026-12-24`，8 页），作者 Keyao Zhang（浙江大学）。原始论文：[arXiv:2612.40897](https://arxiv.org/abs/2612.40897)，PDF：[2612.40897.pdf](https://arxiv.org/pdf/2612.40897)。**核验说明**：论文正文注明配套仓库 `https://github.com/z2512690268/allint4_kit`（声称含 216 份原始 JSON 与 6 秒复现脚本），但我们在 `2026-12-28` 实测该 GitHub URL 返回 `HTTP 404`（可能尚未公开或已更名），故本文 frontmatter 不附 `codeUrl`。另论文首页披露了生成式 AI 辅助符号推导与写作声明。
+
+## 结论先行：30 秒看懂全文核心要点
+
+1. **先把「算不准」和「压太狠」彻底切开**：IEEE-754 浮点加法不满足结合律，换 batch、TP 度数或硬件就会带来漂移，与量化误差混成一团。作者提出 Mode 1（Q32 定点 `int64/int128` 结合律累加），在非溢出动态范围内把计算漂移压到严格的 $\mathrm{KL}_{\text{compute}} \equiv 0$。
+2. **一条零拟合参数的三项主定律统一量化边界**：要将样本级正确性翻转率 $F_{\text{corr}}$ 控制在 $\epsilon$ 以内，所需的最小平均位宽精确分解为**算术格式项 + Fisher 曲率注水项 + 决策边界密度项**：$\bar{b}^*(M,\epsilon) = \frac{1}{2}\log_2 C_{\text{fmt}} + \frac{1}{2}\log_2(N\tilde{\lambda}(M)) + \log_2(\kappa_{\text{corr}}(M)/\epsilon)$。
+3. **诚实的格式相变（`S=1` vs `S=2`）**：`FP4_E2M1` 在单切片（`S=1`）平滑高斯/拉普拉斯输入上赢 `INT4` `+0.8–3.3 dB`，但因浪费了一个编码在 `-0` 上（仅 15 个取值，$15^2 = 225 < 256$），一旦进入双切片（`S=2`）就撞上鸽巢障碍；无空洞 Radix-16 `INT4` 在 `S=2` 全胜 `10/10` 组，领先自适应双切片 `FP4Ad` 达 **`+4.8–9.4 dB`**（FP32 scale 下达 `+5.3–12.3 dB`），在 $H_{128}$ 旋转后的通道离群值 `S=1` 上也反超 `+9.16 dB`。
+4. **准确率掩盖了按 $\sqrt{\mathrm{KL}}$ 慢速衰减的翻转风暴**：在边界 Lipschitz 标签平衡假设下，聚合准确率误差按 $O(\mathrm{KL})$ 迅速收敛，而样本级翻转却只按 $O(\mathrm{KL}^{1/2})$ 衰减。6 款开源 LLM × 全量 `14,042` 道 MMLU 验证：6/6 模型严格服从 $\mathrm{KL}^{1/2}$（$R^2_{\log} = 0.9971\text{–}0.9997$），从 `T1` 升至 `T2` 的几何平均 KL 降幅为 `76.9×`，翻转降幅 **`8.77×`**——精确等于 $\sqrt{76.9}$！
+5. **Fisher 注水显著碾压激活能量启发式**：在 `13,914` 道留出 MMLU 题上，精确对角 Fisher 注水把零参数端到端翻转预测 $R^2_{\text{held}}$ 从激活能量法的 `-1.20 ~ +0.41` 拉升至 **`0.986–0.9975`**（4/6 模型），在少用 `0.23–1.00 bit` 的前提下将 KL 再砍 **`4.7×–22.0×`**；结合 7nm 综合能耗模型，静态 `INT8` 只有在 `97.3%–99.99%` 的层都升到 `T2` 时才比混合方案省电。
+
+## 一句话结论
+
+**当人们还在用 `|ΔAcc| < 1 pp` 宣称“4-bit 几乎无损”时，论文用一条零自由参数的数学方程把底牌摊开：聚合准确率只反映 $O(\mathrm{KL})$ 的一阶抵消，真正伤害多轮推理可靠性的是按 $O(\sqrt{\mathrm{KL}})$ 衰减的样本翻转——而只有把计算漂移归零、把格式做无空洞双片、把比特按 Fisher 几何均值注水，才能算出智能真正需要的最少比特数。**
+
+---
+
+## 问题背景：低比特量化评测里纠缠已久的两笔糊涂账
+
+**本节导读：为什么不同论文测出来的 4-bit 量化掉点经常互相打架？根源在于行业一直同时混着“浮点加法顺序漂移”和“样本级翻转被总准确率掩盖”这两股误差。**
+
+做基座模型量化评测时，工程团队通常只盯一张汇总表：“BF16 是 `72.8%`，某 4-bit 方案是 `72.3%`，只掉了 `0.5 pp`，基本无损。”论文开篇直指这一做法背后的两个系统性盲区：
+
+1. **浮点非结合律造成的计算漂移（Mode 1 混淆）**：由于 IEEE-754 满足 $(a \oplus b) \oplus c \neq a \oplus (b \oplus c)$，只要改了 batch size、张量并行切分（TP 度数）或 GPU/NPU 微架构，累加顺序变化就会注入额外噪音。过去许多量化诊断其实把“算子归约顺序变了”错当成了“权重位宽不够”。
+2. **总准确率掩盖了大量单题翻转（Mode 2 混淆）**：哪怕 `|ΔAcc| < 1 pp`，同一批样本上也可能有 **5%–15%** 的题目悄悄发生了 `对→错` 与 `错→对` 的对换。在单次选择题里这看似风平浪静，一旦放到长思维链生成或多轮 Agent 轨迹里，早期的一个 tiny logit flip 就会滚雪球变成彻底跑偏。
+
+为此，作者提出彻底解耦：**Mode 1** 用定点结合律累加把 $\mathrm{KL}_{\text{compute}}$ 锁死为 0；**Mode 2** 在单一列式位平面（columnar bit-plane）上做渐进有损表示，从而首次能用一条封闭公式回答：*要让样本翻转率不超过 $\epsilon$，到底需要多少 bit？*
+
+---
+
+## 核心方法与关键机制：无空洞位平面、Q32 定点与三项主定律
+
+**本节导读：这一节把全栈三层设计逐层拆透——算术层解决“为什么双片 INT4 能严丝合缝而 FP4 不行”，统计层证明单样本翻转与 KL 的严格边界，优化层用 KKT 注水导出最小平均位宽。**
+
+<figure>
+  <img src="/paper-radar/images/how-many-bits-intelligence-needs-three-term-law/three-term-law-and-format-crossover.svg" alt="三项第一性原理主定律与 INT4/FP4 双片 SQNR 相变图" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：三项主定律方程拆解（上），H128 旋转后 S=1 与 S=2 的点积 SQNR 实测相变（左下），以及 FP4_E2M1 鸽巢障碍 vs 无空洞 Radix-16 INT4 与 Q32 结合律累加原理（右下）。依据 arXiv:2612.40897 Theorem 3、Proposition 1、Tables 1–2 与 Fig. 1 绘制。</figcaption>
+</figure>
+
+**怎么看懂图 1**：先读最上方公式，把右端三项记成三个旋钮——「用什么格式记数」「比特怎么按层分」「模型自己答得有多悬」。再看左下柱状图里的戏剧性反转：橙色 `S=1 FP4` 在平滑分布（高斯/拉普拉斯/Student-t）上略压浅蓝 `S=1 INT4` 一头；可一旦升到双切片 `S=2`，青绿色无空洞 `INT4` 在全部 5 组分布（及原始未旋转组，共 10/10）全面碾压带额外缩放因子的红色 `FP4Ad`；而且在通道离群值 `Ch-Out 1ch×50 (H128)` 上，哪怕单切片 `INT4` 也反超 `FP4` 整整 `+9.16 dB`。
+
+### 2.1 无空洞 Radix-16 INT4 双射与鸽巢障碍（Proposition 1）
+
+作者先对每组 $G = 128$ 个元素施加正交 Walsh-Hadamard 变换 $H_{128}$（仅含加减法，严格保持内积 $XW = (XH_{128})(H_{128}^\top W)$），并共享一个纯 2 的幂指数缩放因子 `E8M0`（$s = 2^e$，其中 $e = \lceil \log_2(\max_j |x_j| / M_S) \rceil$）。
+
+随后将归一化整数 $Q_j \in [-2^{4S-1}, 2^{4S-1}-1]$ 按 16 进制切成 $S$ 个 4-bit 列式位平面：
+
+$$
+\hat{x}_j^{(S)} = 2^e \sum_{r=0}^{S-1} q_j^{(r)} 16^{-r}, \qquad q_j^{(0)} \in [-8, 7], \quad q_j^{(r \ge 1)} \in [0, 15]
+$$
+
+这个设计藏着两个精巧工程细节：
+- **零空洞双射与单缓存行对齐**：Plane 0 用有符号补码，细化层 $r \ge 1$ 全用无符号 4-bit，因此恰好铺满全部 $16^S$ 个连续整数（`S=1` 为 16，`S=2` 为 256，`S=3` 为 4096）。每个 128 元素平面正好占 `64 Byte`（一条 CPU/GPU Cache Line），从 `S=2` 降到 `S=1` 只需 **$O(1)$ 零拷贝丢掉 Plane 1 指针**。
+- **`+0.5s` 截断中点偏置**：正因为 $q_j^{(1)} \in [0, 15]$ 非负，直接扔掉 Plane 1 会引入单侧系统偏差（Table 2 里 `Raw Drop` 暴跌到仅 `2.65 dB` / `12.7%` 误差）；只需在截断时补上 $+0.5s$ 中点偏移，SQNR 立刻暴涨 `+20.9 dB` 到 **`23.58 dB`**（误差 `3.21%`）。
+
+多片点积由分配律直接归约为单一 `INT4 × INT4` 原语加精确移位：
+
+$$
+\hat{x} \cdot \hat{y} = 2^{e_x + e_y} \sum_{p=0}^{S_x-1} \sum_{q=0}^{S_y-1} 16^{-(p+q)} \left(q_x^{(p)} \cdot q_y^{(q)}\right)
+$$
+
+为什么不直接拿流行的 `FP4_E2M1` 叠两片呢？**Proposition 1（鸽巢障碍）**一句话判了死刑：`FP4_E2M1` 把一个编码浪费在 `-0` 上，只剩 15 个不同值；在任何固定移位或双线性双片组合下，最多只能造出 $15^2 = 225 < 256$ 个互异取值，全局至少漏掉 31 个整数（标准 radix 移位下漏掉 ≥77 个）。想完整覆盖 `INT8`，`FP4` 必须用 `S=3`（9 次 MAC 或查表 Karatsuba 6 次 MAC），而无空洞 `INT4` 仅需 **4 次 MAC**。
+
+### 2.2 Mode 1：Q32 定点结合律累加（$\mathrm{KL}_{\text{compute}} \equiv 0$）
+
+因为 `E8M0` 是纯 2 的幂，跨块对齐到固定网格 $\Delta = 2^{-32}$（Q32）**不需要浮点乘法**，只需精确左/右移进宽整数寄存器（`int64/int128`），全部累加完成后才做一次舍入。只要满足不溢出条件 $\sum_{Q_g > 0} Q_g \le 2^{63}-1$ 与 $\sum_{Q_g < 0} Q_g \ge -2^{63}$（防止对抗性 `+u, -u, +u` 前缀溢出），整数结合律就严格保证在不同 batch size、$\mathrm{TP} \in \{1,2,4,8\}$ 和 CPU/GPU 重放间实现 **0 字节差异**。
+
+### 2.3 核心公式推导：从单样本 KL 下界到三项主定律
+
+设 $K$ 分类任务（MMLU 中 $K=4$）的原始 logits 与量化后 logits 分别为 $z_0$ 与 $z_q = z_0 + \delta z$，排序后的原始 logit 间隔 $\Delta \equiv z_{0(1)} - z_{0(2)} \ge 0$，Gini 不纯度 $G(P_0) \equiv 1 - \sum_k P_0(k)^2$，平均 $G(M) = \mathbb{E}_x[G(P_0)]$。
+
+**第一步：无近似单样本翻转下界（Theorem 1）**。Pinsker 不等式只管概率总变差，管不了 `argmax` 跳跃；作者用 KKT 直接最小化满足 $Q(b) \ge Q(a)$ 的 $\mathrm{KL}(P_0 \| Q)$，得到严格下界（其中 $s = P_0(a)+P_0(b)$，$r = P_0(a)/s$）：
+
+$$
+\mathrm{KL}(P_0 \| P_q) \ge s\left[\ln 2 - H_2(r)\right] \ge \frac{(P_0(a) - P_0(b))^2}{2(P_0(a)+P_0(b))} \ge \frac{\delta_p^2}{2}
+$$
+
+**第二步：边界密度翻转律（Theorem 2）**。在四个显式局部假设（A1 可交换小噪音、A2 标准化间隔噪音 $\xi = \sigma_\Delta U$、A3 零点正连续密度 $p_\Delta^{(M)}(0^+) > 0$ 且三方平局为 $O(\sigma_\Delta^2)$、A4 仅用于准确率的 Lipschitz 平衡 $|\mathbb{P}(y=y_{(1)}|\Delta=d)-\mathbb{P}(y=y_{(2)}|\Delta=d)| = O(d)$）下，Softmax Fisher 矩阵 $I(P_0) = \mathrm{diag}(P_0) - P_0 P_0^\top$ 天然满足 $I(P_0)\mathbf{1} = 0$，把共模平移噪音 $\rho_{\text{logit}}$ 精准消掉：
+
+$$
+\mathrm{KL}_{ABCD} = \frac{G(M)}{4}\sigma_\Delta^2 + O(\sigma_\Delta^3), \qquad F_{\text{corr}}(M, b) = \kappa_{\text{corr}}(M)\,\mathrm{KL}_{ABCD}^{1/2} + o(\mathrm{KL}_{ABCD}^{1/2})
+$$
+
+其中当 $U \sim \mathcal{N}(0, 1)$ 时（$\mathbb{E}[U^+] = 1/\sqrt{2\pi}$），斜率常数毫无自由参数：
+
+$$
+\kappa_{\text{corr}}(M) = \rho_{\text{tie}}(M)\sqrt{\frac{2}{\pi G(M)}}\,p_\Delta^{(M)}(0^+)
+$$
+
+同时，由于正确与错误翻转在边界两侧一阶对称抵消，只要满足 (A4) 的 Lipschitz 平衡，**净准确率偏移 $|\Delta\mathrm{Acc}| = O(\sigma_\Delta^2) = O(\mathrm{KL}_{ABCD})$**！作者还在 Remark 1 里严谨指出反例：若仅连续而不 Lipschitz（如差值按 $\sqrt{d}$ 增长），则 $|\Delta\mathrm{Acc}| = \Theta(\mathrm{KL}^{3/4})$。这直接从理论上判明了为何 `|ΔAcc|` 看起来很稳而样本翻转却居高不下。
+
+**第三步：KKT Fisher 曲率注水（Theorem 3）**。设层 $\ell$ 有 $n_\ell$ 个参数（总参 $N = \sum_\ell n_\ell$），位宽 $b_\ell$ 下独立噪音方差为 $C_{\text{fmt}} \sigma_{0,\ell,ij}^2 2^{-2b_\ell}$，定义层敏感度 $\lambda_\ell \equiv \frac{1}{2}\sum_{ij} F_{\ell,ij}\sigma_{0,\ell,ij}^2$。在 $\mathrm{KL}_{\text{compute}} \equiv 0$ 下最小化平均位宽 $\bar{b}$ 并受限于 $F_{\text{corr}} \le \epsilon$，拉格朗日求导得到唯一 KKT 最优解与最小平均位宽：
+
+$$
+\begin{aligned}
+b_\ell^* &= \bar{b}^* + \frac{1}{2}\log_2\!\left(\frac{\lambda_\ell / n_\ell}{\tilde{\lambda}(M)}\right), \qquad \tilde{\lambda}(M) \equiv \left(\prod_{\ell=1}^L (\lambda_\ell/n_\ell)^{n_\ell}\right)^{1/N}, \\
+\bar{b}^*(M, \epsilon) &= \underbrace{\frac{1}{2}\log_2 C_{\text{fmt}}}_{\text{算术格式}} + \underbrace{\frac{1}{2}\log_2(N\tilde{\lambda}(M))}_{\text{Fisher 几何均值}} + \underbrace{\log_2\!\left(\frac{\kappa_{\text{corr}}(M)}{\epsilon}\right)}_{\text{决策边界密度}}
+\end{aligned}
+$$
+
+相比均匀位宽（受算术均值 $\bar{\lambda}$ 主导），Fisher 注水精准省下 AM–GM **Jensen 间隙**：
+
+$$
+\Delta b_{\text{alloc}} = \frac{1}{2}\log_2\!\left(\frac{\bar{\lambda}(M)}{\tilde{\lambda}(M)}\right) \ge 0
+$$
+
+---
+
+## 实验设置、主要结果与基线公平性
+
+**本节导读：论文没有拿单组小模型自说自话，而是分三层独立证伪了每一项，既展示了 4/6 模型 $R^2_{\text{held}} \ge 0.986$ 的惊艳命中，也诚实标出了 Qwen3-8B 在大扰动处泰勒过冲的边界。**
+
+<figure>
+  <img src="/paper-radar/images/how-many-bits-intelligence-needs-three-term-law/fisher-waterfilling-and-flip-scaling.svg" alt="6 款开源 LLM Fisher 注水对比、√KL 缩放律与 7nm 系统能耗边界" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：6 款开源 LLM 在全量 14,042 道 MMLU 上的精确对角 Fisher 注水 vs 激活能量法（左上），T1→T2 翻转降幅与 √KL 比值的零参数对齐（右上），以及预注册盲测、配对 GSM8K 与 7nm 系统能耗总账（下）。依据 arXiv:2612.40897 Tables 3, 5–7 与 Fig. 2 绘制。</figcaption>
+</figure>
+
+**怎么看懂图 2**：左上对比红柱与青柱，就能一眼看懂为什么业界常用的“按激活能量选关键层（$E_{\text{act}}^{\text{top}}$）”在真实 LLM 里翻车——`Llama-3.1-8B` 上 Fisher 注水把翻转率从 `7.98%` 压到 **`1.90%`**、KL 直降 **`21.96×`**，且平均比特还更少！右上 6 个蓝点几乎贴死紫色虚线 $y=\sqrt{\mathrm{KL}_{\text{ratio}}}$，橙色几何均值星号 `8.77× = √76.9×` 更是精确到小数点后两位。
+
+### 4.1 预注册神经网络盲测（N = 80,000，零拟合参数）
+
+在一个 12 层异构 ResMLP（层间 Fisher 跨度 `224.7×`，$N_{\text{test}}=80,000$，BF16 准确率 `81.82%`）上，作者**在执行任何量化之前**先锁死目标 $\epsilon = 0.500\%$ 的理论位宽：均匀 `4.081 b`、KKT-WF `2.888 b`（节省 `1.193 b`）。盲测结果惊人贴合：
+- 均匀 `4.081 b`：实测翻转 **`0.486%`**（偏差 `-2.8%`），KL 误差 `+5.9%`；
+- KKT-WF `2.888 b`：实测翻转 **`0.483%`**（偏差 `-3.4%`），KL 误差 `+5.0%`；
+- **超细粒度局部边界排斥**：在极高比特 `b=7.0`（$\sigma_\Delta \approx 0.007$）处，固定带宽 `bw=0.08` 的预测把翻转率高估了 `41.6%`；作者直接重测局部密度发现其从 `0.1152` 骤降到 `0.0650`（`-43.6%`），量化解释了这一偏差！
+
+### 4.2 六款真实 LLM 全量 MMLU 与配对 GSM8K
+
+在 NVIDIA H20 上用 `FP64` 计算 KL，覆盖 `Qwen3-4B-Instruct`、`Qwen3-8B`、`Qwen3.5-4B`、`Qwen2.5-7B-Instruct`、`Llama-3.1-8B-Instruct`、`Qwen3.5-0.8B` 全量 `14,042` 题 × 7 档混合比例（`674,016` 次 arm 评测，论文摘要计入 Fisher 对比共 `1.26M`）：
+
+| 模型 | BF16 Acc | 理论 $\kappa_{\text{corr}}^{\text{th}}$ | 实测 $\kappa_{\text{corr}}^{\text{emp}}$ | 幂律指数 $\alpha$ | $R^2_{\log}$ | $R^2_{\text{held}}$ (Fisher) | KL 降幅 vs $E_{\text{act}}^{\text{top}}$ | $\Delta\text{Acc}(T_1)$ | $\Delta\text{Acc}(T_2)$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Qwen3-4B-Instruct` | 70.50% | 0.2109 | 0.2087 | 0.5079 | 0.9990 | **0.9975** | 7.87× | -5.09 pp | -0.18 pp ($p=0.052$) |
+| `Qwen3-8B` | 72.86% | 0.2170 | 0.2139 | 0.5307 | 0.9971 | 0.6807† | 9.39× | -2.56 pp | -0.05 pp ($p=0.603$) |
+| `Qwen3.5-4B` | 74.41% | 0.4019 | 0.3681 | 0.5257 | 0.9976 | **0.9862** | 10.11× | -3.06 pp | -0.14 pp ($p=0.123$) |
+| `Qwen2.5-7B-Instruct` | 71.79% | 0.1616 | 0.1756 | 0.5265 | 0.9997 | **0.9873** | 4.74× | -0.86 pp | +0.10 pp ($p=0.231$) |
+| `Llama-3.1-8B-Instruct` | 68.64% | 0.4107 | 0.3650 | 0.4631 | 0.9994 | **0.9938** | **21.96×** | -5.18 pp | +0.01 pp ($p=1.000$) |
+| `Qwen3.5-0.8B` | 48.25% | 0.8155 | 0.6823 | 0.5091 | 0.9973 | 0.8489 | 8.69× | -6.72 pp | -0.14 pp ($p=0.353$) |
+
+*†注：`Qwen3-8B` 在极端 `T1` 处超出局部二阶泰勒有效区（KL 高估 ~2×），导致原始 $R^2=0.681$，但端点形状 $R^2=0.964$，且在 `6.33 b` 即达 McNemar 不显著（$p=0.242$）。*
+
+生成式推理任务 **GSM8K（1,319 × 2 题配对）** 同样印证：`T1` 单切片绝非无损（`Qwen2.5-7B` 掉 `-1.90 pp, p=0.021`，`Qwen3-4B` 掉 `-1.74 pp, p=0.038`，完整 300-token 轨迹逐字匹配率为 **`0.0%`**）；升至混合 `ρ=0.35` 或全 `T2` 后 McNemar 差异消失（`p > 0.24`），逐字匹配率回升至 **`27.9%–34.1%`**（首个分叉中位 token 从 `8–10` 推后到 `51–78`）。
+
+**基线公平性与 7nm 能耗账本**：面对“4 次 4-bit MAC 拼 1 次 8-bit MAC 不是更费电吗？”的合理质疑，作者给出了实测 7nm 门级综合数字：`T2` 为 `61.53 fJ` vs 原生 `INT8` 为 `60.60 fJ`（仅多 `0.93 fJ`），而 `T1` 保守 MAC 仅 `27.05 fJ`。由盈亏平衡公式 $\rho^*(R) = (E_{\text{INT8}}(R) - E_{T_1}(R)) / (E_{T_2}(R) - E_{T_1}(R))$ 可算得：即便忽略 HBM 搬运（$R \to \infty$），**$\rho^* = 97.3\%$**；计入 HBM3e 访存（`3,500 fJ/bit`）后 $\rho^* \in [98.5\%, 99.99\%]$。因此在 $\rho = 35\%$（$\bar{b} \approx 5.4\text{ b}$）的甜点配置下，混合方案比静态 INT8 **净省 `32.5%–34.1%` 总系统能耗**。
+
+---
+
+## 局限与风险
+
+1. **商用 GPU 缺乏原生多片 INT4 Tensor Core**：在现有 NVIDIA 显卡上，多片位平面拼接在训练阶段尚无墙钟加速，高 batch 下推理吞吐也落后于专用定宽核（如 `Marlin`）；目前实测优势主要在显存节省（`125B/196K` 省 `699 GB`）及具备对应 SIMD 的加速器解码（`1.66 TB/s`）。
+2. **代码仓库当前不可访问**：论文正文与脚注引用的 `github.com/z2512690268/allint4_kit` 在 `2026-12-28` 实测返回 `404`，无法独立运行其宣称的 6 秒复现脚本与检查 216 份原始 JSON。
+3. **二阶 Fisher 近似与长程自回归缺口**：如 `Qwen3-8B` 所示，当 `T1` 扰动过大时局部泰勒展开会高估 KL；且 Theorem 2 只覆盖单步判别分类，尚未解析推广到长度为 $T$ 的多步自回归推理与自我纠错链路。
+4. **McNemar 不显著 ≠ 统计等价**：作者在 Corollary 1 中专门提醒，哪怕 $p_{\text{McN}}(T_2) > 0.05$ 也只代表“没检出差异”，严格证明无损必须预设 TOST 等价边界 $\delta$；且当 $n_{10}=10, n_{01}=0$ 时可能翻转率达标（`0.071%`）但 McNemar 依然显著拒绝（$p=0.00195$）。
+5. **Q32 范围有限**：只消除线性点积归约的顺序漂移，不管量化表示误差本身，也不管 Softmax/LayerNorm 等非线性浮点漂移。
+
+---
+
+## 工程启示
+
+- **量化评测报告别再只贴总分**：哪怕 `|ΔAcc| < 0.5 pp`，也必须同时报 **翻转率 $F_{\text{corr}}$、$\mathrm{KL}_{ABCD}$、首分叉位置与精确 McNemar/TOST 区间**；特别是长思维链与 Agent 模型。
+- **混合精度别再拍脑袋按激活幅度挑层**：论文实测证明真实 LLM 层敏感度 $\Delta\mathrm{KL}_\ell / n_\ell$ 跨度高达 **`2,202×–5,295×`**（自动锁定紧凑的 GQA `v_proj/k_proj` 与线性注意力投影），仅用 `128` 条分层校准题算精确对角 Fisher 就能白捡 `0.44–1.12 bits` 的 Jensen 收益。
+- **做位平面或渐进精度截断时务必补 `+0.5s` 中点偏移**：漏掉这一行小加法会白白损失 **`20.9 dB`** 的点积信噪比。
+
+---
+
+## 推荐分与理由
+
+**推荐分：94 / 100**。理由：这是一篇极具物理与统计美感的评测理论佳作——把量化界常年混杂的浮点漂移、格式编码、层敏感度与决策翻转压进一条零自由参数公式，既诚实标出了 `FP4` 在 `S=1` 的领先优势，也实事求是暴露了 `Qwen3-8B` 泰勒过冲与商用 GPU 缺核的现实瓶颈。扣分点在于配套仓库当前 `404` 尚待公开验证，且自回归长链路分析仍待后续工作补齐。
+
+---
+
+## 思考题
+
+<details class="thought-question">
+<summary>1. 为什么作者说“在评估量化时，只看总准确率会系统性地产生乐观幻觉”？请用 Theorem 2 的阶数关系定量解释。</summary>
+<div class="thought-answer">
+在局部小扰动与边界 Lipschitz 标签平衡条件 (A4) 下，翻转事件在正确边界两侧（<code>1→0</code> 与 <code>0→1</code>）的一阶项完全对称抵消，所以净准确率漂移只剩二阶残差 <code>|ΔAcc| = O(σ_Δ²) = O(KL)</code>；然而样本级正确性翻转率 <code>F_corr</code> 把两个方向的翻转相加，无法抵消，因此按 <code>O(σ_Δ) = O(KL^0.5)</code> 衰减。举个例子：当 KL 缩小 <code>100×</code> 时，<code>|ΔAcc|</code> 理论缩小 <code>100×</code>，但翻转率仅缩小 <code>10×</code>！这就是为什么总分只掉不到 1 pp 时，单题答案却有 5%–15% 已经变脸。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>2. 如果某硬件团队只想做 4-bit（S=1）单档推理且输入权重经过了 H128 旋转，他们应该选 FP4_E2M1 还是无空洞 INT4？</summary>
+<div class="thought-answer">
+这正是本文最诚实的“相变发现”：没有绝对赢家，取决于激活/权重的分布形态！如果经过 <code>H128</code> 旋转后数据趋近光滑高斯、拉普拉斯或 Student-t 分布，<code>FP4_E2M1</code> 在 <code>S=1</code> 上凭借零点附近更密的刻度领先 <code>INT4</code> <code>+0.8–3.3 dB</code>；但如果存在旋转后仍呈平顶 <code>±c</code> 分布的极端通道离群值（如 <code>Ch-Out 1ch×50</code>），<code>INT4</code> 反而领先 <code>+9.16 dB</code>（因为 FP4 在 <code>[4,6]</code> 有宽空隙）。而只要系统允许部分层动态升级到 <code>S=2</code>，无空洞 <code>INT4</code> 就全面胜出。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>3. 为什么从 S=2 零拷贝丢掉 Plane 1（INT4 Radix-16）时，如果忘记加 +0.5s 中点偏移会导致灾难性 SQNR 暴跌？</summary>
+<div class="thought-answer">
+因为论文的无空洞编码把 Plane 0 设为有符号补码 <code>[-8, 7]</code>，而把 Plane 1 设为纯非负无符号整数 <code>[0, 15]</code>。也就是说，被截断掉的细化项期望值是 <code>E[q^(1)/16] = 7.5/16 ≈ +0.5</code>，而不是 0！直接丢弃会给每一个权重元素注入同一个同号偏置 <code>-0.5s</code>，在长度 <code>K=8192</code> 的点积里发生相干累加形成 <code>O(K)</code> 系统偏移（实测从 <code>23.58 dB</code> 砸到 <code>2.65 dB</code>）。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>4. 假设某模型的层敏感度 λ_ℓ / n_ℓ 全部相等，Fisher 注水公式（Eq. 9 & 11）会退化成什么？如果相差 4000×（如真实 LLM），理论大概能省多少比特？</summary>
+<div class="thought-answer">
+若所有层 <code>λ_ℓ/n_ℓ</code> 完全相等，则算术均值 <code>λ̄</code> 与几何均值 <code>λ̃</code> 相等，Jensen 间隙 <code>Δb_alloc = ½ log₂(λ̄/λ̃) = 0</code>，退化为均匀分配。而在真实 LLM 中，论文测得不同层敏感度跨度达 <code>2,202×–5,295×</code>；直觉上假设一半层高度敏感为 <code>4000</code>、一半不敏感为 <code>1</code>（等参数量），则 <code>λ̄ ≈ 2000.5</code>，<code>λ̃ = √4000 ≈ 63.2</code>，<code>Δb_alloc = ½ log₂(2000.5/63.2) ≈ 2.49 bits</code>！实际因为高敏层（如 compact <code>v_proj/k_proj</code>）参数占比小，全网实测节省落在 <code>0.44–1.12 bits</code>（ResMLP 盲测为 <code>1.193 bits</code>）。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>5. 论文声称在 7nm 工艺下“即使不考虑显存搬运，混合 T1/T2 的盈亏平衡点 ρ* 也有 97.3%”。这个数字怎么算出来的？它隐含了什么工程前提？</summary>
+<div class="thought-answer">
+代入公式 <code>ρ* = (60.60 - 27.05) / (61.53 - 27.05) = 33.55 / 34.48 = 97.3%</code>。因为 <code>T1</code> 省下的能耗（<code>33.55 fJ</code>）远大于 <code>T2</code> 相比原生 <code>INT8</code> 多付出的惩罚（仅 <code>0.93 fJ</code>），所以只要有超过 2.7% 的层能放心留在 <code>T1</code>，总 MAC 能耗就赢了静态 INT8。隐含前提是：芯片必须支持高效 <code>INT4×INT4</code> 组合指令且没有因控制逻辑/切换位宽引入额外高昂调度开销，且对比对象是单一原生 INT8 乘法器（若换成同时集成原生 INT4+INT8 的异构芯片，后者在 T2 层会省 8.3% 算术能耗，代价是双份面积与失去单布局零拷贝缩放）。
+</div>
+</details>
+
+---
+
+## 原始链接与核验信息
+
+- **论文页面**：[arXiv:2612.40897](https://arxiv.org/abs/2612.40897)（提交日期：`2026-12-24`）
+- **PDF 原文**：[2612.40897.pdf](https://arxiv.org/pdf/2612.40897)
+- **代码仓库状态**：论文标注为 `https://github.com/z2512690268/allint4_kit`，截至 `2026-12-28` 实测返回 `HTTP 404`（未公开/不可访问），暂未核验其复现脚本。

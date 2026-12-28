@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="生成前不稳定性预测管线与「准确 × 稳定」四象限运维决策图">
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">生成前不稳定性预测管线与「准确 × 稳定」四象限运维决策图</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">利用 Prompt 内部特征在生成前零真值预判分歧风险，实现全并行预算分配与 27% 墙钟时间节省</text>
+  <rect x="40" y="126" width="1520" height="326" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">免人工标注的「生成前不稳定性预测器」与并行选择性 Self-Consistency 管线</text><line x1="58" y1="172" x2="1542" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1361.2" y="138" width="182.8" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1452.6" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">Section 5 · Zero GT Labels</text>
+<rect x="64.0" y="198.0" width="224.0" height="226.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="176.0" y="228.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#334155">1. 输入 Prompt</text>
+<rect x="82.0" y="242.0" width="188.0" height="48.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.0"/>
+<text x="176.0" y="263.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">仅跑 1 次 Prefill</text>
+<text x="176.0" y="281.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.4" font-weight="600" fill="#334155">无须生成任何 Token</text>
+<text x="82.0" y="318.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#334155">提取特征：</text>
+<text x="82.0" y="341.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 平均 NLL 与词数</text>
+<text x="82.0" y="364.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• Top-100 下词概率</text>
+<text x="82.0" y="387.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 中层/末层隐状态 PCA</text>
+<line x1="292.0" y1="310.0" x2="374.0" y2="310.0" stroke="#334155" stroke-width="2.4"/>
+<polygon points="374.0,310.0 364.9,314.1 364.9,305.9" fill="#334155"/>
+<rect x="378.0" y="198.0" width="224.0" height="226.0" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="490.0" y="228.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#2563eb">2. 轻量随机森林</text>
+<rect x="396.0" y="242.0" width="188.0" height="48.0" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.0"/>
+<text x="490.0" y="263.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">训练仅需 88 题</text>
+<text x="490.0" y="281.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.4" font-weight="600" fill="#2563eb">达 ROC-AUC 0.804</text>
+<text x="396.0" y="318.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#334155">标签来源：</text>
+<text x="396.0" y="341.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 仅需语义一致判定</text>
+<text x="396.0" y="364.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 零人工正确性真值</text>
+<text x="396.0" y="387.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 可与难度解耦</text>
+<line x1="606.0" y1="310.0" x2="688.0" y2="310.0" stroke="#334155" stroke-width="2.4"/>
+<polygon points="688.0,310.0 678.9,314.1 678.9,305.9" fill="#334155"/>
+<rect x="692.0" y="198.0" width="224.0" height="226.0" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="804.0" y="228.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#7c3aed">3. 事前路由决策</text>
+<rect x="710.0" y="242.0" width="188.0" height="48.0" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.0"/>
+<text x="804.0" y="263.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">同分布测试集</text>
+<text x="804.0" y="281.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.4" font-weight="600" fill="#7c3aed">ROC-AUC = 0.855</text>
+<text x="710.0" y="318.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#334155">阈值门控：</text>
+<text x="710.0" y="341.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 预测稳定 → 1 次生成</text>
+<text x="710.0" y="364.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 预测不稳 → 5 次并行</text>
+<text x="710.0" y="387.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 整批预算一次拉满</text>
+<line x1="920.0" y1="310.0" x2="1002.0" y2="310.0" stroke="#334155" stroke-width="2.4"/>
+<polygon points="1002.0,310.0 992.9,314.1 992.9,305.9" fill="#334155"/>
+<rect x="1006.0" y="198.0" width="224.0" height="226.0" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="1118.0" y="228.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0d9488">4. 并行执行与投票</text>
+<rect x="1024.0" y="242.0" width="188.0" height="48.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.0"/>
+<text x="1118.0" y="263.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">墙钟耗时 ↓27%</text>
+<text x="1118.0" y="281.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.4" font-weight="600" fill="#0d9488">（11/13 组最优）</text>
+<text x="1024.0" y="318.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#334155">对比串行早停优势：</text>
+<text x="1024.0" y="341.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 无需逐条等结果</text>
+<text x="1024.0" y="364.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 充分利用 GPU Batch</text>
+<text x="1024.0" y="387.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 仅不稳题多数投票</text>
+<line x1="1234.0" y1="310.0" x2="1316.0" y2="310.0" stroke="#334155" stroke-width="2.4"/>
+<polygon points="1316.0,310.0 1306.9,314.1 1306.9,305.9" fill="#334155"/>
+<rect x="1320.0" y="198.0" width="224.0" height="226.0" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="1432.0" y="228.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#059669">5. 结果输出</text>
+<rect x="1338.0" y="242.0" width="188.0" height="48.0" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.0"/>
+<text x="1432.0" y="263.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">3.6 gen ≈ 5-SC</text>
+<text x="1432.0" y="281.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.4" font-weight="600" fill="#059669">省 29% 总生成量</text>
+<text x="1338.0" y="318.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#334155">适用边界：</text>
+<text x="1338.0" y="341.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 须按模型单独训练</text>
+<text x="1338.0" y="364.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 跨模型仅 0.538 AUC</text>
+<text x="1338.0" y="387.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 稳定 ≠ 一定答对</text>
+<rect x="40" y="474" width="1520" height="384" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">评测与部署新坐标系：把「准确率」和「稳定性」拆成两个正交维度</text><line x1="58" y1="520" x2="1542" y2="520" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1304.6" y="486" width="239.4" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1424.3" y="502.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">Engineering Takeaway · Section 2–4</text>
+<rect x="64.0" y="540.0" width="720.0" height="140.0" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+<text x="84.0" y="572.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#059669">象限 I：高准确 + 高稳定（理想区）</text>
+<text x="84.0" y="606.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">如简单事实题、明确计算题（平均准确率 ~80% 的稳定题集）。</text>
+<text x="84.0" y="644.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#334155">工程策略：直接 T=0 或 1 次采样放行，无需浪费多采样预算！</text>
+<rect x="816.0" y="540.0" width="720.0" height="140.0" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+<text x="836.0" y="572.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#dc2626">象限 II：低准确 + 高稳定（顽固错题区 · 最危险盲区）</text>
+<text x="836.0" y="606.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">模型每次都给出完全相同的错误答案（系统性幻觉或知识盲区）。</text>
+<text x="836.0" y="644.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#334155">工程策略：Self-Consistency 完全无效！必须靠 RAG、工具验证或重训修复。</text>
+<rect x="64.0" y="700.0" width="720.0" height="140.0" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
+<text x="84.0" y="732.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#d97706">象限 III：高准确但低稳定（表述/路径摇摆）</text>
+<text x="84.0" y="766.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">正确路径有多种或边界接近，导致线上用户每次刷新答案都可能不同。</text>
+<text x="84.0" y="804.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#334155">工程策略：固定随机种子 + 记录温度/top-p，并在流水线里设语义一致性校验。</text>
+<rect x="816.0" y="700.0" width="720.0" height="140.0" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+<text x="836.0" y="732.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#2563eb">象限 IV：低准确 + 低稳定（竞争悬念区 · SC 甜点）</text>
+<text x="836.0" y="766.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#0f172a">多个错/对候选概率胶着（不稳定题集平均准确率仅 ~21%），极早分叉。</text>
+<text x="836.0" y="804.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#334155">工程策略：事前预测器优先把 5-SC / 多路投票算力集中砸向这个象限！</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">依据 Swazinna 等人 (arXiv:2612.39664, 2026-12-23) Section 5、Table 1 与 Appendix D 绘制。</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-28</text>
+</svg>

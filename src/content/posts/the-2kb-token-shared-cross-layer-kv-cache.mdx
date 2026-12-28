@@ -1,0 +1,205 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-28T08:20:00+08:00
+title: "The 2KB Token：把全层 KV Cache 压成 2 KB 共享 int4 码，直接免解压跑出 5.25× 吞吐"
+featured: false
+draft: false
+category: infra
+tags:
+  - Infra
+  - KV Cache
+  - 长上下文推理
+  - Triton 内核
+  - MLA
+description: "KVBits 将任意预训练 GQA 模型全部层的 K/V 事后压缩 64–72× 为单份 2 KB int4 共享编码，配合环形扇区切片与融合 Triton 内核免物化直算注意力；单张 24 GB L4 可承载 64 并发 32k 序列（205 万 token），吞吐最高提升 5.25×。"
+paper:
+  title: "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache"
+  venue: "arXiv (arXiv:2612.40502)"
+  paperUrl: https://arxiv.org/abs/2612.40502
+  pdfUrl: https://arxiv.org/pdf/2612.40502
+  codeUrl: https://github.com/hashgrid-labs/kvbits
+  score: 95
+  scoreNote: "将 DeepSeek MLA 的矩阵吸收代数技巧免重训推广到全部层 + int4 码空间，并用零开销的环形扇区切片漂亮化解了双遍读取带宽悖论，是目前最干净的长上下文 KV 压缩系统论文之一。"
+---
+
+> [!NOTE]
+> 本文解读推理系统与长上下文优化论文 *The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache*（arXiv 提交日期 `2026-12-24`，12 页），作者 Lucian Bicsi（Hashgrid / University of Bucharest）。原始论文：[arXiv:2612.40502](https://arxiv.org/abs/2612.40502)，PDF：[2612.40502.pdf](https://arxiv.org/pdf/2612.40502)，开源代码：[hashgrid-labs/kvbits](https://github.com/hashgrid-labs/kvbits)（`HTTP 200` 已核验）。
+
+## 结论先行：30 秒看懂全文核心要点
+
+1. **压缩 64–72× 还能比 bf16 解码更快**：在 `Qwen3-4B` 上，一个 token 的全层 bf16 KV 占 `147.5 KB`（24 GB L4 卡在 `B=4` 的 32k 并发就 OOM）。`KVBits` 冻结全部原模型权重，将所有层的 K/V 压缩成**单份 2 KB 的 int4 共享码**（仅留前 4 个 sink 与近 128 个 window token 为精确 bf16），融合 Triton 内核**从不把 K/V 解压还原成 bf16**，直接把矩阵吸收进 query 和 output。
+2. **「环形扇区切片」神来之笔打破双遍带宽魔咒**：如果每层都读完整 2 KB 码两遍（算打分 + 聚 value），每层 HBM 流量高达 `4,096 B/tok`，和 bf16 完全打平甚至更慢！作者让每层只读 **`3/8`** 坐标（`g=256` 全局共享 + `b=1,280` 像环形缓冲一样回绕的局部扇区），零近似把每层带宽砍到 **`1,536 B/tok`（2.67× 低于 bf16）**，零 GPU 开销（`12.14 vs 12.16 ms`）却比非回绕开放带把 32k 抄写失误率猛降 **`30%–34%`**。
+3. **无损级精度保留 + 可正交叠加 SnapKV 到 `144×`**：`Qwen3-4B`（72× 原始 / 56× 含精确窗总计）在官方 8 任务 LongBench 上保留 **`99.32%`**（`56.92 vs 57.31`），32k RULER 三项针检索全 `100%`；叠加 50% `SnapKV` 驱逐后压到 **`1 KB/token`（144×）** 仍保 **`99.37%`**！`Llama-3.1-8B-Instruct`（64×）保留 **`98.83%`**，32k RULER 反超 bf16（`85.0% vs 82.5%`）。
+4. **单卡 24 GB L4 塞进 205 万缓存 token**：同 batch 下直接击败无掩码 FlashDecoding bf16（`1.05–1.13×`），比“先解压重建 K/V 再注意”快 **`7.9–9.0×`**；并发极限从 `B=3` 飙至 **`B=64`**（`Qwen3-4B`：2.05M tokens, `19.02 GB`, **`66.6 tok/s` = 2.01× 峰值吞吐**），`Llama-3.1-8B` 从 `B=1` 飙至 **`B=32`**（1.02M tokens, `21.92 GB`, **`68.2 tok/s` = 5.25× 峰值吞吐**）。
+5. **生成保真靠 KL Healing，而不是 MSE**：纯 MSE 重建在 32k 自由生成时仅能完美抄出 `18%` 的 48-token 片段；冻结原模型、单卡 L4 跑 **3.9–6.4 小时**自蒸馏 KL 愈合（关键配方：**`T/4` 重复抄写 + 随机位置跳跃 + `S_pos = 36,864` 超界余量**），完美抄写率一路拉升到 **`64%`**（失误 `3.03 → 0.71 slips/100`）。
+
+## 一句话结论
+
+**`KVBits` 把 DeepSeek MLA “把解压矩阵吸收进注意力”的代数魔法事后移植到了任意预训练 GQA 模型的跨层 int4 空间里——它不丢 token、不解压 K/V、不改原模型权重，用一张消费级 24 GB L4 就装下了 205 万个上下文 token。**
+
+---
+
+## 问题背景：为什么之前的 KV 压缩不是丢信息就是变慢？
+
+**本节导读：现有三大 KV 压缩流派各自撞上了一堵硬墙——逐层量化留着跨层巨大冗余、驱逐方法丢掉的历史永远找不回、跨层压缩却在解码时因反复解压还原 K/V 而拖慢 2 倍速度。**
+
+长上下文推理真正的瓶颈从来不是算力，而是 **HBM 容量与带宽**：`Qwen3-4B`（36 层）每多一个 32k 并发请求就要多吃 `4.72 GB` 显存，64 并发光 KV Cache 就超 `300 GB`！论文精准归纳了三条旧路线的死结：
+- **逐层量化（KIVI / KVQuant）**：只压单层到 ~2 bit（`5–8×` 压缩），完全没碰层与层之间惊人的跨层相关性。
+- **Token 驱逐（StreamingLLM / H2O / SnapKV）**：硬删旧 token，一旦后续提问回查被扔掉的细节就永久失忆；但正因它删的是数量而非压每个 token，它其实和本文方法**完全正交、可直接叠加**。
+- **跨层压缩（KVTC / PiedPiperKV）**：压到了 `16–47×`，却落入**解码减速陷阱**——`KVTC` 必须先熵解码回 bf16（纯存储），`PiedPiperKV` 逐层现场解压还原 K/V，实测解码比 bf16 **慢 `1.6–2.3×`**！
+
+---
+
+## 核心方法与关键机制：四步把 GQA 改造为跨层 int4 MLA
+
+**本节导读：整个方法只有四步——先统一白化消除 RoPE 均值与头间量级差，再用环形扇区切片压每层读带宽，接着离线折叠解码矩阵在融合 Triton 内核里零物化直算，最后用自蒸馏 KL Healing 修复自由生成精度。**
+
+<figure>
+  <img src="/paper-radar/images/the-2kb-token-shared-cross-layer-kv-cache/kvbits-cyclic-sector-architecture.svg" alt="KVBits 环形扇区切片与零物化 Triton 解码架构及 LongBench 消融图" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：2 KB 共享 int4 码的环形局部扇区切片与零物化两遍 Triton 解码流程（上），Qwen3-4B LongBench 8 任务对比（左下），以及 int4 位宽双向夹逼与环形扇区消融（右下）。依据 arXiv:2612.40502 Fig. 1 与 Tables 1, 7–8 绘制。</figcaption>
+</figure>
+
+**怎么看懂图 1**：盯住最上方那条内存带——整个 `2,048 B` 被切成左侧紫色的全局共享段（`g=256`，每层必读）和右侧长度 `3,840` 的环形跑道，第 $\ell$ 层只按模回绕取走自己那一段青色局部扇区（`b=1,280`）。这样既保住了跨层共用容量，又把每层 HBM 读带宽从 `4,096 B`（双遍读满）砍到 `1,536 B`（`bf16` 的 `3/8`）。右下两张小表更是点题：往左压到 `int2` 失误暴涨 `5.7×`，往右放宽到等字节 `int8`（维度减半）反而变差——**`int4` 精确卡在率失真膝点上！**
+
+### 2.1 预处理白化：剥离 RoPE 常量均值 + 注意力加权度量（Eq. 1）
+
+不同层的 K/V 量级天差地别，且 Post-RoPE 键往往背着一个随位置旋转的巨大常量偏置 $\mu_{\ell,h}$。直接压缩会把珍贵比特全浪费在记住旋转方向上：
+1. **减旋转键均值**：在校准集上估计 $\mu_{\ell,h} = \frac{1}{N}\sum_t R_{p_t}^\top k_{t,\ell,h}$，编码前减掉 $R_{p_t}\mu_{\ell,h}$，解码时用三角和角公式解析加回！
+2. **注意力二阶矩加权**：键误差 $\delta k$ 的期望 logit 平方误差正比于 $\delta k^\top A_{K,\ell,h} \delta k$（$A_K = \sum_g \mathbb{E}[q q^\top]$），值误差同理受 $A_V = \sum_g W_O^\top W_O$ 加权。乘对称平方根 $L_K = A_K^{1/2}$ 与 $L_V = A_V^{1/2}$（特征值下界 $10^{-4}\bar{\lambda}$）后，普通欧氏距离就等价于注意力感知误差。
+3. **层能量归一化**：每层乘标量 $w_{K,\ell}, w_{V,\ell}$ 统一到单位方差并去均值 $c_\ell$：
+   $$
+   y_{t,\ell} = \left[w_{K,\ell}\,\mathrm{vec}((k_{t,\ell} - R_{p_t}\mu_\ell) L_{K,\ell}), \; w_{V,\ell}\,\mathrm{vec}(v_{t,\ell} L_{V,\ell})\right] \in \mathbb{R}^{2 H_{\text{kv}} d}
+   $$
+   整套统计框只需 4 个 4k 校准块、耗时 **`~11 秒`**。
+
+### 2.2 环形局部扇区切片（Global + Cyclic Sector Sharding，Eqs. 2–3）
+
+每 token 存一个 $r = 4,096$ 维奇数格点向量 $z_t \in \mathcal{Q}_{16}^r$（$\{-15, -13, \dots, 15\}$，两数拼一字节共 `2,048 B`）。第 $\ell$ 层只访问 $r_{\text{layer}} = g + b = 1,536$ 个坐标（均取 64 的倍数保证合并访存）：
+
+$$
+I_\ell = \{0, \dots, g-1\} \cup \left\{g + \bigl((s_\ell - g + j) \bmod (r - g)\bigr)\right\}_{j=0}^{b-1}, \quad s_\ell = g + \left(64 \cdot \mathrm{round}\!\left(\frac{\ell(r-g)}{64 L}\right) \bmod (r-g)\right)
+$$
+
+为什么要**回绕成环**而不是用开放滑窗带？开放带会让首尾层独占冷门坐标，而把中间最关键的检索层挤成高拥塞度（28 层模型上度高达 `13–14` vs 边缘层 `1–3`）。取模回绕后，每个局部坐标度数严格均匀（`L·b/(r-g) = 9.3`），让近乎正交的早期词法层与晚期语义层安全拼座，实测在 **`0.00 ms` 额外 kernel 开销**下把 32k 抄写失误砍掉 **`30%–34%`**。
+
+编码过程逐层流式累加进 $h_t$，绝不拼出全层巨型向量：
+
+$$
+h_t = \sum_{\ell=0}^{L-1} \mathrm{scatter}_{I_\ell}\bigl((y_{t,\ell} - c_\ell) E_\ell\bigr), \quad z_t = \mathrm{quant}_{\mathcal{Q}_M}(h_t), \quad \hat{y}_{t,\ell} = z_{t,I_\ell} D_\ell + c_\ell
+$$
+
+### 2.3 矩阵吸收与零物化 Triton 内核（Eqs. 4–6）
+
+离线将白化逆矩阵 $L^{-1}$、层缩放 $w$ 与均值 $c$ 全部折叠进每 KV 头的 $(W_K, W_V)$ 矩阵里（fp16 存储 + 每头 fp32 峰值 scale，相对误差仅 `2.08×10⁻⁴`）：
+
+$$
+\begin{aligned}
+s_t &= \frac{\log_2 e}{\sqrt{d}} q^\top \hat{k}_{t,\ell} = \underbrace{(q^\top W_{K,\ell,h})}_{\tilde{q} \in \mathbb{R}^{r_{\text{layer}}}} z_{t,I_\ell}^\top + q^\top c_{K,\ell,h}^{\text{f}} + \sum_{j=0}^{d/2-1}\bigl(A_j \cos(p_t \omega_j) + B_j \sin(p_t \omega_j)\bigr), \\
+o_{\text{code}} &= \sum_t p_t \hat{v}_{t,\ell} = \left(\sum_t p_t z_{t,I_\ell}\right) W_{V,\ell,h} + \left(\sum_t p_t\right) c_{V,\ell,h}^{\text{f}}
+\end{aligned}
+$$
+
+Triton 内核里的三个硬核加速技巧：
+- **无分支 4-bit 解包**：把 nibble $v \in [0, 15]$ 用单次位或 `0x6400` 塞进 fp16 指数域、bitcast 后减 `1032.0`，瞬间还原 $v - 8$（奇数格点缩放 `2×` 与 `+1` 全吸收进 $\tilde{q}$ 和标量偏置！）。
+- **无分支回绕访存**：每列仅加一条 `col -= (col >= r/2) * (r/2 - g/2)` 谓词减法，L4（`300 GB/s` HBM）实测跑出 **`219 GB/s`** 有效带宽，对比开放带 `12.14 vs 12.16 ms`（零开销）。
+- **Batch 摊销投影**：`B > 1` 时合并成单次 grouped `bmm`，整批 $B$ 个请求**只需读取一次 $(W_K, W_V)$**；且每 16 个离开窗口的 token 批量刷入编码器，从 `B=1` 到 `B=64` 编码开销稳死在 **`~0.93 ms/step`**。
+
+### 2.4 KL Healing：拯救自由生成的三大训练配方（Eq. 7）
+
+冻结原模型所有权重，仅用 STE 直通估计器优化 $(E, D)$ 最小化输出分布 KL：
+
+$$
+\mathcal{L}(E, D) = \frac{1}{T - W} \sum_{t=W}^{T-1} D_{\mathrm{KL}}\!\left(p_{\text{full}}(\cdot \mid x_{\le t}) \,\big\|\, p_{\text{code}}(\cdot \mid x_{\le t}; E, D)\right)
+$$
+
+三条缺一不可的魔鬼细节：
+1. **Repeat-copy 重复抄写**：每条训练序列末 `1/4` 长度随机拷贝前文 `32–256` token 原文（纯自蒸馏无人工标注），逼迫码空间保住精确检索所需的尖锐 key。
+2. **随机位置跳跃**：只加单一偏移量会欠采样远距离相对位置；在重复段前插入随机位置空洞，打通全 `32k` 相对距离。
+3. **超越目标视野的 `+4k` 余量（`S_pos = 36,864`）**：最初设 `S_pos = 32,768` 时，因为拷贝源都采在 `[0, T - n_rep)` 导致 `30,720` 以上从没当过被抄源头，在 32k 尾部惨跌（完美率仅 `25%`）；把视野拉长到 `36,864` 后完美率立刻跳回 **`61%`**！
+
+---
+
+## 实验设置、吞吐账本与基线公平性
+
+**本节导读：论文特意避开了“拿 HuggingFace 默认慢 bf16 基线凑加速比”的常见水分，使用无掩码 FlashDecoding 静态缓存作为严格对照，依然在两大家族模型上实现同 batch 胜出与 2–5× 峰值吞吐跃升。**
+
+<figure>
+  <img src="/paper-radar/images/the-2kb-token-shared-cross-layer-kv-cache/kvbits-serving-throughput-and-latency.svg" alt="KVBits 24GB L4 并发吞吐曲线、零物化 vs 物化延迟对比图" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：Qwen3-4B 在单卡 24 GB L4 上的 32k 并发吞吐阶梯（左上），同等 2 KB 预算下“零物化直算”相对“先解压再注意”的 8.8–9.0× 速度优势及 Llama-3.1-8B 跨架构数据（右），以及工程适用边界（下）。依据 arXiv:2612.40502 Fig. 2 与 Tables 3, 5–6 绘制。</figcaption>
+</figure>
+
+**怎么看懂图 2**：左上角最直观——灰柱（Exact bf16 FlashDecoding）到 `B=3`（`33.1 tok/s`，占 `22.31 GB`）就撞死在显存墙上，后面全是红色的 `OOM`；蓝柱（`KVBits`）从 `B=1` 就比灰柱快（`20.2 vs 18.6`），一路狂飙到 **`B=64`（205 万 cached tokens，仅占 `19.02 GB`，`66.6 tok/s`）**！
+
+- **公平基线细节**：作者在文中明确指出，HF 默认 `StaticCache` 传入稠密 mask 会把 bf16 拖慢 4×（到 `215 ms`），所以本文手动改用**无掩码静态缓存触发 PyTorch FlashDecoding**（`53.73 ms`）做公平擂台，所有 `KVBits` 数字均包含每 16 token 的摊销编码开销。
+- **零物化 vs 物化（Fig. 2b）**：在完全相同的 `2 KB/tok` 预算下，逐层解压回 bf16（`PiedPiperKV` 路线）在 `B=1` 要 `115.9 ms`、`B=16` 要 **`2,102.7 ms`**；`KVBits` 直算仅 **`13.21 ms`** 和 **`232.61 ms`**（快 **`8.77× / 9.04×`**）。
+- **为什么同字节 `int4` 完胜 `PQ`/`Lexico`/`KIVI-2`？** 在 80 条未见 32k arXiv 检索上，`KVBits`（含精确窗总计 `2.5 KB/tok`）NLL 损失仅 `0.078`；逐层 PQ 在 `8.5 KB/tok` 仍崩盘（损失 `0.97`），`Lexico` 在 `9.4 KB/tok` 仍丢 `0.38`，`KIVI-2` 必须花 **`21.9 KB/tok`（8.7× 体积）** 才勉强接近（`0.103`）。
+
+---
+
+## 局限与风险
+
+1. **Prefill 不加速**：编码阶段仍跑完整精确注意力，所以 32k Prefill 延迟与 bf16 持平（`12.21 vs 12.23 s`），仅省 `3.64 GB` 峰值显存。
+2. **Codec 固定参数回本线**：折叠后的 `(E, D)` 占 `453.8 MB`（Qwen3-4B, `5.6%`）与 `403.4 MB`（Llama-3.1-8B, `2.5%`），需要上下文超过 **`~3,100 tokens`** 才回本，不适合短文本单并发服务。
+3. **Post-RoPE 视野绑定**：愈合范围受离线 `S_pos` 约束，想扩展到 128k 必须按 `S_pos > 128k` 重跑一轮单卡愈合（好在只需要 4–6 小时）。
+4. **更大模型与长推理链待验**：目前测至 `8B`（`Llama-3.1-8B-Instruct`）且在非思考模式下评测 LongBench；`32B–70B` 与超长 CoT 推理轨迹上的保真度尚待后续实验确认。
+
+---
+
+## 工程启示
+
+- **长上下文多并发部署的新思路**：如果你正在用小显存卡扛多路 32k–128k RAG/文档问答，`KVBits` 证明可以**不换架构、不重训主干、不丢 token**，仅花半天单卡蒸馏就把单卡并发翻 `21–32×`。
+- **别急着做 Pass-2 块跳过剪枝**：论文 Section 4.2 的反面消融非常有价值——在 Dense `4,096` 码里跳过注意力权重 `< 10⁻³` 的块虽然 1-step KL 只升 `0.0020`，却把自由生成 48-token 抄写相似度从 `0.830` 砸到 `0.688`！**结构化环形切片比启发式动态跳块稳得多。**
+- **将来预训练可直接原生集成**：既然事后贴补 int4 跨层共享码都能保住 `99.3%`，未来完全可以在预训练阶段原生把 `KVBits` 作为“跨层 MLA”训进去，连事后 KL Healing 都省了。
+
+---
+
+## 推荐分与理由
+
+**推荐分：95 / 100**。理由：代数设计极度优雅（矩阵吸收跨层泛化）、系统实现极度扎实（无分支解包、回绕访存零开销、公平 FlashDecoding 对照、完整代码开源）、消融极度诚实（连 `S_pos` 边界悬崖和动态跳块翻车都坦白写透）。唯一保留空间在于 `32B+` 与长推理链的实测验证。
+
+---
+
+## 思考题
+
+<details class="thought-question">
+<summary>1. 为什么在 Qwen3-4B 上，哪怕把全部 147.5 KB 的 bf16 KV 压到了 2 KB（72×），如果每层还是读取完整 2 KB 码，解码速度反而比 bf16 更慢？</summary>
+<div class="thought-answer">
+因为在线 FlashAttention 风格的解码需要<strong>两遍扫描</strong>缓存（Pass 1 算打分 <code>q·z</code>，Pass 2 按权重聚 <code>Σ p·z</code>）。如果每层都读完整 <code>2,048 B</code>，两遍合起来就是 <code>4,096 B/token/layer</code>——恰好等于 bf16 原始 KV（<code>2 × H_kv × d × 2B = 4,096 B</code>）的 HBM 读取量！再加上 4-bit 解包与投影开销，当然比原生 bf16 FlashDecoding 慢（实测 <code>0.75×</code>）。环形扇区把每层活跃宽度砍到 <code>1,536</code>，单遍 <code>768 B</code>、双遍 <code>1,536 B</code>，才真正赢得了 <code>2.67×</code> 的带宽硬优势。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>2. 对比“开放滑窗带”和“环形取模扇区”，为什么后者一分钱 GPU 开销没多花，却把 32k 抄写失误降了 30%–34%？</summary>
+<div class="thought-answer">
+开放带从头滑到尾，导致最早和最晚的边界层霸占了大量低共享度的“私密坐标”，而最忙、最需要精确检索的中间层却被迫挤在高度重叠的坐标区里严重打架（28 层模型度数高达 13–14 vs 边缘 1–3）。环形取模把尾端与头端拼在一起，让每个坐标的共享度严格拉平（均度 9.3）；更妙的是，早期词法层与晚期语义层在表征子空间里近乎正交，共享坐标几乎不互相干扰！而 Triton kernel 里取模回绕只多了一条无分支减法指令，实测开销 <code>0.00 ms</code>。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>3. 为什么文章强调不能在 Pass 1 编码前直接压缩 Post-RoPE key，而必须先减去旋转键均值 R_p μ_ℓ 再在解码端解析加回？</summary>
+<div class="thought-answer">
+许多 Transformer 层的 pre-RoPE key 含有巨大的常量均值向量 <code>μ</code>（outlier/直流分量），经过 RoPE 旋转 <code>R_&#123;p_t&#125; μ</code> 后在各个位置上剧烈摆动。如果不减掉它，共享的 2 KB 低比特编码会被迫花掉大量动态范围去拟合一个完全已知的位置三角函数！先减去再在解码时利用 <code>q^T R_&#123;p_t&#125; μ = Σ(A_j cos(p_t ω_j) + B_j sin(p_t ω_j))</code> 精确解析加回（每 64-token 分块利用和角公式只需算一次 <code>d/2</code> 个 sin/cos），既省比特又无损。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>4. 为什么论文实验里“等字节的 2,048 × int4”远胜“1,024 × int8”，但“4,096 × int2”又发生悬崖崩盘？</summary>
+<div class="thought-answer">
+这是经典的<strong>维度（方向数） vs 量化精度（每维比特数）</strong>率失真权衡：在 <code>int4</code>（16 级）之上，单维量化噪声已经低于跨层共享子空间本身的投影截断误差，所以升到 <code>int8</code> 只白白浪费了一半的表达维度（4k copy 从 <code>0.68</code> 掉到 <code>0.48</code>）；而一旦降到 <code>int2</code>（仅 4 级）或 <code>int1</code>（2 级），每维量化噪音瞬间淹没细粒度 key 方向，导致 32k 精准匹配失误暴涨 <code>5.7×</code> 乃至 <code>20×</code>。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>5. 为什么早期版本把 KL Healing 位置上限设为 S_pos = 32,768，却导致 32,000–32,192 处的 Phase B 检索崩盘到 25%？</summary>
+<div class="thought-answer">
+因为训练时 Repeat-copy 任务把被抄写的源片段放在序列前 <code>3/4</code>（<code>[0, T - n_rep)</code>），把抄写目标放在最后 <code>1/4</code>！所以即使最大总位置设到了 <code>32,768</code>，位置 <code>30,720</code> 以上<strong>从来没有作为“被精确回查的源 key”出现过</strong>。一旦测到 32k 尾部生成新内容再回查，编码器从未见过那个 RoPE 相位区域的保真监督。加 <code>+4k</code> 余量至 <code>S_pos = 36,864</code> 后，完美率立刻从 <code>28%</code> 拉升至 <code>61%</code>。
+</div>
+</details>
+
+---
+
+## 原始链接与核验信息
+
+- **论文页面**：[arXiv:2612.40502](https://arxiv.org/abs/2612.40502)（提交日期：`2026-12-24`）
+- **PDF 原文**：[2612.40502.pdf](https://arxiv.org/pdf/2612.40502)
+- **开源代码**：[hashgrid-labs/kvbits](https://github.com/hashgrid-labs/kvbits)（`HTTP 200` 已核验）
