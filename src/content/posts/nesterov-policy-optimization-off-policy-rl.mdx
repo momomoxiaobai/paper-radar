@@ -1,0 +1,216 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-28T08:25:00+08:00
+title: "Nesterov Policy Optimization：无重要性比率 + 前瞻慢锚点，治好异步 FP4 离线 RL 的崩盘与遗忘"
+featured: false
+draft: false
+category: rl
+tags:
+  - RLVR
+  - 异步强化学习
+  - 策略镜像下降
+  - 离线 RL
+  - 训练推理不一致
+description: "微软研究院提出 NPO：在无重要性比率 π_θ/μ 的 Policy Mirror Descent 目标上引入 Nesterov 慢动量前瞻锚点（β 控记忆跨度、α 控拉回紧度），在异步 FP4 量化采样的 Countdown、AIME 24–26 与三环境 Agentic RL 上零调参全面大胜 GRPO/GSPO/SC/TIS-SC/BPO，通用 PPL 几乎零漂移且彻底消除后期崩盘。"
+paper:
+  title: "Nesterov Policy Optimization"
+  authors:
+    - Yuzhong Zhao
+    - Lingjie Jiang
+    - Yilin Jia
+    - Xun Wu
+    - Daixuan Cheng
+    - Tengchao Lv
+    - Zhiliang Peng
+    - Shaohan Huang
+    - Li Dong
+    - Lei Cui
+    - Furu Wei
+  venue: "arXiv (arXiv:2612.41057)"
+  paperUrl: https://arxiv.org/abs/2612.41057
+  pdfUrl: https://arxiv.org/pdf/2612.41057
+  codeUrl: https://github.com/callsys/NPO
+  score: 94
+  scoreNote: "直击 2026 大规模工业 RLVR 最痛的现实矛盾——“异步陈旧 Rollout + FP4 低精度训推失配 + 通用能力遗忘”。理论推导极为优雅（揭示方差惩罚在 logit 空间就是压制温度锐化的二次项），一套超参 (0.99, 0.90) 横扫三大基准并开源代码。"
+---
+
+> [!NOTE]
+> 本文解读「02 前沿雷达 / RL」方向论文 *Nesterov Policy Optimization*（arXiv 提交日期 `2026-12-24`，20 页），作者来自微软研究院（Microsoft Research：Yuzhong Zhao、Lingjie Jiang、Furu Wei 等）。原始论文：[arXiv:2612.41057](https://arxiv.org/abs/2612.41057)，PDF：[2612.41057.pdf](https://arxiv.org/pdf/2612.41057)，开源代码：[github.com/callsys/NPO](https://github.com/callsys/NPO)。
+
+## 结论先行：30 秒看懂全文核心要点
+
+1. **真实工业 RLVR 两大死穴——“无界比率爆炸”与“缺少长效锚点”**：一旦进入异步 Actor–Learner 流水线（平均滞后 `1.2–5.85` 个版本）+ **FP4（E2M1, W4A16）量化 Rollout** 的现实离线训练，`GRPO`、`GSPO`、`SC`、`TIS-SC` 与 `BPO` 纷纷在后期**全线塌崩**：在 `Qwen3.6-35B-A3B` 的 3 环境 Agentic RL 终点（`3,200` 步），`GRPO`、`GSPO`、`SC`、`TIS-SC` 成功率全部归零 **`0.00%`**（`GRPO` 的通用文本 `ΔPPL` 更是爆炸到 **`+287.84`**，峰值曾飙至 `464`！）。
+2. **NPO 的极简双组件配方**：① **无重要性比率 $\pi_\theta/\mu$ 的策略镜像下降（PMD）残差方差目标**（只用组内中心化奖励 $\hat{A}_i = r_i - \bar{r}$，天然免疫 stale/FP4 失配）；② **Nesterov 慢动量前瞻锚点**（$m_{k+1} = \beta m_k + (1-\beta)\theta_{k+1},\; \phi_{k+1} = \alpha \theta_{k+1} + (1-\alpha)m_{k+1}$），把“记忆长度 $\beta$”和“拉回紧度 $\alpha$”彻底解耦。
+3. **压制温度锐化的优雅数学机理**：论文证明，NPO 损失里的方差正则项在 Pre-softmax Logit 空间上**精确等于恒定半正定二次型 $\frac{1}{2}\mathrm{Var}_{v\sim\mu}(z_\theta - z_\phi)$**——任何径向温度锐化放大（$z_\theta = \gamma z_\phi$）都会吃到 $(\gamma-1)^2$ 的二次惩罚！实测 NPO 终点温度校准锐化间隙仅 **`0.00–0.01 PPL`**。
+4. **一套默认超参 `(β=0.99, α=0.90)` 横扫三大基准**：在 `Qwen3.6-35B-A3B` 异步 FP4 实验中，**Countdown Pass@1 达 `83.98%`（终值 `82.42%`，比最强基线 GSPO 高 `+15.82 pp`，`ΔPPL = −0.04`）**；**AIME 24–26 均值 `51.67%`（终值即峰值！`ΔPPL = −0.05`）**；**三环境 Agentic RL 均值 `85.81%`（终值即峰值！Sokoban 高达 `88.67% vs BPO 40.62%`，总体领先 BPO `+22.66 pp`，`ΔPPL = +0.04`）**。
+
+## 一句话结论
+
+**与其在异步 FP4 离线 RL 里不断给脆弱的重要性比率 $\pi_\theta/\mu$ 打裁剪补丁，不如直接切换成无比率的 PMD 残差方差损失，再挂一个 FP32 维护的 Nesterov 前瞻慢锚点——既零重算吃下陈旧量化轨迹，又同时拿下更高任务分与近乎零遗忘的通用困惑度。**
+
+在 2026 年的真实千卡 RLVR 集群上，教科书里那种“完全 On-policy、全精度同栈采样”早已绝迹：为了榨干 GPU 利用率，Rollout 侧必然要开**异步流水线**和 **FP4 低精度推理引擎（vLLM）**。这时你会撞见一个残酷的权衡：**训得快就崩盘/遗忘（通用 PPL 狂飙），勒得紧就学不动**。微软研究院这篇 **NPO** 给出了一套数学极美、改动极小、工程极其好抄的破局方案。
+
+---
+
+## 核心方法：从状态级 PMD 到无比率 NPO 与 Nesterov 锚点
+
+**本节导读：先用闭式 PMD 最优解消掉难算的配分函数 $Z_k(s)$，得到零重要性比率的 $\mu$-中心化二次目标；再用 Nesterov 两行更新把锚点的“记忆长度”与“拉回力度”漂亮解耦。**
+
+### 一、带移动锚点的 PMD 子问题（Eq. 1–2）
+
+维持三套同尺寸参数：当前学习器 $\theta_k$、慢移动平均 $m_k$ 与锚点策略 $\pi_{\phi_k}$（初值 $m_0 = \phi_0 = \theta_0$）。每步 $k$ 求解以锚点 $\pi_{\phi_k}$ 为 KL 正则中心的策略镜像下降（Policy Mirror Descent, PMD）子问题：
+
+$$
+\theta_{k+1} = \arg\max_\theta \; \mathbb{E}_{s \sim \mu} \left[ \mathbb{E}_{a \sim \pi_\theta(\cdot|s)} \big[ A^\mu(s, a) \big] - D_{\mathrm{KL}}\!\left(\pi_\theta(\cdot|s) \,\|\, \pi_{\phi_k}(\cdot|s)\right) \right]
+$$
+
+更新完 $\theta_{k+1}$ 后，用 **Nesterov 移动平均**同步刷新锚点：
+
+$$
+m_{k+1} = \beta m_k + (1 - \beta)\theta_{k+1}, \qquad \phi_{k+1} = \alpha \theta_{k+1} + (1 - \alpha)m_{k+1}
+$$
+
+消去 $m_k$ 后能一眼看懂它为什么兼顾“阻尼”与“跟进”（Eq. 7–8）：
+
+$$
+\theta_k - \phi_k = (1 - \alpha)(\theta_k - m_k), \qquad \phi_{k+1} = \beta \phi_k + (1 - \beta)\theta_{k+1} + \underbrace{\alpha\beta(\theta_{k+1} - \theta_k)}_{\text{Nesterov 前瞻项}}
+$$
+
+- **$\beta \in [0,1)$** 决定记忆时间跨度（约 $(1-\beta)^{-1}$ 步，$\beta=0.99 \implies \sim 100$ 步；$\beta\to 1$ 退回冻结参考 $\pi_0$）；
+- **$\alpha \in [0,1)$** 决定**拉回紧度**（$\alpha = 0$ 退回普通 EMA 锚点；$\alpha$ 越大锚点越紧跟当前策略，**不用缩短记忆长度就能放松约束**！）。
+
+### 二、消掉配分函数与重要性比率：残差方差恒等式（Eq. 3–5）
+
+Eq. 1 的闭式最优解满足 $\log\frac{\pi_{\theta_{k+1}}(a|s)}{\pi_{\phi_k}(a|s)} - A^\mu(s,a) = -\log Z_k(s)$，其中难算的配分函数 $Z_k(s)$ **与动作 $a$ 无关**！只要在行为分布 $\mu(\cdot|s)$ 下取方差，$-\log Z_k(s)$ **直接灰飞烟灭**：
+
+$$
+\frac{1}{2}\,\mathrm{Var}_{a \sim \mu}\!\left(\log\frac{\pi_\theta(a|s)}{\pi_{\phi_k}(a|s)} - A^\mu(s,a)\right) = -\mathrm{Cov}_{a \sim \mu}\!\left(A^\mu, \log\frac{\pi_\theta}{\pi_{\phi_k}}\right) + \frac{1}{2}\,\mathrm{Var}_{a \sim \mu}\!\left(\log\frac{\pi_\theta}{\pi_{\phi_k}}\right) + \text{const}
+$$
+
+定义 **$\mu$-中心化对数比**：
+
+$$
+h_\theta(s,a) := \log\frac{\pi_\theta(a|s)}{\pi_{\phi_k}(a|s)} - \mathbb{E}_{v \sim \mu(\cdot|s)}\!\left[\log\frac{\pi_\theta(v|s)}{\pi_{\phi_k}(v|s)}\right]
+$$
+
+于是得到可端到端训练的 **NPO 实用损失函数（Eq. 5，完全没有 $\pi_\theta/\mu$！）**：
+
+$$
+\mathcal{L}_{\mathrm{NPO}}(\theta; \phi_k) = \mathbb{E}_{x,\{y_i\}\sim\mu}\!\left[\frac{1}{N}\sum_{i,t}\left(-\hat{A}_i\,h_\theta(s_{i,t}, a_{i,t}) + \frac{1}{2}\,\mathbb{E}_{v\sim\mu(\cdot|s_{i,t})}\!\left[h_\theta(s_{i,t}, v)^2\right]\right)\right]
+$$
+
+其中 $\hat{A}_i = r_i - \frac{1}{G}\sum_{j=1}^G r_j$ 为组内均值中心化奖励（不除标准差，Dr.GRPO 风格；附录证明有限组大小 $G$ 仅带来 $(G-1)/G$ 常数缩放，如 $G=8$ 时为 $7/8$）。
+
+### 三、Gradient 结构与“为什么不会发疯锐化？”（Eq. 6 & App. A.1 Eq. 16）
+
+求导后立刻露出它的真身——**用锚点校准优势的 Score Centering**：
+
+$$
+\nabla_\theta \mathcal{L}_{\mathrm{NPO}} = -\mathbb{E}_{a \sim \mu}\!\left[\underbrace{\left(A^\mu(s,a) - \log\frac{\pi_\theta}{\pi_{\phi_k}} - D_{\mathrm{KL}}(\mu\|\pi_\theta) + D_{\mathrm{KL}}(\mu\|\pi_{\phi_k})\right)}_{\text{锚点校准优势}} \cdot \underbrace{\left(\nabla_\theta \log \pi_\theta(a|s) - \mathbb{E}_{v\sim\mu}[\nabla_\theta \log \pi_\theta(v|s)]\right)}_{\text{行为分布中心化得分}}\right]
+$$
+
+- 当 $\theta = \phi_k$ 时，$h_\theta \equiv 0$，精确退化为无锚点的 Score Centering（SC）；
+- 在 Pre-softmax Logit 空间，方差惩罚项精确等于 $\frac{1}{2}\mathrm{Var}_{v\sim\mu}(z_\theta - z_{\phi_k})$——其 Hessian 是恒定半正定矩阵 $\mathrm{Diag}(\mu) - \mu\mu^\top$，天然对**温度锐化爆炸（$z_\theta = \gamma z_{\phi_k}, \gamma > 1$）施加 $(\gamma - 1)^2$ 的二次刹车！**
+
+---
+
+## 实验设置与主要结果（异步 FP4 真实压测）
+
+**本节导读：在 16+16 张 A100 80GB 上搭建真实异步 vLLM（每 32 步同步权重）+ 模拟 FP4（E2M1 W4A16）量化 Rollout 环境，检验峰值、终值崩溃断层与 9 领域 701 篇通用语料 PPL 漂移。**
+
+<figure>
+  <img src="/paper-radar/images/nesterov-policy-optimization-off-policy-rl/npo-peak-vs-final-collapse-and-loop.svg" alt="Qwen3.6-35B-A3B 异步 FP4 RL 峰值到终值崩溃对比图与 NPO 流程图" />
+  <figcaption>图 1：上排对比 Qwen3.6-35B-A3B 在 Countdown、AIME 24–26 与三环境 Agentic RL 上的峰值（空心圆）→ 终值（实心圆）及终值通用 ΔPPL；下排汇总 Algorithm 1 四步闭环（依据 arXiv:2612.41057 Table 1–3、Table 6 与 Algorithm 1 绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 1**：所有红色基线的空心圆（峰值）和实心圆（终值）之间都拖着一条长长的**向左崩溃断层**——尤其在最右的 3 环境 Agentic RL 里，除 BPO 苟延残喘到 `48.96%` 外，GRPO/GSPO/SC/TIS-SC 全部惨烈跌成 **`0.00%`**（GRPO 的 `ΔPPL` 炸到 **`+287.84`**）；而蓝色 `NPO` 在三大任务上**峰值和终值几乎完美重合**，终值 `ΔPPL` 全部锁死在 **`[−0.05, +0.04]`**！
+
+### 主结果总表（`Qwen3.6-35B-A3B`，异步 FP4，峰值 / 终值对照）
+
+| 算法 | Countdown 峰值→终值 | ΔPPL(终) | AIME 24–26 峰值→终值 | ΔPPL(终) | Agentic RL 峰值→终值 | ΔPPL(终) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Base ($\pi_0$) | `2.76%` | `0.00` | `1.81%` | `0.00` | `14.90%` | `0.00` |
+| GRPO | `65.28% → 0.00%` | `+0.67` | `35.69% → 11.67%` | `+0.93` | `49.54% → 0.00%` | **`+287.84`** |
+| GSPO | `68.16% → 32.52%` | `+0.30` | `37.78% → 9.86%` | `+0.29` | `38.28% → 0.00%` | `+12.07` |
+| SC | `60.50% → 0.05%` | `+2.03` | `43.47% → 0.00%` | `+2.32` | `15.17% → 0.00%` | `+0.69` |
+| TIS-SC | `52.29% → 0.00%` | `+0.33` | `48.33% → 31.25%` | `+0.70` | `48.76% → 0.00%` | `+0.48` |
+| BPO | `35.45% → 12.94%` | `+0.70` | `17.50% → 1.39%` | `+0.92` | `63.15% → 48.96%` | `+1.56` |
+| **NPO (本文)** | **`83.98% → 82.42%`** | **`+0.04`** | **`51.67% → 51.67%`** | **`−0.05`** | **`85.81% → 85.81%`** | **`+0.04`** |
+
+*(跳过训练侧 log-prob 重算时，`GRPO†` 与 `GSPO†` 在 AIME 直接从 `35.69%/37.78%` 腰斩塌到 **`6.39% / 9.17%`**；NPO 全程无需训练侧重算！)*
+
+<figure>
+  <img src="/paper-radar/images/nesterov-policy-optimization-off-policy-rl/npo-anchor-pareto-and-agentic-breakdown.svg" alt="NPO 超参消融帕累托图与三环境 Agentic RL 分项拆解" />
+  <figcaption>图 2：左为 Qwen3.5-2B Countdown 上 (β, α) 五组配置的任务分 vs 通用 ΔPPL 帕累托散点（Table 4）；右为 35B 规模 ALFWorld、Sokoban、WebShop 三环境分项成功率（Table 3）（依据 arXiv:2612.41057 绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 2**：左图把 `(β, α)` 两个旋钮的脾气画得一清二楚——缩短记忆（`β=0.96`）遗忘骤增到 `+2.57`；前瞻过激（`α=0.99`）约束太松直接冲峰 `23.93%` 后崩盘到 `1.76%`；而默认 `(0.99, 0.90)` 稳坐帕累托甜蜜点！右图里最震撼的是 `Sokoban`：`NPO` 打出 **`88.67%`**，把最强基线 `BPO`（`40.62%`）直接甩开 **48 个百分点**！而在 `Qwen3.5-2B` 非思考 Agentic RL（Table 7）上 NPO 也以 **`19.34%`（`ΔPPL = −0.03`）** 拿下第一。
+
+---
+
+## 工程实现细节、公平性边界与局限
+
+### 不可照抄漏掉的两个工程细节（Appendix B）
+1. **Top-$K$ + FP64 尾桶近似**：大词表下无法全量传输行为分布 $\mu$，工程中由 vLLM 仅回传 **Top-$128$** Token ID 与 log-prob，把其余尾质量合并成一个尾桶 $\mu_{\mathrm{tail},t} = 1 - \sum_{v\in H_t}\mu(v)$，**且必须在 FP64 精度下计算模型尾对数质量**以防下溢；采样动作本身仍使用精确全词表 log-prob。
+2. **FP32 慢均与防抵消公式**：必须用 **FP32** 保存 $m_k$，并严格按 **Eq. (2)** 直接计算 $\phi_{k+1} = \alpha\theta_{k+1} + (1-\alpha)m_{k+1}$，**切忌用 Eq. (8) 递推形式**，否则在 BF16 下 $\alpha \approx 0.9$ 时极易产生严重舍入抵消！
+
+### 局限与公平性提示
+1. **缺少多种子方差与收敛定理**：主实验每个配置仅跑 `1` 次运行（虽然同时报告终值表大幅缓解峰值挑拣偏误），也未给出理论收敛率/遗憾界。
+2. **消融缺少 `α=0` 纯 EMA 与冻结锚点 $\pi_0$ 直接同表对照**：Table 4 未单列 `α=0` 行，因此“Nesterov 前瞻 vs 经典 EMA”的净增益仍值得后续独立复测；此外作者也诚实提示 `Sokoban` 的不相交训练/测试种子仍可能生成相同关卡。
+3. **显存额外开销**：训练侧需要额外维护一份 **FP32 慢平均参数 $m_k$**（和锚点参数 $\phi_k$），对显存极度吃紧的小集群需配合 CPU offload 或 ZeRO 分片。
+
+---
+
+## 推荐分与理由
+
+**推荐分：`94 / 100`**
+
+- **加分项**：直接解决 2026 异步 FP4 RLVR 最致命的崩溃与遗忘痛点；数学推导清澈见底，揭示 logit 二次方差压制温度锐化；三套基准零调参通吃且附完整工程配方（Top-128 + FP64 尾桶 + FP32 慢均）与开源代码。
+- **扣分项**：单种子实验、缺 `α=0`（纯 EMA）同表消融、缺少正式收敛率证明。
+
+---
+
+## 思考题（点击展开参考推演）
+
+<details class="thought-question">
+<summary>Q1：为什么跳过训练侧 log-prob 重算后，GRPO/GSPO 在 AIME 上直接塌到 6.39% / 9.17%，而 NPO 根本不需要重算？</summary>
+<div class="thought-answer">
+因为 GRPO/GSPO 依赖<strong>重要性采样比率 <code>π_θ / μ</code></strong> 来修正分布偏移；当 <code>μ</code> 来自 FP4 量化推理引擎而 <code>π_θ</code> 在 BF16 训练引擎上时，量化误差加上异步版本滞后会直接放大成极端的比率毛刺（尤其是长思维链尾部的极低概率 Token），令梯度剧烈震荡崩盘。而 NPO 的目标（Eq. 5）<strong>从头到尾没有出现分母 <code>μ</code></strong>——行为分布 <code>μ</code> 只作为期望外层采样分布和中心化权重出现，量化与陈旧带来的误差不会经过 <code>1/μ</code> 爆炸！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q2：为什么说 NPO 必须把慢动量 m_k 存成 FP32，而且只能用 Eq. (2) 而不能用消元后的 Eq. (8)？</summary>
+<div class="thought-answer">
+看参数量级：AdamW 单步学习率只有 $2\times 10^{-6}$，而 $\beta = 0.99$ 意味着每次只往 $m_k$ 里混入 $(1-\beta) = 0.01$ 的微小更新量——总更新量级仅为 **$2\times 10^{-8}$**！在只有 7 位尾数的 BF16 里，这么小的增量会被<strong>直接四舍五入吞成 0（更新停死）</strong>，导致锚点永远卡在 $\theta_0$。而 Eq. (8) 里的 $\alpha\beta(\theta_{k+1} - \theta_k)$ 在 BF16 下做两个近似大数相减同样会产生严重的<strong>灾难性有效数字抵消</strong>。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q3：在 Eq. (4) 的 μ-中心化对数比里，为什么减去 $E_v[\log(\pi_\theta/\pi_\phi)]$（在 $\mu$ 下取期望）既消掉了配分函数 $Z_k(s)$，又消掉了状态基线 $V^\mu(s)$？</summary>
+<div class="thought-answer">
+① 对最优解 $\log(\pi^*/\pi_\phi) = A^\mu - \log Z_k(s)$，由于 $\log Z_k(s)$ 是与动作 $v$ 无关的常数，减去它在 $\mu$ 下的期望后常数项恰好变成 $\log Z_k - \log Z_k = 0$；② 由于 $h_\theta(s, a)$ 本身满足 **$\mathbb{E}_{a\sim\mu}[h_\theta(s, a)] = 0$**，任何仅依赖状态 $s$ 的基线函数 $V(s)$ 乘上 $h_\theta$ 求期望都严格等于 0！一个中心化操作同时干掉两个最烦人的项。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q4：论文用温度校准 ΔPPL* + 锐化间隙来诊断通用能力遗忘。如果一个 RL 算法让原始 ΔPPL 涨了 +0.5，但 ΔPPL* 只有 +0.02，这意味着什么？</summary>
+<div class="thought-answer">
+意味着模型<strong>根本没有丢失通用知识（最优化温度后的分布依然完好！）</strong>，它只是在 RL 强化过程中把整体 Logit 幅度等比例拉大了（<code>γ &gt; 1</code>，等价于推理温度自动变冷、概率分布过度尖锐），导致未校准的交叉熵被“自信答错”狠狠惩罚。反之如果 <code>ΔPPL*</code> 本身暴涨（如 GRPO 在 Agentic RL 的 <code>+82.20</code>），那才是实打实把通用语言能力训坏了。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q5：如果你的集群显存非常紧张，想省掉 NPO 额外维护一份 FP32 m_k 和 φ_k 的显存成本，有哪些合理的折中改造思路？</summary>
+<div class="thought-answer">
+三种工程路径：① <strong>将 $m_k$ 卸载到主机 CPU 内存（Pinned RAM）</strong>，因为锚点只需每步做极轻量的逐元素加权（无反向传播），甚至可以每 $M$ 步（如每 4–8 步）才异步批量更新一次以摊薄 PCIe 带宽；② <strong>用 LoRA 适配器跑 NPO</strong>，此时 $m_k$ 与 $\phi_k$ 仅需保存低秩参数，显存几乎忽略不计；③ <strong>仅对 <code>φ_k</code> 保留 BF16 推理副本用于前向计算 $\log \pi_{\phi_k}$</strong>，只把累加器 $m_k$ 放在 FP32 分片（FSDP/ZeRO-3）里。
+</div>
+</details>
+
+---
+
+## 参考与一手来源链接
+
+- **原始论文**：[arXiv:2612.41057](https://arxiv.org/abs/2612.41057)（Yuzhong Zhao, Lingjie Jiang, Furu Wei 等, Microsoft Research, `2026-12-24`）
+- **论文 PDF**：[https://arxiv.org/pdf/2612.41057](https://arxiv.org/pdf/2612.41057)
+- **开源代码**：[https://github.com/callsys/NPO](https://github.com/callsys/NPO)

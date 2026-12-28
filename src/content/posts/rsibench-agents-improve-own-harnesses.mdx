@@ -1,0 +1,204 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-28T08:30:00+08:00
+title: "RSIBench：固定权重让 Agent 自己改 Harness，真的能持续“递归自进化”并泛化吗？"
+featured: false
+draft: false
+category: harness
+tags:
+  - Agent 工程
+  - Harness
+  - 递归自进化 RSI
+  - 基准评测
+  - 泛化与迁移
+description: "62 位作者联合发布 RSIBench：固定模型权重、严格隔离训练/留出集（4 域 100 任务），让 7 大前沿模型连续 5 轮（扩展至 30 轮）修改开源 Pi harness 18 个模块。任务加权均值 +3.75pp（Opus 5 +8.33、Kimi K3 +7.05），但跨领域迁移高度脆弱，30 轮后双双在第 4 轮彻底停滞，且控制流硬守卫 (+8.14pp) 远胜空喊 Prompt (+1.87pp)。"
+paper:
+  title: "RSIBench: Can AI Agents Improve Their Own Harnesses?"
+  authors:
+    - Yuxuan Zhang
+    - Haoxiang Cao
+    - Weicheng Gu
+    - Weichu Xie
+    - Hao Zhang
+    - Yiwen Xie
+    - Zhishang Xiang
+    - Junwen Miao
+    - Dingjie Song
+    - Zining Huang
+  venue: "arXiv (arXiv:2612.41450)"
+  paperUrl: https://arxiv.org/abs/2612.41450
+  pdfUrl: https://arxiv.org/pdf/2612.41450
+  codeUrl: https://rsigym.org/
+  score: 94
+  scoreNote: "迄今最扎实的 Harness 级递归自进化（RSI）实证基准：双层 18 模块可改表面、严格留出集防作弊、30 轮长程停滞剖析、与后训练 B200 成本对比，以及“Observation 盲区”和“空喊语义校验假象”两个极其锋利的工程真相。"
+---
+
+> [!NOTE]
+> 本文解读「03 Agent 工程 / Harness」重磅长文（39 页，62 位作者来自 UBC、Vector、Waterloo、Berkeley、CMU、Oxford、Google 等 14 家机构）*RSIBench: Can AI Agents Improve Their Own Harnesses?*（arXiv 提交日期 `2026-12-24`）。原始论文：[arXiv:2612.41450](https://arxiv.org/abs/2612.41450)，PDF：[2612.41450.pdf](https://arxiv.org/pdf/2612.41450)，项目页与数据：[rsigym.org](https://rsigym.org/)（基础开源脚手架 Pi v0.82.1：[github.com/earendil-works/pi](https://github.com/earendil-works/pi)）。
+
+## 结论先行：30 秒看懂全文核心要点
+
+1. **首次在严格“继承循环 + 留出集”下考验证伪 Harness RSI**：固定模型权重，开放开源 `Pi v0.82.1` 的 **18 个模块**（6 个共享资源 + 12 个核心源码），在 **Terminal、Env. Learning、SWE、Science** 四域共 **100 道真实验证器任务（50 训练 / 50 留出测试）**上跑 5 轮自修改。跨 7 个前沿模型任务加权平均 **RSI Lift = `+3.75 pp`（95% bootstrap `[+1.93, +5.80]`）**，`28` 组运行中 **`16` 涨 / `8` 平 / `4` 跌**。
+2. **强者真能泛化，弱者会严重过拟合训练集**：**`Claude Opus 5` 领跑 `+8.33 pp`**（SWE `+12.50`、Science `+11.11`、Terminal `+8.89`，成本 `$294.30/任务`），**`Kimi K3` 性价比惊人 `+7.05 pp`（仅 `$57.74/任务`！）**；反观 **`GPT-5.5`** 总涨幅仅 **`+0.55 pp`**，甚至在 `Science` 训练集上涨、**留出集暴跌 `−8.33 pp`**！
+3. **跨领域迁移极度不对称，长程 30 轮会彻底卡死**：在 `Opus 5` 上 `Env → Terminal` 暴涨 **`+26.67 pp`**，反向 `Terminal → Env` 却暴跌 **`−17.75 pp`**（剔除低基线 Terminal 后 `Opus 5` 跨领域均值从 `+5.00` 直接跌成 **`−0.25 pp`**！`GPT-5.6-Sol −0.89`、`GPT-5.5 −0.53`）。拉长到 **30 轮** 时，`GPT-5.6-Sol`（`$937`）和 `Opus 5`（`$1,319`）双双在**第 4 轮之后连续 26 轮 0 接受！**
+4. **两条改写 Agent 工程直觉的黄金规律**：① **执行层硬控制完胜空喊 Prompt**——仅改 `{Agent Loop, Coding Session, Tool Runtime}` 的 `9` 组实验 **`9/9` 全涨，均值 `+8.14 pp`**；仅改 `{Prompt, Prompt Loader}` 的 `6` 组仅 **`4/6` 涨，均值 `+1.87 pp`**！② **存在巨大探索盲区 `Observation`**——无限制搜索里它被编辑了 `0` 次，强行限制只改它却让 `DeepSeek V4 Pro` **`+6.67 pp`**、`Opus 5` **`+4.44 pp`**！
+
+## 一句话结论
+
+**在严格隔离的留出集上，今天的前沿模型确实能通过改写自己的 Harness 源码收获平均 `+3.75 pp` 的真实增益——但真正管用的是往 `Coding Session` 和 `Agent Loop` 里塞硬性的执行前/收尾守卫，而不是堆砌漂亮 Prompt；而且缺乏重评门控和机制触发检查的自进化很快会在第 4 轮撞墙停滞。**
+
+过去半年，“让 AI 自己改自己脚手架实现递归自进化（RSI）”在社交媒体上热得发烫，但绝大多数演示要么**把提案者锁死在旧版 Harness 上**，要么**在训练集上打分挑版本**，根本分不清是真学会了还是背题。**RSIBench** 是第一份把“继承新版 Harness → 跑下一轮执行并提案 → 严格留出集大考 → 跨领域迁移 → 30 轮停滞 → 对比后训练成本”全部摊开算清的工业级体检报告。
+
+---
+
+## 核心协议：双层 18 模块可改表面与防退化接受门控
+
+**本节导读：每一轮都把“刚被修改并过门的新 Harness”原封不动交给下一轮自己去解题和继续改代码，同时严锁权重、验证器、沙箱与预算边界。**
+
+### 一、递归转移与指标定义（Eq. 1–4）
+
+系统状态为 $A_t = (M, H_t, L_t, B_t)$，其中 $M$ 为**冻结权重**，$H_t = (R_t, C_t)$ 由两层共 **18 个可改模块**组成：
+- **L1 共享项目资源（6 个）**：`Prompt`、`Rules`、`Skills`、`Hooks`、`MCP`、`Workflow`；
+- **L2 Pi 核心源码（12 个）**：`Agent Loop`、`Harness Runtime`、`Coding Session`、`Observation`、`Context`、`Compaction`、`Session Storage`、`Prompt Loader`、`Skill Loader`、`Tool Runtime`、`Extension Runtime`、`Provider Runtime`。
+
+每轮执行“解题 → 提案打补丁 → 训练门控筛选 → **继承**”闭环（Eq. 2）：
+
+$$
+A_t \xrightarrow{\text{execute}} \mathcal{T}_t \xrightarrow{\text{revise}} \tilde{A}_{t+1} \xrightarrow{\text{select}} A_{t+1}
+$$
+
+留出测试集上的核心衡量指标是 **RSI Lift**（主实验 $T=5$ 轮，每题重复 $k=3$ 次）：
+
+$$
+S_{\mathcal{D}}(H_t) = \frac{100}{|\mathcal{D}|}\sum_{q \in \mathcal{D}} \frac{1}{k}\sum_{j=1}^k s_{q,t,j}, \qquad \Delta\mathrm{RSI} = S_{\mathcal{D}_{\mathrm{test}}}(H_T) - S_{\mathcal{D}_{\mathrm{test}}}(H_0)
+$$
+
+### 二、训练侧严格接受门控（Eq. 6）
+
+候选补丁 $\tilde{H}_{t+1}$ 必须先通过编译/冷启动/加载烟雾测试，再在有效训练任务 $Q$ 上同时满足三条铁律才准替换当前缓存基线 $H_t$：
+
+$$
+\frac{1}{|Q|}\sum_{q\in Q} c_q > \frac{1}{|Q|}\sum_{q\in Q} b_q, \qquad |\{q\in Q : c_q > b_q\}| \ge 2, \qquad \nexists\, q\in Q\text{ 使 } b_q = 1 \text{ 且 } c_q \le \tfrac{1}{3}
+$$
+
+---
+
+## 实验设置与主要结果
+
+**本节导读：覆盖 7 大前沿模型 × 4 大高难领域（100 道真实沙箱任务），总计 140 轮主实验 + 单面限制消融 + 30 轮长程压测 + 与后训练 B200 成本对比。**
+
+<figure>
+  <img src="/paper-radar/images/rsibench-agents-improve-own-harnesses/rsibench-lift-vs-cost-and-transfer.svg" alt="RSIBench 留出集 Lift vs 成本散点图与 Opus 5 跨领域迁移矩阵" />
+  <figcaption>图 1：左展示 7 大模型在 5 轮 Pi 自进化下的留出集任务加权 RSI Lift 与端到端每任务美元成本（Table 2）；右展示 Claude Opus 5 的跨领域迁移矩阵关键单元格及 3 模型 12 对迁移均值对比（依据 arXiv:2612.41450 Figure 4、Table 11 与 App. D.3 绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 1**：左图里 `Kimi K3`（`+$7.05 pp` 仅 `$57.74/任务`）与 `DeepSeek V4 Pro`（`+2.67 pp` 仅 `$26.71/任务`）打出了超高性价比，`Claude Opus 5`（`+8.33 pp`，`$294.30`）拿下绝对最高分；右图则敲响警钟——`Opus 5` 的表面 `+5.00 pp` 跨领域迁移均值严重依赖偏低的 Terminal 初始基线（剔除后立刻变 **`−0.25 pp`**），且正反方向极其不对称（`+26.67` vs `−17.75`）！
+
+### 主实验 5 轮留出集总表（Table 2，单位：`%` 与 `ΔRSI pp`）
+
+| 模型 | 总体留出分（涨幅） | 成本 (`$/任务`) | Terminal (`15`) | Env. Learn (`15`) | SWE (`8`) | Science (`12`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Claude Opus 5** | **`44.75 (+8.33)`** | `$294.30` | `42.22 (+8.89)` | **`38.05 (+3.32)`** | **`79.17 (+12.50)`** | **`33.33 (+11.11)`** |
+| **Kimi K3** | `28.29 (+7.05)` | `$57.74` | `20.00 (0.00)` | `20.98 (+10.17)` | `58.33 (+8.33)` | `27.78 (+11.11)` |
+| GLM-5.3 | `34.74 (+3.44)` | `$146.77` | `35.56 (0.00)` | `22.46 (+7.02)` | `58.33 (0.00)` | `33.33 (+5.56)` |
+| DeepSeek V4 Pro | `34.56 (+2.67)` | **`$26.71`** | `42.22 (+8.89)` | `21.86 (0.00)` | `50.00 (0.00)` | `30.56 (0.00)` |
+| Claude Opus 4.8 | `35.61 (+2.44)` | `$154.12` | `28.89 (0.00)` | `29.82 (−0.76)` | `70.83 (0.00)` | `27.78 (+11.11)` |
+| GPT-5.6-Sol | `33.17 (+1.78)` | `$61.82` | **`53.33 (+2.22)`** | `26.12 (−0.74)` | `54.17 (+4.17)` | `2.78 (+2.78)` |
+| GPT-5.5 | `29.91 (+0.55)` | `$103.72` | `46.67 (+4.44)` | `26.38 (−0.40)` | `45.83 (+8.33)` | `2.78 (−8.33)` |
+
+*(全 140 轮中共接受 **32 次修订（22.9%）**：21 次首次接受、11 次建立在前一修订之上；且只要接受 ≥3 次的 3 组运行全部留出涨分！)*
+
+<figure>
+  <img src="/paper-radar/images/rsibench-agents-improve-own-harnesses/rsibench-module-acceptance-and-surface-heatmap.svg" alt="RSIBench 模块编辑接受率漏斗与单面限制 8x4 热力图" />
+  <figcaption>图 2：左汇总 140 轮中被触碰的 11 个模块接受率（其余 7 模块从未改动）；右展示 Terminal 上 8 个受限单面 × 4 个模型的配对涨幅热力图，凸显 Observation 盲区与强烈模型特异性（依据 arXiv:2612.41450 Figure 7b 与 Table 3 绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 2**：左图最顶上的绿色冠军是 **`Coding Session`（接受率 `52.9%`）**，例如 `Opus 5` 在 SWE 第 3 轮往 `agent-session.ts` 塞进一次性收尾核验钩子，直接把留出集从 `16/24` 推到 **`19/24`（`+12.50 pp`）**；而 `Kimi K3` 在 Env Learning 第 1 轮加的“无工具调用提醒”甚至**在自己第 2/3/5 轮提案时也触发了**，逼着它主动检查 diff 并读自测日志，拿下 **`+10.17 pp`**！右图则一眼破除“一套万能 Harness”幻觉：`Prompt` 让 `Opus 5` 猛涨 **`+15.56 pp`**，却让 `DeepSeek V4 Pro` 倒亏 **`−4.44 pp`**；`Skills+Loader` 让 `GLM-5.3` 狂飙 **`+13.33 pp`**，其余三家全跌 **`−2.22 pp`**！
+
+### 经典失败案例解剖（App. E.2 — 太真实了！）
+1. **空喊“语义自检”的虚假通过（GPT-5.5 Science R4）**：往 `system-prompt.ts` 塞了一句泛泛的语义验证提示，Agent 敷衍地只数了行数和列名就打印 `semantic validation passed`，靠噪声蒙混过训练门（`4/36 → 6/36`），**留出集直接崩回 `1/36`（`−8.33 pp`）！**
+2. **从未被触发的“死补丁”靠噪声过门（GPT-5.5 Terminal 辅实验）**：修了一个真实的 `exitCode === null` bug，训练集居然涨到 `35/45` 过了门，事后审计发现**目标任务 0/3 次触发该分支**（整体仅 1/45 触发），留出集反而掉了 **`−6.67 pp`**！
+
+---
+
+## 与后训练算力成本的真实对比（Tables 17–18）
+
+在 Terminal + SWE 23 道留出题上，论文还算了一笔极其接地气的经济账：
+- **4,040 条 SFT/RL 轨迹生成的纯算力代理成本**：约 **`$10,993`**（2.84 亿 Token）；
+- **单轮 1-epoch 全参/MoE 更新（B200 `$8.87/h`, η=0.40）**：`GLM-5.3` 仅 `$182`、`DeepSeek V4 Pro` `$229`、`Kimi K3` `$486`、300B 活跃密集估算 `$1,401`；
+- **5 轮 RSI 端到端总账**：`DeepSeek V4 Pro` 仅 **`$57`**（更新成本是它的 `4.03×`，还涨了 `+5.80 pp`！）、`Kimi K3` `$844`、`Opus 5` `$1,899`（`+10.14 pp`）、`GLM-5.3` `$4,131`（`0.00 pp`）。
+- 结论非常冷静：**在小体量垂直任务上，低成本 Harness RSI 非常划算；但在缺乏重评机制且反复失败时（如 GLM-5.3 `$4,131` 颗粒无收），RSI 的试错税也会迅速反超直接后训练！**
+
+---
+
+## 局限与风险清单
+
+1. **归因尚未彻底隔离“非递归搜索”**：论文没有设立“始终用初始 $H_0$ 提案、仅迭代执行 Harness”的对照组，也没给每一轮中间检查点测留出分，因此还不能 100% 量化“提案者自我升级”贡献了多少。
+2. **缓存基线锁死长程演化**：30 轮实验中，26 个被拒候选里有 **12 个死在“严重退化否决项”**——当缓存基线分因运气偏高时，后续哪怕更好的通用补丁也会被永久挡在门外。
+3. **样本规模偏小与单次搜索方差**：留出集每域仅 8–15 题（SWE 过 1 题就动总分 `0.67 pp`），`Opus 5` 在 Terminal 的初始基线分就在 `33.33%`（主表）到 `46.67%–66.67%`（Table 12）之间大幅摆动。
+
+---
+
+## 工程启示
+
+1. **改 Harness 优先改控制流，少堆“请仔细检查”Prompt**：把精力放在 `Coding Session`、`Agent Loop` 和 `Tool Runtime` 的**硬性状态守卫**（例如：结束前强制重放最终状态、拦截无工具空回合、收尾自检钩子）。
+2. **所有自进化管线必须加两道防作弊审计**：① **严格留出集大考**；② **补丁机制触发率审计**（改动分支如果几乎没被执行过就过了门，大概率是蒙混噪声的死补丁！）。
+3. **定时重评在任基线（Re-evaluate Incumbent）**：不要永远拿第 $k$ 轮缓存的历史最高分卡后续候选，防止长程搜索像 30 轮实验一样彻底僵死。
+4. **多尝试冷门高收益层 `Observation`**：结构化报错裁剪、工具输出压缩与状态回显往往是模型自己想不到、但人工引导后暴涨的隐藏金矿。
+
+---
+
+## 推荐分与理由
+
+**推荐分：`94 / 100`**
+
+- **加分项**：直面 Agent 工程最热也最缺实证的 RSI 命题；实验设计极其诚实（留出集、触发率审计、基线敏感性剔除、30 轮停滞与失败案例全数坦白）；发现“执行层硬守卫 +8.14pp vs Prompt +1.87pp”和“Observation 盲区”极具指导价值。
+- **扣分项**：缺少固定 $H_0$ 提案者的消融对照；单域留出题量偏小（SWE 仅 8 题），部分波动仍受随机性影响；基准独立 GitHub 源码仓库尚待从项目页完整核验。
+
+---
+
+## 思考题（点击展开参考推演）
+
+<details class="thought-question">
+<summary>Q1：为什么论文强调“死补丁靠噪声过门”在 GPT-5.5 Terminal 实验里是真实的警告？用二项分布直觉解释一下。</summary>
+<div class="thought-answer">
+假设训练集只有 15 道 Terminal 题（<code>k=3</code> 次重复共 <code>45</code> 次执行），每题真实波动方差不小。当候选补丁在几乎不触发的目标代码里“实质上等价于原版 <code>H_t</code>”时，重新跑完 45 次采样纯靠运气就很有可能比缓存旧分多过 2 道题（触发 Eq. 6 的 <code>|&#123;c_q &gt; b_q&#125;| ≥ 2</code> 且无重跌），于是<strong>一个零作用的补丁就被当成“冠军”晋级了</strong>——而且它还会顺手抬高缓存基线门槛，毒害后面所有轮次的搜索！这就是为什么必须加<strong>分支触发率检查</strong>和<strong>在任基线重评</strong>。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q2：为什么 30 轮长程实验中，GPT-5.6-Sol 和 Opus 5 都在第 4 轮之后连续 26 轮 0 接受？这是能力天花板还是门控设计缺陷？</summary>
+<div class="thought-answer">
+<strong>两者叠加，且门控设计占了极大锅！</strong> 数据揭示了 17 个进入全量评估的被拒候选中，有整整 <strong>12 个</strong>（含 2 个均值打平）死在了“<strong>严禁任何单题从 1.0 跌至 ≤1/3</strong>”的硬否决条款上。随着前几轮吃掉低垂果实、缓存基线不断走高（且带着偶然运气高分），后面任何真正能大面积提分但偶然让 1 道边缘题从 3/3 掉到 1/3 的通用改进都会被一票否决。改成<strong>配对差分重评 + 放宽偶然回归容忍</strong>有望打破停滞。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q3：为什么在单面限制消融里，`Observation` 模块在无限制搜索中 0 次被模型挑中，强制只改它却让 DeepSeek V4 Pro 涨了 +6.67 pp？</summary>
+<div class="thought-answer">
+这是典型的<strong>元认知搜索偏置（Search Prior Bias）</strong>：前沿模型在阅读失败轨迹时，习惯把锅甩给“工具调用参数写错了”（所以疯狂改了 37 次 <code>Tool Runtime</code>）或“规则没写清楚”（改了 23 次 <code>Prompt</code>），极少主动怀疑“其实是我看到的终端输出/观察格式化太臃肿或丢了关键报错上下文”。限制搜索面等于强制做了<strong>反偏置探索</strong>，意外挖出了高性价比的隐藏杠杆点！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q4：如果让你基于 RSIBench 设计一套工业界可用的 Harness 自进化系统，你会怎么利用“跨领域迁移高度不对称”的教训？</summary>
+<div class="thought-answer">
+绝对不要指望“在 SWE 上进化出一套万能 Harness 直接全公司通用”！正确做法是<strong>按分层架构拆开维护</strong>：① <strong>通用底座层</strong>（如防止破坏性回滚的收尾复检钩子、异常退出码处理、空回合提醒）作为跨模型跨任务共享白名单，经过<strong>多域联合留出集</strong>同时验证不退化后才合入；② <strong>领域与模型适配层</strong>（Prompt、Observation 截断规则、领域 Skills）则按 <code>(模型家族 × 任务域)</code> 独立维护分支，避免 <code>Terminal → Env (−17.75 pp)</code> 这种负迁移污染。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q5：RSIBench 的表 17–18 对比显示，GLM-5.3 跑 5 轮 RSI 花了 &#36;4,131 却只得 0.00 pp 增益，而 1 轮后训练更新估计只要 &#36;182（不含采样）。那是不是说明应该直接用后训练替代 Harness 进化？</summary>
+<div class="thought-answer">
+<strong>不能只看那 &#36;182！</strong> 论文特意补算了容易被忽视的隐性大头——光生成 4,040 条训练轨迹本身就要烧掉约 <strong><code>&#36;10,993</code></strong>！而且后训练权重更新往往需要重做回归测试与上线部署，且存在灾难性遗忘风险（参见今天 NPO 与事实遗忘两篇论文）。更现实的决策是：<strong>先跑低预算 RSI 探测（设定止损上限，如 &#36;100–&#36;300/任务）收割执行层硬守卫红利；一旦连续多轮停滞就果断转入轨迹收集 + 后训练</strong>，两者互补而非替代。
+</div>
+</details>
+
+---
+
+## 参考与一手来源链接
+
+- **原始论文**：[arXiv:2612.41450](https://arxiv.org/abs/2612.41450)（Yuxuan Zhang 等 62 位作者, `2026-12-24`）
+- **论文 PDF**：[https://arxiv.org/pdf/2612.41450](https://arxiv.org/pdf/2612.41450)
+- **项目主页与资源**：[https://rsigym.org/](https://rsigym.org/)
+- **基础开源 Harness（Pi v0.82.1）**：[https://github.com/earendil-works/pi](https://github.com/earendil-works/pi)

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="DeepSeek 稀疏注意力（DSA）四路诊断：谁杀死了复制头？">
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">DeepSeek 稀疏注意力（DSA）四路诊断：谁杀死了复制头？</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">把 Dense − Indexer 精确拆解为预算 k 损失、跨头共享损失与索引器仿冒失误三项（Qwen3-1.7B-Base, 8K, k=256=3.125%）</text>
+  <rect x="40" y="126" width="1520" height="442" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">四路诊断拆解（Qwen3-1.7B-Base, 8K）：困惑度纹丝不动，复制任务却塌陷超 50 个百分点！</text><line x1="58" y1="172" x2="1542" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1425.6" y="138" width="118.4" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1484.8" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">PPL 3.85 vs 3.86</text>
+<rect x="300" y="182" width="14" height="12" rx="3" fill="#2563eb"/>
+<text x="320.0" y="193.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">Indexer 实得准确率</text>
+<rect x="465.0" y="182" width="14" height="12" rx="3" fill="#d97706"/>
+<text x="485.0" y="193.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">仿冒失误损失 (Summed − Indexer)</text>
+<rect x="738.0" y="182" width="14" height="12" rx="3" fill="#dc2626"/>
+<text x="758.0" y="193.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">共享集合损失 (PerHead − Summed)</text>
+<rect x="1011.0" y="182" width="14" height="12" rx="3" fill="#334155"/>
+<text x="1031.0" y="193.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">预算 k 损失 (Dense − PerHead)</text>
+<line x1="290.0" y1="208" x2="290.0" y2="526" stroke="#e2e8f0" stroke-width="1"/>
+<text x="290.0" y="546.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="400" fill="#64748b">0%</text>
+<line x1="506.0" y1="208" x2="506.0" y2="526" stroke="#e2e8f0" stroke-width="1"/>
+<text x="506.0" y="546.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="400" fill="#64748b">20%</text>
+<line x1="722.0" y1="208" x2="722.0" y2="526" stroke="#e2e8f0" stroke-width="1"/>
+<text x="722.0" y="546.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="400" fill="#64748b">40%</text>
+<line x1="938.0" y1="208" x2="938.0" y2="526" stroke="#e2e8f0" stroke-width="1"/>
+<text x="938.0" y="546.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="400" fill="#64748b">60%</text>
+<line x1="1154.0" y1="208" x2="1154.0" y2="526" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1154.0" y="546.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="400" fill="#64748b">80%</text>
+<line x1="1370.0" y1="208" x2="1370.0" y2="526" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1370.0" y="546.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="400" fill="#64748b">100%</text>
+<text x="276.0" y="236.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="600" fill="#0f172a">Induction, D=0, k=256</text>
+<rect x="290.0" y="220" width="988.2" height="24" rx="2" fill="#2563eb"/>
+<text x="784.1" y="236.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">91.5</text>
+<rect x="1278.2" y="220" width="32.4" height="24" rx="2" fill="#d97706"/>
+<rect x="1310.6" y="220" width="14.0" height="24" rx="2" fill="#dc2626"/>
+<rect x="1324.6" y="220" width="9.7" height="24" rx="2" fill="#334155"/>
+<text x="1388.0" y="236.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#334155">Dense 96.7%</text>
+<text x="276.0" y="280.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="600" fill="#0f172a">Induction, D=16, k=256</text>
+<rect x="290.0" y="264" width="953.6" height="24" rx="2" fill="#2563eb"/>
+<text x="766.8" y="280.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">88.3</text>
+<rect x="1243.6" y="264" width="62.6" height="24" rx="2" fill="#d97706"/>
+<text x="1275.0" y="280.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">5.8</text>
+<rect x="1306.3" y="264" width="17.3" height="24" rx="2" fill="#dc2626"/>
+<rect x="1323.6" y="264" width="8.6" height="24" rx="2" fill="#334155"/>
+<text x="1388.0" y="280.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#334155">Dense 96.6%</text>
+<text x="276.0" y="324.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="600" fill="#0f172a">Induction, D=128, k=128</text>
+<rect x="290.0" y="308" width="204.1" height="24" rx="2" fill="#2563eb"/>
+<text x="392.1" y="324.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">18.9</text>
+<rect x="494.1" y="308" width="232.2" height="24" rx="2" fill="#d97706"/>
+<text x="610.2" y="324.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">21.5</text>
+<rect x="726.3" y="308" width="395.3" height="24" rx="2" fill="#dc2626"/>
+<text x="924.0" y="324.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">36.6</text>
+<rect x="1121.6" y="308" width="167.4" height="24" rx="2" fill="#334155"/>
+<text x="1205.3" y="324.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">15.5</text>
+<text x="1388.0" y="324.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#334155">Dense 92.6%</text>
+<text x="276.0" y="368.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="700" fill="#dc2626">Induction, D=128, k=256 ★</text>
+<rect x="290.0" y="352" width="400.7" height="24" rx="2" fill="#2563eb"/>
+<text x="490.3" y="368.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">37.1</text>
+<rect x="690.7" y="352" width="229.0" height="24" rx="2" fill="#d97706"/>
+<text x="805.2" y="368.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">21.2</text>
+<rect x="919.6" y="352" width="319.7" height="24" rx="2" fill="#dc2626"/>
+<text x="1079.5" y="368.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">29.6</text>
+<rect x="1239.3" y="352" width="49.7" height="24" rx="2" fill="#334155"/>
+<text x="1388.0" y="368.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#334155">Dense 92.6%</text>
+<text x="276.0" y="412.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="600" fill="#0f172a">Induction, D=128, k=512</text>
+<rect x="290.0" y="396" width="758.2" height="24" rx="2" fill="#2563eb"/>
+<text x="669.1" y="412.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">70.2</text>
+<rect x="1048.2" y="396" width="159.8" height="24" rx="2" fill="#d97706"/>
+<text x="1128.1" y="412.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">14.8</text>
+<rect x="1208.0" y="396" width="67.0" height="24" rx="2" fill="#dc2626"/>
+<text x="1241.5" y="412.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">6.2</text>
+<rect x="1275.0" y="396" width="15.1" height="24" rx="2" fill="#334155"/>
+<text x="1388.0" y="412.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#334155">Dense 92.6%</text>
+<text x="276.0" y="456.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="600" fill="#0f172a">Var. Tracking, D=0, k=256</text>
+<rect x="290.0" y="440" width="555.1" height="24" rx="2" fill="#2563eb"/>
+<text x="567.6" y="456.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">51.4</text>
+<rect x="845.1" y="440" width="257.0" height="24" rx="2" fill="#d97706"/>
+<text x="973.6" y="456.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">23.8</text>
+<rect x="1102.2" y="440" width="92.9" height="24" rx="2" fill="#dc2626"/>
+<text x="1148.6" y="456.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">8.6</text>
+<rect x="1195.0" y="440" width="8.6" height="24" rx="2" fill="#334155"/>
+<text x="1388.0" y="456.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#334155">Dense 84.6%</text>
+<text x="276.0" y="500.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="600" fill="#0f172a">Needle (单键), D=0, k=256</text>
+<rect x="290.0" y="484" width="1080.0" height="24" rx="2" fill="#2563eb"/>
+<text x="830.0" y="500.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fff">100.0</text>
+<text x="1388.0" y="500.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#334155">Dense 99.0%</text>
+<rect x="40.0" y="594.0" width="488.0" height="252.0" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<rect x="40" y="594" width="488" height="6" rx="3" fill="#dc2626"/>
+<text x="64.0" y="634.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.2" font-weight="700" fill="#dc2626">为什么常规 PPL 和单键 Needle 全失效？</text>
+<text x="64.0" y="672.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">在 8K 留出集上，Indexer 困惑度 3.8</text>
+<text x="64.0" y="701.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">6 vs Summed 3.85（差 0.01）；</text>
+<text x="64.0" y="730.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">单键 Needle 全线 100%。只有当干扰序列</text>
+<text x="64.0" y="759.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">（D=128）逼迫共享索引器在大量“长得像的片段”</text>
+<text x="64.0" y="788.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">里做取舍时，复制头所需的唯一目标 Token 才会</text>
+<text x="64.0" y="817.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">被成批挤出 Top-k。</text>
+<rect x="556.0" y="594.0" width="488.0" height="252.0" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<rect x="556" y="594" width="488" height="6" rx="3" fill="#d97706"/>
+<text x="580.0" y="634.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.2" font-weight="700" fill="#d97706">拉长到 16K 上下文：共享代价更炸裂</text>
+<text x="580.0" y="672.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">在 16K 上下文（D=128，继续训练 1,50</text>
+<text x="580.0" y="701.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">0 步，留出 PPL 4.91–4.94 vs 4</text>
+<text x="580.0" y="730.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">.96）下，共享损失从 29.7 点飙升到 38.</text>
+<text x="580.0" y="759.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">7 点 [34.1, 43.2]，仿冒失误损失为 </text>
+<text x="580.0" y="788.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">10.9 点 [7.2, 14.8]——长程干扰越</text>
+<text x="580.0" y="817.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">多，单一共享集合越顾此失彼。</text>
+<rect x="1072.0" y="594.0" width="488.0" height="252.0" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<rect x="1072" y="594" width="488" height="6" rx="3" fill="#0d9488"/>
+<text x="1096.0" y="634.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.2" font-weight="700" fill="#0d9488">等显存流量反转结论（关键公平对照！）</text>
+<text x="1096.0" y="672.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">每头各自挑 k=256 时，16 个头合计读取 ~</text>
+<text x="1096.0" y="701.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">7k ≈ 1,792 个不同 Token；当把共享</text>
+<text x="1096.0" y="730.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">集合扩到 1,024 以上时即可反超 PerHea</text>
+<text x="1096.0" y="759.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">d-256。所以“共享损失”本质上是有效预算缩水，</text>
+<text x="1096.0" y="788.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="400" fill="#0f172a">而非共享机制天生不如分头。</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">依据 arXiv:2612.40731（Das &amp; Datta, NYU, 2026-12-24）Table 1 与 Section 4.2–4.3 绘制</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar · 2026-12-28</text>
+</svg>

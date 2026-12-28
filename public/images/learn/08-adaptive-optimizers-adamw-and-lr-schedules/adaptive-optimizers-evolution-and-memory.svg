@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="自适应优化器进化全景：从 SGD 到 AdamW 显存账本与 Muon 矩阵正交化">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">自适应优化器进化全景：从 SGD 到 AdamW 显存账本与 Muon 矩阵正交化</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">五代优化器逐代修复前人短板，以及为什么工程师总说“AdamW 16 字节/参数”是训练显存墙的元凶</text>
+  <rect x="40" y="126" width="1520" height="336" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">一、优化器进化五代图谱：每一代到底修补了上一代的什么痛点？</text><line x1="58" y1="172" x2="1542" y2="172" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1432.9" y="138" width="111.1" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1488.4" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">从 SGD 到 Muon</text>
+<rect x="66.0" y="192.0" width="272.0" height="240.0" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<rect x="66" y="192" width="272" height="36" rx="10" fill="#334155"/>
+<text x="202.0" y="215.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#fff">1. SGD + Momentum</text>
+<text x="202.0" y="254.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">所有参数共用同一个步长 η</text>
+<rect x="80.0" y="270.0" width="244.0" height="70.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.0"/>
+<text x="202.0" y="298.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#334155">v = βv + g</text>
+<text x="202.0" y="322.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#334155">θ ← θ − ηv</text>
+<text x="202.0" y="368.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#475569">痛点：罕见词梯度小，常见词梯度</text>
+<text x="202.0" y="388.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#475569">大，步长照顾不过来</text>
+<line x1="338.0" y1="312.0" x2="364.0" y2="312.0" stroke="#334155" stroke-width="2.2"/>
+<polygon points="364.0,312.0 354.9,316.1 354.9,307.9" fill="#334155"/>
+<rect x="364.0" y="192.0" width="272.0" height="240.0" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<rect x="364" y="192" width="272" height="36" rx="10" fill="#d97706"/>
+<text x="500.0" y="215.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#fff">2. AdaGrad</text>
+<text x="500.0" y="254.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">按历史梯度平方和除以 √G</text>
+<rect x="378.0" y="270.0" width="244.0" height="70.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.0"/>
+<text x="500.0" y="298.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#d97706">G ← G + g²</text>
+<text x="500.0" y="322.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#d97706">θ ← θ − η g / √(G+ε)</text>
+<text x="500.0" y="368.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#475569">痛点：G 只增不减，后期学习率</text>
+<text x="500.0" y="388.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#475569">趋近于 0 提前死机</text>
+<line x1="636.0" y1="312.0" x2="662.0" y2="312.0" stroke="#334155" stroke-width="2.2"/>
+<polygon points="662.0,312.0 652.9,316.1 652.9,307.9" fill="#334155"/>
+<rect x="662.0" y="192.0" width="272.0" height="240.0" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+<rect x="662" y="192" width="272" height="36" rx="10" fill="#0d9488"/>
+<text x="798.0" y="215.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#fff">3. RMSProp</text>
+<text x="798.0" y="254.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">改成指数滑动平均 v（遗忘旧账）</text>
+<rect x="676.0" y="270.0" width="244.0" height="70.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.0"/>
+<text x="798.0" y="298.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#0d9488">s ← β₂s + (1−β₂)g²</text>
+<text x="798.0" y="322.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#0d9488">θ ← θ − η g / √(s+ε)</text>
+<text x="798.0" y="368.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#475569">进步：不再提前死机！但缺少一阶</text>
+<text x="798.0" y="388.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#475569">动量“冲劲”</text>
+<line x1="934.0" y1="312.0" x2="960.0" y2="312.0" stroke="#334155" stroke-width="2.2"/>
+<polygon points="960.0,312.0 950.9,316.1 950.9,307.9" fill="#334155"/>
+<rect x="960.0" y="192.0" width="272.0" height="240.0" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<rect x="960" y="192" width="272" height="36" rx="10" fill="#7c3aed"/>
+<text x="1096.0" y="215.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#fff">4. Adam</text>
+<text x="1096.0" y="254.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">一阶动量 m + 二阶缩放 s + 偏差修正</text>
+<rect x="974.0" y="270.0" width="244.0" height="70.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.0"/>
+<text x="1096.0" y="298.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#7c3aed">m̂ = m/(1−β₁ᵗ)</text>
+<text x="1096.0" y="322.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#7c3aed">ŝ = s/(1−β₂ᵗ)</text>
+<text x="1096.0" y="368.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#475569">痛点：权重衰减 L2 混在自适</text>
+<text x="1096.0" y="388.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#475569">应除数里效果被削弱</text>
+<line x1="1232.0" y1="312.0" x2="1258.0" y2="312.0" stroke="#334155" stroke-width="2.2"/>
+<polygon points="1258.0,312.0 1248.9,316.1 1248.9,307.9" fill="#334155"/>
+<rect x="1258.0" y="192.0" width="272.0" height="240.0" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="1258" y="192" width="272" height="36" rx="10" fill="#2563eb"/>
+<text x="1394.0" y="215.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#fff">5. AdamW (现今标配)</text>
+<text x="1394.0" y="254.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f172a">把 Weight Decay 彻底拆出去！</text>
+<rect x="1272.0" y="270.0" width="244.0" height="70.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.0"/>
+<text x="1394.0" y="298.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#2563eb">θ ← (1−ηλ)θ</text>
+<text x="1394.0" y="322.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.2" font-weight="700" fill="#2563eb">    − η · m̂/(√ŝ+ε)</text>
+<text x="1394.0" y="368.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#475569">今日 LLM 预/后训练绝对主</text>
+<text x="1394.0" y="388.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#475569">力！前沿探索 Muon 正交化</text>
+<rect x="40" y="488" width="930" height="366" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60" y="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">二、AdamW 的“显存账本”：为什么训练 7B 模型要吃掉 112GB 显存？</text><line x1="58" y1="534" x2="952" y2="534" stroke="#e2e8f0" stroke-width="1.2"/><rect x="849.0" y="500" width="105.0" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="901.5" y="516.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#dc2626">16 字节 / 参数</text>
+<rect x="72.0" y="560.0" width="103.5" height="86.0" rx="8" fill="#2563eb" stroke="#2563eb" stroke-width="0"/>
+<text x="123.8" y="596.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="20" font-weight="700" fill="#fff">2B</text>
+<text x="123.8" y="622.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#fff">12%</text>
+<text x="123.8" y="672.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2563eb">BF16 模型权重</text>
+<text x="123.8" y="692.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">前向/反向计算用</text>
+<rect x="179.5" y="560.0" width="103.5" height="86.0" rx="8" fill="#0d9488" stroke="#0d9488" stroke-width="0"/>
+<text x="231.2" y="596.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="20" font-weight="700" fill="#fff">2B</text>
+<text x="231.2" y="622.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#fff">12%</text>
+<text x="231.2" y="672.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0d9488">BF16 梯度</text>
+<text x="231.2" y="692.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">反向传播算出</text>
+<rect x="287.0" y="560.0" width="211.0" height="86.0" rx="8" fill="#7c3aed" stroke="#7c3aed" stroke-width="0"/>
+<text x="392.5" y="596.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="20" font-weight="700" fill="#fff">4B</text>
+<text x="392.5" y="622.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#fff">25%</text>
+<text x="392.5" y="672.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#7c3aed">FP32 主权重拷贝</text>
+<text x="392.5" y="692.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">防小更新被舍入掉</text>
+<rect x="502.0" y="560.0" width="211.0" height="86.0" rx="8" fill="#d97706" stroke="#d97706" stroke-width="0"/>
+<text x="607.5" y="596.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="20" font-weight="700" fill="#fff">4B</text>
+<text x="607.5" y="622.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#fff">25%</text>
+<text x="607.5" y="672.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#d97706">FP32 一阶动量 m</text>
+<text x="607.5" y="692.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">记住近期方向惯性</text>
+<rect x="717.0" y="560.0" width="211.0" height="86.0" rx="8" fill="#dc2626" stroke="#dc2626" stroke-width="0"/>
+<text x="822.5" y="596.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="20" font-weight="700" fill="#fff">4B</text>
+<text x="822.5" y="622.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#fff">25%</text>
+<text x="822.5" y="672.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#dc2626">FP32 二阶动量 s</text>
+<text x="822.5" y="692.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">记住各参数波动幅度</text>
+<rect x="72.0" y="720.0" width="860.0" height="108.0" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+<text x="96.0" y="750.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#dc2626">动手算一笔大模型工程账（不含激活值）：</text>
+<text x="96.0" y="778.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" fill="#0f172a">• 混合精度 AdamW 状态总计 = 2 + 2 + 4 + 4 + 4 = 16 字节 / 参数</text>
+<text x="96.0" y="806.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="400" fill="#0f172a">• 7B 模型光存静态参数+优化器就要 7 × 16 = 112 GB（这就是为什么单张 80GB A100/H100 训不动全参 7B！）</text>
+<rect x="992" y="488" width="568" height="366" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="1012" y="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">三、2025–2026 前沿彩蛋：Muon 在做什么？</text><line x1="1010" y1="534" x2="1542" y2="534" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1448.0" y="500" width="96.0" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1496.0" y="516.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#059669">矩阵正交化</text>
+<rect x="1018.0" y="558.0" width="516.0" height="122.0" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+<text x="1040.0" y="586.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#059669">核心区别：把权重矩阵当“整体”，而不是一堆散点</text>
+<text x="1040.0" y="616.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">• AdamW：给每个参数单独算缩放（逐元素归一化）</text>
+<text x="1040.0" y="642.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#0f172a">• Muon：对二维线性层动量矩阵 M 做近似正交化（Newton-Schulz），</text>
+<text x="1040.0" y="665.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#059669">  把奇异值全部拉平到 1 附近，避免更新全挤在少数主方向！</text>
+<rect x="1018.0" y="696.0" width="516.0" height="132.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="1040.0" y="724.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">新手怎么记住 Muon 的工程好处？</text>
+<text x="1040.0" y="752.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="400" fill="#0f172a">1. 只存一份动量 buffer（省显存！无需 m 和 s 两份 FP32）</text>
+<text x="1040.0" y="778.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="400" fill="#0f172a">2. 在 2D 隐藏权重上收敛更快（Embedding/LMHead 仍交回 AdamW）</text>
+<text x="1040.0" y="804.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="600" fill="#2563eb">3. 2026 最新开源大模型（如 Sage-NCP、Kimi 系列等）已实战混用</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">系统学习 · 第 08 讲教学示意图（混合精度 AdamW 字节拆解对应标准 BF16+FP32 主权重工程实现）</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar Learn · 第 08 讲</text>
+</svg>

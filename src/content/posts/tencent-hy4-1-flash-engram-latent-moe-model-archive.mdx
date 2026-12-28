@@ -1,0 +1,242 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-28T09:05:00+08:00
+title: "模型档案：Hy4.1 flash — 220B 总参 / 11.7B 激活、63.4B Engram 查表记忆与 DFly2.1 零额外 KV 投机解码"
+featured: false
+draft: false
+category: foundation-models
+tags:
+  - 模型档案
+  - 混元 Hy4.1 flash
+  - Engram
+  - LatentMoE
+  - 投机解码
+  - 长上下文
+description: "严格按 30 天最新发布窗口筛选的开源多模态大模型档案（2026-12-22 公开）：拆解 Hy4.1 flash 实仓 config.json 中的 1:3 Sparse+SWA MLA 主干、64 张质数哈希表 Engram 记忆、LatentMoE 与 DFly2.1 投机草稿头，对比 27 项 Base 横评与 OSWorld 2.1 (74.9%)，并清晰划定已披露事实与未披露信息边界。"
+paper:
+  title: "Hy4.1 flash: Multimodal MoE with Hybrid Attention, LatentMoE, Engram & DFly2.1"
+  authors:
+    - Tencent Hunyuan Team
+  venue: "HuggingFace Open Release (2026-12-22, update 2026-12-24)"
+  paperUrl: https://hy.tencent.ai/research/hy4-flash
+  pdfUrl: https://huggingface.co/tencent/Hy4.1-flash/blob/main/README_CN.md
+  codeUrl: https://github.com/Tencent-Hunyuan/Hy4.1-flash
+  score: 91
+  scoreNote: "在 220B 总参级开源多模态模型里，Hy4.1 flash 把 Engram 大规模 N-gram 查表、LatentMoE、1:3 IndexPool 稀疏/SWA MLA 与复用末 5 层稀疏 KV 的 DFly2.1 投机头全部打包落地并开源 config 与权重；扣分项在于完整技术报告尚未发布，预训练 Token 数与 RL 配方仍未披露。"
+---
+
+> [!NOTE]
+> 本文为「05 模型档案」2026-12-28 日更深度剖析，核验最新开源多模态基座与对话模型 **`tencent/Hy4.1-flash`**（Hugging Face 首次创建日期 **`2026-12-22T12:27:47Z`**，同步发布 INT4 量化版 `tencent/Hy4.1-flash-INT4`，最近更新 **`2026-12-24`**）。
+> - **核心一手权重与代码仓**：[tencent/Hy4.1-flash (HF)](https://huggingface.co/tencent/Hy4.1-flash)、[GitHub: Tencent-Hunyuan/Hy4.1-flash](https://github.com/Tencent-Hunyuan/Hy4.1-flash)、[官方网站](https://hy.tencent.ai/research/hy4-flash)
+> - **证据说明**：截至本文撰稿时，官方**尚未发布独立长篇 PDF 技术报告**；因此本文严格组合核验官方中文/英文模型卡（`README_CN.md` / `README.md`）与实仓 `config.json`（506 行完整结构参数），**逐项区分已披露的一手事实与尚未披露的训练黑箱**，绝不臆测任何未公开数字。
+
+## 本期 30 天候选模型严格时效审查（2026-11-28 至 2026-12-28）
+
+遵循「05 模型档案」**严格 30 天新鲜度与首次正式公开时间优先原则**，本期先对过去 30 天（`2026-11-28` 至 `2026-12-28`）公开的开源/半开源大模型做了时间戳与去重审查：
+
+1. **已于前几日收录的近期模型（去重跳过）**：`internlm/Sage-NCP-Preview-9B`（`2026-12-22T13:22:38Z`，已于 `2026-12-25` 建档）、`PrimeIntellect/INTELLECT-4`（`2026-12-18/19`）、`meta-models/Muse-Glimmer-1.5-30B`（`2026-12-18`）、`nvidia/Nemotron-Labs-Cascade-3-30B-A3B`（`2026-12-18`）、`GeneralReasoning/Relic-Y2K-20B-Chat`（`2026-12-17`）、`mistralai/NemoChonk-*`（`2026-12-16`）、`sapienzanlp/MinervaE-20B-A3B`（`2026-12-16`）。
+2. **`tencent/Hy4.1-flash`（`2026-12-22T12:27:47Z`，更新至 `2026-12-24`）**：当前 **30 天窗口内未收录、且可完整核验一手 `README_CN.md` + `config.json` + 官方仓库 + 评测表** 的最新大型多模态开源基座家族（480 likes），首次公开时间严格新于 `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16`（HF 创建 `2026-12-20T00:56:37Z`）。
+3. **其余同窗候选说明**：`SupraLabs/Supra2.7-M3-Base`（`2026-12-22T10:14:14Z`，28 likes）与 `llm-jp/llm-jp-4.2-8b-thinking`（`2026-12-22T02:58:51Z`，23 likes）均略早于 `Hy4.1-flash` 且社区披露范围更窄；`Darwin-27B`（`2026-12-24`）为闭源垂直领域 CPT+SFT。因此本期锁定 `tencent/Hy4.1-flash` 作为「05 模型档案」。
+
+---
+
+## 结论先行：30 秒看懂全文核心要点
+
+1. **一套极致的“低激活 + 高查表容量”新配方**：`Hy4.1 flash` 总参数约 **220.3B**（主干 **155.5B** + **Engram 63.5B** + DFly2.1 草稿头 **0.85B** + SigLIP2 视觉编码器 **0.43B**），但每个 Token 仅激活 **11.3B 文本 + 0.43B 视觉参数**，原生支持 **1M（1,048,576）上下文**与图文输入。
+2. **相较于 Hy4 的三大结构跃迁（经 `config.json` 逐行实锤）**：① **`1:3` 混合 MLA**（`2 × Sparse → 10 × (3 × SWA → Sparse)`，共 12 层 IndexPool 稀疏 + 30 层 512 窗口滑窗，带逐元素门控与可学习 Sink）；② **LatentMoE**（先从 `3072` 投影进 `1536` 潜在空间，再做 **无 aux-loss 的 sigmoid+bias 路由**，选 **16/512 路由专家 + 1 共享专家**）；③ **Engram N-gram 查表嵌入**（4 个挂载层 × bigram/trigram × 8 个质数哈希头 × 约 `10.31M` 词表 × `96` 维 = 精确测算 **`63.36B` 嵌入参数**）。
+3. **专为 1M 长上下文而生的 DFly2.1 投机草稿头**：基于 AngelSpec 训练的 **5 层 Dense 草稿模型（0.85B）** 直接挂载在主干**最后 5 个 Sparse MLA 层 `[25, 29, 33, 37, 41]`** 上，实现 **KV Share（零额外 KV 缓存显存）+ Index Share（至多关注 2,048 个位置，复杂度与上下文长度无关）**，并天然兼容 **PD 分离**。
+4. **实测成绩单与公平边界**：在官方披露的 **27 项预训练 Base 基准**中，仅 11.3B 激活的 `Hy4.1 flash Base` 在 **`U-MATH`（`69.8 vs 57.4`，+12.4）**、**`SuperGPQA`（`57.8 vs 52.5`，+5.3）**、**`Social IQa`（`80.1 vs 72.5`，+7.6）** 上领先 `DeepSeek-V4-flash-Base`，但 **`MBPP-plus`（`73.7 vs 76.8`）** 与 **`MMLU`（`88.7 vs 89.7`）** 略逊；后训练引入 **WorkBuddy Harness RL** 后，**`OSWorld 2.1` 任务成功率达 `74.9%`（较 Hy4 flash +6.8 pp）**。同时必须留意官方披露的**三处边界**：① 中期训练混入大量合成指令可能导致 few-shot 格式失真；② Base 表加粗不代表统计显著；③ **预训练 Token 总量、数据配比与 RL 细节尚未公开**。
+
+## 一句话结论
+
+**`Hy4.1 flash` 把过去只存在于论文里的几张“降本增效王牌”——Engram 超大哈希查表、LatentMoE 降维路由、1:3 IndexPool 稀疏 MLA 与零额外 KV 投机头 DFly2.1——首次整合成了一套开箱即用、可 `tp=8` 量化部署的 220B-A11.3B 多模态生产架构。**
+
+与动辄把全部参数塞进 FFN 矩阵乘法的传统 MoE 不同，`Hy4.1 flash` 做了一个非常值得所有 Infra 与架构工程师细看的解耦：**把“高频局部短语记忆”甩给 63.4B 零 FLOP 查表的 Engram 哈希表，把“计算密集型专家路由”压进 1536 维潜在空间（LatentMoE），把“超长上下文注意力”收束进 12 层 IndexPool 稀疏层与 30 层 512 窗 SWA，最后把“解码吞吐”交给共享 KV/索引的 DFly2.1 草稿头。**
+
+---
+
+## 核心架构解析：逐行拆解 `config.json` 与三大结构演进
+
+**本节导读：对照官方模型卡与 506 行 `config.json` 源码，逐层还原 `Hy4.1 flash` 的 42 层混合主干、Engram 64 张质数哈希表、无辅助损失 LatentMoE 以及 DFly2.1 投机头，并标出一处 README 与 config 的索引号差异。**
+
+<figure>
+  <img src="/paper-radar/images/tencent-hy4-1-flash-engram-latent-moe-model-archive/hy4-1-flash-architecture-and-engram.svg" alt="Hy4.1 flash 42 层混合多模态主干、Engram 查表与 DFly2.1 投机草稿头架构及披露边界审计图" />
+  <figcaption>图 1：左基于官方模型卡与 config.json 拆解 SigLIP2 视觉前端、42 层 1:3 Sparse+SWA MLA 主干、LatentMoE、63.4B Engram 查表与挂载于末 5 个 Sparse 层 [25, 29, 33, 37, 41] 的 DFly2.1 草稿头；右列示 220.3B 参数构成占比及已披露/未披露信息边界（依据 tencent/Hy4.1-flash README_CN.md 与 config.json 核验绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 1**：从左往右看数据流——图像走紫色的 `SigLIP2 ViT`（2×2 合并后投影到 3072 维），文本走蓝色词表与 `Interleaved MRoPE`，两者汇入 42 层 **4 流 iHC 残差主干**；右上方绿色块展示 **Engram 吃掉总参 28.8%（63.5B）却几乎不增加矩阵乘计算**；右下方用红绿两框帮你一眼划清“实锤证据”与“待补充黑箱”。
+
+### 一、整体规格与 4 流 `iHC` 残差主干
+
+根据 `README_CN.md` 与 `config.json` 的精确参数核对：
+
+- **参数拆解（合计约 `220.3B`）**：
+  - 语言主干（含词嵌入、MLA、1 层 Dense FFN、41 层 MoE、iHC）：**`155.5B`**（`70.6%`）；
+  - Engram N-gram 查表记忆模块：**`63.5B`**（`28.8%`，其中纯哈希嵌入表经脚本逐表求和精确等于 **`63.3606B`**，与官方所写 `63.4B` 吻合）；
+  - DFly2.1 内置投机解码草稿头：**`0.85B`**（`0.39%`）；
+  - 视觉编码器（改编自 `SigLIP2-So400m-Patch16-Res512`，27 层，`hidden=1152`，16 头，`2×2` 合并 + `rmsnorm_mlp_adapter`）：**`0.43B`**（`0.20%`）。
+- **激活参数与上下文**：每 Token 激活 **`11.3B` 文本 + `0.43B` 视觉**；`hidden_size = 3072`，`vocab_size = 120,832`（`tie_word_embeddings = false`），原生最大位置编码 `max_position_embeddings = 1,048,576`（1M tokens）。
+- **残差结构 `iHC`（identity Hyper-Connections）**：`enable_ihc = true`，**`hc_mult = 4`（4 条残差流）**，`hc_magnitude = 2.0`，`hc_eps = 1e-6`，配合 **`sandwich_norm = true`** 与 **`enable_lm_head_fp32 = true`**（输出头保 FP32 精度防止大词表数值溢出）。
+
+### 二、`1:3` 混合注意力：IndexPool 稀疏 MLA + 512 窗 SWA MLA
+
+整座 42 层主干的 `layer_types` 与 `swa_pattern` 严格遵守 **`2 × Sparse → 10 × (3 × SWA → Sparse)`**（0-based Sparse 层索引为 **`[0, 1, 5, 9, 13, 17, 21, 25, 29, 33, 37, 41]`**，共 **12 层**；SWA 层共 **30 层**）。两类注意力均采用 DeepSeek 系验证成熟的 **MLA（Multi-head Latent Attention）** 并叠加现代稳定性三件套：**`gated_mla = true`（逐元素门控）+ `qk_norm = true` + `learnable_sink = true`（初值 `0.0`）**。
+
+| 注意力超参数 | Sparse MLA（IndexPool，12 层） | SWA MLA（滑动窗口，30 层） | 工程意图 |
+| :--- | :---: | :---: | :--- |
+| **注意力头数** | `32` | `64` | 局部 SWA 用翻倍头数抓细粒度语法，全局 Sparse 控 KV 计算 |
+| **MLA 压缩秩（`q_lora` / `kv_lora`）** | `1024 / 512` | `1024 / 512` | KV Cache 仅存低秩潜在向量，大幅压低 1M 长程显存 |
+| **头维度（`qk_nope + qk_rope / v`）** | `192 + 64 / 256` | `192 + 64 / 256` | 解耦旋转位置维与内容维，适配 MLA 矩阵吸收 |
+| **RoPE 基底与多模态编码** | `θ = 10,000,000` | `θ = 10,000` | 高频局部 + 超低频全局双尺度，配 `Interleaved MRoPE [12,10,10]` |
+| **上下文跨度** | 最多选 **`2,048`** 个 Token | **`512`** 因果窗（`511+1`） | 兼顾 `O(L)` 局部吞吐与百万窗远程精准锚定 |
+
+更有意思的是 `config.json` 中揭示的 **Compressed Indexer（IndexPool）实现细节**（第 21–32 行）：
+- **`compressed_indexer_compress_ratio = 4`**：先按每 4 个 Key 一组做 **`gated` 门控池化**（`key_pooling = "gated"`，启用 Triton 核加速，蒸馏教师侧采用 `max` 池化）；
+- **`compressed_indexer_group_topk = 512` / `candidate_topk = 2048`**：16 个 128 维索引头先选出得分最高的 512 组（每组 4 token 即最多 `2,048` 个候选位置），且 **`compressed_indexer_skip_fine_select = true`**（**直接跳过二次细粒度精筛**，把组级选出的最多 2,048 个 Token 直接送进 `FLASHMLA_SPARSE` 计算！），`stage2_query_block_size = 8192` 控制长序列分块显存峰值。
+
+### 三、LatentMoE：降维路由与无辅助损失负载均衡
+
+除第 `0` 层为稠密 FFN（`intermediate_size = 13,824`）外，第 `1`–`41` 层共 **41 层全部为 LatentMoE**：
+
+$$
+\mathbf{u} = W_{\text{down}} \mathbf{x} \in \mathbb{R}^{1536}, \qquad \mathbf{y}_{\text{moe}} = \mathbf{e}_{\text{shared}}(\mathbf{x}) + s \cdot \sum_{k \in \mathrm{TopK}_{16}(\sigma(W_r \mathbf{x}) + \mathbf{b})} \tilde{g}_k \cdot \mathrm{SwiGLU}_k(\mathbf{u})
+$$
+
+这里每个符号都能直接从 `config.json` 对上号：
+- **$d = 3072 \to d_{\text{latent}} = 1536$**（`routed_expert_hidden_size = 1536`、`moe_intermediate_size = 1536`）：路由专家在**减半后的 1536 维潜在空间**运行，直接把 MoE 通信和投影 FLOPs 压成一半，从而塞进多达 **`512` 个路由专家 + `1` 个共享专家**，每 Token 激活 **`16` 个路由专家**。
+- **无辅助损失 Sigmoid 路由**：`moe_aux_loss_coeff = 0.0`、`moe_router_use_sigmoid = true`、`moe_router_enable_expert_bias = true`、`norm_topk_prob = true`、`routed_scaling_factor = 3.998`——这是典型的 DeepSeek-V3 风格动态偏置负载均衡（不靠往主损失里掺 aux loss 污染梯度），并配合 `swiglu_limit = 10.0` 截断极值激活防 FP16/INT4 溢出。
+
+### 四、Engram N-gram 查表记忆（含 `config.json` 索引核查勘误）
+
+`Hy4.1 flash` 在语言主干的 4 个位置挂入了 **Engram 条件查表模块**，用最近 `2` 个（bigram）和 `3` 个（trigram）Token 组合做多头哈希查表，直接把局部词组/实体知识注入隐藏状态，无需耗费注意力头或 MoE 专家算力重新“拼”常见短语。精确核对 `config.json` 第 39–145 行：
+- 每层挂载 `2` 种 N-gram 阶数（bigram + trigram），每阶 **`8` 个独立哈希头**，每个头维度 **`96`**（`8 × 96 = 768` 维/阶），每张表使用互不相同的**质数词表大小**（范围从 `10,312,007` 到 `10,313,201`）；
+- 精确求和：`4 层 × 2 阶 × 8 头 = 64 张哈希表`，总行数 **`660,006,416` 行**，$\times 96 = \mathbf{63.36\text{B}}$ 个嵌入参数（与官方模型卡 `63.4B` 完全一致）。
+
+> **核验细节勘误（透明披露）**：`README_CN.md` 表格第 104 行写“*Backbone Layer Indices (starting from 0): 1, 11, 21, 31*”，而实仓 `config.json` 第 129–134 行实际写入的是 **`"engram_layer_ids": [2, 12, 22, 32]`**（与 0-based `swa_pattern` 和 `dfly_target_kv_layers` `[25, 29, 33, 37, 41]` 的编号习惯恰好差 1，推测为 1-based 人读层号 vs 0-based 代码索引混用，加载自定义权重时请以实仓 `config.json` 与 `transformers` PR #50903 为准）。
+
+### 五、DFly2.1 投机解码草稿头（0.85B，零额外 KV 显存）
+
+`config.json` 末尾第 468–505 行把官方称为 **DFly2.1**（基于 `AngelSpec`）的完整结构全盘托出：
+- **5 层 Dense 草稿网络**（`dfly_num_hidden_layers = 5`，`dfly_intermediate_size = 9216`，`dfly_block_size = 8`，`dfly_has_own_lm_head = false` 共享主头）；
+- **精确复用主干最后 5 个 Sparse MLA 层**：`dfly_target_kv_layers = dfly_target_index_layer = [25, 29, 33, 37, 41]`，同时共享 KV Cache（**KV Share**）与压缩索引器选出的最多 `2,048` 个位置（**Index Share**）；
+- **自带修正与置信度头**：开启 `dfly_enable_logit_correction = true`（秩 `128`、中间维 `3072`、7 个预测槽位 `num_slots = 7`）、`dfly_enable_confidence_head = true` 及 `dfly_mtp_fusion = "fuse012"`。
+- **三大工程收益**：① 每草稿 Token 最多仅看 ~2K Key，**开销与 1M 上下文长度解耦**；② **零额外 KV 显存**；③ **不参与 prefill**，在 PD 分离部署里 `P → D` 仅额外多传一个末层隐态。
+
+---
+
+## 实验设置、主要结果与公平性边界
+
+**本节导读：官方模型卡公布了 27 项预训练 Base 基准横评（vs Hy4 / Hy3 preview / DeepSeek-V4-flash / DeepSeek-V4-Pro）以及后训练 OSWorld 2.1 核心突破，我们在此完整核对亮点、短板与官方免责声明。**
+
+<figure>
+  <img src="/paper-radar/images/tencent-hy4-1-flash-engram-latent-moe-model-archive/hy4-1-flash-benchmarks-and-deployment.svg" alt="Hy4.1 flash Base 基准横评、原生多模态表现与生产部署配方" />
+  <figcaption>图 2：左呈现 9 项代表性预训练 Base 基准在 Hy4.1 flash Base、Hy4 Base、DeepSeek-V4-flash-Base 与 DeepSeek-V4-Pro-Base 上的官方得分；右上展示 6 项原生多模态 4-shot 基准对比；右下汇总 OSWorld 2.1 (74.9%) 与 vLLM/SGLang 量化部署配方（依据 tencent/Hy4.1-flash README_CN.md 核验绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 2**：蓝色柱（`Hy4.1 flash Base`）以约 11.3B 激活参数量在 `U-MATH`、`SuperGPQA`、`Social IQa`、`Chinese-SimpleQA` 上全面压过琥珀色柱（`DeepSeek-V4-flash-Base`），仅在代码 `MBPP-plus` 和英文 `MMLU` 上略输一点；右侧 `OSWorld 2.1 = 74.9%` 则印证了它把 `WorkBuddy Harness` 揉进 RL 的后训练重点。
+
+### 一、预训练 Base 全量对比表（27 项关键指标精选）
+
+| 维度 | 基准（#Shots） | Hy4.1 flash Base | Hy4 Base | Hy3 preview Base | DeepSeek-V4-flash-Base | DeepSeek-V4-Pro-Base |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **知识** | MMLU† (5) | `88.7` | **91.6** | `87.5` | `89.7` | `91.1` |
+| | MMLU-Pro† (5) | `71.1` | **73.9** | `65.8` | `68.6` | `73.4` |
+| | SuperGPQA† (5) | `57.8` | **62.7** | `52.3` | `52.5` | `54.8` |
+| | C-Eval† (5) / CMMLU† (5) | `92.0 / 91.6` | **95.0 / 93.1** | `90.1 / 89.6` | `91.9 / 89.8` | `93.4 / 90.7` |
+| | SimpleQA (5) / Ch-SimpleQA† (5) | `37.5 / 74.6` | **57.2 / 83.9** | `26.4 / 69.6` | `31.3 / 71.9` | `52.1 / 76.6` |
+| **推理** | ARC-Challenge (0, 299题) | `95.0` | **97.3** | `96.0` | **97.3** | `97.0` |
+| | Social IQa (0) / C³ (0) | `80.1 / 77.3` | **82.7 / 82.4** | `80.5 / 75.9` | `72.5 / 74.1` | `73.1 / 78.3` |
+| | KOR-Bench (3) | `54.7` | **57.6** | `54.6` | `53.4` | `55.4` |
+| **数学** | U-MATH (5) / OCW Courses (5) | `69.8 / 64.0` | **71.6** / `66.7` | `60.9 / 62.6` | `57.4 / 63.3` | `64.8` / **68.2** |
+| **代码** | MBPP-plus (3) | `73.7` | `74.0` | `77.4` | `76.8` | **79.1** |
+| **多语言** | Belebele (5语子集)† (5) / INCLUDE† (5) | `93.8 / 82.8` | `95.0` / **88.1** | `94.2 / 84.3` | `94.4 / 84.0` | **95.2** / `84.3` |
+| **多模态** | MMMU-Pro (10选, 4) / SimpleVQA (4) | `52.0 / 48.5` | **59.6 / 54.5** | — | — | — |
+| | CVBench (4) / TextVQA (4) / CountBenchQA (4) | `83.4 / 73.4 / 86.6` | **86.7 / 78.2 / 90.6** | — | — | — |
+
+**亮点与短板读数**：
+- **高激活性价比优势明显**：面对同级 `DeepSeek-V4-flash-Base`，`Hy4.1 flash Base` 在 **`U-MATH` (`+12.4`)、`Social IQa` (`+7.6`)、`SimpleQA` (`+6.2`)、`SuperGPQA` (`+5.3`)、`C³` (`+3.2`)、`Chinese-SimpleQA` (`+2.7`)、`MMLU-Pro` (`+2.5`)** 全面领先，甚至在 `SuperGPQA` 和 `U-MATH` 上超过了体量更大的 `DeepSeek-V4-Pro-Base`！
+- **相对短板**：① 代码 `MBPP-plus`（`73.7`）落后于自家前代 `Hy3 preview`（`77.4`）和 `DeepSeek-V4-flash`（`76.8`）；② 英文纯记忆 `SimpleQA`（`37.5` vs `Hy4 Base 57.2`）仍有明显差距，说明 11.3B 激活 + 63.4B N-gram 查表对“中文与局部短语”增益极强，但对稀缺冷门英文多跳事实记忆仍吃参数量；③ 官方**特别附上免责声明**：由于**中期训练使用了大量合成指令数据**，few-shot 评测偶尔未严格遵循答案格式，可能令得分产生失真，且部分子集为抽样（`ARC-C 299` 题、`HellaSwag 3,000` 题、`INCLUDE Lite 5,000` 题）。
+
+### 二、后训练场景提升与推理部署配方
+
+- **日常工作与前端生成**：引入 **`WorkBuddy Harness` 参与强化学习训练**，官方报告在 PPT 编辑、Word 文档与表格处理以及 SVG/2D 动画/Code2Img 前端视觉生成任务上超越 `Hy4 flash`（部分超过 `Hy4`），且维持 `Hy4 flash` 原定价。
+- **自动电脑操作（Computer Use）**：**`OSWorld 2.1` 任务成功率达 `74.9%`**（较 `Hy4 flash` 提升 **`+6.8 pp`**），擅长网页操作、表单填写与文件整理；官方也坦承在跨应用协作与精细专业任务上仍有提升空间。
+- **开箱即用量化与引擎**：同步开源 **`tencent/Hy4.1-flash-INT4`**（配套 `AngelSlim` 压缩库），官方镜像 `vllm/vllm-openai:hy41-flash`（`tp=8` + `enable-expert-parallel` + `dfly(7)` + `FLASHMLA_SPARSE`）与 `lmsysorg/sglang:hy4.1-flash`（`tp=8` + `ep=2` + `DFLY(block=8)`，支持 x86 与 Arm），默认推荐 `reasoning_effort="high"`（也支持 `"no_think"`）、`temperature=0.9, top_p=1.0`。
+
+---
+
+## 局限、未披露黑箱与风险清单
+
+**本节导读：严格区分“官方已证实的能力”与“当前仍缺失的技术证据”，避免在技术选型中把模型卡宣称当作完整可复现技术报告。**
+
+1. **核心训练配方尚未公开**：截至 `2026-12-28`，官方未放出完整 PDF 技术报告，缺失**预训练总 Token 数、各模态数据配比、中期退火日程、SFT/RL 具体算法（如 GRPO/PPO 变体与奖励函数）、以及训练总算力成本**。
+2. **评测缺乏后训练全量横向表格**：模型卡给出了详细的 27 项 Base 表，但后训练部分仅在文内披露了 `OSWorld 2.1 (74.9%)` 与几张工作台趋势图，**缺乏标准公开后训练榜单（如 SWE-bench Verified、AIME25/26、BFCL、GPQA-Diamond 等）的完整定量对照表**；且 Base 表没有置信区间与多次重复方差。
+3. **Engram 63.4B 参数的显存与通信权衡**：尽管查表嵌入几乎不加 FLOPs，但 **63.4B 质数哈希表在 BF16 下仍占约 `127 GB` 静态显存（INT4/FP8 后仍需数十 GB）**，这解释了官方部署示例默认 `tp=8`；单卡或小显存本地玩家必须依赖 GGUF/CPU offload 哈希查表才能跑起。
+4. **许可协议与索引号小坑**：采用定制 **`Tencent Hy License`**（非 Apache-2.0），商用前需核验条款；同时 `engram_layer_ids` 在 `README`（`[1,11,21,31]`）与 `config.json`（`[2,12,22,32]`）存在 1-based/0-based 写法差异，自行移植内核时务必核对真实层编号。
+
+---
+
+## 工程启示
+
+1. **长上下文投机解码的正确打开方式**：DFly2.1 的 **KV Share + Index Share**（只复用主干最后 5 层稀疏 MLA `[25,29,33,37,41]` 的最多 2K 个索引位置）极其值得所有长文本 Serving 团队借鉴——它把 1M 上下文里投机草稿的算力和显存全部锁死在常数级，并完美兼容 PD 分离。
+2. **把“记忆参数”与“计算参数”彻底解耦**：`Hy4.1 flash` 证明了用 **28.8% 的参数（63.4B Engram）做零矩阵乘 N-gram 查表**，配合 `1536` 维 LatentMoE 压缩专家计算，可以在仅 `11.3B` 激活量下撬动逼近大模型级的中文与数学基座分。
+3. **部署前先查 `enable_lm_head_fp32` 与 `swiglu_limit`**：面对 120K+ 大词表和激进 INT4 量化，保留 LM Head FP32 与 `swiglu_limit=10.0` 截断是防止长程推理偶发 NaN 或分布塌陷的低成本保险丝。
+
+---
+
+## 推荐分与理由
+
+**推荐分：`91 / 100`**
+
+- **加分项**：发布极新（`2026-12-22`），且是罕见同时落地 **Engram 63.4B 查表 + LatentMoE + 1:3 Gated IndexPool MLA + 4 流 iHC + 零额外 KV DFly2.1** 的 220B 工业级多模态开源模型；vLLM/SGLang 镜像与 INT4 权重同步配齐，`config.json` 信息密度极高。
+- **扣分项**：完整技术报告尚未发布，预训练数据配比、后训练 RL 细节及完整公开后训练榜单得分缺失；采用自定义 `Tencent Hy License` 而非标准宽松开源协议。
+
+---
+
+## 思考题（点击展开参考推演）
+
+<details class="thought-question">
+<summary>Q1：为什么 `Hy4.1 flash` 的 Engram 哈希表要把 64 个头设成互不相同的质数词表大小（10,312,007 ~ 10,313,201），而不是统一设成 10,000,000？</summary>
+<div class="thought-answer">
+这是经典的哈希冲突分散设计。不同 N-gram 组合通过多项式/乘法哈希取模映射到表索引时，如果 8 个哈希头共用相同的合数模长（尤其是含大量 2、5 因子的 <code>10,000,000</code>），容易在特定 Token ID 分布（例如偶数步、固定偏移、词表段对齐）下产生<strong>系统性周期冲突</strong>，让两个无关词组在所有 8 个头上同时撞车。使用互质且各自不同的质数模长能最大化各头冲突模式的统计独立性——即便某对词组在头 1 碰撞了，在其余 7 个头大概率散落到完全不同的行，经 8×96=768 维拼接后依然能被线性层无歧义区分。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q2：`compressed_indexer_skip_fine_select = true` 意味着 IndexPool 直接跳过二次细粒度 Token 筛选。这会省下什么开销，又可能带来什么能力隐患？</summary>
+<div class="thought-answer">
+<strong>省下的开销</strong>：跳过对候选组内部单 Token 的二次全精打分与 Top-K 排序，省掉一层高带宽显存读写和额外的 Indexer 内核调度，在 1M 上下文 prefill/decode 中直接把稀疏选址变成单阶段门控 4× 压缩打分（<code>group_topk=512 → 2048 tokens</code>）。<strong>潜在隐患</strong>：如果关键信息（如针海捞针里 1 个孤立数字或复制头 Induction Head 需要精确对准的单个 Token）被塞在一个其余 3 个 Token 得分都很低的 4-token 组里，粗粒度门控池化可能被组内噪声稀释而漏掉该组——结合今天「01 模型评测」中的另一篇论文 <em>Does Sparse Attention Fail the Heads That Copy?</em> 一起读，你会发现这正是值得专门做复制头诊断的地方！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q3：DFly2.1 草稿头为什么只挂载主干最后 5 个 Sparse MLA 层 `[25, 29, 33, 37, 41]`，而不挂载前部层或 SWA 层？</summary>
+<div class="thought-answer">
+原因有三：① <strong>语义抽象度匹配</strong>：草稿头要一次性并行/自回归预测接下来 7 个未来 Token（<code>num_speculative_tokens=7</code>），它需要的历史键值表征必须具备高层语义和长程全局视野，而前部层更多在做词法/句法组合，末 5 层 Sparse MLA 恰好拥有最接近输出的语义 KV 与全局索引；② <strong>固定算力与零额外显存</strong>：复用 Sparse 层的 <code>topk=2048</code> 索引可以直接把草稿头注意力开销锁死为常数，且不需要给 30 个 SWA 层或额外 Draft 层单开 KV cache；③ <strong>避免拖慢 Prefill</strong>：只依赖末 5 层也意味着 DFly2.1 完全不用参与 Prefill，在 PD 分离部署里从 Prefill 节点发往 Decode 节点的跨机通信仅需额外附带 1 份末层隐态。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q4：在 220.3B 总参中，Engram 占了 63.4B（近 29%），它在训练/推理时几乎不增加 FLOPs，那真正的硬件瓶颈转移到了哪里？</summary>
+<div class="thought-answer">
+从 <strong>Compute-bound（算力瓶颈）转移到了 Memory Capacity &amp; Random-Access Bandwidth（显存容量与随机访存延迟）</strong>。63.4B 嵌入参数即使在 BF16 下也要占 <strong>~126.7 GB</strong>，在 8 卡张量并行或单机推理时它直接抬高了最低显存门槛；同时每一步 N-gram 查表是高度稀疏、几乎无空间局部性的随机 Gather 访存（64 次跨 10.3M 行的随机寻址），在低 Batch 解码下很容易成为延迟毛刺。这也是工程上必须用哈希表分片、FP8/INT4 量化或未来放到主机 DRAM/NVMe 异步预取（prefetch）来消化 Engram 的核心原因。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q5：为什么 `Hy4.1 flash Base` 的 `U-MATH`（69.8）大幅超过 `DeepSeek-V4-flash-Base`（57.4），但 `MBPP-plus`（73.7 vs 76.8）和 `SimpleQA`（37.5 vs 52.1 vs Hy4 57.2）却没拉开优势？</summary>
+<div class="thought-answer">
+这里至少要警惕两层混杂因素：① <strong>官方自曝的中期合成指令混杂</strong>：官方免责声明指出中期训练混入了大量合成指令数据，这往往会显著抬高数学/推理类 few-shot 格式适配分（如 U-MATH），但也会让部分需要严格代码续写补全（MBPP-plus）的基座在 few-shot 下出现格式失真；② <strong>架构与容量差异</strong>：仅有 <code>11.3B</code> 激活参数量的主干在需要长程精确冷门英文实体记忆的 <code>SimpleQA</code> 上天然吃亏——Engram 虽有 63.4B 却只索引 2/3-gram 局部词组，难以替代超大 Dense/MoE 权重中存储的多跳世界知识关系。真正公正的横向对比，还需等待社区在统一零污染框架下同时复测 Base 与 Instruct 的置信区间。
+</div>
+</details>
+
+---
+
+## 参考与一手来源链接
+
+- **Hugging Face 官方模型卡（主权重）**：[tencent/Hy4.1-flash](https://huggingface.co/tencent/Hy4.1-flash)
+- **Hugging Face 官方 INT4 量化权重**：[tencent/Hy4.1-flash-INT4](https://huggingface.co/tencent/Hy4.1-flash-INT4)
+- **官方代码仓库**：[GitHub: Tencent-Hunyuan/Hy4.1-flash](https://github.com/Tencent-Hunyuan/Hy4.1-flash)
+- **官方中文说明与配置文件**：[README_CN.md](https://huggingface.co/tencent/Hy4.1-flash/blob/main/README_CN.md)、[config.json](https://huggingface.co/tencent/Hy4.1-flash/raw/main/config.json)
+- **官方发布页**：[https://hy.tencent.ai/research/hy4-flash](https://hy.tencent.ai/research/hy4-flash)
+- **配套工具**：[AngelSpec](https://github.com/Tencent/AngelSpec)（DFly2.1 投机解码训练框架）、[AngelSlim](https://github.com/tencent/AngelSlim)（量化与压缩工具包）

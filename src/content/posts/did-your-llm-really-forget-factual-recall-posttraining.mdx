@@ -1,0 +1,203 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-28T08:15:00+08:00
+title: "你的 LLM 真的忘了吗？一亿次采样与比特级认证下界重新定义后训练事实遗忘"
+featured: false
+draft: false
+category: posttrain-eval
+tags:
+  - 后训练评测
+  - 灾难性遗忘
+  - 事实召回
+  - Clopper-Pearson
+  - 信息论
+description: "ICLR 2027 录用长文：跨越 55 个后训练检查点（含 K2-Horizon-375B MoE）、约 1 亿次采样发现，逐事实召回确在剧烈波动，但“消失又复活”事件仅 43/6633 (0.65%) 统计显著，2×/4× 采样即可推翻 27.3%/47.7% 的二值遗忘判决。提出以比特计量的认证下界 ΔK̃ 与非对称预算策略（8× k_p 强于 8× k_b 达 11.7 倍！）。"
+paper:
+  title: "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training"
+  authors:
+    - Thomas De Min
+    - Dawid J. Kopiczko
+    - Stéphane Lathuilière
+    - Elisa Ricci
+    - Massimiliano Mancini
+    - Yuki M. Asano
+  venue: "ICLR 2027 / arXiv:2612.38888"
+  paperUrl: https://arxiv.org/abs/2612.38888
+  pdfUrl: https://arxiv.org/pdf/2612.38888
+  codeUrl: https://github.com/tdemin16/Measuring-Factual-Knowledge-Forgetting
+  score: 93
+  scoreNote: "一亿次真实 Rollout 审计彻底掀翻了“贪心答错就算忘”的粗糙习惯，给出的比特级认证下界 ΔK̃ 数学极其简洁（基于 Clopper–Pearson 无需独立性假设），且把预算非对称分配和多检查点窗口两项实操规律讲得通透无比。"
+---
+
+> [!NOTE]
+> 本文解读后训练遗忘评测重磅论文（ICLR 2027 录用，33 页）*Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training*（arXiv 提交日期 `2026-12-23`），作者来自特伦托大学、纽伦堡理工大学、Inria 与 FBK（Thomas De Min 等）。原始论文：[arXiv:2612.38888](https://arxiv.org/abs/2612.38888)，PDF：[2612.38888.pdf](https://arxiv.org/pdf/2612.38888)，开源代码：[github.com/tdemin16/Measuring-Factual-Knowledge-Forgetting](https://github.com/tdemin16/Measuring-Factual-Knowledge-Forgetting)。
+
+## 结论先行：30 秒看懂全文核心要点
+
+1. **宏观准确率走平，微观事实却在剧烈“抖动”**：在 `Olmo-3-7B`（24 个检查点）、`SmolLM3-3B`（15 个）、`K2-Horizon-7B`（16 个）及前沿 `K2-Horizon-375B-A23B`（4 个）共 **55 个检查点、约 1 亿次 Rollout** 上跟踪 3,311 条事实，实测单事实召回概率 RMS 波动是纯平稳二项零假设的 **1.4×–3.6×**（全部 $p_{\text{adj}} = 0.0009$；`SmolLM3-3B IKP` 高达 **`10.9% vs 3.06%`**，`375B` 同样高达 **`9.8%–11.7%`**），而且**纯数学 SFT** 也会让非数学事实同时发生 8%–39% 的涨跌洗牌！
+2. **绝大部分“消失又复活（`f&r`）”其实是采样噪声骗局**：对所有 `6,633` 次单检查点归零后复活事件做 Fisher 精确检验 + BH 校正（$q=0.05$），竟然**只有 `43 / 6,633`（`0.65%`）统计显著！** 分半估计显示 `Olmo-3-7B` 上 **`79%–87%`** 的 `f&r` 事件纯属有限采样方差；只需把后训练采样预算翻 **`2× / 4×`**，就能分别推翻 **`27.3% / 47.7%`** 的二值遗忘判决（`k=1 → 1024` 更是推翻 **`94.7%–99.5%`**！）。
+3. **命题 1：用“比特（bits）”给出零独立性假设的认证遗忘下界 $\Delta\tilde{K}$**：把知识变化定义为 $\Delta K = \log_2(p_b / p_p)$（丢 1 bit = 召回概率腰斩），利用单侧 Clopper–Pearson 界构造 $\Delta\tilde{K} = \log_2(l_b / u_p)$。当 $k \to \infty$ 时，二值遗忘会毫无意义地塌成 0，而 **$\Delta\tilde{K}$ 严格收敛到真实丢失比特数 $\Delta K$**。
+4. **两大直接省钱的工程定律**：① **非对称预算铁律**：测遗忘时把预算砸在**后训练模型 $k_p$** 上——将 $k_p$ 扩 8 倍（`128→1024`）让中位认证界暴涨 **`+2.46 bits`（`3.83→6.29`）**，而同样扩 8 倍基座 $k_b$ 仅涨 **`+0.21 bits`**（差 **11.7 倍**！）；② **多检查点窗口**：低于 `k=16` 时所有模型认证 ≥1 bit 遗忘严格为 **0**，拉长验证窗口 `m=1→4` 可把 `SmolLM3-3B IKP` 持久认证率从 **`57.2%` 拉到 `92.3%`** 且把矛盾率清零！
+
+## 一句话结论
+
+**过去把“贪心或小样本 `pass@k` 答错”直接宣判为后训练灾难性遗忘，是在用放大镜误读硬币随机性；真正的遗忘必须按比特计算可认证下界 $\Delta\tilde{K}$，把算力重点砸向后训练侧采样并用连续检查点窗口确认持久性。**
+
+后训练工程师几乎每天都要做一道选择题：跑完 SFT、DPO 或 RLVR 后，通用榜单掉了一两个点，到底是因为**预训练知识真的被洗掉了（永久遗忘）**，还是模型只是换了口吻、暂时降低了一点采样概率？如果答案是后者，盲目往后训练里混入海量预训练回放数据就是白白烧卡；反过来，在**机器遗忘（Unlearning）与安全擦除**场景里，如果你用单次零命中就宣称某条危险知识已被彻底删除，那更是极度危险的自欺欺人。
+
+---
+
+## 问题背景：为什么“两点 + 二值”遗忘指标彻底失灵？
+
+**本节导读：传统评测同时犯下三个结构性错误——只看总分掩盖单事实一涨一跌、只对比首尾掩盖中间震荡、只跑贪心/小 $k$ 把有限采样零命中误认成概率归零。**
+
+对于一条事实 $f = (Q_f, A_f)$ 和模型参数 $\theta$，其可提取召回概率定义为：
+
+$$
+p_\theta(f, q) := \Pr_{a \sim \mathrm{LLM}_\theta(\cdot \mid q)}[a \in A_f]
+$$
+
+在传统研究里，大家往往只跑 1 次贪心或极小 $k$，发现基座对而微调后错就打上“遗忘”标签。论文通过 **55 个真实开源检查点（每点 $k=128$ 次采样，累计约 1 亿次 Rollout）** 揭示：只要 $p_p$ 掉到 `1%–3%`，在 `k=128` 里偶尔抽到 `0/128` 极其常见——它和真正的 `1–4/128` 在统计上根本不可区分（单个零命中要达到 `p<0.05` 显著性，相邻检查点至少得有 `≥5/128`！）。
+
+为了把“真概率移动”和“纯抛硬币波动”干净剥开，作者在整条后训练轨迹（$T$ 个检查点）上建立**平稳二项零假设检验**：
+
+$$
+H_0 : \forall i,\; p_{i,1} = p_{i,2} = \dots = p_{i,T} \quad \text{vs.} \quad H_1 : \exists i, t \ne s,\; p_{i,t} \ne p_{i,s}
+$$
+
+先用池化 MLE $\hat{p}_i = \frac{\sum_t C_{i,t}}{kT}$ 估算每条事实的恒定潜概率，再做 $B = 10{,}000$ 次参数化 Bootstrap，把“实测波动”与“假定模型根本没忘时的纯采样波动”正面掰手腕。
+
+---
+
+## 核心方法：以“比特”计量的认证遗忘下界（Proposition 1）
+
+**本节导读：把事实知识量对齐到香农信息比特，并用 Clopper–Pearson 单侧界合成无需独立性假设的严格下界 $\Delta\tilde{K}$，一举给出“零命中至少要跑多少次才能认证丢了 $b$ 比特”的闭式公式。**
+
+### 一、知识量与丢失比特数（Eq. 1–2）
+
+相对有效答案均匀参考分布 $\pi(f, q)$，定义模型掌握某条事实的知识量（比特）以及后训练前后的真实知识损失：
+
+$$
+K_\theta(f, q) := \log_2 \frac{p_\theta(f, q)}{\pi(f, q)}, \qquad \Delta K = K_{\theta_b} - K_{\theta_p} = \log_2 \frac{p_b(f, q)}{p_p(f, q)}
+$$
+
+看这个定义有多优雅：不可知的参考基准 $\pi(f, q)$ **直接约分消掉了**！直观意义一目了然——**`ΔK = 1 bit` 代表召回概率砍半（$2\times$ 变难）；`ΔK = 4 bits` 代表召回概率跌成原来的 `1/16`！**
+
+### 二、Clopper–Pearson 认证下界与命题 1（Eq. 3–4）
+
+分别用基座 $k_b$ 次采样的单侧下界 $l_b = B^{-1}(\alpha/2;\, X_b,\, k_b - X_b + 1)$ 和后训练侧 $k_p$ 次采样的单侧上界 $u_p = B^{-1}(1 - \alpha/2;\, X_p + 1,\, k_p - X_p)$，定义**认证知识损失下界**：
+
+$$
+\Delta\tilde{K} := \log_2 \frac{l_b(f, q)}{u_p(f, q)}
+$$
+
+**命题 1（无独立性假设，联合概率 $\ge 1 - \alpha$）**：
+1. 仅需联合界（Union Bound），**无需假设基座与后训练采样独立**，恒有 $\Pr[\Delta\tilde{K} \le \Delta K] \ge 1 - \alpha$（若 $l_b = 0$ 则记 $-\infty$）；
+2. 若后训练模型在 $k_p$ 次采样里 **0 次命中**（此时闭式上界 $u_p = 1 - (\alpha/2)^{1/k_p}$），则只要采样预算达到：
+   $$
+   k_p^b = \left\lceil \frac{\ln(\alpha/2)}{\ln\!\left(1 - \dfrac{l_b}{2^b}\right)} \right\rceil
+   $$
+   即可在置信水平 $1 - \alpha$ 下严格认证 **$\Delta\tilde{K} \ge b$ 比特**的真实知识损失！
+
+为了防范单点随机波动，作者还将认证推广到**连续 $m \in \{1,2,3,4\}$ 个检查点窗口**（要求窗口内每个检查点均认证 $\Delta\tilde{K} \ge 1$ bit）。
+
+---
+
+## 实验设置与主要结果
+
+**本节导读：横跨 3 大完整训练轨迹家族（55 个检查点）+ 375B 前沿 MoE + 3,311 条事实（EQ 1,000 + SimpleQA Verified 1,000 + IKP 1,311），完整剥离数据泄露、数学 SFT 扰动、采样假象与规模效应。**
+
+<figure>
+  <img src="/paper-radar/images/did-your-llm-really-forget-factual-recall-posttraining/factual-recall-fluctuations-vs-sampling-artifacts.svg" alt="逐事实真实波动对比平稳零假设及消失复活事件的噪声占比" />
+  <figcaption>图 1：左对比 12 组模型-数据集（含 K2-Horizon-375B-A23B 四检查点）的实测 RMS 波动与平稳二项零假设模拟；右以 100% 堆叠图拆解“消失又复活（f&r）”中真波动与纯采样假象比例，并标注 2×/4× 采样翻盘率（依据 arXiv:2612.38888 Table 3、4、11、14 与 Figure 5 绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 1**：左图里每根蓝/青长柱都稳稳盖过灰色短柱 1.4×–3.6×，证明**微观事实确实在随着 SFT/RL 不断翻涌**（而且 375B 超大 MoE 毫不例外，`K2-375B IKP` 实测 `11.7% vs 3.9%`！）；但右图的红色区域狠狠浇了一盆冷水——过往最爱渲染的“模型忘了某条事实几步后又想起来了”，其实在 `Olmo-3-7B` 上有 **`79%–87%`** 都只是有限采样抛硬币没抽到而已！
+
+### 核心定量发现一览
+
+1. **排除数据污染混淆（Table 2）**：查验后训练语料中的 `EQ` 三元组泄露——`Olmo-3-7B` 仅 `0.5%`，`SmolLM3-3B` 仅 `2.5%`，**`K2-Horizon-7B` 甚至为 `0`！** 而拿纯数学子集做 SFT（与知识事实毫无交集），依然导致 `Olmo-3-7B` 在 `IKP` 上 `25.3%` 升 / `26.7%` 降，`Qwen3.5-9B` 更达 **`39.1%` 升 / `36.7%` 降**——说明剧烈波动源于表征权重本身的全局扰动。
+2. **精确匹配假阴性（FN）复核（App. C.1, Table 7）**：作者用 `GPT-5.6 Luna` 抽审 `1,000` 条判错样本，发现总体 FN 率仅 **`3.4%`**（集中于极少数别名事实）；即便把所有含哪怕 1 个 FN 的事实全删掉，`k=1024` 的认证遗忘数也只小幅回调（`Olmo-3-7B`: `182 → 157`；`SmolLM3-3B`: `267 → 251`）。
+3. **规模与思考模式均减轻遗忘（Table 13 & Table 16）**：在同源 4 个检查点对比下（`k=128`），**`K2-Horizon-375B-A23B` 仅认证丢失 `18` 条事实，不到 `7B` 版（`38` 条）的一半！** 而在 `Qwen3.5-35B-A3B` 上开启思考（think-on）也把 `k=1024` 认证遗忘从 **`214` 条压低到 `185` 条**。
+
+<figure>
+  <img src="/paper-radar/images/did-your-llm-really-forget-factual-recall-posttraining/certified-knowledge-loss-bits-budget-persistence.svg" alt="ΔK̃ 比特认证下界的非对称预算热力图与多检查点窗口持久率曲线" />
+  <figcaption>图 2：左为 p_b=0.5, p_p=0.001 下的 (k_b, k_p) 预算矩阵，清晰展示后训练侧扩 budget 带来 11.7 倍更大认证收益；右为连续检查点窗口 m=1→4 对持久认证率的拉升曲线（依据 arXiv:2612.38888 Figure 10、Table 5、Table 13 与 Table 16 绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 2**：盯着左图热力图看“横走”与“竖走”的反差——沿横轴把 $k_p$ 从 `128` 加到 `1024`，颜色从浅白直接变成深蓝（`3.83 → 6.29 bits`，**`+2.46 bits`**）；沿纵轴把 $k_b$ 同样加 8 倍，数字几乎纹丝不动（`3.83 → 4.04 bits`，**`+0.21 bits`**）！右图则告诉我们只要把监控窗口放宽到 `m=4`，矛盾率就能几乎降到 `0%`。
+
+---
+
+## 局限、公平性边界与工程启示
+
+### 局限与假设（App. F）
+1. **度量的是“可提取召回”，而非隐藏权重记忆**：完全有可能某条知识仍在参数内部（例如经提示改写或少量微调即可唤醒），但在直接问答模板下概率跌破提取阈。
+2. **Clopper–Pearson 偏保守**：虽换取了闭式 Eq. 4 与严格保证，但并非最紧二项置信界；好在 Jeffreys 后验模拟（Table 10）证实全集 3,311 条事实的期望误认证数仅 **`0.046–0.058` 条**（远优于理论最坏界 $\alpha N \approx 165$！）。
+3. **精确匹配仍有少数别名假阴性**：面向高价值事实集审计时，建议对“认证 ≥1 bit”候选集做一次轻量 LLM-Judge 语义复核（如本文用 1,000 条抽审排除别名误杀）。
+
+### 直接可落地的 4 条工程建议
+1. **严禁用 `k < 16` 或贪心解码判遗忘**：所有模型（含 375B）在 `k < 16` 下可认证 ≥1 bit 遗忘数量全为 0。
+2. **把采样预算偏心砸给“待验那一侧”**：测**遗忘**（$p_p$ 小）就把预算压在 **`k_p`** 上收紧上界 $u_p$；测**新知识获取**（$p_b$ 小）则反过来压在 **`k_b`** 上。
+3. **用 `m = 2–4` 个连续检查点窗口做遗忘告警**：把单点尖刺噪声过滤掉，告警可信度直冲 `92%–100%`。
+4. **安全擦除/Unlearning 验收要反过来警惕**：既然纯数学 SFT 都会让看似消失的事实重新冒头，单检查点零命中绝对不能作为合规擦除凭证。
+
+---
+
+## 推荐分与理由
+
+**推荐分：`93 / 100`**
+
+- **加分项**：数据量极其惊人（55 检查点含 375B MoE + ~1 亿次 Rollout），统计检验扎实克制，把信息论比特概念与 Clopper–Pearson 闭式公式揉出了极高实用价值，代码全量开源。
+- **扣分项**：仅用 3 个模板化的直接简答基准（尚未覆盖多跳/代码事实记忆）；未探讨如何从机械可解释性视角区分“永久权重擦除”与“提取门控抑制”。
+
+---
+
+## 思考题（点击展开参考推演）
+
+<details class="thought-question">
+<summary>Q1：为什么在测“事实遗忘”时，把后训练预算 k_p 扩大 8 倍收益高达 +2.46 bits，而把基座预算 k_b 扩大 8 倍只多出 +0.21 bits？</summary>
+<div class="thought-answer">
+因为对数差值 <code>ΔK̃ = log₂(l_b) − log₂(u_p)</code> 对两侧的<strong>相对误差灵敏度</strong>截然不同！基座原本掌握该事实（<code>p_b = 0.5</code>，离 0 很远），<code>k_b = 128</code> 时下界 <code>l_b</code> 的相对波动已经很窄，扩到 1,024 只能微调 <code>l_b</code>；但后训练侧疑似遗忘（<code>p_p = 0.001</code>，紧贴 0），在 <code>k_p = 128</code> 零命中时上界 <code>u_p ≈ 1 − (0.025)^(1/128) ≈ 0.028</code>（比真值大了整整 <strong>28 倍</strong>！），扩大 <code>k_p</code> 到 1,024 能把 <code>u_p</code> 直接压低近 8 倍到 <code>0.0036</code>，直接白赚近 <strong>3 个比特</strong>的认证精度！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q2：按照命题 1 的闭式公式（α = 0.05），假如基座下界 l_b = 0.5，且后训练模型一直零命中，至少要采样多少次 k_p 才能严格认证“至少丢失了 b = 4 bits”？</summary>
+<div class="thought-answer">
+直接代公式 <code>k_p^b = ⌈ ln(0.025) / ln(1 − 0.5 / 2⁴) ⌉</code>：<br />
+• <code>ln(0.025) ≈ −3.6889</code><br />
+• <code>l_b / 2⁴ = 0.5 / 16 = 0.03125</code>，<code>ln(1 − 0.03125) = ln(0.96875) ≈ −0.03175</code><br />
+• 相除得 <code>−3.6889 / −0.03175 ≈ 116.19</code>，向上取整即 <strong><code>k_p = 117</code> 次</strong>！<br />
+这就是为什么本文选 <code>k = 128</code> 作为主力检查点采样预算——恰巧能够认证 <code>4–5 bits</code> 的强遗忘。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q3：为什么随着采样预算 k → ∞，“二值遗忘指标”会变得毫无意义，而 ΔK̃ 却越来越有用？</summary>
+<div class="thought-answer">
+只要后训练模型哪怕保留了一丝极微小的召回概率（例如 <code>p_p = 0.001</code>，其实已经比基座 <code>p_b = 0.5</code> 难提取 500 倍 = <strong>丢了 9 个比特！</strong>），在 <code>k → ∞</code> 时模型终究会抽到至少一次正确回答，于是二值遗忘指标（<code>0 vs ≥1</code>）一律判定“<strong>没忘（0）</strong>”，彻底丧失分辨率。而 <code>ΔK̃ = log₂(l_b/u_p)</code> 会牢牢收敛到真值 <strong><code>ΔK = log₂(0.5/0.001) ≈ 8.97 bits</code></strong>，精准度量到底退化了几个数量级！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q4：明明只有 43 / 6,633（0.65%）个“消失又复活（f&amp;r）”事件在单独检验中显著，为什么平稳零假设的整体 RMS 检验却在所有 9 组实验上都显著（p_adj = 0.0009）？</summary>
+<div class="thought-answer">
+这是<strong>“整体信号强度”与“单事件极限分辨率”的区别</strong>！把全部 1,000+ 条事实 across 15–24 个检查点的波动汇总成 RMS 时，样本量巨大，微小的系统性真实漂移（如 <code>+2%</code> ~ <code>+8%</code>）被轻松检出；但落到<strong>某一个特定检查点掉成 0/128 又在下一点回弹</strong>的单次 <code>f&amp;r</code> 事件上，只有 <code>128</code> 次伯努利试验，<code>96.5%</code> 的候选事件在数学上就不可能压过 Fisher+BH 显著性门槛（相邻点得 1–4/128 和 0/128 根本分不开）。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q5：既然“安全擦除 / 机器遗忘”同样要证明模型真的丢掉了某条危险知识，本文命题 1 能不能直接作为安全审计工具？有什么隐藏漏洞？</summary>
+<div class="thought-answer">
+<strong>非常合适作为下界防线，但不能单独当充分安全证明！</strong> 用 Eq. 4 至少能逼着厂商把“某条危险 prompt 测 `k_p = 128` 零命中”量化成“在当前模板下至少下降了 X 比特”，防止拿贪心 1 次瞎过审。但它的<strong>隐藏漏洞</strong>是：公式只约束**固定提示词 $q$** 下的 <code>p_θ(f, q)</code>——如果模型只是学会了在这个问法下拒答（提取概率降 8 bits），一旦攻击者换用越狱/多语言/改写提示 $q'$，真实潜在召回可能瞬间反弹！所以合规擦除必须跨多改写提示族同时认证 $\Delta\tilde{K}$。
+</div>
+</details>
+
+---
+
+## 参考与一手来源链接
+
+- **原始论文**：[arXiv:2612.38888](https://arxiv.org/abs/2612.38888)（Thomas De Min et al., ICLR 2027, `2026-12-23`）
+- **论文 PDF**：[https://arxiv.org/pdf/2612.38888](https://arxiv.org/pdf/2612.38888)
+- **开源代码**：[https://github.com/tdemin16/Measuring-Factual-Knowledge-Forgetting](https://github.com/tdemin16/Measuring-Factual-Knowledge-Forgetting)

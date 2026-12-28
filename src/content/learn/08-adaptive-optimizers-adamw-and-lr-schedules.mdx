@@ -1,0 +1,195 @@
+---
+lessonNumber: 8
+stage: "01"
+stageLabel: 深度学习数学地基
+title: 第 08 讲 · 自适应优化器全景：从 AdaGrad、RMSProp 到 AdamW、Muon 与学习率调度
+description: 用大白话和单步小数字手算带你走完优化器五代进化史（SGD → AdaGrad → RMSProp → Adam → AdamW）！一眼算清为什么工程界总说“混合精度 AdamW 每个参数吃 16 字节显存（7B 模型静态就要 112GB！）”，顺手看懂 2025–2026 新锐 Muon 优化器的核心思路，以及现代万亿 Token 预训练最爱的 WSD 梯形学习率调度！
+pubDatetime: 2026-12-28T09:15:00+08:00
+readingTime: 24 分钟
+prerequisites:
+  - 第 07 讲 · 梯度下降的几何直觉：SGD、Momentum 与高维地形
+keywords:
+  - 自适应优化器 AdaGrad / RMSProp
+  - AdamW 与解耦权重衰减
+  - 16 字节显存账本
+  - Muon 正交化直觉
+  - Warmup / Cosine / WSD 学习率调度
+---
+
+> [!NOTE]
+> **学习目标**：上一讲的 Momentum 已经能平抑峡谷震荡，但所有参数还共用**同一个学习率 $\eta$**。在大模型里，“的 / is”这种常见词每秒都在更新，“量子纠缠”可能几千步才遇到一次，梯度大小相差成百上千倍！今天我们把 **5 件工程每天必用武器** 一次配齐：① 自适应步长五代演进、② AdamW 一小步手算、③ **16 字节/参数显存账本**、④ 前沿 **Muon** 的直观物理、⑤ **Warmup + Cosine vs WSD 梯形退火**！
+
+## 结论先行：30 秒看清本讲要掌握的 5 个核心概念
+
+- **自适应优化器的核心思想 = “给每个参数配一把专属尺子”**：平时梯度又大又猛的参数，自动把步子收小防爆炸；平时很少出现、梯度细小的参数，自动把步子放大补营养。
+- **五代进化就是一部“打补丁史”**：SGD+Momentum（统一尺子）→ AdaGrad（按历史平方和缩步，但后期步长趋零死机）→ RMSProp（改滑动平均忘旧账）→ Adam（融合动量 $m$ + 自适应 $s$ + 初期偏差修正）→ **AdamW（把 Weight Decay 彻底拆出去，今日绝对主力！）**。
+- **训练 7B 模型静态就要吃掉 112 GB 显存**：BF16 权重(2B) + BF16 梯度(2B) + FP32 主权重(4B) + FP32 一阶动量 $m$(4B) + FP32 二阶动量 $s$(4B) = **16 字节/参数**！
+- **2025–2026 前沿彩蛋 Muon**：不再把二维权重矩阵当成一堆孤立散点逐个缩放，而是把动量矩阵整体近似“正交化”（拉平各方向奇异值），既省一半状态显存又收敛更快！
+- **学习率调度三部曲**：先 **Warmup（热身 1%–5%）** 防开局炸飞 → 中间维持高学习率快速探路 → 结尾 **Decay（退火）** 丝滑沉底；现代万亿 Token 预训练爱用 **WSD 梯形调度**，因为稳定期想停随时能拉分支退火出炉！
+
+---
+
+## 一、五代优化器演进：为什么我们需要“每人一把专属尺子”？
+
+**本节导读：跟着图 1 上半部分从左往右看，每一代新优化器都只干了一件事——精准修补上一代在真实训练里踩过的那个坑。**
+
+<figure>
+  <img src="/paper-radar/images/learn/08-adaptive-optimizers-adamw-and-lr-schedules/adaptive-optimizers-evolution-and-memory.svg" alt="五代优化器演进图谱、混合精度 AdamW 16 字节显存账本与 Muon 矩阵正交化直觉" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：上排串联 SGD+Momentum → AdaGrad → RMSProp → Adam → AdamW 五代关键公式与补丁动机；左下拆解标准 BF16+FP32 混合精度 AdamW 的 16 字节/参数显存账本；右下用大白话展示前沿 Muon 与 AdamW 的核心差别。</figcaption>
+</figure>
+
+**怎么看懂图 1 上排的接力棒**：
+1. **AdaGrad（2011）**：把每个参数过去所有的梯度平方**全部加进存钱罐 $G$**，更新时除以 $\sqrt{G + \varepsilon}$。出现越多的常见参数 $G$ 越大、步长越小；罕见参数 $G$ 小、步长相对大。**短板**：存钱罐只进不出，训久了 $G \to \infty$，步长缩到近乎 `0`，模型提前“脑死亡”。
+2. **RMSProp（2012）**：把“死攒总和”改成“**会遗忘的指数滑动平均**” $s_t = \beta_2 s_{t-1} + (1 - \beta_2) g_t^2$（通常 $\beta_2 = 0.999$ 或 `0.95`），只记住最近一段时间的波动大小，再也不会提前死机！
+3. **Adam（2014）**：**一箭双雕**——同时保留 Momentum 的一阶速度 $m_t$（管**方向惯性**）和 RMSProp 的二阶波动 $s_t$（管**专属步长**），再加一个超级贴心的“初期偏差修正”（解决第 1 步从 `0` 起步偏小的问题）。
+4. **AdamW（2017，今日绝对主力）**：Loshchilov 与 Hutter 发现，传统 L2 正则化把 $\lambda\theta$ 硬塞进梯度 $g$ 里，会被 Adam 自己的除数 $\sqrt{\hat{s}}$ 悄悄打折——**该缩小权重的时候没缩够**！于是 **AdamW 直接把 Weight Decay（权重衰减）单独拆成一行**：
+   $$
+   \begin{aligned}
+   m_t &= \beta_1 m_{t-1} + (1 - \beta_1)\, g_t, \qquad \hat{m}_t = \frac{m_t}{1 - \beta_1^t} \\
+   s_t &= \beta_2 s_{t-1} + (1 - \beta_2)\, g_t^2, \qquad \hat{s}_t = \frac{s_t}{1 - \beta_2^t} \\
+   \theta_t &= \underbrace{(1 - \eta \lambda)\,\theta_{t-1}}_{\text{解耦权重衰减}} \;-\; \eta \cdot \frac{\hat{m}_t}{\sqrt{\hat{s}_t} + \varepsilon}
+   \end{aligned}
+   $$
+   记住大模型训练常见的一组默认甜点超参：$\beta_1 = 0.9,\; \beta_2 = 0.95,\; \varepsilon = 10^{-8},\; \lambda = 0.1$。
+
+---
+
+## 二、小数字手算 1 步 AdamW（打破“黑盒恐惧”！）
+
+**本节导读：亲手代数字算完第 1 步（$t = 1$），你就会瞬间明白为什么偏差修正（Bias Correction）这么妙——它直接把第 1 步变成了“先看清符号迈出整整一倍 $\eta$”。**
+
+设某个参数的当前值 $\theta_0 = 2.0$，第 1 步梯度 $g_1 = 0.5$，初值 $m_0 = 0,\; s_0 = 0$，超参 $\beta_1 = 0.9,\; \beta_2 = 0.99,\; \eta = 0.01,\; \lambda = 0.1,\; \varepsilon = 10^{-8}$：
+
+1. **算一阶动量 $m_1$ 并修正**：
+   $$
+   m_1 = 0.9 \times 0 + 0.1 \times 0.5 = 0.05 \quad\Longrightarrow\quad \hat{m}_1 = \frac{0.05}{1 - 0.9^1} = \mathbf{0.50}
+   $$
+2. **算二阶波动 $s_1$ 并修正**：
+   $$
+   s_1 = 0.99 \times 0 + 0.01 \times 0.5^2 = 0.0025 \quad\Longrightarrow\quad \hat{s}_1 = \frac{0.0025}{1 - 0.99^1} = \mathbf{0.25}
+   $$
+3. **带入 AdamW 最终更新**：
+   $$
+   \theta_1 = (1 - 0.01 \times 0.1)\times 2.0 - 0.01 \times \frac{0.50}{\sqrt{0.25} + 10^{-8}} = 1.998 - 0.01 \times 1.0 = \mathbf{1.988}
+   $$
+
+> **一眼看穿一个神奇规律**：不加偏差修正时，$m_1 = 0.05$、$s_1 = 0.0025$ 都是被“零初值”严重拉低的假数；加上偏差修正后，$\hat{m}_1 / \sqrt{\hat{s}_1} \approx \mathbf{+1.0}$（也就是梯度符号），保证第一步大小刚好在 $\eta$ 附近，**不管初始梯度是 `0.001` 还是 `1000`，都不会一步乱飞！**
+
+---
+
+## 三、工程师必背显存账本：为什么训练 7B 模型静态就要 112 GB？
+
+**本节导读：看懂图 1 左下角那条彩色横条，以后别人说“我单张 80GB H100 跑不动 7B 全参微调”，你 1 秒钟就能在脑海里帮他把账算明白。**
+
+在现代大模型常用的 **BF16 + FP32 混合精度训练** 中，每 **1 个参数** 都要在显存里同时养 5 份数据：
+1. **BF16 模型权重**：`2 字节`（前向/反向高速矩阵乘）；
+2. **BF16 梯度**：`2 字节`（反向传播算出）；
+3. **FP32 主权重拷贝（Master Weights）**：`4 字节`（防止 `0.00001` 这么小的更新量在低精度 BF16 里被四舍五入吞掉！）；
+4. **FP32 一阶动量 $m$**：`4 字节`；
+5. **FP32 二阶动量 $s$**：`4 字节`。
+
+加起来正好：**$2 + 2 + 4 + 4 + 4 = \mathbf{16\text{ 字节 / 参数}}$**！
+- **7B（70 亿）模型**光存静态参数和优化器状态（还**没算**中间激活值与 KV！）：$7 \times 16 = \mathbf{112\text{ GB}}$！
+- **70B 模型**：光静态状态就高达 **$1.12\text{ TB}$**——这就是为什么工业界必须动用 ZeRO 分片、FSDP、LoRA 或者更省状态的优化器。
+
+---
+
+## 四、2025–2026 前沿彩蛋：Muon 在做什么？
+
+**本节导读：不用急着背矩阵微分，先用一句话记住 Muon 为什么会在 2025–2026 的最新开源大模型（如 Sage-NCP、Kimi 系列等）里频频亮相。**
+
+看图 1 右下角：**AdamW** 把一层线性权重矩阵 $W$ 当成几百万个“互不相干的小数字”，**逐个元素**除以自己的 $\sqrt{s}$；而 **Muon** 把整个二维权重矩阵的动量 $M$ 当成一个**整体几何变换**，通过几步轻量的 Newton-Schulz 迭代把它近似“**正交化**”（把大小悬殊的奇异值全部拉平到 `1` 附近）。
+- **两大实在好处**：① 不再让梯度更新全挤在少数主方向上，实测 2D 隐藏权重收敛更快；② 只需要存一份动量状态，**省掉了二阶状态 $s$ 的显存**！
+- **常见混搭习惯**：工程里一般用 **Muon 训 2D 隐藏线性层**，而 Embedding / LM Head / Norm 这些非 2D 或词表层仍交回老实可靠的 **AdamW**。
+
+---
+
+## 五、学习率调度三部曲：Warmup、Cosine 与 WSD 梯形退火
+
+**本节导读：同样一个优化器，“前期迈大步、后期迈小步”能直接拉开一大截最终 Loss。图 2 一眼对比经典 Cosine 与现代万亿 Token 预训练标配 WSD。**
+
+<figure>
+  <img src="/paper-radar/images/learn/08-adaptive-optimizers-adamw-and-lr-schedules/lr-schedules-warmup-cosine-wsd.svg" alt="Warmup + Cosine 余弦退火与现代 WSD 梯形学习率调度曲线及三段原理对比" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：上排对比经典 Warmup+Cosine（5% 预热 + 余弦衰减至 0.1× 峰值）与现代 WSD 梯形调度（5% 预热 + 75% 稳定高学习率 + 20% 1−√u 退火）；下排用三张卡片讲清每一段的工程动机。</figcaption>
+</figure>
+
+**怎么看懂图 2 的工程杀手锏**：
+1. **Warmup（预热，前 1%–5% 步数）**：刚开训时参数是随机的、Adam 的二阶估计 $s$ 也只见过极少样本、方差极大；先从 `0` 线性爬坡到峰值学习率 $\eta_{\max}$，防止开局一脚把注意力权重踹飞。
+2. **Decay（退火收尾）**：高学习率方便初期跨越大山找好盆地，但快到谷底时步子太大只会在碗底晃悠；末尾把 $\eta$ 降到峰值的 `1%–10%`，模型才能丝滑沉入盆底。
+3. **为什么 WSD（Warmup–Stable–Decay）成了现代预训练新宠？**：经典 Cosine 必须提前定死总步数 $T$（“我就训 10 万步”），万一算力批多了想继续续训 5 万步就尴尬了；而 **WSD 的稳定平台期可以无限续杯**——每隔 1T Token 随时拉一条轻量分支退火 10%–20% 步数，就能产出一个满分检查点发版！
+
+---
+
+## 六、动手试试：18 行 PyTorch 体验 AdamW + Warmup/Cosine 调度
+
+```python
+import math, torch
+
+# 创建一个需要优化的小模型和 AdamW 优化器（经典大模型甜点参数）
+model = torch.nn.Linear(16, 4)
+opt = torch.optim.AdamW(model.parameters(), lr=3e-4, betas=(0.9, 0.95), weight_decay=0.1)
+
+# 手写最简洁的 Warmup + Cosine 学习率调度器（共 100 步，前 10 步预热）
+total_steps, warmup = 100, 10
+def lr_lambda(step):
+    if step < warmup:
+        return (step + 1) / warmup                      # 线性预热: 0.1 -> 1.0
+    prog = (step - warmup) / (total_steps - warmup)
+    return 0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * prog))  # 余弦衰减至 0.1x
+
+sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_lambda)
+x, y = torch.randn(8, 16), torch.randn(8, 4)
+
+for step in range(total_steps):
+    opt.zero_grad()
+    loss = torch.nn.functional.mse_loss(model(x), y)
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)  # 保险丝：梯度裁剪
+    opt.step()
+    sched.step()                                             # 每步更新一次学习率
+
+print(f"结束 Loss={loss.item():.4f}, 末尾 LR={sched.get_last_lr()[0]:.6f}")
+```
+
+---
+
+## 七、自测思考题（点击展开参考答案）
+
+<details class="thought-question">
+<summary>Q1：为什么 AdaGrad 训练到后期经常“学不动”，而 RMSProp 只改了一行公式就治好了它？</summary>
+<div class="thought-answer">
+AdaGrad 用的是 <strong>累加总和</strong> <code>G ← G + g²</code>，历史平方只增不减，越往后分母 <code>√G</code> 越大，等价于强行把学习率一路缩到接近 0；RMSProp 把它改成了 <strong>指数滑动平均</strong> <code>s ← β₂s + (1−β₂)g²</code>，会自动慢慢忘掉很久以前的旧大梯度，只按近期波动动态调整步长，所以再也不会提前死机！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q2：AdamW 相比原始 Adam 到底改了哪一个地方？为什么这一改在大模型里这么重要？</summary>
+<div class="thought-answer">
+它把 <strong>Weight Decay（权重衰减）从梯度内部拆出来，直接乘在参数上</strong>：<code>θ ← (1−ηλ)θ − η·m̂/(√ŝ+ε)</code>。在老版 Adam+L2 里，惩罚项 <code>λθ</code> 被混进梯度后会被除数 <code>√ŝ</code> 一起缩放——梯度变动剧烈的权重反而被衰减得不够！解耦之后，所有权重都能享受到真正均匀、可控的正则化收缩，泛化稳定度大幅提升。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q3：按 16 字节/参数的混合精度 AdamW 显存账本，一颗 14B 参数的大模型光存静态参数+优化器就需要多少 GB 显存？一张 80GB H100 放得下吗？</summary>
+<div class="thought-answer">
+直接做乘法：<code>14 × 16 = 224 GB</code>！这还没算前向激活值、KV 缓存和临时显存碎片。所以单张 80GB H100 远远放不下 14B 全参混合精度 AdamW 训练，必须至少用多卡 ZeRO/FSDP 分片，或者改用 LoRA / QLoRA 等只存少量可训练参数状态的微调方案。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q4：你正在预训练一颗未知终点的超大模型，老板今天说先训 2T Token，下个月可能会加预算到 5T。选纯 Cosine 还是 WSD 梯形调度？为什么？</summary>
+<div class="thought-answer">
+果断选 <strong>WSD（Warmup–Stable–Decay）</strong>！纯 Cosine 的学习率已经按 2T 提前降到了谷底，下个月强行接着训 3T 要么步长太小学不动、要么重新拉高学习率震坏权重；而 WSD 一直在平台期保持高学习率，想发 2T 版就临时分叉退火 10%–20% 步数，主干原封不动继续稳稳往 5T 冲，省下海量重复烧卡钱！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q5：Muon 优化器通常只用在 Transformer 的二维线性层上，为什么不把 Embedding 词嵌入表和 RMSNorm 缩放向量也一股脑丢给 Muon？</summary>
+<div class="thought-answer">
+Muon 的绝活是对 <strong>二维矩阵的动量做近似正交化</strong>（拉平矩阵各输出/输入方向的奇异值）。而 RMSNorm 缩放参数本来就是一维向量，根本没法做矩阵正交化；词嵌入表虽然是二维 <code>[V, d]</code>，但每一步只有极少数出现的词行有非零梯度，矩阵极其稀疏且各行语义独立，强行做全局正交化反而会把不相关词的向量搅在一起——所以最稳妥的做法仍是“<strong>2D 隐藏权重用 Muon，其余层用 AdamW</strong>”。
+</div>
+</details>
+
+---
+
+**阶段一通关恭喜！** 到这里为止，你已经圆满打通了 **「Stage 01 · 深度学习数学地基」全部 8 讲**（从张量几何、矩阵乘法、SVD、矩阵求导，到熵/交叉熵、KL 散度、梯度地形与 AdamW/Muon 优化器）！下次日更我们将正式迈入 **「Stage 02 · 神经网络与深度学习核心机制」**，从 **第 09 讲（MLP 与 SwiGLU 激活函数）** 和 **第 10 讲（反向传播手算推演）** 开始把大模型的积木一块块亲手搭起来！
