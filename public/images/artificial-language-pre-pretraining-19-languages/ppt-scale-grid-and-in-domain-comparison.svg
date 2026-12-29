@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="低资源预-预训练的窄窗效应与 19 语种逐语种对比">
+  <rect x="0.0" y="0.0" width="1600.0" height="900.0" fill="#f8fafc"/>
+  <rect x="40.0" y="22.0" width="1520.0" height="82.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40.0" y="22.0" width="8.0" height="82.0" rx="4" fill="#2563eb"/>
+  <text x="68.0" y="58.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22.5" font-weight="700" fill="#0f172a">低资源预-预训练的“窄窗效应”：仅 124M/100MB 见效，且全面弱于同域文本</text>
+  <text x="68.0" y="87.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#475569">左：2×2 模型规模 × 数据规模下的 19 语种均值对比（Fig 1 &amp; 4）；右：124M / 100MB 下全部 19 种语言 Loss 降幅与 ΔBLiMP（Table 7）</text>
+  <rect x="40.0" y="122.0" width="750.0" height="738.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">一、RQ1：模型与语料规模的 2×2 交叉消融（19 语种 × 3 种子）</text>
+  <line x1="58.0" y1="168.0" x2="772.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="596.0" y="134.0" width="176.0" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="684.0" y="150.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#2563eb">Fig 1, 4 &amp; Table 6–7</text>
+  <rect x="62.0" y="184.0" width="14.0" height="12.0" rx="3" fill="#2563eb"/>
+  <text x="82.0" y="194.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2563eb">k-Shuffle Dyck (500 步形式语言)</text>
+  <rect x="318.0" y="184.0" width="14.0" height="12.0" rx="3" fill="#0d9488"/>
+  <text x="338.0" y="194.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0d9488">In-Domain (500 步同域未见文本，≈8.2M tok)</text>
+  <text x="62.0" y="222.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">1A. 19 语种平均验证 Loss 降幅 LR = (1 − L_PPT / L_base) × 100（%）</text>
+  <rect x="94.0" y="236.0" width="670.0" height="212.0" rx="8" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="94.0" y1="430.0" x2="764.0" y2="430.0" stroke="#334155" stroke-width="1.2"/>
+  <text x="86.0" y="434.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">0.0%</text>
+  <line x1="94.0" y1="399.3" x2="764.0" y2="399.3" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86.0" y="403.3" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">0.5%</text>
+  <line x1="94.0" y1="368.6" x2="764.0" y2="368.6" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86.0" y="372.6" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">1.0%</text>
+  <line x1="94.0" y1="337.9" x2="764.0" y2="337.9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86.0" y="341.9" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">1.5%</text>
+  <line x1="94.0" y1="307.2" x2="764.0" y2="307.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86.0" y="311.2" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">2.0%</text>
+  <line x1="94.0" y1="276.6" x2="764.0" y2="276.6" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86.0" y="280.6" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">2.5%</text>
+  <rect x="129.8" y="417.7" width="44.0" height="12.3" rx="4" fill="#2563eb"/>
+  <text x="151.8" y="412.7" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#2563eb">+0.20%</text>
+  <rect x="181.8" y="361.3" width="44.0" height="68.7" rx="4" fill="#0d9488"/>
+  <text x="203.8" y="356.3" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0d9488">+1.12%</text>
+  <text x="177.8" y="466.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">39M · 10MB</text>
+  <text x="177.8" y="481.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="400" fill="#64748b">≈2.2M tok</text>
+  <rect x="297.2" y="421.4" width="44.0" height="8.6" rx="4" fill="#2563eb"/>
+  <text x="319.2" y="416.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#2563eb">+0.14%</text>
+  <rect x="349.2" y="388.3" width="44.0" height="41.7" rx="4" fill="#0d9488"/>
+  <text x="371.2" y="383.3" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0d9488">+0.68%</text>
+  <text x="345.2" y="466.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">39M · 100MB</text>
+  <text x="345.2" y="481.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="400" fill="#64748b">≈22M tok</text>
+  <rect x="464.8" y="427.5" width="44.0" height="3.0" rx="4" fill="#2563eb"/>
+  <text x="486.8" y="422.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#2563eb">+0.04%</text>
+  <rect x="516.8" y="305.4" width="44.0" height="124.6" rx="4" fill="#0d9488"/>
+  <text x="538.8" y="300.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0d9488">+2.03%</text>
+  <text x="512.8" y="466.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">124M · 10MB</text>
+  <text x="512.8" y="481.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="400" fill="#64748b">≈2.2M tok</text>
+  <rect x="614.2" y="242.0" width="132.0" height="200.0" rx="6" fill="#dbeafe" fill-opacity="0.45"/>
+  <rect x="632.2" y="362.5" width="44.0" height="67.5" rx="4" fill="#2563eb"/>
+  <text x="654.2" y="357.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#2563eb">+1.10%</text>
+  <rect x="684.2" y="280.2" width="44.0" height="149.8" rx="4" fill="#0d9488"/>
+  <text x="706.2" y="275.2" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0d9488">+2.44%</text>
+  <text x="680.2" y="466.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#2563eb">124M · 100MB</text>
+  <text x="680.2" y="481.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="400" fill="#2563eb">≈22M tok ★</text>
+  <line x1="60.0" y1="494.0" x2="770.0" y2="494.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="62.0" y="520.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">1B. 19 语种平均语言专属 BLiMP 语法准确率变化 ΔBLiMP（百分点 pp）</text>
+  <rect x="94.0" y="534.0" width="670.0" height="210.0" rx="8" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="94.0" y1="710.0" x2="764.0" y2="710.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86.0" y="714.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">-0.5</text>
+  <line x1="94.0" y1="680.0" x2="764.0" y2="680.0" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="86.0" y="684.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">0.0</text>
+  <line x1="94.0" y1="650.0" x2="764.0" y2="650.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86.0" y="654.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">+0.5</text>
+  <line x1="94.0" y1="620.0" x2="764.0" y2="620.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86.0" y="624.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">+1.0</text>
+  <line x1="94.0" y1="590.0" x2="764.0" y2="590.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86.0" y="594.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">+1.5</text>
+  <line x1="94.0" y1="560.0" x2="764.0" y2="560.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="86.0" y="564.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">+2.0</text>
+  <rect x="129.8" y="679.4" width="44.0" height="3.0" rx="4" fill="#2563eb"/>
+  <text x="151.8" y="674.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#2563eb">+0.01</text>
+  <rect x="181.8" y="634.4" width="44.0" height="45.6" rx="4" fill="#0d9488"/>
+  <text x="203.8" y="629.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0d9488">+0.76</text>
+  <text x="177.8" y="762.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">39M · 10MB</text>
+  <text x="177.8" y="777.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="400" fill="#64748b">≈2.2M tok</text>
+  <rect x="297.2" y="680.0" width="44.0" height="6.0" rx="4" fill="#dc2626"/>
+  <text x="319.2" y="698.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#dc2626">-0.10</text>
+  <rect x="349.2" y="657.2" width="44.0" height="22.8" rx="4" fill="#0d9488"/>
+  <text x="371.2" y="652.2" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0d9488">+0.38</text>
+  <text x="345.2" y="762.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">39M · 100MB</text>
+  <text x="345.2" y="777.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="400" fill="#64748b">≈22M tok</text>
+  <rect x="464.8" y="680.0" width="44.0" height="25.8" rx="4" fill="#dc2626"/>
+  <text x="486.8" y="717.8" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#dc2626">-0.43</text>
+  <rect x="516.8" y="575.0" width="44.0" height="105.0" rx="4" fill="#0d9488"/>
+  <text x="538.8" y="570.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0d9488">+1.75</text>
+  <text x="512.8" y="762.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">124M · 10MB</text>
+  <text x="512.8" y="777.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="400" fill="#64748b">≈2.2M tok</text>
+  <rect x="632.2" y="668.6" width="44.0" height="11.4" rx="4" fill="#2563eb"/>
+  <text x="654.2" y="663.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#2563eb">+0.19</text>
+  <rect x="684.2" y="639.2" width="44.0" height="40.8" rx="4" fill="#0d9488"/>
+  <text x="706.2" y="634.2" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0d9488">+0.68</text>
+  <text x="680.2" y="762.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">124M · 100MB</text>
+  <text x="680.2" y="777.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="400" fill="#64748b">≈22M tok ★</text>
+  <rect x="60.0" y="796.0" width="710.0" height="48.0" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+  <text x="76.0" y="817.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#78350f">核心警示：39M 模型或 10MB 极低语料下，k-Shuffle Dyck 几乎完全失效（124M/10MB 半数语种反退步）；</text>
+  <text x="76.0" y="835.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#92400e">即便在 124M/100MB 唯一有效档，Loss 降幅仅 +1.10%、ΔBLiMP 仅 +0.19 pp，仍明显弱于同域文本。</text>
+  <rect x="810.0" y="122.0" width="750.0" height="738.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="830.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">二、124M / 100MB 下全部 19 种语言逐语种对比</text>
+  <line x1="828.0" y1="168.0" x2="1542.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1350.8" y="134.0" width="191.2" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1446.4" y="150.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0d9488">Table 7 · 按 Dyck LR 降序</text>
+  <text x="970.0" y="194.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#475569">语种 (19 种)</text>
+  <text x="986.0" y="194.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#475569">Loss 降幅 LR (%)：蓝=Dyck  青=同域文本</text>
+  <text x="1488.0" y="194.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#475569">Dyck ΔBLiMP</text>
+  <rect x="978.0" y="206.0" width="444.0" height="608.0" rx="8" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="978.0" y1="206.0" x2="978.0" y2="814.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="978.0" y="830.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">0%</text>
+  <line x1="1055.1" y1="206.0" x2="1055.1" y2="814.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1055.1" y="830.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">1%</text>
+  <line x1="1132.2" y1="206.0" x2="1132.2" y2="814.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1132.2" y="830.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">2%</text>
+  <line x1="1209.3" y1="206.0" x2="1209.3" y2="814.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1209.3" y="830.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">3%</text>
+  <line x1="1286.4" y1="206.0" x2="1286.4" y2="814.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1286.4" y="830.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">4%</text>
+  <line x1="1363.5" y1="206.0" x2="1363.5" y2="814.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1363.5" y="830.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">5%</text>
+  <text x="968.0" y="226.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#0f172a">俄语 Russian</text>
+  <rect x="978.0" y="212.0" width="362.3" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="1344.3" y="219.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">4.7</text>
+  <rect x="978.0" y="223.0" width="393.2" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1375.2" y="231.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">5.1</text>
+  <rect x="1436.0" y="212.5" width="104.0" height="19.0" rx="4" fill="#d1fae5"/>
+  <text x="1488.0" y="226.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#059669">+1.9±0.4</text>
+  <rect x="979.0" y="238.0" width="442.0" height="32.0" fill="#ffffff" fill-opacity="0.55"/>
+  <text x="968.0" y="258.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">希伯来语 Hebrew</text>
+  <rect x="978.0" y="244.0" width="185.0" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="1167.0" y="251.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">2.4</text>
+  <rect x="978.0" y="255.0" width="246.7" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1228.7" y="263.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">3.2</text>
+  <text x="1488.0" y="258.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">+0.2±2.1</text>
+  <text x="968.0" y="290.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#0f172a">日语 Japanese</text>
+  <rect x="978.0" y="276.0" width="169.6" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="1151.6" y="283.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">2.2</text>
+  <rect x="978.0" y="287.0" width="177.3" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1159.3" y="295.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">2.3</text>
+  <rect x="1436.0" y="276.5" width="104.0" height="19.0" rx="4" fill="#d1fae5"/>
+  <text x="1488.0" y="290.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#059669">+1.9±0.5</text>
+  <rect x="979.0" y="302.0" width="442.0" height="32.0" fill="#ffffff" fill-opacity="0.55"/>
+  <text x="968.0" y="322.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">荷兰语 Dutch</text>
+  <rect x="978.0" y="308.0" width="161.9" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="1143.9" y="315.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">2.1</text>
+  <rect x="978.0" y="319.0" width="316.1" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1298.1" y="327.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">4.1</text>
+  <text x="1488.0" y="322.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">-0.0±0.3</text>
+  <text x="968.0" y="354.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">泰米尔语 Tamil</text>
+  <rect x="978.0" y="340.0" width="138.8" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="1120.8" y="347.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">1.8</text>
+  <rect x="978.0" y="351.0" width="215.9" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1197.9" y="359.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">2.8</text>
+  <text x="1488.0" y="354.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#dc2626">-0.7±3.0</text>
+  <rect x="979.0" y="366.0" width="442.0" height="32.0" fill="#ffffff" fill-opacity="0.55"/>
+  <text x="968.0" y="386.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">巴斯克语 Basque</text>
+  <rect x="978.0" y="372.0" width="131.1" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="1113.1" y="379.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">1.7</text>
+  <rect x="978.0" y="383.0" width="277.5" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1259.5" y="391.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">3.6</text>
+  <text x="1488.0" y="386.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">+0.7±2.4</text>
+  <text x="968.0" y="418.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">英语 English</text>
+  <rect x="978.0" y="404.0" width="69.4" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="1051.4" y="411.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">0.9</text>
+  <rect x="978.0" y="415.0" width="185.0" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1167.0" y="423.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">2.4</text>
+  <text x="1488.0" y="418.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">+0.4±0.8</text>
+  <rect x="979.0" y="430.0" width="442.0" height="32.0" fill="#ffffff" fill-opacity="0.55"/>
+  <text x="968.0" y="450.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">印地语 Hindi</text>
+  <rect x="978.0" y="436.0" width="61.7" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="1043.7" y="443.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">0.8</text>
+  <rect x="978.0" y="447.0" width="161.9" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1143.9" y="455.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">2.1</text>
+  <text x="1488.0" y="450.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">-0.3±1.6</text>
+  <text x="968.0" y="482.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">乌尔都语 Urdu</text>
+  <rect x="978.0" y="468.0" width="61.7" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="1043.7" y="475.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">0.8</text>
+  <rect x="978.0" y="479.0" width="208.1" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1190.1" y="487.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">2.7</text>
+  <text x="1488.0" y="482.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">+0.1±0.1</text>
+  <rect x="979.0" y="494.0" width="442.0" height="32.0" fill="#ffffff" fill-opacity="0.55"/>
+  <text x="968.0" y="514.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">阿拉伯语 Arabic</text>
+  <rect x="978.0" y="500.0" width="46.3" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="1028.3" y="507.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">0.6</text>
+  <rect x="978.0" y="511.0" width="192.7" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1174.7" y="519.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">2.5</text>
+  <text x="1488.0" y="514.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">-0.1±0.3</text>
+  <text x="968.0" y="546.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">瑞典语 Swedish</text>
+  <rect x="978.0" y="532.0" width="46.3" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="1028.3" y="539.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">0.6</text>
+  <rect x="978.0" y="543.0" width="154.2" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1136.2" y="551.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">2.0</text>
+  <text x="1488.0" y="546.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">+0.2±1.6</text>
+  <rect x="979.0" y="558.0" width="442.0" height="32.0" fill="#ffffff" fill-opacity="0.55"/>
+  <text x="968.0" y="578.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">意大利语 Italian</text>
+  <rect x="978.0" y="564.0" width="38.5" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="1020.5" y="571.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">0.5</text>
+  <rect x="978.0" y="575.0" width="146.5" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1128.5" y="583.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">1.9</text>
+  <rect x="1436.0" y="564.5" width="104.0" height="19.0" rx="4" fill="#fee2e2"/>
+  <text x="1488.0" y="578.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#dc2626">-1.0±2.3</text>
+  <text x="968.0" y="610.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">印尼语 Indonesian</text>
+  <rect x="978.0" y="596.0" width="30.8" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="1012.8" y="603.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">0.4</text>
+  <rect x="978.0" y="607.0" width="123.3" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1105.3" y="615.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">1.6</text>
+  <text x="1488.0" y="610.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">+0.4±3.9</text>
+  <rect x="979.0" y="622.0" width="442.0" height="32.0" fill="#ffffff" fill-opacity="0.55"/>
+  <text x="968.0" y="642.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">斯瓦希里语 Swahili</text>
+  <rect x="978.0" y="628.0" width="30.8" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="1012.8" y="635.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">0.4</text>
+  <rect x="978.0" y="639.0" width="131.1" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1113.1" y="647.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">1.7</text>
+  <text x="1488.0" y="642.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">+0.3±0.7</text>
+  <text x="968.0" y="674.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#2563eb">挪威语 Norwegian*</text>
+  <rect x="978.0" y="660.0" width="30.8" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="1012.8" y="667.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">0.4</text>
+  <rect x="978.0" y="671.0" width="15.4" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="997.4" y="679.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">0.2</text>
+  <text x="1488.0" y="674.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">+0.2±0.1</text>
+  <rect x="979.0" y="686.0" width="442.0" height="32.0" fill="#ffffff" fill-opacity="0.55"/>
+  <text x="968.0" y="706.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">冰岛语 Icelandic</text>
+  <rect x="978.0" y="692.0" width="23.1" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="1005.1" y="699.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">0.3</text>
+  <rect x="978.0" y="703.0" width="146.5" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1128.5" y="711.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">1.9</text>
+  <text x="1488.0" y="706.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">+0.2±2.2</text>
+  <text x="968.0" y="738.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">汉语 Chinese</text>
+  <rect x="978.0" y="724.0" width="15.4" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="997.4" y="731.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">0.2</text>
+  <rect x="978.0" y="735.0" width="200.4" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1182.4" y="743.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">2.6</text>
+  <text x="1488.0" y="738.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">+0.4±1.2</text>
+  <rect x="979.0" y="750.0" width="442.0" height="32.0" fill="#ffffff" fill-opacity="0.55"/>
+  <text x="968.0" y="770.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#0f172a">土耳其语 Turkish</text>
+  <rect x="978.0" y="756.0" width="7.7" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="989.7" y="763.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">0.1</text>
+  <rect x="978.0" y="767.0" width="146.5" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1128.5" y="775.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">1.9</text>
+  <rect x="1436.0" y="756.5" width="104.0" height="19.0" rx="4" fill="#fee2e2"/>
+  <text x="1488.0" y="770.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#dc2626">-1.2±0.5</text>
+  <text x="968.0" y="802.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">丹麦语 Danish</text>
+  <rect x="978.0" y="788.0" width="7.7" height="9.0" rx="2" fill="#2563eb"/>
+  <text x="989.7" y="795.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#2563eb">0.1</text>
+  <rect x="978.0" y="799.0" width="138.8" height="9.0" rx="2" fill="#0d9488"/>
+  <text x="1120.8" y="807.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#0d9488">1.8</text>
+  <text x="1488.0" y="802.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">+0.1±0.3</text>
+  <text x="830.0" y="848.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#475569">*注：挪威语（0.4% vs 0.2%）是全部 19 种语言中唯一 Dyck Loss 降幅高于同域文本的语种；仅俄语与日语 ΔBLiMP 达 +1.9 pp。</text>
+  <text x="40.0" y="884.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#64748b">数据来源：Padovani et al., Limited Benefits of Artificial Language Pre-pretraining in Low-Resource Settings (arXiv:2612.42366, 2026-12-25) Fig 1, 4 &amp; Table 6–7.</text>
+</svg>

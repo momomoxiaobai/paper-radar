@@ -1,0 +1,269 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-29T08:30:00+08:00
+title: "单样本先知不等式的最优 1/2 破局：二分图与一般图顶点到达匹配及 XOS 组合拍卖的紧界统一解"
+featured: false
+draft: false
+category: classic-algorithms
+tags:
+  - 算法重访
+  - 先知不等式
+  - 在线匹配
+  - 组合拍卖
+  - 伯努利工厂
+  - classic-algorithms
+description: "仅用每个未知分布的 1 个独立样本，就能在在线带权匹配与 XOS 组合拍卖上追平“全知先验分布”的理论最优竞争比 1/2 吗？Haim Kaplan 与 David Naori（arXiv:2612.42074）在更强的双面模型下给出极为优雅的肯定回答：每轮对已到达顶点重抛硬币替换模型随机性、对未到达样本后缀做条件化以召唤单一辅助匹配 M_aux，再用期望至多 1 次额外求解的伯努利赛跑精确生成接受硬币——一举将二分图匹配（1/5.83）、一般图顶点到达与 XOS 组合拍卖（1/10.39）全部推进至紧界 1/2，并在附录 A 公开勘误了自身 SODA 2022 论文 2/5 上界证明中的条件概率漏洞。"
+paper:
+  title: "Optimal Single-Sample Prophet Inequalities for Matching with Vertex Arrivals and Combinatorial Auctions with XOS Valuations"
+  authors:
+    - Haim Kaplan
+    - David Naori
+  venue: "arXiv (arXiv:2612.42074v1 [cs.GT], 2026-12-25)"
+  paperUrl: https://arxiv.org/abs/2612.42074
+  pdfUrl: https://arxiv.org/pdf/2612.42074
+  score: 94
+  scoreNote: "极其纯粹且极具震撼力的理论计算机科学突破：用一套仅十余行伪代码的“历史重抛硬币 + 样本后缀条件化 + 辅助匹配/LP + 伯努利赛跑”统一框架，把单样本先知匹配（此前 1/5.83）与 XOS 组合拍卖（此前 1/10.39）双双直接打到不可再优的 1/2 紧界，且在附录坦诚复盘并定位了作者自己 SODA 2022 论文 2/5 上界证明中的条件概率漏洞，学术品味拉满。"
+---
+
+> [!NOTE]
+> 本文基于 arXiv 一手全文（[arXiv:2612.42074v1](https://arxiv.org/abs/2612.42074)，2026-12-25 提交，25 页，Haim Kaplan &amp; David Naori，特拉维夫大学）撰写。本文为纯理论算法论文，无随附代码仓库。
+
+## 结论先行：30 秒看懂全文核心要点
+
+1. **终结两大长期悬案，单样本直抵理论紧界 $1/2$**：在对抗者于抽样前固定到达顺序（**realization-oblivious adversary**，且算法事先不知道该顺序）的前提下，每项未知分布只需给出 **1 个独立样本**，即可在以下三个核心问题上全部达到与“已知完整分布”相同的最优竞争比 **$1/2$**：
+   - **二分图单侧顶点到达在线带权匹配**（Section 2）：从此前最佳 $\approx 1/5.83$（[KNR22]）与独立边权 $1/8$（[CDF+22]）一跃直达 **$1/2$-概率竞争性**（Theorem 2.4）；
+   - **一般无向图顶点到达在线带权匹配**（Section 3）：**一字不改沿用同一算法**，追平全知分布下的最优 $1/2$ 界（[EFGT22]，Theorem 3.1）；
+   - **XOS 估值在线组合拍卖**（Section 4）：从首个常数 $1/576$（[DKL+24]）和近期 $1/10.39$（[CD26b]）直接跃升至紧界 **$1/2$**，且相对离线**配置 LP（Configuration LP）** 最优值成立（Theorem 4.3），需需求预言机（Demand Oracle）即可期望多项式时间运行。由于 Cristi 与 Zhang [CZ26] 刚证明次可加（Subadditive）估值即使全知分布也无法达 $1/2$，XOS 已是 $1/2$ 紧界能触及的最广估值类。
+2. **核心技法仅靠两步巧思**：面对“复用单样本导致跨轮强耦合”的死结，算法在第 $i$ 轮构造离线实例 $x$ 时，① 对所有**已到达**顶点 $v_1,\dots,v_{i-1}$ 各自**重抛一枚全新公平硬币**在已知两面 $\{S_j, W_j\}$ 间二选一；② 定义接受概率 $\frac{1}{2(1-P_r)}$ 时显式对**当前及未来样本后缀 $S_{\ge i}$ 条件化**。这一操作同时换来**当前候选边与历史占用条件独立**以及**所有历史轮匹配 $M_1,\dots,M_{i-1}$ 与同一辅助匹配 $M_{\mathrm{aux}}$ 同分布**两条神迹，直接锁死占用率 $P_r \le 1/2$。
+3. **免指数枚举的伯努利赛跑（Bernoulli Race）**：直接计算 $P_r$ 需枚举 $2^{i-1}$ 种历史面组合；作者借用 [DHKN17] 的两币伯努利赛跑，每轮仅需**期望至多 1 次额外最大权匹配（或 1 次额外配置 LP）**即可精确采样接受概率 $\frac{1}{2(1-P_r)}$。在 XOS 场景中，更利用“期望线性性不要求物品间独立”让整个候选包共享同一硬币与同一辅助 LP（Algorithm 3）。
+4. **极具风骨的公开勘误（Appendix A）**：作者发现自己 SODA 2022 论文 [KNR22, Theorem 4.2] 所宣称的 $2/5$ 上界其实全部基于固定到达顺序的实例，而本文 Algorithm 1 在那些实例上精确拿下 $1/2$！附录 A 用三实例 $(I_1, I_2, I_{1,2})$ 逐行解剖了旧证明把无条件空闲率 $\Pr[F_{r_1}] \ge c$ 误用为条件于样本后的 $\Pr[F_{r_1} \mid S_{x_2}=(0,2)] \ge c$ 的精妙陷阱。
+
+## 一句话结论
+
+**在单样本先知不等式里，只要在每轮计算候选解时替所有“已看过两面”的历史顶点重抛公平硬币、并把接受规则条件化在“尚未揭晓的样本后缀”上，单一样本就能奇迹般地复刻全知分布时的独立性与对称性，配合期望至多 1 次额外求解的伯努利赛跑，一举在二分图匹配、一般图匹配与 XOS 组合拍卖上全部拿下不可逾越的 $1/2$ 紧界。**
+
+---
+
+## 问题背景与双面模型：为什么单样本复用会“污染”历史？
+
+**本节导读：先知不等式从“全知分布”降维到“每分布仅 1 个样本”时，最大障碍不是单轮候选分布不准，而是同一个样本在多轮被反复使用造成的隐蔽跨轮相关性。**
+
+在经典单选先知不等式（$|R|=1$）中，Krengel 与 Sucheston [KS77] 早已证明在线算法能获得至少 $1/2$ 的先知期望收益；Rubinstein、Wang 与 Weinberg [RWW20] 进一步证明仅需每分布 1 个样本也能守住 $1/2$；近期 [ABH+26] 又将单样本 $1/2$ 推进到了一般拟阵（Matroids）。然而，一旦进入结构更丰富的**图匹配**与**组合拍卖**，此前单样本竞争比却长期远远落后于全知分布下的 $1/2$（[FGL15, EFGT22]）：
+
+| 问题场景 | 全知分布最优竞争比 | 此前最佳单样本竞争比 | 本文（arXiv:2612.42074） |
+| :--- | :---: | :---: | :---: |
+| **二分图单侧顶点到达匹配** | $1/2$（[FGL15, EFGT22]） | $\approx 1/5.83$（[KNR22]）；独立边权 $1/8$（[CDF+22]） | **$1/2$-概率竞争**（紧界最优） |
+| **一般图顶点到达匹配** | $1/2$（[EFGT22]） | 无紧界单样本结果 | **$1/2$-概率竞争**（紧界最优） |
+| **XOS 估值在线组合拍卖** | $1/2$（[FGL15]） | $1/576$（[DKL+24]）$\to 1/10.39$（[CD26b]） | **$1/2$ vs Config LP**（紧界最优） |
+| **次可加（Subadditive）估值** | 严格小于 $1/2$（[CZ26]） | $1/120$（[CD26a]） | 超出 $1/2$ 可达边界 |
+
+### 更强的双面模型（Two-Faced Model）与无损迁移
+
+本文所有定理都在 [KNR22] 提出的**双面模型**中证明：
+
+1. **实例固定**：实现无关对抗者（realization-oblivious adversary）在抽样前固定图 $G=(L,R,E)$、左顶点到达顺序 $v_1,\dots,v_n$（算法未知该顺序），并为每个 $v_i$ 固定两个非负权重向量（两面）$a_i, b_i \in \mathbb{R}_{\ge 0}^{R}$。
+2. **面硬币（Face Coin）**：对每个 $v_i$ 独立抛一枚公平硬币，正面则 $(S_i, W_i) = (a_i, b_i)$，反面则 $(S_i, W_i) = (b_i, a_i)$。算法开局仅看到所有样本 $S=(S_1,\dots,S_n)$；第 $i$ 轮 $v_i$ 到达时才揭示其在线向量 $W_i$，必须不可逆地匹配给某个空闲右邻居或放弃。
+3. **无损迁移（Corollary 2.1）**：在单样本先知模型里，每个顶点 $v$ 从未知分布 $D_v$ 独立抽 2 个样本，等价于先抽一对向量构成双面集合 $F$，再独立抛公平硬币决定谁做样本、谁做在线输入。因此，双面模型下的任何 $c$-竞争性或更强的 **$c$-概率竞争性**（即对任意边 $e$ 与任意权重 $w$，满足 $\Pr[e \in M, W_e = w] \ge c \cdot \Pr[e \in M^*(W), W_e = w] = c P_{e,w}$）都自动成立在单样本先知模型中。
+
+**全知分布算法为何不能直接照搬？** 在已知分布的经典模拟框架（如 [EFGT22]）中，第 $i$ 轮 $v_i$ 到达时，算法为其余所有顶点抽取**全新独立样本**求解全图最大权匹配 $M_i$，得到候选边 $e_i=(v_i,r)$。因为样本每轮换新，$e_i$ 与前 $i-1$ 轮的占用决策完全独立。但单样本模型里，第 $i$ 轮复用旧样本虽能保证 $e_i$ 的边际分布仍等于离线最优，却会让“$e_i=(v_i,r)$ 成为候选边”这个事件与“$r$ 在前面几轮是否已被占用”产生隐蔽耦合——因为同一个未来样本 $S_k$ 同时影响了过去与现在！
+
+---
+
+## 核心算法与证明：历史重抛硬币 + 后缀条件化 + 辅助匹配 $M_{\mathrm{aux}}$
+
+**本节导读：Algorithm 1 仅用 12 行逻辑就解开了跨轮耦合死结；其精髓在于“固定未来样本后缀 $S_{\ge i}=s_{\ge i}$”这把手术刀，一刀同时切出条件独立性与历史同分布性。**
+
+<figure>
+  <img src="/paper-radar/images/optimal-single-sample-prophet-inequalities-matching-xos/single-sample-two-faced-algorithm-and-auxiliary-matching.svg" alt="单样本先知不等式的最优 1/2 破局：历史重抛硬币、后缀条件独立与辅助匹配 M_aux 及伯努利赛跑" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：左面板拆解 Algorithm 1 在第 $i$ 轮如何对历史顶点重抛公平硬币、锁定当前在线面 $W_i$ 与未来样本后缀 $S_{>i}$，并在固定后缀 $s_{\ge i}$ 后导出“条件独立性”与“全部历史匹配 $M_1,\dots,M_{i-1}$ 与单一辅助匹配 $M_{\mathrm{aux}}$ 同分布”两大核心引理；右面板给出免指数枚举的 Algorithm 2（伯努利赛跑）流程与历代单样本先知竞争比演进（依据 arXiv:2612.42074 Section 2 绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 1**：自上而下读左面板——最上方蓝色/青色/琥珀色三块展示了第 $i$ 轮全图权重向量 $x$ 的拼接配方；中间紫色和绿色两块是整篇论文最惊艳的数学枢纽：只要把样本后缀 $s_{\ge i}$ 钉死，当前候选边 $e_i$ 只依赖第 $i$ 轮新抛的硬币，因此跟历史完全独立（紫块），而历史每一轮 $M_j$ 的输入分布竟然都坍缩到同一个辅助匹配 $M_{\mathrm{aux}}$（绿块，注意 $v_i$ 处用的是样本 $s_i$ 而非在线 $W_i$！），从而一步导出 $P_r \le 1/2$。再看右上方，伯努利赛跑用“正面直接接受、反面抽一次 $M_{\mathrm{aux}}$ 决定重来或拒绝”巧妙免去了对 $P_r$ 的显式计算。
+
+### 1. Algorithm 1：二分图单侧到达的简洁伪代码
+
+第 $i$ 轮顶点 $v_i$ 带着在线权重 $W_i$ 到达时（采用全篇一致的确定性标签打破最大权匹配平局）：
+
+1. **拼接虚拟全图权重 $x=(x_1,\dots,x_n)$**：
+   - 对每个**已到达**顶点 $v_j$（$j < i$）：此时 $S_j, W_j$ 均已揭晓，抛一枚**全新独立公平硬币**等概率令 $x_j \leftarrow S_j$ 或 $x_j \leftarrow W_j$（相当于用算法自己的私币覆盖了模型的面硬币）；
+   - 对**当前**顶点 $v_i$：令 $x_i \leftarrow W_i$；
+   - 对每个**尚未到达**顶点 $v_j$（$j > i$）：令 $x_j \leftarrow S_j$。
+2. **计算候选边**：在完整图 $G$（含已被占用的右顶点）上求最大权匹配 $M_i \leftarrow M^*(x)$。若 $v_i$ 被匹配至 $r$，记候选边 $e_i = (v_i, r)$；否则跳过本轮。
+3. **后缀条件化接受规则**：记样本后缀 $S_{\ge i} = (S_i, \dots, S_n)$，观测值为 $s_{\ge i}$。定义右顶点 $r$ 在第 $i$ 轮前的**条件占用概率**：
+   $$
+   P_r = \Pr\big[\, r \text{ 在第 } i \text{ 轮前已被占用} \;\big|\; S_{\ge i} = s_{\ge i},\; e_i = (v_i, r) \,\big]
+   $$
+   若 $r$ 在当前在线匹配 $M$ 中仍空闲，则以概率 $\dfrac{1}{2(1 - P_r)}$ 接受 $e_i$ 加入 $M$。
+
+### 2. 为什么 $P_r \le 1/2$ 且精确实现 $1/2$-概率竞争？（核心证明三步走）
+
+- **第一步：候选边边际分布完全保真（Lemma 2.5）**。向量 $x$ 中，$j<i$ 由算法公平硬币决定，$i$ 由模型硬币决定的 $W_i$ 给出，$j>i$ 由模型硬币决定的 $S_j$ 给出，跨顶点严格独立且各自在两面间均匀分布，因此 $x \stackrel{d}{=} W$，立得 $\Pr[e_i = e, W_e = w] = P_{e,w}$。
+- **第二步：只要 $P_r \le 1/2$，条件接受率必为精确 $1/2$（Lemma 2.6 &amp; Theorem 2.4）**。在固定双面实例上，样本 $s_i$ 唯一决定了在线权重 $W_i$（从而固定 $W_e=w$）。于是：
+  $$
+  \Pr[e \in M \mid e_i = e, W_e = w, S_{\ge i} = s_{\ge i}] = (1 - P_r) \cdot \frac{1}{2(1 - P_r)} = \frac{1}{2}
+  $$
+  对 $S_{\ge i}$ 取期望即得 $\Pr[e \in M, W_e = w] = \frac{1}{2} P_{e,w}$，对所有边与权重加权求和直接导出 $\mathbb{E}[\mathrm{ALG}] = \frac{1}{2}\mathbb{E}[\mathrm{OPT}(W)]$（注意是精确等号！）。
+- **第三步：归纳证明 $P_r \le 1/2$（Lemma 2.2，全篇最精妙之处）**。基态 $i=1$ 显然 $P_r = 0$。设前 $i-1$ 轮均满足占用上界，现固定 $S_{\ge i} = s_{\ge i}$：
+  1. **剥离候选边条件**：固定 $s_{\ge i}$ 后，$M_i$ 所用的 $W_i$ 与 $S_{i+1\dots n}$ 全为常数，而 $x_1,\dots,x_{i-1}$ 仅依赖第 $i$ 轮新抛的硬币，与前 $i-1$ 轮的一切决策和模型硬币独立！因此 $e_i$ 与“$r$ 在第 $i$ 轮前是否被占”条件独立，可直接去掉 $e_i=(v_i,r)$：
+     $$
+     P_r = \Pr[r \text{ 在第 } i \text{ 轮前已被占用} \mid S_{\ge i} = s_{\ge i}] = \frac{1}{2}\sum_{j < i} \Pr[(v_j, r) \in M_j \mid S_{\ge i} = s_{\ge i}]
+     $$
+     （其中每个 $j<i$ 项由归纳假设在更精细的 $S_{\ge j}$ 上条件化后取期望推出：接受概率等于成为候选边概率的一半）。
+  2. **召唤单一辅助匹配 $M_{\mathrm{aux}}$**：考察任意更早轮 $j < i$ 在给定 $S_{\ge i} = s_{\ge i}$ 下计算 $M_j$ 时用的输入向量：
+     - $k < j$：算法第 $j$ 轮的独立公平硬币 $\implies$ 两面均匀；
+     - $k = j$：模型面硬币选出的 $W_j$ $\implies$ 两面均匀；
+     - $j < k < i$：模型面硬币选出的 $S_k$ $\implies$ 两面均匀；
+     - $k \ge i$：全部是已锁定的样本 $s_{\ge i}$（**关键细节**：$M_j$ 在 $v_i$ 位置用的是样本 $s_i$，而不是 $W_i$！）。
+     所以，尽管不同轮次随机性来源各异，在条件 $S_{\ge i}=s_{\ge i}$ 下，**$M_1, M_2, \dots, M_{i-1}$ 竟然拥有完全相同的概率分布**！定义辅助匹配 $M_{\mathrm{aux}}$：对 $k \ge i$ 固定使用样本 $s_{\ge i}$，对 $k < i$ 各自抛独立公平硬币选面并求最大权匹配。用 $M_{\mathrm{aux}}$ 替换上式中的每一个 $M_j$，结合同一匹配里顶点 $r$ 至多被匹配一次：
+     $$
+     P_r = \frac{1}{2}\sum_{j < i} \Pr[(v_j, r) \in M_{\mathrm{aux}}] = \frac{1}{2}\Pr\big[\, M_{\mathrm{aux}} \text{ 将 } r \text{ 匹配给某个 } v_j\,(j < i) \,\big] \le \frac{1}{2}
+     $$
+     归纳瞬间闭合！
+
+### 3. Algorithm 2：如何不算 $P_r$ 却精确生成 $\frac{1}{2(1-P_r)}$ 硬币？（Proposition 2.3）
+
+显式计算 $P_r$ 需遍历前 $i-1$ 个顶点的 $2^{i-1}$ 种面组合，耗时指数级。但注意在第 $i$ 轮，算法已经掌握了所有 $j < i$ 的两面 $(S_j, W_j)$ 以及后缀 $s_{\ge i}$，因此**随时可以按定义独立抽取一个 $M_{\mathrm{aux}}$**！套用 [DHKN17] 的两币伯努利赛跑（Algorithm 2）：
+- 抛一枚全新公平硬币：**正面 $\to$ 直接返回 `accept`**；
+- **反面 $\to$ 独立抽取一次 $M_{\mathrm{aux}}$**：若 $M_{\mathrm{aux}}$ 把 $r$ 匹配给了某个 $j < i$ 的顶点（发生概率由上式恰为 $2 P_r$），则**重开新一轮试验**；否则返回 `reject`。
+
+每轮重开概率 $= \frac{1}{2} \cdot 2 P_r = P_r$，故进入第 $k+1$ 轮的概率为 $P_r^k$，最终接受概率精确等于几何级数 $\sum_{k \ge 0} P_r^k \cdot \frac{1}{2} = \frac{1}{2(1-P_r)}$！而且每次仅在反面时抽 1 次 $M_{\mathrm{aux}}$，首次出现正面前的期望反面数恰好为 $1$（还可能中途 `reject` 提前终止），因此**每轮期望至多只需 1 次额外最大权匹配计算**！
+
+---
+
+## 两大扩展与公开勘误：一般图、XOS 组合拍卖与 [KNR22] $2/5$ 漏洞
+
+**本节导读：同一套“历史重抛 + 后缀条件化 + 伯努利赛跑”几乎零阻力地打穿了一般图与 XOS 组合拍卖；而在附录 A 里，作者更顺藤摸瓜拆解了自己四年前论文的 2/5 上界证明漏洞。**
+
+<figure>
+  <img src="/paper-radar/images/optimal-single-sample-prophet-inequalities-matching-xos/xos-config-lp-bernoulli-race-and-knr22-gap.svg" alt="XOS 配置 LP 共享伯努利赛跑（Algorithm 3）与 Appendix A 对 KNR22 2/5 上界漏洞的三实例解剖" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：左面板展示 Section 4 如何用配置 LP 替代 NP-hard 的离线最优分配，并通过共享硬币的 Algorithm 3 在期望至多 1 次额外 LP 求解内同步决定整包接受子集 $T_i$；右面板还原 Appendix A 的三实例 $(I_1, I_2, I_{1,2})$ 推导，揭示 [KNR22] 误将无条件空闲率下界代入条件于样本后的概率，以及 Algorithm 1 在 $I_{1,2}$ 上精确实现 $3/2 = \mathrm{OPT}/2$ 的两轮追踪（依据 arXiv:2612.42074 Section 4 &amp; Appendix A 绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 2**：左面板的核心彩蛋在于“**共享硬币**”——XOS 估值对随机子集 $T_i \subseteq B_i$ 的期望下界只靠线性性（只需每件物品边际入选率为 $1/2$，**不要求物品间独立**），所以 Algorithm 3 面对一整包空闲物品 $U$ 时，不必逐件物品跑伯努利赛跑，只需共享 1 枚硬币和 1 次辅助 LP，靠 $\sum_{j < i} p_{j,r}^{\mathrm{aux}} \le 1$ 逐轮筛减 $U$！右面板则像一部精彩的侦探推理剧：三实例里，算法在 $I_{1,2}$ 上看到样本 $S_{x_2}=(0,2)$ 时，条件空闲率 $\Pr[F_{r_1} \mid S_{x_2}=(0,2)]$ 直接塌缩成 **$0$**，但因为对称样本 $S_{x_2}=(2,0)$ 下空闲率为 **$1$**，无条件均值依然稳稳保住 $1/2$——这正是旧上界论证翻车的根源。
+
+### 1. 扩展一：一般无向图顶点到达（Section 3，Theorem 3.1）
+
+在一般图顶点到达模型（[EFGT22]）中，所有顶点 $v_1,\dots,v_n$ 依次到达，边 $(v_i, v_j)$ 的权重在其**较晚到达的端点**出现时揭晓；算法当场决定将 $v_i$ 匹配给一个空闲的**更早邻居**或留空（留空的顶点以后仍可被更晚的邻居匹配）。
+
+令人惊叹的是，**Algorithm 1 几乎一字不改即可直接适用**：第 $i$ 轮对已到顶点 $j < i$ 抛新币在 $\{S_j, W_j\}$ 间选面，对 $v_i$ 用 $W_i$，对尚未到达的顶点 $j > i$ 用样本 $S_j$，在全图上求最大权匹配 $M_i$。仅当 $M_i$ 把 $v_i$ 匹配给**某个更早顶点 $r = v_k$（$k < i$）** 时，才设 $e_i=(v_i, r)$ 为候选边（若匹配给未来顶点或未匹配则本轮无候选边）。
+
+为何占用率上界 $P_r \le 1/2$ 依然成立？对 $r=v_k$ 任意一条更早邻边 $(r, v_j)$（$j < i$），它只可能在较晚端点到达的轮次 $t = \max\{j, k\} < i$ 成为候选边：
+- 若 $j < k$，则 $r$ 在第 $t$ 轮到达，需 $v_j$ 空闲；若 $k < j$，则 $v_j$ 在第 $t$ 轮到达，需 $r$ 空闲。无论哪种情况，归纳假设都在第 $t$ 轮保证其条件接受率为候选概率的 $1/2$；
+- 在固定后缀 $S_{\ge i} = s_{\ge i}$ 下，$M_t$ 与辅助匹配 $M_{\mathrm{aux}}$ 同分布，因此 $\Pr[(r, v_j) \text{ 被接受} \mid S_{\ge i}=s_{\ge i}] = \frac{1}{2}\Pr[(r, v_j) \in M_{\mathrm{aux}}]$；
+- 所有指向 $r$ 的历史边 $(r, v_j)$（$j < i$）在 $M_{\mathrm{aux}}$ 中两两互斥，求和立得 $P_r = \frac{1}{2}\Pr[M_{\mathrm{aux}} \text{ 将 } r \text{ 匹配给 } j < i] \le 1/2$！
+
+### 2. 扩展二：XOS 估值在线组合拍卖（Section 4，Theorem 4.3 &amp; Algorithm 3）
+
+在组合拍卖中，左顶点 $v_i \in L$ 为买家，右顶点 $r \in R$ 为物品，每个买家拥有 **XOS（Fractionally Subadditive）估值**，即有限个加性估值的逐点最大值：
+$$
+\varphi(B) = \max_{1 \le k \le m} \sum_{r \in B} \mu_r^{(k)}, \qquad \mu^{(k)} \in \mathbb{R}_{\ge 0}^{R}
+$$
+（二分图匹配正是每个买家为单需求 unit-demand 时的特例）。由于离线求解 XOS 最优分配已属 NP-hard（[DNS10]），作者改用 Bikhchandani 与 Mamer [BM97] 的标准**配置线性规划（Configuration LP）**：
+$$
+\begin{aligned}
+\max \quad & \sum_{j=1}^n \sum_{B \subseteq R} x_j(B)\, q_{j,B} \\
+\text{s.t.} \quad & \sum_{B \subseteq R} q_{j,B} = 1 \; (1 \le j \le n), \qquad p_{j,r} = \sum_{B \ni r} q_{j,B}, \qquad \sum_{j=1}^n p_{j,r} \le 1 \; (r \in R), \qquad q_{j,B} \ge 0
+\end{aligned}
+$$
+凭借 Blumrosen 与 Nisan [BN07, Theorem 11.24]，只要能向每个观测到的估值发起**需求查询（Demand Query）**（给定物品价格 $\pi$ 返回最大化 $\varphi(B) - \sum_{r \in B}\pi_r$ 的物品包 $B$），即可通过对偶椭球法在多项式时间内求出仅有**多项式个非零项**的最优解 $q(x)$。
+
+- **候选包与占用上界（Lemma 4.1）**：第 $i$ 轮用同样方式构造估值向量 $x$，解全物品配置 LP 得 $q(x)$，仅替当前买家 $v_i$ 按分布 $q_{i,B}(x)$ 抽取候选包 $B_i$。在固定 $S_{\ge i} = s_{\ge i}$ 下，引入同一套**辅助配置 LP**（$k \ge i$ 锁死样本 $s_{\ge i}$，$k < i$ 独立抛公平硬币选面），记其最优解中买家 $v_j$ 分得物品 $r$ 的概率为 $p_{j,r}^{\mathrm{aux}}$。由**物品约束** $\sum_{j=1}^n p_{j,r}^{\mathrm{aux}} \le 1$ 立刻得到：
+  $$
+  P_r = \frac{1}{2}\,\mathbb{E}\!\left[\sum_{j < i} p_{j,r}^{\mathrm{aux}}\right] \le \frac{1}{2}
+  $$
+- **整包共享伯努利赛跑（Algorithm 3 &amp; Proposition 4.2）**：若为候选包 $B_i$ 中每件空闲物品单独跑伯努利赛跑，会求解 $|B_i|$ 次额外 LP。但利用 XOS 估值的**支持加性向量线性下界**（公式 (9)）：固定 $W_i=\varphi, B_i=B$ 并取达到 $\varphi(B)=\sum_{r\in B}\mu_r$ 的向量 $\mu$，对任意随机子集 $T \subseteq B$，只要每件物品满足边际入选率 $\Pr[r \in T] = 1/2$（**完全不要求跨物品独立**），就有：
+  $$
+  \mathbb{E}[\varphi(T)] \ge \mathbb{E}\!\left[\sum_{r \in T} \mu_r\right] = \sum_{r \in B} \mu_r \Pr[r \in T] = \frac{1}{2}\,\varphi(B)
+  $$
+  因此 Algorithm 3 维护活跃空闲物品集 $U$（初值为 $B_i$ 中的空闲物品），循环执行：**抛一枚共享公平硬币** $\to$ 正面则直接将整个 $U$ 分配给 $v_i$；反面则**只解 1 次独立辅助 LP**，再对每个 $r \in U$ 独立以概率 $\sum_{j < i} p_{j,r}^{\mathrm{aux}} \le 1$ 留在 $U$ 中、其余剔除。由此每件物品 $r$ 进入下一轮的概率恰好为 $\frac{1}{2}\mathbb{E}[\sum_{j<i} p_{j,r}^{\mathrm{aux}}] = P_r$，最终边际入选率精确等于 $\frac{1}{2(1-P_r)}$，而整包期望额外求解次数依然**至多 1 次配置 LP**！最终定理 4.3 确立：
+  $$
+  \mathbb{E}[\mathrm{ALG}] \ge \frac{1}{2}\,\mathbb{E}[\mathrm{LP}(W)] \ge \frac{1}{2}\,\mathbb{E}[\mathrm{OPT}(W)]
+  $$
+
+### 3. Appendix A 勘误：为什么 [KNR22] 的 $2/5$ 上界证明会失效？
+
+在作者自己早年的 SODA 2022 论文 [KNR22, Theorem 4.2] 中，他们曾宣称面对**实现感知对抗者**（realization-aware adversary，看过所有样本与在线权重后再选到达顺序）时，双面模型下的二分图匹配竞争比不可能超过 $2/5$。然而，检查该证明用到的三个核心实例 $I_1, I_2, I_{1,2}$（左顶点固定按 $x_1 \to x_2 \to z$ 到达，右顶点 $r_1, r_2$，$a_{x_1}=b_{x_1}=(1,1)$，$a_z=b_z=(0,0)$，$x_2$ 两面分别取 $(2,0)/(2,0)$、$(0,2)/(0,2)$ 与 $(2,0)/(0,2)$，三者 $\mathbb{E}[\mathrm{OPT}]=3$），到达顺序其实是**抽样前就固定的**！
+
+本文的 Algorithm 1 必然能在这些实例上拿到 $1/2$，矛盾出在哪里？作者在附录 A 精准定位了漏洞：
+- 通过把 $z$ 的一条边改成极大权重 $w \to \infty$，[KNR22] 正确推出了任意 $c$-竞争算法在 $z$ 到达前必须留给每个右顶点至少 $c$ 的**无条件空闲概率**：$\Pr[F_{r_1}] \ge c$。
+- 但在分析 $I_{1,2}$ 时，旧证明先固定样本 $S_{x_2}=(0,2)$（此时在线权重为 $W_{x_2}=(2,0)$，但算法在 $x_1$ 处看到的却是对应 $I_2$ 的视角 $h_2$，导致 $p_1(h_2) > p_2(h_2)$），随即**错误地把无条件界 $\Pr[F_{r_1}] \ge c$ 套用到条件概率 $\Pr[F_{r_1} \mid S_{x_2}=(0,2)] \ge c$ 上**，才推出了虚假矛盾 $2(1-c) > 3c \implies c < 2/5$。
+- 实测 Algorithm 1 在 $I_{1,2}$ 上运行：当 $S_{x_2}=(0,2)$ 时，第一轮以 $1/2$ 概率选 $(x_1,r_1)$ 得 $1$ 分，第二轮因为 $P_{r_1}=1/2$，若 $r_1$ 空闲便以概率 $1$ 必选 $(x_2,r_1)$ 得 $2$ 分——两种结果各占一半，期望恰好 $3/2 = \frac{1}{2}\mathrm{OPT}$，且 **$r_1$ 必然被占满**，即 $\Pr[F_{r_1} \mid S_{x_2}=(0,2)] = 0$！只是在另一半对称样本 $S_{x_2}=(2,0)$ 下 $\Pr[F_{r_1} \mid S_{x_2}=(2,0)] = 1$，两者平均才保住了无条件 $\Pr[F_{r_1}] = 1/2$。
+
+---
+
+## 局限、边界与开放问题
+
+**本节导读：这份 1/2 紧界并非没有适用边界——对抗者强度、激励相容性（真实机制设计）与配置 LP 的工程求解开销是三大核心分界线。**
+
+1. **对抗者模型限制（Realization-Oblivious vs Realization-Aware）**：本文全部 $1/2$ 结果要求对抗者在面硬币抛出前固定到达顺序（虽然算法不需要提前知道该顺序）。面对能偷看抽样结果再排到达顺序的**实现感知对抗者**，由于 [KNR22] 的 $2/5$ 上界漏洞被揭穿，目前最佳下界仍是 $\approx 1/5.83$，**单样本对实现感知对抗者的紧界重新成为开放问题**。
+2. **仅解决“在线分配”，尚未解决“真实定价机制（Truthful Mechanism）”**：在 XOS 组合拍卖中，本文给出的是在线社会福利最大化分配算法（要求买家如实上报估值 $\varphi$），而非像 [FGL15] 或 [RS26]（用 $O(\log\log |R|)$ 样本）那样的**激励相容（DSIC / Posted-Price）拍卖机制**。能否仅靠 1 个样本同时实现 $1/2$ 竞争比与真实性（truthfulness），仍是悬而未决的核心难题。
+3. **计算开销的工程权衡**：二分图/一般图版本每轮期望仅需至多 **2 次最大权匹配**（1 次求 $M_i$ + 期望至多 1 次求 $M_{\mathrm{aux}}$），工程上完全轻量；但 XOS 版本依赖通过**椭球法 + 需求预言机**精确求解指数变量的配置 LP，虽属理论多项式时间，在大规模实时拍卖系统里仍需进一步研究基于乘法权重更新（MWU）等近似 LP 求解器是否会破坏 $M_1,\dots,M_{i-1}$ 的精确同分布性。
+
+---
+
+## 工程启示
+
+1. **解决“样本复用导致数据泄露/跨轮耦合”的通用范式**：在在线决策、A/B 顺序实验或基于历史日志的离线仿真（counterfactual simulation）中，若用同一批历史对照样本反复评估当前策略，极易引发隐蔽的跨轮相关性。本文给出的**“对已揭晓历史用对称置换重采样 + 对未揭晓未来后缀做条件化”**是一套高度通用的去耦模板。
+2. **用伯努利工厂（Bernoulli Race）替代昂贵的边缘概率积分**：许多在线随机舍入算法（如在线广告分配、网约车派单的 OCP/OCS 变体）理论上需要除以一个精确的存活/空闲概率 $1 - P_r$，而直接蒙特卡洛估计 $P_r$ 会引入有偏分母。只要能对事件 $2P_r$ 做无偏单次模拟，Algorithm 2/3 这种两币伯努利赛跑就能以**期望 $\le 1$ 次采样**实现**零偏差**的 $\frac{1}{2(1-P_r)}$ 精确缩放。
+3. **能共享随机性时绝不逐元素独立采样**：Algorithm 3 提醒我们，当目标函数只依赖各坐标的边际概率（如加性/XOS 线性下界）时，跨坐标**耦合共享同一个随机模拟（common random numbers）**不仅完全不损理论界，还能把复杂度从 $O(|R|)$ 次求解直接压成 $O(1)$ 次！
+
+---
+
+## 推荐分与理由
+
+**推荐分：`94 / 100`**
+
+- **加分项**：直接终结单样本先知匹配与 XOS 组合拍卖两大旗舰问题至不可逾越的 $1/2$ 紧界；算法结构极其简明优雅（无繁琐参数调优与分段讨论），一招通吃二分图、一般图与 XOS 配置 LP；用期望 $\le 1$ 次求解的共享伯努利赛跑彻底打通计算复杂度；附录 A 坦诚严谨地自我勘误 SODA 2022 定理漏洞，堪称理论算法论文典范。
+- **扣分项**：尚未涵盖实现感知对抗者（realization-aware adversary）与激励相容定价机制（posted-price truthful auctions），且 XOS 分支精确依赖确定性平局打破的椭球法配置 LP，离直接落地工业拍卖引擎尚有一步近似工程距离。
+
+---
+
+## 思考题（点击展开参考推演）
+
+<details class="thought-question">
+<summary>Q1：为什么辅助匹配 M_aux 在当前顶点 v_i 的位置必须使用样本 s_i，而不是使用刚刚揭晓的在线权重 W_i？</summary>
+<div class="thought-answer">
+因为 <code>M_aux</code> 的唯一使命是精确复制<strong>所有更早轮次 M_1, ..., M_(i-1)</strong> 在固定后缀 <code>S_(≥i) = s_(≥i)</code> 下的共同分布！回顾 Algorithm 1：在任意更早轮 <code>j &lt; i</code>，顶点 <code>v_i</code> 属于“尚未到达的未来顶点”（<code>i &gt; j</code>），所以第 <code>j</code> 轮构造权重向量时在 <code>v_i</code> 处填入的必然是其<strong>样本 S_i = s_i</strong>，绝不是在线权重 <code>W_i</code>。如果误把 <code>W_i</code> 放进 <code>M_aux</code>，就会打破 <code>M_j</code> 与 <code>M_aux</code> 的同分布性，导致 <code>P_r</code> 与 <code>M_aux</code> 脱钩。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q2：如果在第 i 轮对已到达顶点 j &lt; i 不重抛全新硬币，而是直接固定沿用其在线权重 W_j（或样本 S_j），证明会在哪一步崩溃？</summary>
+<div class="thought-answer">
+会在<strong>两条黄金性质同时崩溃</strong>：① 若直接沿用 <code>W_j</code> 或 <code>S_j</code>，那么第 <code>i</code> 轮的候选边 <code>e_i</code> 就会依赖模型在前 <code>i-1</code> 轮掷出的面硬币——而“右端点 <code>r</code> 是否已在前 <code>i-1</code> 轮被占用”同样依赖这批模型面硬币！于是即使锁死 <code>S_(≥i)</code>，<code>e_i</code> 与历史占用事件也不再条件独立，无法把 <code>e_i</code> 从 <code>P_r</code> 的条件中剥离；② 对 <code>j &lt; i</code> 固定用 <code>W_j</code> 还会让 <code>M_i</code> 所用向量的历史分布与离线最优脱节，或让不同历史轮 <code>M_1, ..., M_(i-1)</code> 失去与 <code>M_aux</code> 的一致对称性。重抛公平硬币本质上是用“算法的私有随机性”彻底切断了当前候选解与过去决策链之间的信息通道。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q3：在 XOS 组合拍卖的 Algorithm 3 中，如果每轮反面后各物品 r ∈ U 的保留概率由同一辅助 LP 驱动且共享同一枚硬币，那物品之间的入选事件显然高度正相关——这为什么不会破坏 1/2 福利下界？</summary>
+<div class="thought-answer">
+关键在于 XOS 估值的定义 <code>φ(B) = max_k Σ_(r∈B) μ_r^(k)</code>。一旦固定当前在线估值 <code>W_i = φ</code> 和候选包 <code>B_i = B</code>，我们就锁定了在 <code>B</code> 上取到最大值的那一条加性支持向量 <code>μ</code>，满足 <code>φ(B) = Σ_(r∈B) μ_r</code> 且对任意子集 <code>T ⊆ B</code> 都有 <code>φ(T) ≥ Σ_(r∈T) μ_r</code>。接下来对 <code>Σ_(r∈T) μ_r</code> 取期望时，我们用的是<strong>期望的线性性（Linearity of Expectation）</strong>，而期望线性性对随机变量 <code>1[r ∈ T]</code> 之间的相关性没有任何要求——无论是完全独立、高度正相关还是负相关，只要每件物品的边际概率 <code>Pr[r ∈ T_i | φ, B] = 1/2</code>，下界 <code>E[φ(T_i) | φ, B] ≥ φ(B)/2</code> 都严丝合缝！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q4：本文要求“确定性一致的平局打破规则（tie-breaking rule）”——为什么平局打破不一致会让整个证明失效？</summary>
+<div class="thought-answer">
+证明中反复使用了两个依赖确定性映射的关键等式：① <code>Pr[e_i = e, W_e = w] = Pr[e ∈ M*(W), W_e = w]</code>（Lemma 2.5）；② <code>Pr[(v_j, r) ∈ M_j | S_(≥i) = s_(≥i)] = Pr[(v_j, r) ∈ M_aux]</code>（公式 (5)）。如果离线求解器（最大权匹配或配置 LP）在面对相同权重集合时，因为输入顺序随到达顺序变化或内部随机化而选出不同的最优解，就会导致第 <code>j</code> 轮算出的 <code>M_j</code> 与第 <code>i</code> 轮抽出的 <code>M_aux</code> 在相同面配置下给出不同匹配，进而让伯努利赛跑模拟出的重试概率 <code>P_r'</code> 偏离真实的占用概率 <code>P_r</code>，破坏精确抵消 <code>(1-P_r) · 1/[2(1-P_r)] = 1/2</code>。给顶点/物品预先赋予固定唯一标签、按标签顺序输入确定性求解器，正是锁死单值映射的必要护栏。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q5：既然作者用 Appendix A 推翻了自己 [KNR22] 针对实现感知对抗者的 2/5 上界，那为什么本文的 Algorithm 1 不能直接打败实现感知对抗者（realization-aware adversary）？</summary>
+<div class="thought-answer">
+因为实现感知对抗者可以在看到所有面硬币的结果 <code>(S, W)</code> 之后，<strong>动态挑选谁先到达、谁后到达</strong>！此时到达顺序本身成了 <code>(S, W)</code> 的函数——这意味着“第 <code>i</code> 个到达的顶点是谁”以及“后缀 <code>S_(≥i)</code> 包含哪些顶点”都已经悄悄泄露了前 <code>i-1</code> 个顶点的面硬币信息！一旦如此，条件化在 <code>S_(≥i)</code> 与到达前缀后，前 <code>i-1</code> 个顶点的模型面硬币不再是独立公平的 1/2 硬币，<code>M_j</code> 与 <code>M_aux</code> 的同分布性立刻瓦解。因此，单样本对实现感知对抗者的真实紧界目前仍介于 <code>1/5.83</code> 与 <code>1/2</code> 之间，是极具吸引力的下一战！
+</div>
+</details>
+
+---
+
+## 参考与一手来源链接
+
+- **论文官方摘要页**：[arXiv:2612.42074 — Optimal Single-Sample Prophet Inequalities for Matching with Vertex Arrivals and Combinatorial Auctions with XOS Valuations](https://arxiv.org/abs/2612.42074)
+- **论文官方 PDF 全文**：[arXiv:2612.42074.pdf](https://arxiv.org/pdf/2612.42074)
+- **关键前序参考文献**：
+  - [EFGT22] Ezra, Feldman, Gravin, Tang, *Prophet matching with general arrivals*, Mathematics of Operations Research (2022)
+  - [KNR22] Kaplan, Naori, Raz, *Online weighted matching with a sample*, SODA 2022（本文 Appendix A 公开勘误其 Theorem 4.2）
+  - [DHKN17] Dughmi, Hartline, Kleinberg, Niazadeh, *Bernoulli factories and black-box reductions in mechanism design*, STOC 2017
+  - [CD26b] Chawla, Dang, *Single-sample prophet inequalities: A combinatorial to single-item reduction*, arXiv:2610.03660 (2026)
+  - [CZ26] Cristi, Zhang, *The optimal competitive ratio for subadditive online combinatorial auctions is less than 1/2*, arXiv:2611.24920 (2026)

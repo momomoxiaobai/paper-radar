@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="XOS 配置 LP 共享伯努利赛跑与 KNR22 2/5 上界漏洞复盘">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+<rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+<rect x="40" y="22" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="40" y="22" width="8" height="82" rx="4" fill="#0d9488"/>
+<text x="68" y="57" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22.5" font-weight="700" fill="#0f172a">从匹配迈向 XOS 组合拍卖（配置 LP 共享伯努利赛跑）与 [KNR22] 2/5 上界漏洞复盘</text>
+<text x="68" y="86" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#475569">左侧：Algorithm 3 如何用单次辅助 LP 同步生成整包接受硬币（期望 ≤1 次额外 LP）；右侧：Appendix A 三实例精确揭穿条件概率误用漏洞</text>
+<rect x="40" y="122" width="770" height="742" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="62" y="154" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">XOS 组合拍卖：配置 LP 松弛与共享硬币伯努利赛跑 (Algorithm 3)</text>
+<line x1="58" y1="168" x2="792" y2="168" stroke="#e2e8f0" stroke-width="1.2"/>
+<rect x="650" y="134" width="142" height="24" rx="12.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="721.0" y="150.32" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">期望 ≤1 次额外 LP</text>
+<rect x="64" y="184" width="722" height="166" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="82" y="210" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f766e">① 候选包生成：基于需求预言机（Demand Oracle）求解配置 LP</text>
+<text x="82" y="234" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 为避免离线 XOS 最优分配 NP-hard [DNS10]，在全物品集 R 上解 Configuration LP [BM97]：</text>
+<rect x="82" y="246" width="686" height="56" rx="6" fill="#ffffff" stroke="#99f6e4" stroke-width="1.1"/>
+<text x="425" y="269" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f172a">max Σ x_j(B)q_{j,B}  s.t. Σ_B q_{j,B}=1, p_{j,r}=Σ_{B∋r} q_{j,B}, Σ_j p_{j,r} ≤ 1</text>
+<text x="425" y="290" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="600" fill="#0d9488">输入 x：j&lt;i 新硬币二选一 · j=i 用 W_i · j&gt;i 用 S_j   →   按 q_{i,B}(x) 抽候选包 B_i</text>
+<text x="82" y="326" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#047857">• 关键结论：E[Σ_i W_i(B_i)] = E[LP(W)] ≥ E[OPT(W)]，且对偶椭球法多项式时间输出稀疏非零解 [BN07]</text>
+<line x1="425" y1="350" x2="425" y2="378" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+<rect x="64" y="382" width="722" height="272" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="82" y="408" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1d4ed8">② Algorithm 3：整包 U = {B_i 中的空闲物品} 共用同一硬币与同一辅助 LP</text>
+<rect x="82" y="426" width="200" height="74" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+<text x="182" y="452" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#2563eb">初始化活跃集 U</text>
+<text x="182" y="474" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#334155">U ← B_i 中尚未被占</text>
+<text x="182" y="492" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#334155">用的空闲物品子集</text>
+<line x1="282" y1="463" x2="322" y2="463" stroke="#2563eb" stroke-width="2.0" marker-end="url(#arrow-blue)"/>
+<rect x="328" y="426" width="210" height="74" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="433" y="452" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#7c3aed">while U ≠ ∅: 抛共享硬币</text>
+<text x="433" y="474" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#334155">同一枚公平币决定整个 U</text>
+<text x="433" y="492" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#6d28d9">而非为每件物品单独解 LP</text>
+<line x1="538" y1="463" x2="580" y2="463" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)"/>
+<text x="559" y="453" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#059669">正面</text>
+<rect x="586" y="426" width="182" height="74" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+<text x="677" y="453" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#059669">分配全部剩余 U ✓</text>
+<text x="677" y="475" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="400" fill="#047857">T_i ← U，结束本轮</text>
+<line x1="433" y1="500" x2="433" y2="532" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+<text x="454" y="520" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#d97706">反面 (1/2)</text>
+<rect x="168" y="536" width="598" height="98" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="467" y="560" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="700" fill="#b45309">求解 1 次独立辅助配置 LP（锁定 s_{&gt;=i}，为 j&lt;i 独立重抛面硬币）</text>
+<text x="467" y="584" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">对每个 r ∈ U：以概率  Σ_{j&lt;i} p^{aux}_{j,r} ≤ 1  保留在 U 中，否则移出 U</text>
+<text x="467" y="608" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">继续进入下一轮循环（每件物品 r 的保留率均值恰好 = 2·P_r，单次反面只解 1 个 LP！）</text>
+<text x="467" y="626" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#b45309">若 U 缩空则返回 ∅  |  期望反面次数 ≤ 1  ⇒  每买家期望至多 1 次额外 LP</text>
+<line x1="168" y1="585" x2="114" y2="585" stroke="#7c3aed" stroke-width="2.0"/>
+<line x1="114" y1="585" x2="114" y2="520" stroke="#7c3aed" stroke-width="2.0"/>
+<line x1="114" y1="520" x2="385" y2="520" stroke="#7c3aed" stroke-width="2.0"/>
+<line x1="385" y1="520" x2="385" y2="502" stroke="#7c3aed" stroke-width="2.0" marker-end="url(#arrow-violet)"/>
+<rect x="64" y="672" width="722" height="170" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="82" y="698" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">③ 为什么共享硬币引入跨物品相关性完全无害？（XOS 估值线性下界 eq. (9)）</text>
+<text x="82" y="724" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">• 固定 W_i = φ 与候选包 B_i = B。由 XOS 定义 φ(B) = max_k Σ_{r∈B} μ^(k)_r，取达到最大值的加性向量 μ：</text>
+<rect x="82" y="738" width="686" height="56" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.1"/>
+<text x="425" y="761" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="700" fill="#0f172a">∀T⊆B: φ(T)≥Σ_{r∈T} μ_r ⇒ E[φ(T_i)|φ,B] ≥ Σ_{r∈B} μ_r·Pr[r∈T_i|φ,B] = φ(B)/2</text>
+<text x="425" y="783" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#059669">期望线性性只需每件物品的边际入选率 = 1/2，完全不要求 {r ∈ T_i} 彼此独立！</text>
+<text x="82" y="822" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#334155">• 叠加一般图推广 (Sec. 3)：算法 1 一字不改用于一般图顶点到达，仅当 M_i 匹配给更早邻居时设为候选边，同样严格 1/2！</text>
+<rect x="830" y="122" width="730" height="742" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="852" y="154" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">Appendix A 深度复盘：[KNR22] 2/5 上界证明为何存在漏洞？</text>
+<line x1="848" y1="168" x2="1542" y2="168" stroke="#e2e8f0" stroke-width="1.2"/>
+<rect x="1424" y="134" width="118" height="24" rx="12.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1483.0" y="150.32" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#dc2626">作者公开勘误</text>
+<text x="854" y="194" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">三实例构造：左顶点按固定顺序 x_1 → x_2 → z 到达，右顶点 {r_1, r_2}，三者 OPT 均 = 3</text>
+<rect x="854" y="208" width="218" height="108" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="963" y="232" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">实例 I_1</text>
+<text x="963" y="254" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">x_2 两面均为 (2,0)</text>
+<text x="963" y="276" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#475569">观测视角恒为 h_1</text>
+<text x="963" y="298" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#2563eb">p_2(h_1) - p_1(h_1) ≥ 5c-2</text>
+<rect x="1086" y="208" width="218" height="108" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="1195" y="232" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0d9488">实例 I_2</text>
+<text x="1195" y="254" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">x_2 两面均为 (0,2)</text>
+<text x="1195" y="276" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#475569">观测视角恒为 h_2</text>
+<text x="1195" y="298" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#0d9488">p_1(h_2) - p_2(h_2) ≥ 5c-2</text>
+<rect x="1318" y="208" width="218" height="108" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="1427" y="232" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#dc2626">实例 I_{1,2}</text>
+<text x="1427" y="254" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">x_2 两面 (2,0) &amp; (0,2)</text>
+<text x="1427" y="276" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#475569">等概率见 h_1 或 h_2</text>
+<text x="1427" y="298" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#dc2626">S=(0,2) 时在线 W=(2,0)!</text>
+<text x="854" y="338" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#475569">公共设置：a_{x1} = b_{x1} = (1, 1)  |  a_z = b_z = (0, 0)  |  z 可替换为权重 w→∞ 的重边以约束空闲率</text>
+<rect x="854" y="356" width="682" height="206" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="874" y="384" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#dc2626">漏洞定位：[KNR22] 把“无条件空闲率下界”误用为“条件于样本后的下界”</text>
+<rect x="874" y="400" width="312" height="144" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.3"/>
+<text x="1030" y="424" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#059669">✓ 实际成立（无条件）</text>
+<text x="1030" y="450" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#334155">重边论证仅保证对样本取期望后：</text>
+<text x="1030" y="478" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#059669">Pr[ F_{r1} ] ≥ c</text>
+<text x="1030" y="504" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#475569">（允许一个样本下为 0，</text>
+<text x="1030" y="524" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#475569">另一个样本下为 1，均值仍 = 1/2）</text>
+<text x="1215" y="476" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#dc2626">≠</text>
+<rect x="1244" y="400" width="272" height="144" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.3"/>
+<text x="1380" y="424" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#dc2626">✕ [KNR22] 误用（条件于样本）</text>
+<text x="1380" y="450" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#334155">固定 S_{x2}=(0,2) 后强行代入：</text>
+<text x="1380" y="478" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">Pr[F_{r1} | S_{x2}=(0,2)] ≥ c</text>
+<text x="1380" y="504" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#991b1b">由此错误导出 2(1-c) &gt; 3c</text>
+<text x="1380" y="524" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">⇒ c &lt; 2/5（假矛盾！）</text>
+<rect x="854" y="582" width="682" height="260" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="874" y="610" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">反例实证：Algorithm 1 在 I_{1,2} 上精确拿下 E[ALG] = 3/2 = (1/2) OPT</text>
+<rect x="874" y="626" width="642" height="118" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="890" y="648" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">当样本 S_{x2} = (0, 2)（故在线 W_{x2} = (2, 0)）时的两轮精确追踪：</text>
+<text x="890" y="672" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#334155">• Round 1 (x_1 到)：M_1 用样本 (x_2,r_2)=2，匹配 (x_1,r_1)=1 → 以 1/2 概率接受得 1 分</text>
+<text x="890" y="695" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#1d4ed8">• Round 2 (x_2 到)：M_2 用 W_{x2}=(2,0) 选 (x_2,r_1)=2；P_{r1}=1/2，若 r_1 空则必接受得 2 分</text>
+<text x="890" y="718" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#059669">• 结果：1/2 得 1 分、1/2 得 2 分 ⇒ 期望 = 1.5；且两种情况 r_1 均被占满，r_2 必空闲！</text>
+<rect x="874" y="760" width="204" height="64" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="976" y="785" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#dc2626">Pr[F_{r1} | S=(0,2)] = 0</text>
+<text x="976" y="808" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#475569">r_1 100% 被占用</text>
+<rect x="1093" y="760" width="204" height="64" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+<text x="1195" y="785" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">Pr[F_{r1} | S=(2,0)] = 1</text>
+<text x="1195" y="808" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#475569">对称情况 r_1 必空闲</text>
+<rect x="1312" y="760" width="204" height="64" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+<text x="1414" y="785" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#059669">无条件 Pr[F_{r1}] = 1/2</text>
+<text x="1414" y="808" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#047857">E[ALG] = 1.5 = OPT/2 ✓</text>
+</svg>

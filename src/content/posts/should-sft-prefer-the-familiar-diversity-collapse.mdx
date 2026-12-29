@@ -1,0 +1,239 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-29T08:10:00+08:00
+title: "SFT 该偏爱“熟悉 Token”吗？CMU 揭示熟悉度加权的多样性坍缩动力学与基座合并恢复法"
+featured: false
+draft: false
+category: posttrain-eval
+tags:
+  - 后训练评测
+  - SFT多样性坍缩
+  - 模型合并
+  - DFT与GRPO
+  - Pass@k评估
+description: "CMU 团队从实证与理论双线证明：DFT、ProFit、TALR 与自采样迭代 SFT 等“偏好熟悉 Token”的方法虽能推高 Post-SFT 的 Pass@1，却会触发支撑集自强化坍缩（DFT/TALR 收敛至 one-hot，ProFit 坍缩至至多 ⌊1/τ⌋-hot），导致后续 GRPO 强化学习反被标准 SFT 反超；只需零训练成本的 0.5 线性基座合并（BMM），即可在四款数学基座上平均提升 DFT +3.63/+7.46 pp（Pass@1/Pass@8），并在数学与代码 RL 后全面夺冠。"
+paper:
+  title: "Should SFT Prefer the Familiar? Diversity Collapse and Recovery via Model Merging"
+  authors:
+    - Nuoya Xiong
+    - Aarti Singh
+  venue: "arXiv (arXiv:2612.41608)"
+  paperUrl: https://arxiv.org/abs/2612.41608
+  pdfUrl: https://arxiv.org/pdf/2612.41608
+  score: 87
+  scoreNote: "直击现代 SFT→RL 后训练流水线里最隐蔽的评测盲区——只看 Post-SFT Pass@1 会误把“靠牺牲支撑集换来的短期涨点”当成真进步；理论简洁有力（one-hot / k-hot 坍缩证明），且用零训练成本的 BMM 给出跨数学、代码、多学习率与早停/SFT 伙伴消融的扎实实证。扣分点在于理论停留在无条件单步概率单纯形、实验规模局限在 1.5B–4B 且未随稿公开独立代码仓库链接。"
+---
+
+> [!NOTE]
+> 本文解读后训练评测与优化机理论文 *Should SFT Prefer the Familiar? Diversity Collapse and Recovery via Model Merging*（arXiv 提交日期 `2026-12-25`，22 页），作者来自卡内基梅隆大学机器学习系（Nuoya Xiong、Aarti Singh）。原始论文：[arXiv:2612.41608](https://arxiv.org/abs/2612.41608)，PDF：[2612.41608.pdf](https://arxiv.org/pdf/2612.41608)。作者在可复现声明中说明相关代码附于补充材料，截至 `2026-12-29` 尚未提供独立公开 GitHub 仓库链接。
+
+## 结论先行：30 秒看懂全文核心要点
+
+1. **只看 Post-SFT `Pass@1` 会掉进“多样性陷阱”**：近年爆火的 DFT、ProFit、TALR（显式给高概率 Token 更高权重）与 RAFT / Iterative-SFT（在自生成数据上隐式训练熟悉 Token）确实能拉高 SFT 后单次准确率，但代价是**急剧压低 `Pass@8`、Token 熵与答案类别熵**。在全部 4 款数学模型和 2 款代码模型上，**纯 DFT 在 RL 前领先标准 SFT，跑完 GRPO 后却无一例外被标准 SFT 反超**！
+2. **理论证明熟悉度偏好必然触发“自强化坍缩”**：作者将多种 SFT 变体纳入统一加权框架 $L_\omega(\theta)$——标准 SFT（$\omega_\theta = 1$）唯一总体最优解忠实匹配外部数据分布 $\mu$；而 DFT 的 logit 梯度等价于对势能 $G(z) = -\langle \mu, \operatorname{softmax}(z)\rangle$ 做梯度下降，**定理 1** 证明步长 $0 < \eta < 4/5$ 时必收敛到单点 **one-hot 顶点 $e_j$**；**定理 3 / 4** 进一步证明 TALR（$\delta < 1$）同样坍缩至 one-hot，ProFit 坍缩至规模至多 $\lfloor 1/\tau \rfloor$ 的 **$k$-hot 支撑集**（与词表大小无关）。
+3. **零额外训练的解药：基座模型合并（BMM）**：在进入 RL 前，把微调模型与原始预训练基座做等权线性插值 $\theta_{\text{merge}} = 0.5\theta_{\text{ft}} + 0.5\theta_{\text{base}}$。它**比标准 SFT 更适配 DFT**——在四款数学基座上，BMM 给 DFT 带来平均 **`+3.63 / +7.46 pp`**（Pass@1 / Pass@8）的惊人净增益（而标准 SFT 仅 **`+0.63 / +3.62 pp`**），在 `Qwen3-4B-Base` 上甚至把 `Pass@8` 从 `40.42%` 拉回 **`51.52%`**（反超基座 `50.22%`！）。
+4. **数学与代码全链路双冠，且机制消融彻底打穿替代假说**：跑完 GRPO 后，`DFT+BMM` 在 4 款数学基座分别领先纯 DFT **`+4.82` 至 `+6.82 pp`**，在 `Qwen2.5-Coder-1.5B / 3B` 上分别达到 **`69.54% / 74.12%`**（领先 `SFT+GRPO` `+3.78 / +2.48 pp`）。消融实验同时证伪了“BMM 只是等价于早停”以及“合并更强的 SFT 伙伴会更好”两个常见直觉。
+
+## 一句话结论
+
+**在“SFT → RL”两阶段后训练里，偏爱熟悉 Token 的 SFT 变体是在透支探索空间换取短期 `Pass@1`；与其在训练期加高昂的 KL/参考模型正则，不如先用 DFT 跑完微调，再用零训练成本的 50/50 基座权重合并（BMM）把丢失的支撑集一次性请回来。**
+
+过去一年，后训练社区对标准交叉熵 SFT 的反思几乎形成了一条“共识主线”：外部示范里充斥着模型原本极低概率的 Token，直接全权拟合会引发高方差噪声更新与灾难性遗忘。于是 DFT 按当前概率 $\pi_\theta$ 线性加权、ProFit 直接掩码掉低于阈值 $\tau$ 的 Token、TALR 用幂次放缩、RAFT/IRS 则干脆让模型反复在自己的采样轨迹上微调。如果评测指标只挂一个 Post-SFT `Pass@1`，它们看起来几乎都是“白捡的免费午餐”。CMU 这篇论文泼了一盆极为精准的冷水：**当你把评测视角拉长到 `Pass@k` 与下游 GRPO 强化学习时，这顿午餐不仅不免费，还可能在后半程把你彻底锁死。**
+
+---
+
+## 问题背景：为什么“好 SFT”未必是“好 RL 初始化”？
+
+**本节导读：现代后训练把 SFT 推向双重目标——既要单点产出强，又要为 RL 保留足够宽的策略支撑集；作者用三类典型算法构造“熟悉度连续旋钮”，证明熟悉度偏好本身就是多样性坍缩的共同诱因。**
+
+给定提示词 $x$ 与回复 $y = (y_1, \dots, y_T)$，标准 SFT 最小化固定外部数据集 $\mathcal{D}$ 上的负对数似然，对每个目标 Token 施加均等权重 $\omega_\theta = 1$。而近期一系列改进方法都可以统一写进带停止梯度（stop-gradient, $\operatorname{sg}(\cdot)$）的加权交叉熵家族：
+
+$$
+L_\omega(\theta) = -\mathbb{E}_{(x,y)\sim\mathcal{D}} \left[ \sum_{t=1}^T \operatorname{sg}\big(\omega_\theta(x, y_{\le t})\big) \log \pi_\theta(y_t \mid x, y_{<t}) \right]
+$$
+
+不同代表算法只是选了不同的“熟悉度权重”或数据机制：
+- **DFT（连续重加权）**：$\omega_\theta = \pi_\theta(y_t \mid x, y_{<t})$，越熟悉的 Token 权重越高；
+- **ProFit（硬阈值掩码）**：$\omega_\theta = \mathbf{1}\{\operatorname{sg}(\pi_\theta(y_t \mid x, y_{<t})) \ge \tau\}$，低于阈值直接丢弃梯度；
+- **TALR（幂次重加权）**：$\omega_\theta = \max\{\omega_{\min}, \operatorname{sg}(\pi_t^{1/\delta})\}$，随批次损失动态调整 $\delta$；
+- **IRS（迭代拒绝采样，含 RAFT / Iterative-SFT）**：每轮用当前策略 $\pi_{\theta_k}$ 采样并按奖励过滤，再做标准 SFT——虽然损失函数没改，但**数据本身由当前策略生成**，高概率熟悉 Token 天然占比更高，刷新间隔 $N$ 越小，熟悉度偏好越强。
+
+为了验证“多样性坍缩”究竟是某个算法的偶发 Bug，还是熟悉度偏好的共性后果，作者在 `Qwen2.5-Math-1.5B` 与 `Qwen2.5-3B`（10K `NuminaMath-CoT` 训练，`MATH-OAI` 16 次采样评测）上对三类算法连续调节偏好强度：
+1. **DFT-SFT 插值**：$\omega_{\alpha,\theta} = \alpha \pi_\theta + (1-\alpha)\cdot 1$，$\alpha \in [0, 1]$ 越大越偏爱熟悉 Token；
+2. **ProFit 阈值**：$\tau \in \{0, 0.05, 0.1, 0.3\}$，$\tau$ 越大过滤越狠；
+3. **IRS 刷新间隔**：缩小重采样间隔 $N$，使训练数据更紧贴当前策略。
+
+三组完全不同的实现给出了**完全同向的曲线（论文 Figure 2 & Appendix D.6 Figure 8）**：随着熟悉度偏好增强，RL 前的 `Pass@1` 普遍上升，但**平均 Rollout Token 熵、跨 16 次采样的最终答案类别熵，以及 `Pass@8` 全部单调下滑**；随后接上 GRPO，偏好越强的模型 RL 涨幅越被压扁，起跑优势在训练结束时几乎被抹平甚至倒挂。
+
+---
+
+## 核心理论与恢复方法：自强化坍缩证明与 BMM 合并
+
+**本节导读：在概率单纯形上，标准 SFT 锚定外部分布 $\mu$，而在线熟悉度加权把优化改写成了一个极小值落在单点顶点上的“势能梯度下降”；基座合并（BMM）则通过参数空间线性插值低成本恢复被压制的支撑集。**
+
+<figure>
+  <img src="/paper-radar/images/should-sft-prefer-the-familiar-diversity-collapse/familiarity-collapse-mechanism.svg" alt="偏好熟悉 Token 的多样性坍缩理论机制与基座合并恢复效果" />
+  <figcaption>图 1：左展示统一加权框架下标准 SFT 与 DFT/TALR/ProFit/IRS 的动力学分叉与概率单纯形恢复路径；右展示四款数学基座的宏平均 Pass@8 变化及 Table 2 中 BMM 对 SFT 与 DFT 的净增益对比（依据 arXiv:2612.41608 Section 5、Table 1、Table 2 与 Appendix B–C 绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 1**：先看左侧上方的两张对比卡——标准 SFT 把策略稳稳拉向外部示范 $\mu$，而 DFT、TALR、ProFit 因为权重里混入了当前策略 $\pi_t$，导致“已经高概率的 Token 拿到更大梯度、低概率 Token 信号逐渐枯竭”，几何上把分布一路推向单纯形尖角。再看右侧上方红柱（`DFT`）与蓝柱（`DFT+BMM`）：在 `Qwen3-4B-Base` 上，DFT 把 `Pass@8` 从基座的 `50.22%` 直接砍到 `40.42%`，而简单做一次 50/50 权重合并后，`Pass@8` 立刻反弹至 `51.52%`；右下方 `Table 2` 更是揭示了关键差异——BMM 给 DFT 带来的净增益是标准 SFT 的 **5.8 倍（Pass@1）与 2.1 倍（Pass@8）**。
+
+### 一、为什么 DFT / TALR / ProFit 必然坍缩？（Theorem 1, 3, 4）
+
+设词表大小 $K = |\mathcal{Y}|$，外部目标分布 $\mu \in \Delta_K$，当前策略由 logits $z_t \in \mathbb{R}^K$ 经 $\pi_t = \operatorname{softmax}(z_t)$ 给出。标准 SFT 最小化 $H(\mu) + D_{\mathrm{KL}}(\mu \parallel \pi)$，唯一总体最优解是 $\pi_{\mathrm{SFT}}^\star = \mu$。
+
+一旦把权重换成依赖当前策略的 $\operatorname{sg}(q_{t,i})$，动力学就彻底变味了。以 **DFT**（$q_{t,i} = \mu_i \pi_{t,i}$）为例，计算 $L_{\mathrm{DFT}}(z, z_t) = -\sum_{i=1}^K \operatorname{sg}(\mu_i \pi_{t,i}) \log \pi_i(z)$ 在 $z = z_t$ 处的梯度：
+
+$$
+\left.\frac{\partial L_{\mathrm{DFT}}(z, z_t)}{\partial z_i}\right|_{z=z_t} = \pi_{t,i}\big(\langle \mu, \pi_t \rangle - \mu_i\big)
+$$
+
+作者敏锐地发现，这个梯度与一个**固定无停止梯度的线性内积势能** $G(z) = -\langle \mu, \operatorname{softmax}(z) \rangle$ 的精确梯度完全一致！也就是说，DFT 的每一步 logit 更新完全等价于在 $G(z)$ 上做普通梯度下降：
+
+$$
+z_{t+1} = z_t - \eta \nabla G(z_t), \qquad G(z) = -\langle \mu, \operatorname{softmax}(z) \rangle
+$$
+
+而线性函数 $-\langle \mu, \pi \rangle$ 在概率单纯形 $\Delta_K$ 上的极小值必然落在顶点（one-hot 分布）上！作者利用海森矩阵谱范数上界 $\|\nabla^2 G(z)\|_{\mathrm{op}} \le 1/4 + 2 < 5/2$（即 $L = 5/2$ 光滑），严格证明了三条坍缩定理：
+
+1. **定理 1（DFT 的 One-Hot 坍缩）**：若 $\mu$ 各分量两两不等（$\mu_i \neq \mu_j$）且学习率 $0 < \eta < 2/L = 4/5$，则由下降引理得 $\|\nabla G(z_t)\|_2 \to 0$，任意极限点 $\bar{p}$ 的支撑集内必须满足 $\mu_i = \langle \mu, \bar{p}\rangle$，故支撑集大小只能为 1；又因步长趋零极限点集连通，必存在单一顶点 $j \in [K]$ 使得 **$\pi_t \to e_j$**。
+2. **定理 3（TALR 的 One-Hot 坍缩，Appendix C.1）**：固定 $\delta < 1$（令 $\gamma = 1/\delta > 1$），TALR 梯度等价于下降势能 $G_\gamma(z) = -\frac{1}{\gamma}\sum_{i=1}^K \mu_i \pi_i(z)^\gamma$，光滑常数为 $L_\gamma = 3\gamma - 1/2$。在 $0 < \eta < \frac{4}{6\gamma - 1}$ 下，因 $-(ax^\gamma + by^\gamma)$ 对 $\gamma > 1$ 严格凹，任何支撑集 $|S| \ge 2$ 的驻点都不是局部极小值，只要不卡在局部极大值，同样必收敛到单点 **$e_j$**。
+3. **定理 4（ProFit 的 $k$-Hot 支撑集坍缩，Appendix C.2）**：记活跃集 $S_t = \{i : \pi_{t,i} \ge \tau\}$，精确掩码更新使 $S_{t+1} \subseteq S_t$ 单调嵌套收缩，且 $|S_t|\tau \le \sum_{i\in S_t}\pi_{t,i} \le 1$，因此必在有限步内稳定到非空集合 $S_\infty$，满足：
+   $$
+   |S_\infty| \le \left\lfloor \frac{1}{\tau} \right\rfloor
+   $$
+   也就是说，无论词表有多大（比如 15 万词表），只要阈值 $\tau = 0.1$，策略最终支撑集就会被死死锁在不超过 **10 个 Token** 的窄缝里。
+
+### 二、恢复配方：基座模型合并（BMM）
+
+既然问题出在微调阶段把原本存在于预训练基座里的合法候选路径“挤死”了，作者提出极其克制的零训练成本修复——**基座模型合并（Base-Model Merging, BMM）**：在 SFT 变体（主实验以 DFT 为代表）训练完成后、进入 RL 之前，直接对微调权重 $\theta_{\mathrm{ft}}$ 与预训练基座 $\theta_{\mathrm{base}}$ 做参数线性插值：
+
+$$
+\theta_{\mathrm{merge}} = (1 - \alpha)\theta_{\mathrm{ft}} + \alpha \theta_{\mathrm{base}}, \qquad \text{默认 } \alpha = 0.5
+$$
+
+这一操作借用了 WiSE-FT 的鲁棒插值思想，但在 SFT→RL 链路中呈现出独特的**协同放大效应**：① 无需像 ASFT（前向 KL 锚定）或 PriFT（以冻结基座概率 $\pi_{\mathrm{base}}$ 加权）那样在训练期常驻参考模型显存，也不干扰微调阶段的梯度方向；② 先让 DFT 完整学完高置信任务更新，再用基座权重把被压扁的概率尾巴托起来，既拉回 `Pass@k` 与生成熵，又常常让 `Pass@1` 不降反升。
+
+---
+
+## 实验设置与完整结果：数学与代码的全链路实证
+
+**本节导读：作者在 4 款数学基座（5 项竞赛基准）与 2 款代码基座（4 项代码基准）上系统检验了 Post-SFT 表现、GRPO 后表现、熵恢复显著性，以及早停、合并伙伴、学习率和 PriFT 等 6 项硬核消融。**
+
+### 一、评测协议与基线设计
+
+- **数学推理**：基座涵盖 `Qwen2.5-Math-1.5B`、`Qwen2.5-3B`、`Qwen3-1.7B-Base`、`Qwen3-4B-Base`；SFT 阶段用 10K `NuminaMath-CoT`（有效 batch 32，lr=$1\times 10^{-5}$，最长 4096）；RL 阶段用 GRPO 跑 200 步（有效 batch 64，每题 8 rollouts，lr=$1\times 10^{-6}$，温度 1.0）。在 `AMC23`、`AIME24`、`AIME25`、`MATH-OAI`、`OlympiadBench` 五项基准上，每题采样 16 次（$T=0.7$）计算无偏 `Pass@1` 与 `Pass@8`。
+- **代码生成**：基座为 `Qwen2.5-Coder-1.5B` 与 `Qwen2.5-Coder-3B`；SFT 用 10K `OpenCodeInstruct`，RL 用 `KodCode-Light-RL-10K` 跑 400 步 GRPO，评测 `HumanEval`、`HumanEval+`、`MBPP`、`MBPP+`。
+- **对比基线**：涵盖标准 `SFT`、`DFT`、`ProFit`、`TALR`、前向 KL 锚定 `ASFT`（$\beta=0.05$）、熵正则 `DFT-EntReg`（系数 $0.05$）、冻结基座加权 `PriFT`，以及 `SFT+BMM` 对照。
+
+### 二、数学五基准：Post-SFT 与 GRPO 后对比（Table 1, Table 2 & Table 7）
+
+| 模型基座 | 方法 | Post-SFT 均 Pass@1 | Post-SFT 均 Pass@8 | GRPO 200步 Pass@1 | GRPO 阶段净增益 | 相对 DFT（RL 后） |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Qwen2.5-Math-1.5B** | Base / SFT | 19.30 / 23.38 | 47.32 / 43.78 | — / 31.70 | +8.32 | +2.80 |
+| | DFT / ASFT | 26.52 / 25.68 | 42.08 / 43.42 | 28.90 / 31.30 | +2.38 / +5.62 | 0.00 / +2.40 |
+| | **DFT+BMM** | **28.46** | **46.88** | **33.72** | **+5.26** | **+4.82** |
+| **Qwen2.5-3B** | Base / SFT | 16.66 / 17.26 | 39.32 / 34.86 | — / 22.64 | +5.38 | +2.60 |
+| | DFT / ASFT | 17.88 / 17.84 | 31.14 / 36.10 | 20.04 / 22.12 | +2.16 / +4.28 | 0.00 / +2.08 |
+| | **DFT+BMM** | **20.78** | **38.68** | **25.18** | **+4.40** | **+5.14** |
+| **Qwen3-1.7B-Base** | Base / SFT | 12.56 / 18.02 | 35.88 / 36.64 | — / 24.60 | +6.58 | +3.20 |
+| | DFT / ASFT | 20.08 / 21.54 | 33.66 / 40.10 | 21.40 / 24.92 | +1.32 / +3.38 | 0.00 / +3.52 |
+| | **DFT+BMM** | **23.56** | **40.06** | **26.22** | **+2.66** | **+4.82** |
+| **Qwen3-4B-Base** | Base / SFT | 22.94 / 25.22 | 50.22 / 46.22 | — / 29.44 | +4.22 | +0.18 |
+| | DFT / ASFT | 26.70 / 28.56 | 40.42 / 47.08 | 29.26 / 33.56 | +2.56 / +5.00 | 0.00 / +4.30 |
+| | **DFT+BMM** | **32.88** | **51.52** | **36.08** | **+3.20** | **+6.82** |
+
+*(数据精确摘自 arXiv:2612.41608 Table 1 与 Table 7；表中为 AMC23 / AIME24 / AIME25 / MATH-OAI / OlympiadBench 五项宏平均百分比。注：正文 D.5 笔误写为 4.82–6.92，按 Table 7 精确差值为 36.08 − 29.26 = 6.82 pp。)*
+
+<figure>
+  <img src="/paper-radar/images/should-sft-prefer-the-familiar-diversity-collapse/bmm-math-code-rl-recovery.svg" alt="DFT+BMM 在数学与代码 GRPO 后的全面领先及早停、合并伙伴消融" />
+  <figcaption>图 2：左展示四款数学基座从 Post-SFT 到 GRPO 200 步后的 Pass@1 逆转轨迹；右上展示两款代码基座在 GRPO 400 步前后的四基准均值对比；右下展示 DFT 早停消融与“合并 Base vs 合并 SFT”伙伴消融（依据 arXiv:2612.41608 Table 1、Table 3、Table 5、Table 6 与 Table 7 绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 2**：左图最震撼的视觉信号是**红箭头的集体失速**——在四款数学模型上，红点（`DFT`）起跑时全都在黑点（`SFT`）右边，但箭头短得可怜（仅 `+1.3` 到 `+2.6 pp`），结果实心红点全部落到了实心黑点后面；蓝色 `DFT+BMM` 则是起跑最靠右、箭身又比纯 DFT 明显更长，最终全线登顶。右上代码柱状图完美复刻了这一反转，而右下两张消融图直接排除了“早停替代论”与“强伙伴合并论”。
+
+### 三、代码生成结果（Table 3）与关键消融发现
+
+在代码生成四基准均值（`HE` / `HE+` / `MBPP` / `MBPP+`）上：
+- **`Qwen2.5-Coder-1.5B`**：RL 前 `SFT` `61.34%`、 `DFT` `63.79%`、 `ASFT` `63.66%`、 **`DFT+BMM` `66.84%`**；跑完 400 步 GRPO 后，`DFT+GRPO`（`65.63%`）再次被 `SFT+GRPO`（`65.76%`）反超，而 **`DFT+BMM+GRPO` 飙至 `69.54%`**（超越 `ASFT+GRPO` `+2.73 pp`、`SFT+BMM+GRPO` `+2.03 pp`）。
+- **`Qwen2.5-Coder-3B`**：RL 前 `SFT` `69.13%`、 `DFT` `69.13%`、 `ASFT` `70.13%`、 **`DFT+BMM` `72.81%`**；GRPO 后 `DFT+GRPO`（`70.96%`）落后于 `SFT+GRPO`（`71.64%`），而 **`DFT+BMM+GRPO` 达到 `74.12%`**（`HumanEval+` 单项高达 `71.00%`）。
+
+此外，作者在 Section 6.1 与 Appendix D 完成了 6 组极具说服力的消融检验：
+1. **熵恢复的统计显著性（Figure 4）**：在四款数学模型上对五基准所有题目做 Paired Bootstrap，计算 $H_{\mathrm{DFT+BMM}} - H_{\mathrm{DFT}}$，**答案类别熵与 Rollout Token 熵的 95% 置信区间全部严格大于 0**。
+2. **跨算法普适性（Figure 5）**：把 BMM 换用到 **ProFit**（$\tau=0.1$）和 **IRS**（间隔 $N=500$）上，在 RL 前后同样全面击败原方法与 KL 正则。
+3. **BMM 不等于早停（Table 5）**：在 `Qwen3-1.7B-Base` 上，中间检查点 `DFT-Step100`（`19.43 / 34.62`）与 `DFT-Step200`（`18.99 / 34.64`）远远打不过 `DFT+BMM`（**`23.56 / 40.06`**）。早停会一刀切掉训练后期才形成的有效任务方向，而 BMM 保留了完整更新的方向、仅缩减过度偏离基座的幅值。
+4. **合并伙伴选 Base 强于选 SFT（Table 6）**：虽然标准 SFT 单点准确率远高于 Base，但把 DFT 与 SFT 合并反而全面输给与 Base 合并——`Qwen2.5-Math-1.5B` 上 `DFT+SFT` 为 `24.94 / 45.84` vs `DFT+BMM` **`28.46 / 46.88`**；`Qwen3-1.7B-Base` 为 `21.03 / 40.22` vs **`23.56 / 40.06`**，且合并 SFT 还多花了一倍微调算力。
+5. **高学习率崩塌救援（Table 4）与合并系数鲁棒性（Figure 7）**：当学习率拉高到 $5\times 10^{-5}$ 时，`Qwen3-4B-Base` 的纯 DFT 直接崩盘到 `12.38 / 20.78`，而 `DFT+BMM` 一键拉回 **`26.52 / 43.60`**！扫描 $\alpha \in \{0.2, 0.4, 0.5, 0.6, 0.8\}$ 显示 $\alpha \in [0.5, 0.6]$ 是 `Pass@1` 与 `Pass@k` 兼顾的最佳稳健甜点。
+6. **对阵强基线 PriFT 与不同 KL 系数（Table 8 & Figure 6）**：`PriFT` 通过冻结基座 $\pi_{\mathrm{base}}$ 算权重（训练期需额外常驻参考模型显存），但 `DFT+BMM` 在 `Qwen2.5-Math-1.5B`（RL 后 `33.72` vs `30.74`）与 `Qwen2.5-3B`（`25.18` vs `24.26`）显著领先，在 `Qwen3-1.7B-Base`（`26.22` vs `26.26`）打平且更省显存；而对 `ASFT` 扫描 KL 系数（0.05/0.1/0.5）均打不过 `DFT+BMM`——KL 小了锁不住支撑集，KL 大到 0.5 又伤 RL 前精度与稳定性。
+
+---
+
+## 局限性、风险与工程落地建议
+
+**本节导读：BMM 虽然便宜好用，但论文在模型规模、理论抽象层级与任务形态上仍有清晰边界，直接照搬到 70B 长思考链路前需要做针对性校验。**
+
+### 局限性与潜在风险
+- **理论模型未刻画上下文共享表示**：Theorem 1/3/4 建立在无条件单步概率单纯形 $\Delta_K$（表格型 logits）之上，解释了“逐 Token 概率自强化”的本质方向，但尚未数学化解释神经网络参数空间中“线性合并为什么反而能把 `Pass@1` 拔高 `+3.63 pp`”这一非平凡现象。
+- **模型规模与任务类型边界**：实验全部集中在 **1.5B–4B** 的 Qwen2.5/Qwen3 数学与代码模型、单轮 10K 数据微调，尚未在 32B/70B+、多轮工具调用 Agent、超长 CoT（16K–32K tokens）或已对齐的 Instruct 基座上验证 $\alpha=0.5$ 是否依然最优。
+- **高偏移场景下线性插值的失效风险**：若 SFT 阶段进行了极大幅度的格式改造（例如从纯续写 Base 强行注入全新 `<think>` 特殊 Token 或复杂 Tool-Call 协议），简单 0.5 线性插值可能拉低格式合规率，此时需要按层/按 $\alpha$ 网格（如 0.2–0.5）扫验证集。
+
+### 给后训练与评测团队的 3 条落地建议
+1. **把“Post-SFT `Pass@k` + 答案类别熵”设为 SFT 准入红线**：永远不要仅凭 `Pass@1` 涨点就给新 SFT 损失函数放行进入 RL 阶段；哪怕只测 `Pass@8` 与 16 次采样的答案熵，就能在开跑昂贵 RL 之前提前揪出“伪提升、真坍缩”。
+2. **先做零成本的 BMM 扫描，再考虑上重型在线正则**：如果你已经在用 DFT、ProFit 或多轮 RAFT/Rejection-SFT，上线前只需花几秒钟把最终权重和 Base 按 $\alpha \in \{0.3, 0.5, 0.6\}$ 做线性插值，并测一遍 `Pass@1 / Pass@8`——大概率比训练期挂载前向 KL 参考模型（ASFT）或 PriFT 更省显存且效果更好。
+3. **警惕“多轮自采样 SFT 越刷越死”**：做迭代自举（IRS / RAFT）时，刷新 Rollout 频率越高、熟悉度偏置越强，务必在每轮自举末尾监控 `Pass@k` 是否相对基座跌穿，必要时穿插 Base Merging 重置探索带宽。
+
+---
+
+## 推荐分与理由
+
+**推荐分：`87 / 100`**
+
+- **加分项**：精准戳破“偏好熟悉 Token = 无痛升级 SFT”的行业幻觉；用极其干净的势能梯度下降把 DFT/TALR/ProFit 的坍缩动力学统一起来；实验覆盖 6 款基座、数学+代码双赛道、RL 前后完整链路与 6 组精准消融，落地门槛近乎为零。
+- **扣分项**：理论分析未覆盖参数空间合并提升 `Pass@1` 的机理；未在 7B/32B+ 或多轮 Agent 场景验证；截至发稿尚未公开独立 GitHub 仓库链接。
+
+---
+
+## 思考题（点击展开参考推演）
+
+<details class="thought-question">
+<summary>Q1：为什么标准 SFT 不会在总体层面触发 one-hot 坍缩，而 DFT 仅仅把每个 Token 乘上一个看似温和的 sg(π_t) 就会彻底收敛到单点顶点？</summary>
+<div class="thought-answer">
+标准 SFT 的梯度是 $\pi_i - \mu_i$，当 $\pi_i > \mu_i$ 时梯度会反向把概率往下拉，从而在 $\pi = \mu$ 处形成稳定的内部吸引子。但 DFT 乘上 $\mathrm{sg}(\pi_t)$ 后，梯度变成 $\pi_{t,i}(\langle \mu, \pi_t \rangle - \mu_i)$——它精确等于线性目标 $G(z) = -\langle \mu, \pi \rangle$ 的梯度。只要某个 Token 的数据频率 $\mu_i$ 高于当前均值 $\langle \mu, \pi_t \rangle$，它的概率就会一直涨，且涨得越高、拿到的权重和更新幅度越大，没有任何“过拟合回调力”把它拉回 $\mu_i$，直到吞噬掉其他所有合法候选 Token（收敛至单纯形顶点 $e_j$）。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q2：在 Table 2 中，为什么 BMM 给 DFT 带来的提升（+3.63 / +7.46 pp）远大于给标准 SFT 带来的提升（+0.63 / +3.62 pp）？</summary>
+<div class="thought-answer">
+两方面叠加所致：① <strong>坍缩落差更大</strong>：标准 SFT 本身就较好保留了外部示范的多样性（例如 Qwen3-4B 上 <code>Pass@8</code> 为 <code>46.22%</code>），而 DFT 把 <code>Pass@8</code> 砸到了 <code>40.42%</code>，因此合并 Base 时可恢复的“被压制潜在正确路径”空间大得多；② <strong>更新方向更纯净</strong>：DFT 在微调期屏蔽了低概率噪声 Token 的剧烈梯度扰动，参数偏移方向更集中在核心有效推理模式上，与 Base 宽支撑集线性互补后，既清掉了过度自信的尖锐化，又放大了有效推理方向的置信优势。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q3：既然把 DFT 和标准 SFT 合并（DFT+SFT）用的是“单点更强”的伙伴，为什么在 Table 6 中反而全面输给了与原始 Base 合并（DFT+BMM）？</summary>
+<div class="thought-answer">
+因为合并伙伴的核心价值不是“单独拿出来分数有多高”，而是<strong>支撑集与 DFT 的互补性</strong>。标准 SFT 已经在同一份 10K 外部数据上把模型拉向了狭窄的示范分布，本身也损失了一部分预训练期的多样解题路径；把它和 DFT 合并只是“两个偏窄分布求折中”。而原始预训练基座虽然格式和单次命中率弱，却完整保留了最宽的底层解题支撑集——与 DFT 合并时既能最大程度恢复探索，还省去了额外训练一遍 SFT 的算力成本。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q4：对比“训练中加前向 KL 锚定（ASFT）”和“训练后做基座合并（BMM）”，为什么前者哪怕扫遍多个 KL 系数（0.05 / 0.1 / 0.5）依然打不过后者？</summary>
+<div class="thought-answer">
+ASFT 在每一步梯度更新里同时拉扯两个互相打架的力——DFT 项想把分布推向尖锐、前向 KL 项想把分布拽回基座。KL 系数小（<code>0.05</code>、<code>0.1</code>）时根本压不住 DFT 的自强化坍缩；KL 系数大（<code>0.5</code>）时又会在优化早期就扼杀任务方向的学习并引发训练不稳定（Figure 6 显示其 RL 前 <code>Pass@1</code> 明显下滑）。而 BMM 把这两个目标<strong>时间解耦</strong>：训练期让 DFT 毫无束缚地找到完整任务更新方向，训练后再一步线性插值控制与基座的距离，既稳又省显存。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q5：如果把 BMM 应用到工业级“长思考（Long-CoT）+ 复杂工具调用”的 SFT→RL 流水线中，你会在上线前补充哪些评测与防翻车设计？</summary>
+<div class="thought-answer">
+工业场景下从 Base 到长思考/工具调用往往存在巨大的<strong>格式与特殊 Token 鸿沟</strong>（例如全新 tool schema、<code>&lt;think&gt;</code> 标签）。如果无脑套用 <code>α = 0.5</code> 全局平均，可能导致格式解析失败率飙升。实战建议三步走：① <strong>分层/模块差异化插值</strong>：对 Embedding / LM Head（或新引入特殊 Token 对应行）采用更小 Base 权重，保留格式协议，同时对中间 Transformer 层采用 <code>α ∈ [0.3, 0.5]</code> 恢复推理多样性；② <strong>双轨验收</strong>：同时监控格式合法率、<code>Pass@1</code>、<code>Pass@16</code> 与答案类别熵，确保不以破坏工具语法为代价换熵；③ <strong>短跑 RL 探针</strong>：用 20–50 步小规模 GRPO 验证合并后检查点的早期奖励爬坡斜率与熵衰减速度，再决定全量 RL 起点。
+</div>
+</details>
+
+---
+
+## 参考与一手来源链接
+
+- **原始论文**：[arXiv:2612.41608](https://arxiv.org/abs/2612.41608)（Nuoya Xiong, Aarti Singh, `2026-12-25`）
+- **论文 PDF**：[https://arxiv.org/pdf/2612.41608](https://arxiv.org/pdf/2612.41608)
+- **开源代码状态**：论文 Reproducibility Statement 说明相关代码附于补充材料；截至 `2026-12-29`，arXiv 页面与 PDF 未提供独立公开 GitHub 仓库链接。

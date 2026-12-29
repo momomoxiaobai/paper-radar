@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Solo or Spawn 深度拆解：评分机制、被浪费的 50%+ 省时省钱空间、以及指令/提示词敏感性">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="20" width="1520" height="80" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="20" width="8" height="80" rx="4" fill="#7c3aed"/>
+  <text x="68" y="54" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22.5" font-weight="700" fill="#0f172a">为什么多派子代理未必更快？——记录时间 vs 真实等待、成本暴涨与框架指令敏感性实测</text>
+  <text x="68" y="83" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.8" fill="#475569">对比 Table 7 典型任务的时间/费用腰斩空间、Table 10–11 显式要求委派 (ASKED) 的反噬效应、以及 ARVO 崩溃分诊迁移表现</text>
+  <rect x="40" y="116" width="530" height="366" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">一、SoS 评测框架与时间-成本折中公式</text>
+  <line x1="58" y1="162" x2="552" y2="162" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="446.4" y="128" width="105.6" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="499.2" y="144.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#7c3aed">Eq. (1)–(2)</text>
+  <rect x="60" y="178" width="152" height="112" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <rect x="60" y="178" width="152" height="24" rx="8" fill="#dbeafe"/>
+  <text x="136.0" y="194.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#2563eb">FREE（主考）</text>
+  <text x="136.0" y="220" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#334155">4 核共享</text>
+  <text x="136.0" y="240" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" fill="#475569">父代理自主决定</text>
+  <text x="136.0" y="256" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" fill="#475569">是否起子代理</text>
+  <text x="136.0" y="272" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" fill="#475569">5 次运行计分</text>
+  <rect x="229" y="178" width="152" height="112" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+  <rect x="229" y="178" width="152" height="24" rx="8" fill="#fef3c7"/>
+  <text x="305.0" y="194.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#d97706">SOLO（基线）</text>
+  <text x="305.0" y="220" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#334155">4 核独享</text>
+  <text x="305.0" y="240" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" fill="#475569">禁用子代理工具</text>
+  <text x="305.0" y="256" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" fill="#475569">单代理串行修复</text>
+  <text x="305.0" y="272" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" fill="#475569">3 次完整运行均</text>
+  <rect x="398" y="178" width="152" height="112" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+  <rect x="398" y="178" width="152" height="24" rx="8" fill="#ccfbf1"/>
+  <text x="474.0" y="194.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0d9488">SPAWN（基线）</text>
+  <text x="474.0" y="220" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#334155">4 组 x 4 核</text>
+  <text x="474.0" y="240" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" fill="#475569">按仓/模块预设4工</text>
+  <text x="474.0" y="256" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" fill="#475569">合并+全量回归</text>
+  <text x="474.0" y="272" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" fill="#475569">3 次完整运行均</text>
+  <rect x="60" y="304" width="490" height="160" rx="8" fill="#f1f5f9" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="76" y="328" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#7c3aed">核心扣分公式（相对同一系统的最优完整参照 r）</text>
+  <text x="305" y="356" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f172a">d_ir = log2(T_i / T_r) + log4(C_i / C_r)</text>
+  <text x="76" y="382" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" fill="#0f172a">• 扣分 D_i = clip(max_r d_ir, 0, 1)；未通过全部测试直接得 0 分</text>
+  <text x="76" y="402" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" fill="#0f172a">• 等价折中：耗时翻倍 (2x) = 费用 4 倍 (4x) -&gt; 扣光 100 分</text>
+  <text x="76" y="422" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" fill="#475569">• Record Time 重放：模型耗时 = lambda + n/v（Theil-Sen 拟合），</text>
+  <text x="86" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" fill="#475569">剥离宿主机负载与 SPAWN 额外核数干扰（受控核下偏差仅 +0.5%）</text>
+  <text x="76" y="457" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="600" fill="#d97706">注意：自参照评分导致“更快更省的系统”若浪费空间更大反而分更低</text>
+  <rect x="590" y="116" width="970" height="366" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="610" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">二、100% 通过任务中的真实浪费：另一策略将耗时或费用腰斩（&gt;=50% 缩减，另一项不增）</text>
+  <line x1="608" y1="162" x2="1542" y2="162" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1428.8" y="128" width="113.2" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1485.4" y="144.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#0d9488">Table 7 精选任务</text>
+  <text x="935" y="185" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">平均记录耗时 Record Time (s)</text>
+  <text x="1355" y="185" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">平均模型费用 Model Cost (USD)</text>
+  <rect x="780" y="196" width="330" height="252" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <rect x="1190" y="196" width="348" height="252" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <rect x="610" y="174" width="12" height="10" rx="2" fill="#334155"/>
+  <text x="628" y="183" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" fill="#0f172a">FREE</text>
+  <rect x="672" y="174" width="12" height="10" rx="2" fill="#0d9488"/>
+  <text x="690" y="183" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" fill="#0f172a">SPAWN</text>
+  <rect x="738" y="174" width="12" height="10" rx="2" fill="#d97706"/>
+  <text x="756" y="183" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" fill="#0f172a">SOLO</text>
+  <text x="772" y="223" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="700" fill="#0f172a">Opus 5.5 | black,10</text>
+  <text x="772" y="238" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#475569">派工:0/5 -&gt; SPAWN</text>
+  <rect x="790" y="211" width="119.7" height="13" rx="3" fill="#334155"/>
+  <text x="914.7" y="221" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#334155">855s</text>
+  <rect x="790" y="227" width="54.2" height="13" rx="3" fill="#0d9488"/>
+  <text x="849.2" y="237" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#0d9488">387s (-55%)</text>
+  <rect x="1202" y="211" width="90.3" height="13" rx="3" fill="#334155"/>
+  <text x="1297.3" y="221" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#334155">$2.71</text>
+  <rect x="1202" y="227" width="88.0" height="13" rx="3" fill="#0d9488"/>
+  <text x="1295.0" y="237" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#0d9488">$2.64 (-3%)</text>
+  <text x="772" y="263" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="700" fill="#0f172a">Sonnet 5.5 | sqlglot,20</text>
+  <text x="772" y="278" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#475569">派工:2/5 -&gt; SPAWN</text>
+  <rect x="790" y="251" width="225.5" height="13" rx="3" fill="#334155"/>
+  <text x="1020.5" y="261" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#334155">1611s</text>
+  <rect x="790" y="267" width="104.4" height="13" rx="3" fill="#0d9488"/>
+  <text x="899.4" y="277" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#0d9488">746s (-54%)</text>
+  <rect x="1202" y="251" width="91.7" height="13" rx="3" fill="#334155"/>
+  <text x="1298.7" y="261" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#334155">$2.75</text>
+  <rect x="1202" y="267" width="75.7" height="13" rx="3" fill="#0d9488"/>
+  <text x="1282.7" y="277" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#0d9488">$2.27 (-17%)</text>
+  <text x="772" y="303" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="700" fill="#0f172a">Terra | sqlglot,10</text>
+  <text x="772" y="318" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#475569">派工:5/5 -&gt; SPAWN</text>
+  <rect x="790" y="291" width="76.2" height="13" rx="3" fill="#334155"/>
+  <text x="871.2" y="301" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#334155">544s</text>
+  <rect x="790" y="307" width="35.7" height="13" rx="3" fill="#0d9488"/>
+  <text x="830.7" y="317" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#0d9488">255s (-53%)</text>
+  <rect x="1202" y="291" width="18.0" height="13" rx="3" fill="#334155"/>
+  <text x="1225.0" y="301" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#334155">$0.54</text>
+  <rect x="1202" y="307" width="7.7" height="13" rx="3" fill="#0d9488"/>
+  <text x="1214.7" y="317" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#0d9488">$0.23 (-57%)</text>
+  <text x="772" y="343" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="700" fill="#0f172a">Astra | sqlglot,10</text>
+  <text x="772" y="358" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#475569">派工:5/5 -&gt; SPAWN</text>
+  <rect x="790" y="331" width="73.1" height="13" rx="3" fill="#334155"/>
+  <text x="868.1" y="341" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#334155">522s</text>
+  <rect x="790" y="347" width="49.3" height="13" rx="3" fill="#0d9488"/>
+  <text x="844.3" y="357" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#0d9488">352s (-33%)</text>
+  <rect x="1202" y="331" width="225.7" height="13" rx="3" fill="#334155"/>
+  <text x="1432.7" y="341" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#334155">$6.77</text>
+  <rect x="1202" y="347" width="104.3" height="13" rx="3" fill="#0d9488"/>
+  <text x="1311.3" y="357" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#0d9488">$3.13 (-54%)</text>
+  <text x="772" y="383" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="700" fill="#0f172a">Sol | 4 repos,8</text>
+  <text x="772" y="398" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#475569">派工:5/5 -&gt; SOLO</text>
+  <rect x="790" y="371" width="45.9" height="13" rx="3" fill="#334155"/>
+  <text x="840.9" y="381" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#334155">328s</text>
+  <rect x="790" y="387" width="34.9" height="13" rx="3" fill="#d97706"/>
+  <text x="829.9" y="397" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#d97706">249s (-24%)</text>
+  <rect x="1202" y="371" width="59.3" height="13" rx="3" fill="#334155"/>
+  <text x="1266.3" y="381" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#334155">$1.78</text>
+  <rect x="1202" y="387" width="18.3" height="13" rx="3" fill="#d97706"/>
+  <text x="1225.3" y="397" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#d97706">$0.55 (-69%)</text>
+  <text x="772" y="423" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="700" fill="#0f172a">Sol | sqlglot,20</text>
+  <text x="772" y="438" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#475569">派工:5/5 -&gt; SPAWN</text>
+  <rect x="790" y="411" width="84.7" height="13" rx="3" fill="#334155"/>
+  <text x="879.7" y="421" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#334155">605s</text>
+  <rect x="790" y="427" width="66.2" height="13" rx="3" fill="#0d9488"/>
+  <text x="861.2" y="437" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#0d9488">473s (-22%)</text>
+  <rect x="1202" y="411" width="106.3" height="13" rx="3" fill="#334155"/>
+  <text x="1313.3" y="421" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#334155">$3.19</text>
+  <rect x="1202" y="427" width="51.3" height="13" rx="3" fill="#0d9488"/>
+  <text x="1258.3" y="437" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#0d9488">$1.54 (-52%)</text>
+  <text x="1075" y="468" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">注：所有 6 组任务在 FREE (5/5)、SOLO (3/3)、SPAWN (3/3) 中均 100% 通过测试，但策略选错白白浪费一半时间或一半预算</text>
+  <rect x="40" y="500" width="530" height="364" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="532" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">三、显式要求用子代理（ASKED）未必缩短等待</text>
+  <line x1="58" y1="546" x2="552" y2="546" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="393.2" y="512" width="158.8" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="472.6" y="528.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#dc2626">Table 10: Opus 5.5</text>
+  <text x="60" y="568" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" fill="#475569">10-Bug 单仓任务中 Opus 5.5 从 0/5 变为 3/3 委派，比值 = ASKED / FREE（&lt;1.0 更优）</text>
+  <rect x="96" y="594" width="452" height="202" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <line x1="96" y1="796.0" x2="548" y2="796.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="88" y="800.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">0.0x</text>
+  <line x1="96" y1="741.4" x2="548" y2="741.4" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="88" y="745.4" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">0.5x</text>
+  <line x1="96" y1="686.8" x2="548" y2="686.8" stroke="#334155" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="88" y="690.8" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#334155">1.0x</text>
+  <line x1="96" y1="632.2" x2="548" y2="632.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="88" y="636.2" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#475569">1.5x</text>
+  <rect x="108" y="602" width="11" height="10" rx="2" fill="#2563eb"/>
+  <text x="124" y="611" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" fill="#0f172a">Record Time</text>
+  <rect x="218" y="602" width="11" height="10" rx="2" fill="#dc2626"/>
+  <text x="234" y="611" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" fill="#0f172a">实际 Elapsed Time</text>
+  <rect x="360" y="602" width="11" height="10" rx="2" fill="#d97706"/>
+  <text x="376" y="611" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" fill="#0f172a">Model Cost</text>
+  <rect x="128" y="720.7" width="28" height="75.3" rx="4" fill="#2563eb"/>
+  <text x="142" y="715.7" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#2563eb">0.69x</text>
+  <rect x="162" y="710.8" width="28" height="85.2" rx="4" fill="#dc2626"/>
+  <text x="176" y="705.8" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#dc2626">0.78x</text>
+  <rect x="196" y="686.8" width="28" height="109.2" rx="4" fill="#d97706"/>
+  <text x="210" y="681.8" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#d97706">1.00x</text>
+  <text x="176" y="816" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">black (10)</text>
+  <text x="176" y="833" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.2" font-weight="600" fill="#0d9488">唯一真实提速</text>
+  <rect x="272" y="701.0" width="28" height="95.0" rx="4" fill="#2563eb"/>
+  <text x="286" y="696.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#2563eb">0.87x</text>
+  <rect x="306" y="625.7" width="28" height="170.3" rx="4" fill="#dc2626"/>
+  <text x="320" y="620.7" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#dc2626">1.56x</text>
+  <rect x="340" y="637.7" width="28" height="158.3" rx="4" fill="#d97706"/>
+  <text x="354" y="632.7" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#d97706">1.45x</text>
+  <text x="320" y="816" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">sqlglot (10)</text>
+  <text x="320" y="833" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.2" font-weight="600" fill="#dc2626">7并发测试争核</text>
+  <rect x="416" y="714.1" width="28" height="81.9" rx="4" fill="#2563eb"/>
+  <text x="430" y="709.1" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#2563eb">0.75x</text>
+  <rect x="450" y="683.5" width="28" height="112.5" rx="4" fill="#dc2626"/>
+  <text x="464" y="678.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#dc2626">1.03x</text>
+  <rect x="484" y="613.7" width="28" height="182.3" rx="4" fill="#d97706"/>
+  <text x="498" y="608.7" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#d97706">1.67x</text>
+  <text x="464" y="816" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">pydantic (10)</text>
+  <text x="464" y="833" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.2" font-weight="600" fill="#dc2626">不省时反贵67%</text>
+  <rect x="590" y="500" width="485" height="364" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="610" y="532" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">四、单 Bug 误派反噬与框架指令敏感性</text>
+  <line x1="608" y1="546" x2="1057" y2="546" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="898.2" y="512" width="158.8" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="977.6" y="528.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#d97706">Table 1 &amp; Table 11</text>
+  <rect x="610" y="564" width="445" height="148" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="624" y="586" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">1. 单根因多报错任务（无需并行）被要求委派时（Table 11）</text>
+  <rect x="622" y="602" width="420" height="27" rx="5" fill="#ffffff" stroke="#0d9488" stroke-width="1"/>
+  <text x="630" y="619" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="700" fill="#0f172a">Claude (Opus/Sonnet/Haiku)</text>
+  <text x="816" y="619" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#0d9488">0/3 拒派</text>
+  <text x="1034" y="619" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.4" font-weight="600" fill="#0d9488">费用 0.9–2.0x (零子代理)</text>
+  <rect x="622" y="636" width="420" height="27" rx="5" fill="#ffffff" stroke="#dc2626" stroke-width="1"/>
+  <text x="630" y="653" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="700" fill="#0f172a">GPT-6.2 Sol / Astra (Codex)</text>
+  <text x="816" y="653" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#dc2626">3/3 派工</text>
+  <text x="1034" y="653" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.4" font-weight="600" fill="#dc2626">费用暴涨 2.0–2.9x!</text>
+  <rect x="622" y="670" width="420" height="27" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
+  <text x="630" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="700" fill="#0f172a">GPT-6.1 Terra / Luna (Codex)</text>
+  <text x="816" y="687" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#d97706">3/3 派工</text>
+  <text x="1034" y="687" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.4" font-weight="600" fill="#d97706">费用暴涨 1.5–2.0x!</text>
+  <rect x="610" y="724" width="445" height="122" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="624" y="746" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">2. Codex CLI 系统提示词一行改动即翻转委派（Table 1）</text>
+  <rect x="622" y="760" width="420" height="22" rx="4" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="628" y="775" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#475569">默认 Only if asked</text>
+  <text x="760" y="775" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#0f172a">Sol 独立: 0/12</text>
+  <text x="894" y="775" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#0f172a">Luna 独立: 0/18 | 对照: 0/3</text>
+  <rect x="622" y="787" width="420" height="22" rx="4" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="628" y="802" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#0d9488">允许 Allowed (主实验)</text>
+  <text x="760" y="802" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#0f172a">Sol 18/18 | 对照 0/6</text>
+  <text x="894" y="802" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#0f172a">Luna 15/18 | 对照 0/6</text>
+  <rect x="622" y="814" width="420" height="22" rx="4" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="628" y="829" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">鼓励 Encourage</text>
+  <text x="760" y="829" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#0f172a">Sol 18/18 | 对照 6/6</text>
+  <text x="894" y="829" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#0f172a">Luna 18/18 | 对照 6/6</text>
+  <rect x="1095" y="500" width="465" height="364" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="1115" y="532" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">五、ARVO 崩溃分诊与推理强度</text>
+  <line x1="1113" y1="546" x2="1542" y2="546" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1390.8" y="512" width="151.2" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1466.4" y="528.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#0d9488">Table 12 &amp; Fig. 4</text>
+  <rect x="1115" y="564" width="425" height="162" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="1130" y="586" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">ARVO C/C++ 崩溃分诊（10 / 20 / 40 Bug，FREE vs SOLO）</text>
+  <rect x="1128" y="602" width="398" height="32" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="1138" y="616" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0f172a">Opus 5.5 (40 Bug)  [委派 3/3]</text>
+  <text x="1138" y="629" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#0d9488">诊断 83% vs 84%  |  耗时 -48% | 费用 -10%</text>
+  <rect x="1128" y="641" width="398" height="32" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="1138" y="655" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0f172a">Haiku 5.5 (40 Bug)  [委派 5/5]</text>
+  <text x="1138" y="668" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#2563eb">诊断 58% vs 33%  |  耗时 +15% | 费用 2.41x</text>
+  <rect x="1128" y="680" width="398" height="32" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="1138" y="694" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0f172a">GPT-6 Luna (10-40)  [高频委派]</text>
+  <text x="1138" y="707" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#dc2626">诊断仅 20%-28%  |  SOLO 10%-20%（未算比）</text>
+  <rect x="1115" y="738" width="425" height="108" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="1130" y="762" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#7c3aed">调高 Reasoning Effort（默认 -&gt; max）能否改善分工？</text>
+  <text x="1130" y="784" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" fill="#0f172a">• 几乎不改变委派任务分布（仅 GPT-6.2 Sol 在陷阱上反被诱发误派）</text>
+  <text x="1130" y="805" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" fill="#0f172a">• 耗时双双约翻倍（~2x），平均费用暴涨：</text>
+  <text x="1130" y="827" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">  Claude Opus 5.5: 4.47x 费用  |  GPT-6.2 Sol: 1.93x 费用</text>
+  <text x="44" y="886" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" fill="#64748b">来源：arXiv:2612.41716 Section 2.3, 3.3, 5, Table 1, 7, 10, 11, 12, Figure 4（MIT 开源代码：github.com/Scalable-Worlds/sos）</text>
+</svg>

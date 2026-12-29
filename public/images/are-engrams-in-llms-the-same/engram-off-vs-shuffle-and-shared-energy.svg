@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Engram 在四大模型中的分化表现：关掉暴跌但打乱映射几乎不掉推理分">
+  <rect x="0.0" y="0.0" width="1600.0" height="900.0" fill="#f8fafc"/>
+  <rect x="40.0" y="22.0" width="1520.0" height="82.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40.0" y="22.0" width="8.0" height="82.0" rx="4" fill="#2563eb"/>
+  <text x="68.0" y="58.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22.5" font-weight="700" fill="#0f172a">Engram 在四大模型中的分化表现：关掉暴跌，但打乱映射竟几乎不掉推理分</text>
+  <text x="68.0" y="87.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#475569">左：Native/Off 与 Shuffle/Native 端到端对比（Table 1 &amp; 2）；右：共享成分能量占比与 Mean Only / Remove Mean 读出干预（Fig 3 &amp; Table 11）</text>
+  <rect x="40.0" y="122.0" width="750.0" height="738.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">一、端到端评测：关掉 Engram (Off) vs 打乱映射 (Shuffle)</text>
+  <line x1="58.0" y1="168.0" x2="772.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="634.0" y="134.0" width="138.0" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="703.0" y="150.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#2563eb">Table 1, 2 &amp; 10</text>
+  <text x="62.0" y="192.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">1A. 开启相对关闭的增益（Native − Off，百分点 pp；负值表示关掉反而更强）</text>
+  <rect x="62.0" y="204.0" width="13.0" height="11.0" rx="2.5" fill="#2563eb"/>
+  <text x="80.0" y="214.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">TriviaQA (EM)</text>
+  <rect x="227.0" y="204.0" width="13.0" height="11.0" rx="2.5" fill="#0d9488"/>
+  <text x="245.0" y="214.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">MMLU-Pro (Acc)</text>
+  <rect x="392.0" y="204.0" width="13.0" height="11.0" rx="2.5" fill="#d97706"/>
+  <text x="410.0" y="214.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">GPQA-Diamond (Acc)</text>
+  <rect x="96.0" y="226.0" width="668.0" height="212.0" rx="8" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="96.0" y1="422.0" x2="764.0" y2="422.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="88.0" y="426.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">-10</text>
+  <line x1="96.0" y1="394.4" x2="764.0" y2="394.4" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="88.0" y="398.4" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">0</text>
+  <line x1="96.0" y1="366.8" x2="764.0" y2="366.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="88.0" y="370.8" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">+10</text>
+  <line x1="96.0" y1="339.3" x2="764.0" y2="339.3" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="88.0" y="343.3" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">+20</text>
+  <line x1="96.0" y1="311.7" x2="764.0" y2="311.7" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="88.0" y="315.7" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">+30</text>
+  <line x1="96.0" y1="284.1" x2="764.0" y2="284.1" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="88.0" y="288.1" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">+40</text>
+  <line x1="96.0" y1="256.5" x2="764.0" y2="256.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="88.0" y="260.5" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">+50</text>
+  <rect x="130.5" y="257.4" width="30.0" height="137.1" rx="3.5" fill="#2563eb"/>
+  <text x="145.5" y="253.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#2563eb">+49.7</text>
+  <rect x="164.5" y="258.5" width="30.0" height="135.9" rx="3.5" fill="#0d9488"/>
+  <text x="179.5" y="254.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0d9488">+49.3</text>
+  <rect x="198.5" y="263.4" width="30.0" height="131.0" rx="3.5" fill="#d97706"/>
+  <text x="213.5" y="259.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#d97706">+47.5</text>
+  <text x="179.5" y="456.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">Qwen4-35B-A3B</text>
+  <text x="179.5" y="471.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="400" fill="#64748b">1层 · L2</text>
+  <rect x="297.5" y="359.7" width="30.0" height="34.7" rx="3.5" fill="#2563eb"/>
+  <text x="312.5" y="355.7" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#2563eb">+12.6</text>
+  <rect x="331.5" y="391.4" width="30.0" height="3.0" rx="3.5" fill="#0d9488"/>
+  <text x="346.5" y="387.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0d9488">+1.1</text>
+  <rect x="365.5" y="382.6" width="30.0" height="11.9" rx="3.5" fill="#d97706"/>
+  <text x="380.5" y="378.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#d97706">+4.3</text>
+  <text x="346.5" y="456.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">Qwen3.8-Flash</text>
+  <text x="346.5" y="471.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="400" fill="#64748b">1层 · L2</text>
+  <rect x="464.5" y="356.6" width="30.0" height="37.8" rx="3.5" fill="#2563eb"/>
+  <text x="479.5" y="352.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#2563eb">+13.7</text>
+  <rect x="498.5" y="393.6" width="30.0" height="2.0" rx="3.5" fill="#0d9488"/>
+  <text x="513.5" y="389.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0d9488">+0.3</text>
+  <rect x="532.5" y="394.4" width="30.0" height="2.0" rx="3.5" fill="#dc2626"/>
+  <text x="547.5" y="407.1" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#dc2626">-0.6</text>
+  <text x="513.5" y="456.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">DeepSeek-V4.1</text>
+  <text x="513.5" y="471.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="400" fill="#64748b">2层 · L2,15</text>
+  <rect x="631.5" y="352.2" width="30.0" height="42.2" rx="3.5" fill="#2563eb"/>
+  <text x="646.5" y="348.2" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#2563eb">+15.3</text>
+  <rect x="665.5" y="394.4" width="30.0" height="13.5" rx="3.5" fill="#dc2626"/>
+  <text x="680.5" y="418.9" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#dc2626">-4.9</text>
+  <rect x="699.5" y="394.4" width="30.0" height="8.8" rx="3.5" fill="#dc2626"/>
+  <text x="714.5" y="414.2" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#dc2626">-3.2</text>
+  <text x="680.5" y="456.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">Hy4-Flash</text>
+  <text x="680.5" y="471.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="400" fill="#64748b">4层 · L2..32</text>
+  <line x1="60.0" y1="488.0" x2="770.0" y2="488.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="62.0" y="514.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">1B. 全随机打乱映射的影响（Shuffle − Native，双阶段，pp；正值=打乱更强）</text>
+  <rect x="62.0" y="526.0" width="13.0" height="11.0" rx="2.5" fill="#0d9488"/>
+  <text x="80.0" y="536.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">MMLU-Pro</text>
+  <rect x="212.0" y="526.0" width="13.0" height="11.0" rx="2.5" fill="#7c3aed"/>
+  <text x="230.0" y="536.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">GPQA-Diamond</text>
+  <rect x="362.0" y="526.0" width="13.0" height="11.0" rx="2.5" fill="#2563eb"/>
+  <text x="380.0" y="536.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">六组推理等权均值</text>
+  <rect x="96.0" y="548.0" width="668.0" height="202.0" rx="8" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="96.0" y1="714.2" x2="764.0" y2="714.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="88.0" y="718.2" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">-5</text>
+  <line x1="96.0" y1="670.8" x2="764.0" y2="670.8" stroke="#334155" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="88.0" y="674.8" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">0</text>
+  <line x1="96.0" y1="627.2" x2="764.0" y2="627.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="88.0" y="631.2" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">+5</text>
+  <line x1="96.0" y1="583.8" x2="764.0" y2="583.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="88.0" y="587.8" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">+10</text>
+  <rect x="135.5" y="670.8" width="40.0" height="33.1" rx="4" fill="#0d9488"/>
+  <text x="155.5" y="715.8" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0d9488">-3.80</text>
+  <rect x="183.5" y="670.8" width="40.0" height="26.4" rx="4" fill="#7c3aed"/>
+  <text x="203.5" y="709.1" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7c3aed">-3.03</text>
+  <text x="179.5" y="768.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">Qwen4</text>
+  <text x="179.5" y="783.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.2" font-weight="400" fill="#475569">找回 92.1%/93.5% 掉点</text>
+  <rect x="302.5" y="670.8" width="40.0" height="12.2" rx="4" fill="#0d9488"/>
+  <text x="322.5" y="694.9" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0d9488">-1.40</text>
+  <rect x="350.5" y="670.8" width="40.0" height="43.9" rx="4" fill="#7c3aed"/>
+  <text x="370.5" y="726.7" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7c3aed">-5.05</text>
+  <text x="346.5" y="768.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">Qwen3.8</text>
+  <text x="346.5" y="783.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.2" font-weight="400" fill="#475569">微幅下降</text>
+  <rect x="469.5" y="586.4" width="40.0" height="84.4" rx="4" fill="#0d9488"/>
+  <text x="489.5" y="581.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0d9488">+9.70</text>
+  <rect x="517.5" y="618.0" width="40.0" height="52.7" rx="4" fill="#7c3aed"/>
+  <text x="537.5" y="613.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7c3aed">+6.06</text>
+  <text x="513.5" y="768.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">Hy4-Flash</text>
+  <text x="513.5" y="783.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.2" font-weight="400" fill="#dc2626">打乱反成最高分!</text>
+  <rect x="660.5" y="667.2" width="40.0" height="3.6" rx="4" fill="#2563eb"/>
+  <text x="680.5" y="662.2" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#2563eb">+0.41</text>
+  <text x="680.5" y="768.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">六组推理均值</text>
+  <text x="680.5" y="783.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.2" font-weight="400" fill="#475569">81.52% → 81.93%</text>
+  <rect x="60.0" y="796.0" width="710.0" height="48.0" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+  <text x="76.0" y="817.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">核心发现：跨三模型×两推理基准，Shuffle 较 Off 平均高 +16.42 pp（95% CI [14.46, 18.28]），</text>
+  <text x="76.0" y="835.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#1e40af">而 Shuffle 与 Native 几乎持平（+0.41 pp，CI [-1.22, +2.03]）——推理阶段未必需要查到“正确条目”！</text>
+  <rect x="810.0" y="122.0" width="750.0" height="738.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="830.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">二、为何不怕打乱？共享能量占比与常数均值干预</text>
+  <line x1="828.0" y1="168.0" x2="1542.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1396.4" y="134.0" width="145.6" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1469.2" y="150.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#2563eb">Fig 3 &amp; Table 11</text>
+  <text x="832.0" y="192.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">2A. 共享能量（常数均值可解释的平方能量占比）与残差注入强度（Figure 3）</text>
+  <rect x="832.0" y="204.0" width="13.0" height="11.0" rx="2.5" fill="#334155"/>
+  <text x="850.0" y="214.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">Backbone 共享能量</text>
+  <rect x="1004.0" y="204.0" width="13.0" height="11.0" rx="2.5" fill="#2563eb"/>
+  <text x="1022.0" y="214.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">Engram 共享能量</text>
+  <rect x="1176.0" y="204.0" width="13.0" height="11.0" rx="2.5" fill="#0d9488"/>
+  <text x="1194.0" y="214.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">Engram 注入强度</text>
+  <rect x="948.0" y="226.0" width="586.0" height="224.0" rx="8" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="948.0" y1="226.0" x2="948.0" y2="450.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="948.0" y="465.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">0%</text>
+  <line x1="1088.5" y1="226.0" x2="1088.5" y2="450.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1088.5" y="465.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">20%</text>
+  <line x1="1229.0" y1="226.0" x2="1229.0" y2="450.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1229.0" y="465.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">40%</text>
+  <line x1="1369.5" y1="226.0" x2="1369.5" y2="450.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1369.5" y="465.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">60%</text>
+  <line x1="1510.0" y1="226.0" x2="1510.0" y2="450.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1510.0" y="465.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">80%</text>
+  <text x="936.0" y="258.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Qwen4</text>
+  <text x="936.0" y="274.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">L2</text>
+  <rect x="948.0" y="236.0" width="77.3" height="14.0" rx="3" fill="#334155"/>
+  <text x="1031.3" y="247.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#334155">11.0%</text>
+  <rect x="948.0" y="254.0" width="465.1" height="14.0" rx="3" fill="#2563eb"/>
+  <text x="1419.1" y="265.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#2563eb">66.2%</text>
+  <rect x="948.0" y="272.0" width="151.0" height="14.0" rx="3" fill="#0d9488"/>
+  <text x="1105.0" y="283.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0d9488">21.5%</text>
+  <text x="936.0" y="332.7" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Qwen3.8</text>
+  <text x="936.0" y="348.7" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">L2</text>
+  <rect x="948.0" y="310.7" width="82.2" height="14.0" rx="3" fill="#334155"/>
+  <text x="1036.2" y="321.7" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#334155">11.7%</text>
+  <rect x="948.0" y="328.7" width="443.3" height="14.0" rx="3" fill="#2563eb"/>
+  <text x="1397.3" y="339.7" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#2563eb">63.1%</text>
+  <rect x="948.0" y="346.7" width="396.9" height="14.0" rx="3" fill="#0d9488"/>
+  <text x="1350.9" y="357.7" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0d9488">56.5%</text>
+  <text x="936.0" y="407.3" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Hy4-Flash</text>
+  <text x="936.0" y="423.3" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">L2/12/22/32</text>
+  <rect x="948.0" y="385.3" width="140.5" height="14.0" rx="3" fill="#334155"/>
+  <text x="1094.5" y="396.3" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#334155">20.0%</text>
+  <rect x="948.0" y="403.3" width="69.5" height="14.0" rx="3" fill="#2563eb"/>
+  <text x="1023.5" y="414.3" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#2563eb">9.9%</text>
+  <rect x="948.0" y="421.3" width="521.3" height="14.0" rx="3" fill="#0d9488"/>
+  <text x="1475.3" y="432.3" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0d9488">74.2%</text>
+  <text x="954.0" y="451.3" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="400" fill="#475569">L2注入74.2% → L12 17.4% → L22 10.0% → L32 7.6%</text>
+  <line x1="830.0" y1="488.0" x2="1540.0" y2="488.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="832.0" y="514.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">2B. 固定 Native CoT 读出干预：MMLU-Pro 准确率（%，Table 11 &amp; Table 3）</text>
+  <rect x="832.0" y="526.0" width="13.0" height="11.0" rx="2.5" fill="#334155"/>
+  <text x="850.0" y="536.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="600" fill="#475569">Native (w_t)</text>
+  <rect x="980.0" y="526.0" width="13.0" height="11.0" rx="2.5" fill="#94a3b8"/>
+  <text x="998.0" y="536.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="600" fill="#475569">Off (0)</text>
+  <rect x="1128.0" y="526.0" width="13.0" height="11.0" rx="2.5" fill="#2563eb"/>
+  <text x="1146.0" y="536.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="600" fill="#475569">Mean Only (μ)</text>
+  <rect x="1276.0" y="526.0" width="13.0" height="11.0" rx="2.5" fill="#dc2626"/>
+  <text x="1294.0" y="536.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="600" fill="#475569">Remove Mean (w_t−μ)</text>
+  <rect x="866.0" y="548.0" width="668.0" height="202.0" rx="8" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="866.0" y1="736.0" x2="1534.0" y2="736.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="858.0" y="740.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">30%</text>
+  <line x1="866.0" y1="682.5" x2="1534.0" y2="682.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="858.0" y="686.5" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">50%</text>
+  <line x1="866.0" y1="628.9" x2="1534.0" y2="628.9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="858.0" y="632.9" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">70%</text>
+  <line x1="866.0" y1="575.4" x2="1534.0" y2="575.4" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="858.0" y="579.4" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">90%</text>
+  <rect x="894.8" y="597.1" width="36.0" height="138.9" rx="3.5" fill="#334155"/>
+  <text x="912.8" y="593.1" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#334155">81.9</text>
+  <rect x="937.8" y="622.5" width="36.0" height="113.5" rx="3.5" fill="#94a3b8"/>
+  <text x="955.8" y="618.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#94a3b8">72.4</text>
+  <rect x="980.8" y="599.5" width="36.0" height="136.5" rx="3.5" fill="#2563eb"/>
+  <text x="998.8" y="595.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#2563eb">81.0</text>
+  <rect x="1023.8" y="710.6" width="36.0" height="25.4" rx="3.5" fill="#dc2626"/>
+  <text x="1041.8" y="706.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#dc2626">39.5</text>
+  <text x="977.3" y="768.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">Qwen4</text>
+  <text x="977.3" y="783.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.3" font-weight="400" fill="#475569">Mean恢复 122/148 改动</text>
+  <rect x="1117.5" y="588.2" width="36.0" height="147.8" rx="3.5" fill="#334155"/>
+  <text x="1135.5" y="584.2" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#334155">85.2</text>
+  <rect x="1160.5" y="587.7" width="36.0" height="148.3" rx="3.5" fill="#94a3b8"/>
+  <text x="1178.5" y="583.7" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#94a3b8">85.4</text>
+  <rect x="1203.5" y="588.2" width="36.0" height="147.8" rx="3.5" fill="#2563eb"/>
+  <text x="1221.5" y="584.2" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#2563eb">85.2</text>
+  <rect x="1246.5" y="587.7" width="36.0" height="148.3" rx="3.5" fill="#dc2626"/>
+  <text x="1264.5" y="583.7" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#dc2626">85.4</text>
+  <text x="1200.0" y="768.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">Qwen3.8</text>
+  <text x="1200.0" y="783.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.3" font-weight="400" fill="#475569">仅 17 题受 Off 影响</text>
+  <rect x="1340.2" y="625.4" width="36.0" height="110.6" rx="3.5" fill="#334155"/>
+  <text x="1358.2" y="621.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#334155">71.3</text>
+  <rect x="1383.2" y="605.6" width="36.0" height="130.4" rx="3.5" fill="#94a3b8"/>
+  <text x="1401.2" y="601.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#94a3b8">78.7</text>
+  <rect x="1426.2" y="624.6" width="36.0" height="111.4" rx="3.5" fill="#2563eb"/>
+  <text x="1444.2" y="620.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#2563eb">71.6</text>
+  <rect x="1469.2" y="597.9" width="36.0" height="138.1" rx="3.5" fill="#059669"/>
+  <text x="1487.2" y="593.9" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#059669">81.6</text>
+  <text x="1422.7" y="768.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">Hy4-Flash</text>
+  <text x="1422.7" y="783.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.3" font-weight="400" fill="#059669">去均值反而暴涨 +10.3pp!</text>
+  <rect x="830.0" y="796.0" width="710.0" height="48.0" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+  <text x="846.0" y="817.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#78350f">惊人反差：Qwen4 的 Engram 66.2% 能量是常量偏置 μ（去均值崩盘 −42.4 pp，GPQA −46.0 pp）；</text>
+  <text x="846.0" y="835.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#92400e">而 Hy4-Flash 共享能量仅 9.9%，去均值（Remove Mean）后 MMLU-Pro 反而跳升至 81.6%（+10.3 pp）！</text>
+  <text x="40.0" y="884.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#64748b">数据来源：Wang et al., Are Engrams in Large Language Models the Same? (arXiv:2612.42002, 2026-12-25) Table 1, 2, 3, 10, 11 &amp; Figure 3.</text>
+</svg>

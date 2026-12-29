@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="单样本先知不等式的最优 1/2 破局与辅助匹配证明机制">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+<rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+<rect x="40" y="22" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="40" y="22" width="8" height="82" rx="4" fill="#2563eb"/>
+<text x="68" y="57" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22.5" font-weight="700" fill="#0f172a">单样本先知不等式的最优 1/2 破局：历史重抛硬币、后缀条件独立与辅助匹配 M_aux</text>
+<text x="68" y="86" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="400" fill="#475569">arXiv:2612.42074 (Kaplan &amp; Naori, 2026) · 仅用每分布 1 个样本，在双面模型下实现匹配与 XOS 组合拍卖的紧界 1/2 竞争比</text>
+<rect x="40" y="122" width="955" height="742" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="62" y="154" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">核心机制：第 i 轮权重构造与“后缀条件化 → 辅助匹配 M_aux”证明链</text>
+<line x1="58" y1="168" x2="977" y2="168" stroke="#e2e8f0" stroke-width="1.2"/>
+<rect x="851" y="134" width="126" height="24" rx="12.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="914.0" y="150.32" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">1/2-概率竞争</text>
+<rect x="64" y="184" width="907" height="178" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="82" y="210" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">① 第 i 轮（顶点 v_i 到达时）如何构造全图权重向量 x = (x_1, ..., x_n) 计算最大权匹配 M_i = M*(x)</text>
+<rect x="82" y="226" width="330" height="118" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="247" y="250" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#2563eb">已到达顶点 v_1, ..., v_{i-1} (j &lt; i)</text>
+<text x="247" y="274" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">两面 (S_j, W_j) 均已观测</text>
+<text x="247" y="297" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#1d4ed8">为每个 j 独立重抛一枚全新公平硬币</text>
+<text x="247" y="322" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">x_j ← Uniform({S_j, W_j})  [替换模型硬币]</text>
+<rect x="430" y="226" width="215" height="118" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="537.5" y="250" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0d9488">当前到达 v_i (j = i)</text>
+<text x="537.5" y="274" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">在线权重 W_i 刚刚揭晓</text>
+<text x="537.5" y="297" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0f766e">固定使用在线面</text>
+<text x="537.5" y="322" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0d9488">x_i ← W_i  (由 S_i 唯一决定)</text>
+<rect x="663" y="226" width="290" height="118" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="808" y="250" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#d97706">尚未到达 v_{i+1}, ..., v_n (j &gt; i)</text>
+<text x="808" y="274" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">仅知预先给定的样本向量</text>
+<text x="808" y="297" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#b45309">直接复用单一样本（样本后缀）</text>
+<text x="808" y="322" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#d97706">x_j ← S_j  (锁定 S_{&gt;i})</text>
+<line x1="517" y1="362" x2="517" y2="392" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+<rect x="64" y="396" width="907" height="254" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="82" y="422" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">② 固定样本后缀 S_{&gt;= i} = (S_i, ..., S_n) = s_{&gt;= i} 后的两条黄金性质（破除跨轮样本耦合）</text>
+<rect x="82" y="438" width="425" height="196" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3"/>
+<text x="98" y="462" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#7c3aed">性质 A：当前候选边 e_i 与历史占用完全条件独立</text>
+<text x="98" y="487" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">• 锁定 s_{&gt;=i} 后，W_i 与 S_{i+1..n} 全部变为常量</text>
+<text x="98" y="510" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">• 前 i-1 顶点的面由第 i 轮全新硬币选出，与历史</text>
+<text x="98" y="531" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">  1..i-1 轮的模型硬币及算法决策彻底独立！</text>
+<rect x="98" y="548" width="393" height="72" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.0"/>
+<text x="294.5" y="572" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#6d28d9">可直接剥离对候选边 e_i = (v_i, r) 的条件依赖：</text>
+<text x="294.5" y="596" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">P_r = Pr[r 已占用 | s_{&gt;=i}, e_i] = Pr[r 已占用 | s_{&gt;=i}]</text>
+<text x="294.5" y="613" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#7c3aed">= (1/2) · Σ_{j&lt;i} Pr[(v_j, r) ∈ M_j | s_{&gt;=i}]</text>
+<rect x="525" y="438" width="428" height="196" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+<text x="541" y="462" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#059669">性质 B：所有历史匹配 M_1..M_{i-1} 与 M_aux 同分布</text>
+<text x="541" y="487" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">• 考察任意历史轮 j &lt; i 在锁定 s_{&gt;=i} 时的输入：</text>
+<text x="541" y="510" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">  k&lt;j 用算法新币，k=j 用 W_j，j&lt;k&lt;i 用 S_k → 全均匀</text>
+<text x="541" y="531" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#047857">  k &gt;= i 全用锁定样本 s_{&gt;=i}（注意 v_i 用 s_i 非 W_i！）</text>
+<rect x="541" y="548" width="396" height="72" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.0"/>
+<text x="739" y="572" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="600" fill="#047857">用同一辅助匹配 M_aux 替换所有 M_j，由匹配互斥性得：</text>
+<text x="739" y="596" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">P_r = (1/2) · Σ_{j&lt;i} Pr[(v_j, r) ∈ M_aux]</text>
+<text x="739" y="613" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#059669">= (1/2) · Pr[M_aux 将 r 匹配给 j&lt;i]  ≤  1/2  ✓</text>
+<rect x="64" y="672" width="907" height="170" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+<text x="82" y="700" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f766e">③ 最终接受规则与 1/2-概率竞争性（无需先验分布，对每条边和每个权重 w 均精确成立）</text>
+<rect x="82" y="718" width="415" height="106" rx="8" fill="#ffffff" stroke="#99f6e4" stroke-width="1.2"/>
+<text x="289.5" y="744" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">若候选边 e_i=(v_i, r) 的右端点 r 空闲</text>
+<text x="289.5" y="772" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0d9488">以概率  1 / [ 2 · (1 - P_r) ]  ≤ 1  接受 e_i</text>
+<text x="289.5" y="798" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="600" fill="#475569">条件接受率 = (1 - P_r) × 1/[2(1-P_r)] = 1/2</text>
+<line x1="497" y1="771" x2="539" y2="771" stroke="#0d9488" stroke-width="2.4" marker-end="url(#arrow-teal)"/>
+<rect x="545" y="718" width="408" height="106" rx="8" fill="#ffffff" stroke="#99f6e4" stroke-width="1.2"/>
+<text x="749" y="744" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">Theorem 2.4 &amp; Theorem 3.1 (二分图与一般图均适用)</text>
+<text x="749" y="772" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.6" font-weight="700" fill="#2563eb">Pr[e ∈ M, W_e = w] = (1/2) · Pr[e ∈ M*(W), W_e = w]</text>
+<text x="749" y="798" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="600" fill="#059669">逐边逐权求和即得 E[ALG] = (1/2) · E[OPT(W)]</text>
+<rect x="1015" y="122" width="545" height="742" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="1037" y="154" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">算法 2：伯努利赛跑实现与历代竞争比跃迁</text>
+<line x1="1033" y1="168" x2="1542" y2="168" stroke="#e2e8f0" stroke-width="1.2"/>
+<rect x="1400" y="134" width="142" height="24" rx="12.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1471.0" y="150.32" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#059669">期望 ≤1 次额外求解</text>
+<text x="1038" y="194" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">无需显式计算 P_r（避免指数枚举 2^{i-1}）的精确采样器</text>
+<rect x="1038" y="208" width="499" height="250" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="1062" y="224" width="210" height="56" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="1167" y="248" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#2563eb">1. 抛一枚全新公平硬币</text>
+<text x="1167" y="268" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#475569">Heads (1/2) / Tails (1/2)</text>
+<line x1="1272" y1="252" x2="1340" y2="252" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)"/>
+<text x="1306" y="243" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#059669">正面</text>
+<rect x="1346" y="224" width="168" height="56" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+<text x="1430" y="248" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#059669">立即 ACCEPT ✓</text>
+<text x="1430" y="268" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#047857">接受候选边 e_i</text>
+<line x1="1167" y1="280" x2="1167" y2="314" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+<text x="1188" y="302" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#d97706">反面</text>
+<rect x="1062" y="318" width="245" height="62" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="1184.5" y="342" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.3" font-weight="700" fill="#b45309">2. 独立抽取一次辅助匹配 M_aux</text>
+<text x="1184.5" y="363" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="400" fill="#475569">j&lt;i 随机选面 · j&gt;=i 用 s_{&gt;=i}</text>
+<line x1="1062" y1="349" x2="1046" y2="349" stroke="#7c3aed" stroke-width="2.0"/>
+<line x1="1046" y1="349" x2="1046" y2="252" stroke="#7c3aed" stroke-width="2.0"/>
+<line x1="1046" y1="252" x2="1060" y2="252" stroke="#7c3aed" stroke-width="2.0" marker-end="url(#arrow-violet)"/>
+<text x="1184.5" y="400" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="600" fill="#7c3aed">若 M_aux 将 r 匹配给某 v_j (j&lt;i) → 概率 2P_r，重开循环</text>
+<line x1="1307" y1="349" x2="1342" y2="349" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrow-crimson)"/>
+<rect x="1346" y="318" width="168" height="62" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+<text x="1430" y="342" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#dc2626">立即 REJECT ✕</text>
+<text x="1430" y="363" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#991b1b">否则丢弃该边</text>
+<rect x="1054" y="414" width="467" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.0"/>
+<text x="1287.5" y="436" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f172a">接受率 = Σ (P_r)^k/2 = 1/[2(1-P_r)]  |  期望调用 M_aux ≤ 1 次</text>
+<text x="1038" y="492" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">单样本先知不等式竞争比演进（vs 全知分布最优上界 0.500）</text>
+<line x1="1523" y1="506" x2="1523" y2="822" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="1519" y="514" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">全知分布理论上限 1/2</text>
+<text x="1038" y="540" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#0f172a">二分图匹配 · 独立边权 [CDF+22]</text>
+<text x="1519" y="540" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#475569">1/8 = 0.125</text>
+<rect x="1038" y="546" width="485" height="18" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8"/>
+<rect x="1038" y="546" width="121.2" height="18" rx="5" fill="#94a3b8"/>
+<text x="1038" y="590" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#0f172a">二分图匹配 · 双面模型 [KNR22]</text>
+<text x="1519" y="590" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#475569">≈ 1/5.83 (0.172)</text>
+<rect x="1038" y="596" width="485" height="18" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8"/>
+<rect x="1038" y="596" width="166.4" height="18" rx="5" fill="#64748b"/>
+<text x="1038" y="640" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">二分图/一般图 · 本文 Algorithm 1</text>
+<text x="1519" y="640" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#2563eb">1/2 = 0.500 (紧界最优)</text>
+<rect x="1038" y="646" width="485" height="18" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8"/>
+<rect x="1038" y="646" width="485.0" height="18" rx="5" fill="#2563eb"/>
+<text x="1038" y="700" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#0f172a">XOS 组合拍卖 · 首个常数 [DKL+24]</text>
+<text x="1519" y="700" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#475569">1/576 ≈ 0.002</text>
+<rect x="1038" y="706" width="485" height="18" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8"/>
+<rect x="1038" y="706" width="8.0" height="18" rx="5" fill="#cbd5e1"/>
+<text x="1038" y="750" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#0f172a">XOS 组合拍卖 · 归约单品 [CD26b]</text>
+<text x="1519" y="750" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#475569">≈ 1/10.39 (0.096)</text>
+<rect x="1038" y="756" width="485" height="18" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8"/>
+<rect x="1038" y="756" width="93.3" height="18" rx="5" fill="#64748b"/>
+<text x="1038" y="800" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">XOS 组合拍卖 · 本文 Config LP</text>
+<text x="1519" y="800" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#059669">1/2 = 0.500 (紧界最优)</text>
+<rect x="1038" y="806" width="485" height="18" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8"/>
+<rect x="1038" y="806" width="485.0" height="18" rx="5" fill="#059669"/>
+<text x="1038" y="848" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.4" font-weight="400" fill="#475569">注：[CZ26] 已证次可加估值即使全知分布亦不可达 1/2，故 XOS 为 1/2 紧界最广类。</text>
+</svg>

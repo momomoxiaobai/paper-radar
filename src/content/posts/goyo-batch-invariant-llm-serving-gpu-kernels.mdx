@@ -1,0 +1,228 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-29T08:20:00+08:00
+title: "GOYO：大批量核函数“仿真”小批量规约顺序，保留 89%+ vLLM 吞吐的逐位批不变 LLM 服务"
+featured: false
+draft: false
+category: infra
+tags:
+  - LLM 推理系统
+  - GPU 核函数
+  - 批不变性
+  - FP8 强化学习
+  - Hopper TMA
+  - vLLM
+description: "针对大批量与小批量 GPU 核函数因 Split-K/Split-KV 与 AllReduce 浮点规约顺序不同导致的输出漂移，GOYO 在离线阶段锁定小批量最大切分数 S_K，在线由大批量核函数利用 Hopper 寄存器/共享内存/TMA 与 2D 列切分低开销仿真同一规约顺序：H200 上实现 0% 答案漂移、保留 94%–100% Prefill 与 89%–98% Decode 吞吐，并将 FP8 GRPO 后训练的训推 KL 失配压至 0，挽救 SWE-bench Verified 免于崩溃。"
+paper:
+  title: "Batch-Invariant LLM Serving by Fixing the Reduction Order in GPU Kernels"
+  venue: "arXiv (arXiv:2612.41668)"
+  paperUrl: https://arxiv.org/abs/2612.41668
+  pdfUrl: https://arxiv.org/pdf/2612.41668
+  score: 91
+  scoreNote: "直击 LLM 服务复现性与 FP8 强化学习训推一致性的底层痛点，提出‘大批量仿真小批量最大切分’这一极优雅的核函数范式，覆盖 GeMM/Attention/AllReduce 三大主力算子并在 H200 真机与 Verl GRPO 闭环上实测验证；扣分点在于暂未开源代码、批不变性限定于固定并行配置，且 RL 实证为单次运行。"
+---
+
+> [!NOTE]
+> 本文解读 LLM 推理基础设施与 GPU 核函数论文 *Batch-Invariant LLM Serving by Fixing the Reduction Order in GPU Kernels*（arXiv 提交日期 `2026-12-25`，15 页），作者来自首尔国立大学（Seongyeon Park*、Jinho Lee，其中一作于微软研究院实习期间完成该工作）与微软研究院（Sebastian Burckhardt、Tyler Sorensen、Abhinav Jangda）。原始论文：[arXiv:2612.41668](https://arxiv.org/abs/2612.41668)，PDF：[2612.41668.pdf](https://arxiv.org/pdf/2612.41668)。截至 `2026-12-29`，论文正文与 arXiv 页面尚未提供公开代码仓库。
+
+## 结论先行：30 秒看懂全文核心要点
+
+1. **批变（Batch Variance）远比想象中严重**：即便把温度设为 `0`（贪心解码），原生 `vLLM` 在 `Qwen3-32B` / `Qwen3-30B-A3B` 上跨批大小 `{1, 4, 16, 64}` 仍有 **`14%–53%`** 的题目改变最终答案（GPQA 高达 `48%–53%`）；更惊人的是，**把同一条 Prompt 复制 64 份塞进同一个 Batch**，仅因 2-Phase AllReduce 对 1D 展平数组按位置切片，就有 **`10%–73%`** 的题目在同一批内部得出不同答案（GPQA 达 `65%–73%`）！
+2. **反直觉核心洞见：别强迫小批量放弃并行，而让大批量去“仿真”小批量的切分顺序**：现有方案 `vLLM-BI` 禁用动态切分导致小批量 GPU 闲置，`LLM-42` 做逐 Token 校验回滚，两者吞吐相对 `vLLM` 最高暴跌 **6×**。`GOYO`（韩语 고요，意为“沉静”）离线测出小批量最大切分数 $S_K$，在线仍按当前批大小选用最优并行块数 $T_K \le S_K$，让大批量核函数在片上寄存器、共享内存与 Hopper TMA 内存内加法中**零额外规约核**地复现同一棵浮点加法树。
+3. **三大核心算子全覆盖，且开销压到个位数至两成**：基于 `CUTLASS v4.5.2`、`DeepGEMM v2.8.2`、`FlashAttention-3 v3.0.1` 与 `MSCCL++ v0.10`，`GOYO` 在 NVIDIA H200 上的单算子最坏倍率仅为 **GeMM `1.12×`（bf16）/ `1.07×`（fp8）**、**Attention `1.26×`（Prefill）/ `0.70–1.22×`（Decode，小批量借助 DSM 甚至反超 FA3 30%）**、**AllReduce `1.055×`**；端到端保留 `vLLM` **`94%–100%`** 的 Prefill 吞吐和 **`89%–98%`** 的 Decode 吞吐，且答案漂移 **`0%`**。
+4. **直接救活 FP8 强化学习后训练**：在 `Verl` 上对 `Qwen3-Coder-30B-A3B-Instruct` 跑 100 步 `GRPO`（SWE-smith），批变 `BV fp8` 后期训推 KL 散度飙升至 **`28.4 × 10⁻³`**，导致 SWE-bench Verified 从 `34.3%` 暴跌至 **`8.9%`**；换用 `GOYO fp8` 后，100 步全程 KL 散度严格为 **`0`**（Token log-prob 逐位一致），SWE-bench Verified 稳步涨至 **`38.7%`**（逼近 `BV bf16` 的 `39.5%`），总训练耗时反而比 `BV bf16` 快 **`3.1%`**。
+
+## 一句话结论
+
+**与其为了逐位确定性砍掉小批量并行度或增加外层回滚校验，不如离线锁定小批量最大规约切分数 $S_K$，再让大批量核函数借助 Hopper 内存层级与 2D 列切分高效率仿真完全相同的浮点规约顺序。**
+
+在生产环境调试线上 Bad Case、复现榜单分数，或者跑 FP8 强化学习（RL）后训练时，工程师最头疼的幽灵莫过于：“完全一样的 Prompt、温度 `0`、同一份权重，怎么单条测是对的，合批一跑就答错了？”根源并不是什么玄学随机性，而是 IEEE 浮点加法不满足结合律——$(a + b) + c \neq a + (b + c)$——再加上现代推理引擎为了吃满数百个 GPU SM，会根据当前 Batch Size 动态切换串行规约与并行切分（Split-K / Split-KV / 1-Phase 与 2-Phase AllReduce）。低精度 `fp8` 进一步放大了这种每层微小的舍入差异，最终在数十层 Transformer 之后翻转采样出的 Token。`GOYO` 用一套极干净的 GPU 核函数工程，把“高性能自适应并行”和“逐位批不变”这对看似水火不容的目标焊在了一起。
+
+---
+
+## 问题背景：批变究竟从哪里钻进来的？
+
+**本节导读：论文精准解剖了 LLM 推理中占绝大部分耗时的三大批变源头——GeMM 的动态 Split-K、Attention 的动态 Split-KV，以及多卡通信 2-Phase AllReduce 的 1D 展平位置耦合——并明确了辅助算子的确定性兜底边界。**
+
+设当前推理批次包含 $B$ 条请求、每条 $S$ 个 Token，输入激活矩阵形状为 $[M, K]$（其中行数 $M = B \times S$）。固定模型权重、GPU 硬件、数值精度、并行切分方式（TP/EP）与温度后，若任意输入在任意批大小、任意批内位置都输出**逐位一致（bitwise-identical）**的浮点数与 Token 序列，则称系统具备**批不变性（Batch Invariance）**。
+
+为什么现有 `vLLM`、`cuBLAS`、`FlashAttention-3` 和 `MSCCL++` 都会破坏批不变性？核心出在三类动态规约策略（见论文 Section 3 与 Table 1）：
+
+1. **GeMM 的动态 Split-K**：矩阵乘 $Y = \alpha X W + \beta Y$（$X \in \mathbb{R}^{M \times K}, W \in \mathbb{R}^{K \times N}$）按输出分块 $T_M \times T_N$ 分配线程块。大批量时外层并行度 $\frac{M}{T_M} \times \frac{N}{T_N}$ 足以填满所有 SM，核函数沿 $K$ 维**串行累加**；小批量时 $M$ 很小，为避免 SM 闲置，库函数把 $K$ 维切成多段（Split-K）交由多个线程块并行累加，最后再启一个规约核汇总——串行求和变成了树形求和。例如 `bf16 Qwen3-32B`（TP4, H200）的 QKV 投影（$N=2560, K=5120$）切分数随批大小在 `1–3` 之间跳变。
+2. **Attention 的动态 Split-KV**：计算 $\mathrm{softmax}(Q K^\top / \sqrt{d}) V$ 时，由于 KV 缓存长度 $L_{\mathrm{kv}}$ 远大于头维度 $d$，FlashAttention-3 在小批量下会沿 KV 长度做多块切分（Split-KV），各块分别维护在线 Softmax 状态 $(m, \ell, U)$ 再由独立规约核合并。Table 1 显示，在 `16` 个 Q 头 / `2` 个 KV 头、$d=128$ 的配置下，KV 长度为 `1024 / 2048 / 4096 / 8192` 时，Split-KV 切分范围分别高达 **`1–7` / `1–14` / `1–28` / `1–32`**。
+3. **AllReduce 的算法切换与 1D 展平**：张量并行（TP）需跨 $G$ 张 GPU 对形状为 $[M, H]$ 的激活求和。小批量走不切分的 **1-Phase AllReduce**（各卡互发后独立求和），大批量走 **2-Phase AllReduce**（先 ReduceScatter 再 AllGather）。更致命的是，主流通信库把 2D 矩阵展平为 1D 数组后均分给 $G$ 张卡各自规约——结果第 `0` 个 Token 所在切片可能按 $G_0+G_1+G_2+G_3$ 求和，而第 `63` 个 Token 落在另一张卡的切片上，按 $G_3+G_0+G_1+G_2$ 求和！这就是同一批里复制 64 份相同 Prompt 却答出不同结果的罪魁祸首。
+4. **其他次要算子**：`RMSNorm` 的跨隐藏维求和、`Top-K/Top-P` 大小批量的不同并列打破（tie-breaking）与截断逻辑、批内共享随机数流、以及 MoE 本地专家的无序原子加（unordered atomic additions）。
+
+---
+
+## 核心方法：离线定上限 $S_K$，在线片上仿真规约树
+
+**本节导读：GOYO 用统一的记号体系 $(S_K, T_K)$ 贯通三大算子——离线确定小批量所需的最大切分数 $S_K$，在线根据批大小选取最优并行块数 $T_K \le S_K$，再通过首线程块片上分层归约与 2D 列切分，在不牺牲大批量吞吐的前提下严格复现同一规约顺序。**
+
+<figure>
+  <img src="/paper-radar/images/goyo-batch-invariant-llm-serving-gpu-kernels/goyo-reduction-order-emulation.svg" alt="GOYO 三大算子规约顺序仿真原理与 Hopper 内存层级流水线" />
+  <figcaption>图 1：左栏对比传统批变系统与 GOYO 在 GeMM（Split-K）、Attention（Split-KV + DSM）与 AllReduce（2D 列切分）上的规约顺序设计；右栏展示 GOYO 离线剖析—在线服务流程及 GeMM 首线程块基于 Hopper 寄存器、共享内存与 TMA 内存内加法的 8 步流水线（依据 arXiv:2612.41668 Section 3–4、Table 1、Algorithm 1–2 与 Figure 1–5 绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 1**：核心密码藏在左上与右下的联动里。如果大批量硬跑 $T_K = S_K$ 个线程块，就必须把 $S_K$ 份中间分块全写进全局显存再启额外规约核（这正是 `Split-K=S_K` 在 fp8 慢到 `2.88×` 的原因）。`GOYO` 巧妙地在大批量下只启 $T_K = 1$ 个块，但强迫它在计算完每一小段 $K/S_K$ 后**重置累加器 `acc = 0`**，再把局部和归并进常驻片上（寄存器 + 共享内存）或经由 **Hopper TMA 内存内加法**直接累加到溢出缓冲——既消除了独立规约核，又保证了每一步浮点加法括号的嵌套顺序与小批量 $T_K = S_K$ 时一比特不差！
+
+全文统一定义三个核心参数：
+- $K$：算子的规约维度（GeMM 的内维、Attention 的 KV 长度、AllReduce 的 GPU 数）；
+- $S_K$：**全局固定的最大规约切分数**（由小批量离线剖析得到，跨所有批大小保持不变）；
+- $T_K$：**当前批大小实际启用的并行线程块或 GPU 数**，恒满足 $1 \le T_K \le S_K$。
+
+### 一、Batch-Invariant GeMM：不对称首块吸收 + Hopper TMA 分层流水线
+
+**离线选参**：对每个 GeMM 形状，以步长 `1` 递增行数 $M$（实测最多到 $M = 2048$）调用 `cuBLAS` 剖析直至其不再切分（切分数降至 `1`），记录观测到的最大切分数作为 $S_K$（在论文评测的所有模型上均有 $S_K \le 5$）。对每个需要切分的 $M$，在候选 $1 < T_K \le S_K$ 中实测选出最快的 $T_K$ 查表保存；当 `cuBLAS` 不切分时直接取 $T_K = 1$。
+
+**Algorithm 1 规约仿真分配**：为把每个分块的全局显存读写次数从 $S_K$ 次压缩到 $T_K$ 次，第 `0` 个线程块（$b=0$）负责连续合并前 $S_0 = S_K - T_K + 1$ 段，其余线程块 $b \in \{1,\dots,T_K-1\}$ 各自仅算 1 段：
+
+$$
+\begin{aligned}
+S_0 &= S_K - T_K + 1, \qquad
+(\ell_b, u_b) = \begin{cases}
+(0,\; S_0), & b = 0, \\
+(S_0 + b - 1,\; S_0 + b), & 1 \le b \le T_K - 1
+\end{cases} \\
+P_0 &= \sum_{s=0}^{S_0 - 1} \left(\sum_{k = s\frac{K}{S_K}}^{(s+1)\frac{K}{S_K}-1} X_{t,k}\, W_{k,t}\right), \qquad
+Y_t = \begin{cases}
+P_0, & T_K = 1, \\
+P_0 + \sum_{b=1}^{T_K - 1} P_b, & T_K > 1
+\end{cases}
+\end{aligned}
+$$
+
+由于 $S_K \le 5$ 很小，块 `0` 与其他块在 $T_K > 1$ 时的轻微负载不均几乎无感；而在大批量 $T_K = 1$ 时，$S_0 = S_K$，单个线程块直接算出全部 $Y_t$，**完全免除后续规约核**！
+
+**Hopper 8 步片上 + TMA 优化（图 1 右下）**：为了不让块 `0` 保存 $P_0$ 挤爆寄存器或打断下一段输入分块的异步加载，`GOYO` 将 $P_0$ 拆分布在寄存器、共享内存（SMEM）与全局显存三层：
+- 步骤 ①–③ 沿用标准异步加载、`Tensor Core MMA` 与累加器寄存器累积；
+- 步骤 ④ 对常驻寄存器的那部分 $P_0$ 直接执行寄存器内加法；
+- 步骤 ⑤–⑧ 处理溢出到全局显存的那部分：先将共享内存中的部分和与对应累加器归约并**交换（Swap）**暂存进累加器寄存器（⑤），腾出共享内存区作为 **TMA 暂存区（Staging Buffer）**（⑥），发起 Hopper **TMA 内存内加法指令（in-memory addition）**直接规约到全局部分和缓冲（⑦，避开 Load-Add-Store 往返且不干扰下一段输入 Tile 的异步预取），最后将共享内存部分和从累加器**恢复（Restore）**并清零累加器进入下一段切分（⑧）。
+
+### 二、Batch-Invariant Attention：均分 Split-KV + 64 KB 片上归约 + DSM 集群加速
+
+Attention 的在线 Softmax 需要维护三元组状态 $P = (m, \ell, U)$（行最大值、归一化分母、未归一化输出分块），两个局部状态 $A=(m_a,\ell_a,U_a)$ 与 $B=(m_b,\ell_b,U_b)$ 的合并与最终归一化定义为：
+
+$$
+\begin{aligned}
+\mathrm{MERGE}(A, B) &: \quad m = \max(m_a, m_b),\quad (\alpha, \beta) = \left(e^{m_a - m},\; e^{m_b - m}\right), \\
+&\quad \ell = \alpha \ell_a + \beta \ell_b,\qquad U = \alpha U_a + \beta U_b, \\
+\mathrm{NORMALIZE}(P) &: \quad O_i = U / \ell.
+\end{aligned}
+$$
+
+**为什么不能照搬 GeMM 的首块吸收？**因为 KV 长度达 8K 时 $S_K$ 可飙到 `32`，若把 $S_K - T_K + 1$ 段全压给块 `0`，会出现严重长尾负载不均。于是 **Algorithm 2** 将 $S_K$ 段**均匀划分**给 $T_K$ 个线程块：第 $b$ 块处理区间 $s \in \big[\lceil b S_K / T_K \rceil,\; \lceil (b+1) S_K / T_K \rceil\big)$，全局缓冲只需容纳 $S_K - \lceil S_K / T_K \rceil + 1$ 份局部状态（块 `0` 负责前 $S_0 = \lceil S_K / T_K \rceil$ 段的片上顺序 `MERGE`，其余块把各段状态写入全局缓冲，当 $T_K > 1$ 时再按固定顺序 $s = 1,\dots,S_K - S_0$ 逐一 `MERGE` 并 `NORMALIZE`）。
+
+基于 `FlashAttention-3`，作者还做了两项极具 Hopper 特色的深度优化：
+1. **块 `0` 全片上合并（零全局显存写）**：实测 `128 × 128` 的 `fp32` 累加分块恰好占 **`64 KB`**，刚好放进 FA3 富余的共享内存；而每条线程只持有两行片段，行最大值 $m$ 与分母 $\ell$ 每线程只需 **`2` 个寄存器**！
+2. **极小批量 Decode 的 DSM 集群并行**：当 Decode 批大小极小（如 $B \le 4$）、哪怕 $T_K = S_K$ 仍填不满 SM 时，`GOYO` 动用 Hopper 的**片上分布式共享内存（Distributed Shared Memory, DSM）**，将多个线程块编组为 Cluster 并行计算同一段内的 Attention 分数与局部统计量，再通过片上 DSM **严格按原顺序**接力传递在线 Softmax 状态——既零全局流量、零破坏顺序，又让小批量 Decode 反超原生 FlashAttention-3 高达 **`30%`**！
+
+### 三、Batch-Invariant AllReduce 与全链路兜底
+
+1. **2D 列切分 AllReduce（`MSCCL++`）**：固定 $S_K = T_K = G$（TP 卡数）。批变 2-Phase AllReduce 之所以把 2D 张量 $[M, H]$ 展平为 1D，是为了保证线程访存合并（coalesced access）；但作者洞察到 LLM 隐藏维 $H$（如 `2048`、`5120`）足够宽，**沿列维 $H$ 均分为 $G$ 份**，切分成形状为 $\big[\frac{T_M}{H/G},\; \frac{H}{G}\big]$ 的 2D 分块后依然完全满足合并访存！如此每个 Token 的同一列无论处于批内第 0 行还是第 63 行，永远在固定的那张 GPU 上按相同顺序规约。对于小批量的 1-Phase AllReduce，`GOYO` 同样沿列划分 $G$ 份，并在累加前**重排寄存器顺序**以精确匹配 2-Phase 的列规约顺序。
+2. **其余算子确定性收口（Section 4.4）**：`RMSNorm` 固定线程块与规约切分配置；`Top-K/Top-P` 全批大小统一采用大批量采样核以消除并列打破差异；非贪心采样改用**仅以请求种子（request seed）和 Token 位置为键的无状态批量 RNG**；MoE 本地专家输出改用独立规约核按 **Top-K 确定顺序**求和（彻底替换 `vLLM` 的无序原子加），跨卡复用上述批不变 AllReduce。
+
+---
+
+## 实验评估：算子、端到端、在线 SLO 与 FP8 强化学习闭环
+
+**本节导读：在 8× NVIDIA H200（NVSwitch）上围绕稠密模型 Qwen3-32B（TP4）与 MoE 模型 Qwen3-30B-A3B（TP4/EP4）的 bf16/fp8 展开四层验证，完整对比批变基线（vLLM、vLLM+FI）与批不变基线（vLLM-BI、LLM-42），并给出 Verl FP8 GRPO 后训练端到端闭环。**
+
+<figure>
+  <img src="/paper-radar/images/goyo-batch-invariant-llm-serving-gpu-kernels/goyo-performance-and-rl-results.svg" alt="GOYO 单算子开销、端到端吞吐留存、批漂移对比与 FP8 RL 后训练结果" />
+  <figcaption>图 2：左上对比单算子相对原生批变基线的最坏耗时倍率（对数轴）；右上对比固定批量吞吐留存率与贪心解码答案不一致率；下方三栏展示 Verl + GRPO（100 步）下 BV bf16、BV fp8 与 GOYO fp8 在训推 KL 失配、SWE-bench Verified Pass@1 及训练速度与在线 SLO 上的全面表现（依据 arXiv:2612.41668 Section 6.2–6.5 与 Figure 6–12 绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 2**：把左上和右上连起来看最震撼——朴素做法要么“一刀切禁切分”（`No Split-KV` 让 Decode 暴跌 **`7.96×`**），要么“一刀切强切分”（`Split-KV=S_K` 让 Prefill 慢至 **`4.61×`**，`Split-K=S_K` 让 fp8 GeMM 慢至 **`2.88×`**），或者依赖 `NCCL` 批不变协议（`vLLM-BI-multi` 慢至 **`11.7×`**）；而 `GOYO` 把五个单算子全部稳在 `0.70–1.26×` 的极窄带内。更关键的是下方 FP8 RL 实证：`BV fp8` 并不是一开始就坏，而是在训练后期 KL 失配滚雪球到 `28.4 × 10⁻³` 后断崖式崩盘到 `8.9%`，`GOYO fp8` 彻底切除了这颗定时炸弹。
+
+### 关键实验结果全览表
+
+| 评测维度 | 测试对象 / 配置 | 原生批变基线 | 现有批不变基线（vLLM-BI / LLM-42 / 朴素切分） | **GOYO（本文）** |
+| :--- | :--- | :---: | :---: | :---: |
+| **GeMM 耗时**（vs CUTLASS / DeepGEMM） | Qwen3-32B TP4, bf16 / fp8 | `1.00×` | 禁切分或强切分：最高 `1.70×` (bf16) / `2.88×` (fp8) | **`0.93–1.12×` (bf16) / `0.94–1.07×` (fp8)** |
+| **Attention 耗时**（vs FlashAttention-3） | Prefill / Decode（32B & 30B-A3B） | `1.00×` | 强切分 Prefill `4.61×`；禁切分 Decode `7.96×` | **Prefill $\le$ `1.26×`；Decode `0.70–1.22×`** |
+| **AllReduce 耗时**（vs MSCCL++） | $H=2048$ 与 $H=5120$ | `1.00×` | `vLLM-BI-multi` (NCCL)：`1.77–11.7×` | **$\le$ `1.055×`**（多数尺寸快于原生 vLLM） |
+| **固定批量吞吐**（vs vLLM） | Prefill / Decode（8 & 64 × 1K & 8K） | `100%` | `vLLM-BI` `23–50%`；`LLM-42` Decode `12–42%` | **Prefill `94–100%`；Decode `89–98%`** |
+| **在线服务 SLO**（ShareGPT / arXiv） | TTFT $\le$ `1s`, TBT $\le$ `50ms` | `100%` 达标区间 | `vLLM-BI` 仅保 `44%` TBT 速率；`LLM-42` 仅 `11%` | **ShareGPT TBT 保 `95–100%`；缩放 `1.02–1.39×`** |
+| **贪心解码漂移**（MATH / MMLU / GPQA） | 跨批 `{1,4,16,64}` / 批 64 内位置 | `14–53%` / `10–73%` | 理论上 `0%` | **`0%` / `0%`（Token 序列逐位一致）** |
+| **FP8 RL 后训练**（Verl GRPO 100 步） | Qwen3-Coder-30B-A3B（SWE-smith） | `BV bf16`: `39.5%`；`BV fp8`: **`8.9%`** | — | **`GOYO fp8`: `38.7%`（KL = `0`，比 bf16 快 `3.1%`）** |
+
+*注：固定批量对比中，启用 FlashInfer 的批变 `vLLM+FI` 相对 `vLLM` 吞吐为 `0.98–1.14×`，`GOYO` 相对 `vLLM+FI` 仍保留 `83%–98%`。在 GeMM QKV 投影的 $M \le 16$ 区间，`GOYO` 反而比 `CUTLASS` 快最高 `7%`，因为默认启发式误选了 $T_K = 2$，而 `GOYO` 离线调优找到了更优的 $T_K = S_K = 3$。*
+
+**公平性与实验边界核查**：
+- **测试环境严谨**：单算子测试锁定 H200 稳态主频 `1605 MHz`（100 次预热后取 1000 次均值），端到端与在线测试恢复默认频率，在 `vLLM v0.24`（PyTorch 2.11, CUDA 13.0）上统一评测。
+- **短板坦诚披露**：在线长文本重载场景（`Qwen3-32B` + `arXiv` 平均 8,405 输入 Token）下，`GOYO` 的 TTFT 达标率在饱和前略落后 `vLLM` 最多 `2.2` 个百分点，在过饱和点（如 `fp8` 下 `3.0 req/s`）TBT 达标率落差放大至 `55% vs 73%`；且 `LLM-42` 在 8K 长 Prefill 上能达 `80–101%`（但在 1K Prefill 跌至 `17–62%`，且 5 req/s ShareGPT 下需 `16–35×` SLO 放宽，40 req/s 哪怕 `10×` 也永不达标）。
+- **RL 案例统计口径**：Section 6.5 明确标注 RL 闭环为**每组配置单次运行（one run per configuration）**，且 `GOYO fp8` 相比 `BV fp8` 仍有 `4.1%` 训练耗时开销，并关闭了序列并行（Sequence Parallelism）以对齐 `vLLM` 的 TP 布局。
+
+---
+
+## 局限与风险清单
+
+1. **批不变性限定于“固定部署拓扑”**：当前仅保证在同一 GPU 架构、同一精度、同一 TP/EP 并行度与固定专家放置下的逐位一致；**跨不同 TP/EP 并行规模**（例如 Rollout 用 TP4、训练用 TP8，或弹性扩缩容改变并行度）尚未支持，作者将其列为未来工作。
+2. **深度绑定 Hopper 硬件特性与算子库版本**：GeMM 零额外规约核依赖 Hopper 及以上架构的 **TMA 内存内加法**，小批量 Decode 反超依赖 **Hopper DSM Cluster**；在 Ampere（A100）或非 NVIDIA 加速卡上迁移需重新设计片上规约路径，开销会随之上升。
+3. **离线剖析的显式维护成本与超长上下文外推**：虽然 GeMM 的 $S_K \le 5$ 搜索空间很小，但每次更换模型隐藏维、量化格式或上游 `cuBLAS`/`FA3` 版本都需重跑离线剖析；对于超过 `16384` 的未见 KV 长度，依赖 `FA3` 原生 $T_K$ 选择器在 `batch=1` 下的推断。
+4. **代码尚未开源 & AI 辅助工程边界**：作者在 Section 5 坦诚使用 AI coding agents 辅助编写 C++/PyTorch 绑定、vLLM 集成与基准脚本（核函数与结果均经作者人工验证），但截至发文尚未释出源码，复现门槛仍集中在 CUTLASS/DeepGEMM/FA3 底层内核改造。
+
+---
+
+## 工程启示
+
+1. **做 FP8 On-Policy RL 的团队应优先治“训推核函数一致”，而非盲目调 KL 惩罚**：论文 Figure 12 给了极具说服力的证据——`BV fp8` 崩溃的导火索并非 FP8 表达能力不够，而是 Rollout 引擎与 Trainer 前向批量形态不同引发的 log-prob 漂移。让 Rollout 与 Trainer 共享同一套批不变 FP8 前向核，就能以接近 BF16 的质量吃下 FP8 的速度红利。
+2. **别忽略同批内部的位置漂移（AllReduce 2D 列切分）**：很多团队排查“确定性推理”只盯着 GeMM Split-K 和 Attention Split-KV，却忘了 `2-Phase AllReduce` 展平 1D 数组同样会撕裂同一个 Batch 里的相同请求（GPQA 批内漂移竟高达 `65%–73%`）。沿隐藏维 $H$ 做列切分几乎零成本（$\le 5.5\%$），性价比极高。
+3. **多模型评测平台与在线回归测试的落地红利**：过去开启 `vLLM-BI` 动辄腰斩吞吐，导致线上与评测集群不敢默认开启确定性模式；`GOYO` 将代价压进 `10%` 以内后，“生产与离线全链路批不变”第一次具备了默认开启的经济可行性。
+
+---
+
+## 推荐分与理由
+
+**推荐分：`91 / 100`**
+
+- **加分项**：问题真、抓手准、系统深——把“大批量仿真小批量最大切分”的统一抽象落到了 CUTLASS、DeepGEMM、FlashAttention-3、MSCCL++ 四套工业级核函数库上，TMA 共享内存复用与 2D 列切分设计极具启发性；且打通了在线 SLO 与 FP8 GRPO 后训练两大真实场景。
+- **扣分项**：尚未开源代码仓库；跨不同 TP/EP 并行度的批不变性尚未解决；RL 后训练实验仅单次运行且禁用了序列并行以匹配 vLLM TP 布局。
+
+---
+
+## 思考题（点击展开参考推演）
+
+<details class="thought-question">
+<summary>Q1：为什么 GOYO 选择“让大批量去仿真小批量的最大切分数 S_K”，而不是反过来“让小批量去仿真大批量的串行规约（S_K = 1）”？</summary>
+<div class="thought-answer">
+因为 GPU 的并行度瓶颈出现在<strong>小批量</strong>，而不是大批量！当批大小很小（如 Decode $B=1\text{–}4$）时，外层输出维度根本填不满 H200 的上百个 SM；如果强行设 $S_K = 1$（即 <code>No Split-K/KV</code>），大量 SM 只能空转，论文实测 <code>No Split-KV</code> 会让 Decode Attention 暴慢 <strong><code>7.96×</code></strong>，<code>No Split-K</code> 让 GeMM 慢至 <code>1.70–2.88×</code>。反过来，大批量外层并行度本来就溢出，单个线程块内部沿 $K$ 维循环时顺手按 $S_K$ 段重置累加器并在片上/TMA 归并，只需付出极小的寄存器/共享内存调度代价（<code>1.05–1.26×</code>），从而保住了大小批量两端的高性能！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q2：在 Batch-Invariant GeMM（Algorithm 1）与 Attention（Algorithm 2）中，为什么前者把多出来的切分全塞给块 0，而后者却必须把 S_K 段均分给所有 T_K 个块？</summary>
+<div class="thought-answer">
+关键在于 <strong>$S_K$ 的量级差异</strong>。在 GeMM 中，即便在最小批量下离线测得的 $S_K$ 也极小（论文全部模型上 $S_K \le 5$），让块 <code>0</code> 多算 $S_K - T_K + 1$ 段带来的负载不均微乎其微，却能把全局中间缓冲读写次数压到最低的 $T_K$ 次；而在长上下文 Attention 中，KV 长度到 8K 时 $S_K$ 高达 <strong><code>32</code></strong>，若把二三十段全塞给块 <code>0</code> 而其他块只算 1 段，其余线程块会早早干完活干等块 <code>0</code>，产生严重木桶效应。因此 Attention 必须均分每块约 $\lceil S_K / T_K \rceil$ 段，用稍大一点的全局缓冲换取均衡并行度。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q3：为什么把 64 份完全相同的 Prompt 放进同一个 Batch 跑贪心解码，原生 vLLM 在 GPQA 上竟然有 65%–73% 的题目在批内产生不同答案？</summary>
+<div class="thought-answer">
+这暴露了 <strong>2-Phase AllReduce 的 1D 展平陷阱</strong>。在批大小为 64 时，同批内所有 Token 走的是同一套 GeMM 和 Attention 核函数（它们跨批位置其实是相同的），但到了张量并行的 AllReduce 环节，主流库把 $[64, H]$ 展平成长度为 $64H$ 的 1D 向量并按 GPU 数量切 4 段：Token <code>0–15</code> 由 GPU 0 主导规约（顺序如 $G_0+G_1+G_2+G_3$），Token <code>48–63</code> 则由 GPU 3 主导规约（顺序如 $G_3+G_0+G_1+G_2$）。在 GPQA 这类长链条推理题中，微小浮点误差经多层与多步自回归不断滚雪球，最终让超过三分之二的题目在同一批内部走向不同分支。GOYO 改用 <strong>2D 沿列维 $H$ 切分</strong>后，每个 Token 的同一隐藏维通道永远归同一张 GPU 按相同顺序规约，彻底根除批内位置漂移。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q4：在 GeMM 首块流水线（图 1 右下）中，如果溢出到全局显存的部分和直接用普通 CUDA 全局加载—加法—写回，而不动用 Hopper TMA 内存内加法与共享内存 Swap，会发生什么性能问题？</summary>
+<div class="thought-answer">
+会同时踩中两颗性能雷：① 普通 Load-Add-Store 需要把全局部分和重新搬回 SM 寄存器做完加法再写回 HBM，消耗双倍显存带宽与额外寄存器压力；② 若为了给 TMA 腾出暂存缓冲（Staging Buffer）而去挤占输入矩阵 <code>Tile X/W</code> 的共享内存流水槽位，就会直接打断下一段切分的异步预取（步骤 ①），让 Tensor Core 饿死等数据。GOYO 的巧妙之处在于<strong>复用“共享内存部分和区”作为 TMA 暂存区</strong>（先归约并 Swap 进空闲累加器，TMA 完事后再 Restore 回来），做到零侵占输入预取流水线。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q5：假设你的团队正在搭建大规模异步 RL 框架，Rollout 集群用 TP4 跑 vLLM，而 Trainer 集群为了塞下优化器状态必须用 TP8 + Sequence Parallelism——能直接套用 GOYO 做到训推 KL = 0 吗？</summary>
+<div class="thought-answer">
+<strong>还不行！</strong>这也是论文第 8 节坦诚指出的最大边界：GOYO 目前只固定了“同一 TP/EP 拓扑下”的规约顺序。如果 Rollout 是 TP4 而 Trainer 是 TP8，不仅权重矩阵的 $K$ 维切片边界和 AllReduce 的 GPU 数量 $G$ 变了（4 卡规约树 vs 8 卡规约树），Sequence Parallelism 还会进一步改变归一化与激活切分方式（注意论文 6.5 节为了对齐 vLLM TP4 布局，特意在 Trainer 端关闭了 Sequence Parallelism）。要在异构并行拓扑间也实现逐位零失配，需要把“跨卡规约树结构”同样纳入离线仿真的目标 $S_K$ 与列切分协议中。
+</div>
+</details>
+
+---
+
+## 参考与一手来源链接
+
+- **原始论文**：[arXiv:2612.41668](https://arxiv.org/abs/2612.41668)（Seongyeon Park, Sebastian Burckhardt, Tyler Sorensen, Jinho Lee, Abhinav Jangda, `2026-12-25`）
+- **论文 PDF**：[https://arxiv.org/pdf/2612.41668](https://arxiv.org/pdf/2612.41668)
+- **开源代码状态**：截至 `2026-12-29`，论文正文与 arXiv 页面未提供公开代码仓库（文中提及基于 `vLLM v0.24`、`CUTLASS v4.5.2`、`DeepGEMM v2.8.2`、`FlashAttention-3 v3.0.1` 与 `MSCCL++ v0.10` 实现）。

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="传统 2 矩阵 FFN 与现代大模型 3 矩阵 SwiGLU 门控结构及 8/3 d 参数量守恒对比">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">现代大模型 FFN 标配：SwiGLU 门控结构与 8/3 d 参数守恒账本</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">把 2 个 4d 大矩阵拆成“数据通道 + SiLU 门控开关 + 降维投影”3 个 8/3 d 矩阵：总参数 8d² 分毫不增，表达力全面升级</text>
+  <rect x="40" y="126" width="650" height="434" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">一、传统 2 矩阵 FFN（GPT-2 / 早期 Transformer）</text>
+  <line x1="58" y1="172" x2="672" y2="172" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="566.0" y="138" width="106.0" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="619.0" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#334155">2 矩阵 · 4d</text>
+
+  <rect x="110" y="194" width="240" height="48" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="230.0" y="216" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">输入向量 x</text>
+  <text x="230.0" y="234" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" fill="#475569">形状: [d]</text>
+  <rect x="110" y="274" width="240" height="58" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="230.0" y="296" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">升维矩阵 W_up</text>
+  <text x="230.0" y="314" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" fill="#475569">d → 4d（放大 4 倍空间）</text>
+  <rect x="110" y="364" width="240" height="48" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="230.0" y="386" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#7c3aed">固定激活：ReLU / GELU</text>
+  <text x="230.0" y="404" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" fill="#475569">逐元素过同一把固定阀门</text>
+  <rect x="110" y="444" width="240" height="58" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="230.0" y="466" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#059669">降维矩阵 W_down</text>
+  <text x="230.0" y="484" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" fill="#475569">4d → d（压回原维度）</text>
+  <line x1="230" y1="242" x2="230" y2="272" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <line x1="230" y1="332" x2="230" y2="362" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <line x1="230" y1="412" x2="230" y2="442" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <text x="230" y="534" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#334155">输出 y = W_down · Act(W_up · x)</text>
+  <rect x="378" y="206" width="286" height="294" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="398" y="236" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0f172a">传统 FFN 小档案</text>
+  <text x="398" y="272" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#334155">矩阵数量：</text>
+  <text x="466" y="272" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="600" fill="#334155">2 个（W_up + W_down）</text>
+  <text x="398" y="306" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#334155">中间宽度：</text>
+  <text x="466" y="306" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="600" fill="#2563eb">4d（如 d=4096 时 16,384）</text>
+  <text x="398" y="340" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#334155">总参数量：</text>
+  <text x="466" y="340" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="600" fill="#059669">d×4d + 4d×d = 8d²</text>
+  <text x="398" y="374" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#334155">局限性：</text>
+  <text x="466" y="374" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="600" fill="#dc2626">没有动态“调光开关”，</text>
+  <text x="398" y="408" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#334155"></text>
+  <text x="398" y="408" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="600" fill="#475569">难以按当前语境精准放行</text>
+  <text x="398" y="442" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#334155"></text>
+  <text x="398" y="442" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="600" fill="#475569">或屏蔽特定知识通道。</text>
+  <rect x="714" y="126" width="846" height="434" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="734" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">二、现代大模型 3 矩阵 SwiGLU FFN（Llama / Qwen / DeepSeek 标配）</text>
+  <line x1="732" y1="172" x2="1542" y2="172" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1414.6" y="138" width="127.4" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1478.3" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#2563eb">3 矩阵 · 8/3 d</text>
+
+  <rect x="885" y="186" width="200" height="40" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="985" y="211" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">输入向量 x  [d]</text>
+  <path d="M 940 226 L 855 258" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <path d="M 1030 226 L 1115 258" fill="none" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+  <rect x="742" y="262" width="226" height="58" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="855" y="286" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#2563eb">门控开关通道 W_gate</text>
+  <text x="855" y="306" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" fill="#475569">d → 8/3 d（算开关大小）</text>
+  <line x1="855" y1="320" x2="855" y2="346" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="762" y="350" width="186" height="40" rx="20" fill="#2563eb"/>
+  <text x="855" y="375" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#ffffff">SiLU(W_gate · x)</text>
+  <rect x="1002" y="262" width="226" height="58" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="1115" y="286" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0d9488">数据内容通道 W_up</text>
+  <text x="1115" y="306" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" fill="#475569">d → 8/3 d（搬运原始信息）</text>
+  <path d="M 855 390 L 955 418" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <path d="M 1115 320 L 1115 390 L 1015 418" fill="none" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+  <circle cx="985" cy="422" r="24" fill="#ecfdf5" stroke="#059669" stroke-width="2.4"/>
+  <text x="985" y="428" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="22" font-weight="700" fill="#059669">⊙</text>
+  <text x="1020" y="426" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#059669">逐元素相乘：按需放行！</text>
+  <line x1="985" y1="446" x2="985" y2="470" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)"/>
+  <rect x="845" y="474" width="280" height="48" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="985" y="496" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#059669">降维矩阵 W_down（8/3 d → d）</text>
+  <text x="985" y="514" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">y = W_down · (SiLU(W_gate x) ⊙ W_up x)</text>
+  <rect x="1246" y="190" width="292" height="334" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
+  <text x="1264" y="218" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#d97706">1 维小数字直觉（x = 2）</text>
+  <text x="1264" y="246" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#334155">假设数据通道算出内容值：</text>
+  <text x="1264" y="268" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0d9488">v = 1.5 × 2 = 3.0</text>
+  <rect x="1262" y="286" width="260" height="100" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.1"/>
+  <text x="1276" y="310" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#059669">情况 A：门控打开（g = +2.0）</text>
+  <text x="1276" y="334" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#334155">SiLU(+2.0) = 2×0.8808 ≈ 1.76</text>
+  <text x="1276" y="358" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#059669">放行输出 = 1.76 × 3.0 = 5.28</text>
+  <text x="1276" y="376" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" fill="#64748b">→ 信号顺畅通过并放大！</text>
+  <rect x="1262" y="400" width="260" height="106" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.1"/>
+  <text x="1276" y="424" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#dc2626">情况 B：门控关闭（g = −4.0）</text>
+  <text x="1276" y="448" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#334155">SiLU(−4.0) ≈ −0.072</text>
+  <text x="1276" y="472" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#dc2626">屏蔽输出 = −0.072×3.0 ≈ −0.22</text>
+  <text x="1276" y="492" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" fill="#64748b">→ 内容被精准静音关门！</text>
+  <rect x="40" y="582" width="1520" height="272" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="614" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">三、为什么 SwiGLU 隐藏维度偏偏选 8/3 d？一张参数守恒账本 5 秒算明白！</text>
+  <line x1="58" y1="628" x2="1542" y2="628" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1431.4" y="594" width="110.6" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1486.7" y="610.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#059669">参数量 = 8d²</text>
+
+  <text x="72" y="656" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#334155">传统 FFN（2 矩阵 × 4d = 8d²）</text>
+  <rect x="72" y="668" width="336" height="48" rx="6" fill="#2563eb"/>
+  <text x="240" y="697" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#ffffff">W_up : 4d²</text>
+  <rect x="414" y="668" width="336" height="48" rx="6" fill="#059669"/>
+  <text x="582" y="697" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#ffffff">W_down : 4d²</text>
+  <text x="764" y="697" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0f172a">= 8d²</text>
+  <text x="72" y="752" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">SwiGLU（3 矩阵 × 8/3 d = 8d²）</text>
+  <rect x="72" y="764" width="222" height="48" rx="6" fill="#7c3aed"/>
+  <text x="183" y="793" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#ffffff">W_gate: 2.67d²</text>
+  <rect x="300" y="764" width="222" height="48" rx="6" fill="#0d9488"/>
+  <text x="411" y="793" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#ffffff">W_up: 2.67d²</text>
+  <rect x="528" y="764" width="222" height="48" rx="6" fill="#059669"/>
+  <text x="639" y="793" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#ffffff">W_down: 2.67d²</text>
+  <text x="764" y="793" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#059669">= 8d²</text>
+  <text x="72" y="834" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#475569">一分参数都没多花，但多了一个动态开关通道，语言建模困惑度（PPL）实测稳赢传统 ReLU/GELU！</text>
+  <rect x="836" y="646" width="700" height="188" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="858" y="676" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#2563eb">真实工程小账本（背下来看论文不再迷糊）</text>
+  <text x="858" y="706" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">• 课后 PyTorch 代码验证（d = 48，无偏置）：</text>
+  <text x="858" y="733" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="600" fill="#2563eb">  传统 FFN (2×48×192) = 18,432 参数   ≡   SwiGLU (3×48×128) = 18,432 参数</text>
+  <text x="858" y="760" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">• 真实大模型 Llama-2 7B（d = 4096）：</text>
+  <text x="858" y="787" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="600" fill="#059669">  8/3 × 4096 = 10,922.7 → 向上凑 256 倍数 = 11,008（吃满 GPU Tensor Core！）</text>
+  <text x="858" y="814" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="700" fill="#7c3aed">• 记住 FFN 的江湖地位：单层 Attention 占 4d²，FFN 占 8d² → FFN 独占 2/3 参数！</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">系统学习 · 第 09 讲教学示意图（Llama / Qwen / DeepSeek 均采用无偏置 SwiGLU 并按 128/256 对齐隐藏维度）</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar Learn · 第 09 讲</text>
+</svg>

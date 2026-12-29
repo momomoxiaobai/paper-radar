@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="反向传播计算图手算推演：前向数值缓存、反向逐节点梯度回传与单步参数更新验算">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="24" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="24" width="8" height="82" rx="4" fill="#2563eb"/>
+  <text x="68" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">反向传播手算全景图：一座 2 层迷你网络的前向缓存与梯度回传</text>
+  <text x="68" y="89" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" fill="#475569">把神秘的 loss.backward() 彻底透明化：亲手算清 6 个节点的蓝字前向与红字反向，一步更新 Loss 狂降 98%</text>
+  <rect x="40" y="126" width="1520" height="506" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="158" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">一、2 层迷你网络手算计算图：上方蓝字 = 前向传播并缓存，下方红字 = 反向传播回传梯度</text>
+  <line x1="58" y1="172" x2="1542" y2="172" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1393.7" y="138" width="148.3" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1467.9" y="154.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#dc2626">1 遍前向 + 1 遍反向</text>
+
+  <rect x="64" y="186" width="520" height="34" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="80" y1="203" x2="118" y2="203" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arrow-blue)"/>
+  <text x="128" y="207" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2563eb">前向传播（算出数值并存进显存）</text>
+  <line x1="364" y1="203" x2="326" y2="203" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arrow-crimson)"/>
+  <text x="374" y="207" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#dc2626">反向传播（上游梯度 × 局部导数）</text>
+  <rect x="1030" y="186" width="504" height="34" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="1282" y="207" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#dc2626">网络：y = ReLU(w₁·x + b₁) · w₂，目标 y*=8，Loss = (y−8)²</text>
+  <rect x="74" y="262" width="96" height="44" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="122" y="289" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0f172a">x = 2</text>
+  <rect x="74" y="394" width="96" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="122" y="421" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#2563eb">w₁ = 3</text>
+  <line x1="170" y1="284" x2="236" y2="322" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+  <line x1="234" y1="336" x2="174" y2="300" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow-crimson)"/>
+  <text x="200" y="276" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#dc2626">∂L/∂x=24</text>
+  <line x1="170" y1="414" x2="236" y2="366" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+  <line x1="238" y1="380" x2="174" y2="426" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrow-crimson)"/>
+  <rect x="64" y="458" width="184" height="58" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="156" y="481" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#dc2626">∂L/∂w₁ = 8 × x</text>
+  <text x="156" y="503" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#dc2626">= 8 × 2 = 16</text>
+  <rect x="452" y="452" width="96" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="500" y="479" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#2563eb">b₁ = −1</text>
+  <line x1="490" y1="452" x2="490" y2="386" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+  <line x1="510" y1="386" x2="510" y2="448" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrow-crimson)"/>
+  <rect x="410" y="514" width="180" height="58" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="500" y="537" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#dc2626">∂L/∂b₁ = 8 × 1</text>
+  <text x="500" y="559" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#dc2626">= 8</text>
+  <rect x="904" y="452" width="96" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="952" y="479" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#2563eb">w₂ = 2</text>
+  <line x1="942" y1="452" x2="942" y2="386" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+  <line x1="962" y1="386" x2="962" y2="448" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrow-crimson)"/>
+  <rect x="860" y="514" width="184" height="58" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="952" y="537" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#dc2626">∂L/∂w₂ = 4 × h</text>
+  <text x="952" y="559" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#dc2626">= 4 × 5 = 20</text>
+  <rect x="1464" y="314" width="76" height="60" rx="10" fill="#dc2626"/>
+  <text x="1502" y="341" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#ffffff">L = 4</text>
+  <text x="1502" y="361" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#fee2e2">起传=1</text>
+  <line x1="320" y1="332" x2="456" y2="332" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arrow-blue)"/>
+  <rect x="354.0" y="296" width="72" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="390.0" y="313" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">u = 6</text>
+  <line x1="460" y1="358" x2="324" y2="358" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arrow-crimson)"/>
+  <text x="390.0" y="382" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#dc2626">∂L/∂u = 8×1 = 8</text>
+  <line x1="540" y1="332" x2="680" y2="332" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arrow-blue)"/>
+  <rect x="576.0" y="296" width="72" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="612.0" y="313" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">z₁ = 5</text>
+  <line x1="684" y1="358" x2="544" y2="358" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arrow-crimson)"/>
+  <text x="612.0" y="382" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#dc2626">∂L/∂z₁ = 8×1 = 8</text>
+  <line x1="764" y1="332" x2="908" y2="332" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arrow-blue)"/>
+  <rect x="802.0" y="296" width="72" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="838.0" y="313" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">h = 5</text>
+  <line x1="912" y1="358" x2="768" y2="358" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arrow-crimson)"/>
+  <text x="838.0" y="382" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#dc2626">∂L/∂h = 4×2 = 8</text>
+  <line x1="992" y1="332" x2="1132" y2="332" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arrow-blue)"/>
+  <rect x="1028.0" y="296" width="72" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="1064.0" y="313" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">y = 10</text>
+  <line x1="1136" y1="358" x2="996" y2="358" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arrow-crimson)"/>
+  <text x="1064.0" y="382" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#dc2626">∂L/∂y = 4×1 = 4</text>
+  <line x1="1216" y1="332" x2="1332" y2="332" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arrow-blue)"/>
+  <rect x="1240.0" y="296" width="72" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="1276.0" y="313" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#2563eb">e = 2</text>
+  <line x1="1336" y1="358" x2="1220" y2="358" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arrow-crimson)"/>
+  <text x="1276.0" y="382" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#dc2626">∂L/∂e = 2e = 4</text>
+  <line x1="1416" y1="334" x2="1460" y2="334" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+  <line x1="1462" y1="356" x2="1420" y2="356" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrow-crimson)"/>
+  <rect x="240" y="306" width="80" height="76" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>
+  <text x="280" y="346" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#d97706">×</text>
+  <text x="280" y="368" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="600" fill="#475569">乘法门 1</text>
+  <rect x="460" y="306" width="80" height="76" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="500" y="346" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#2563eb">+</text>
+  <text x="500" y="368" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="600" fill="#475569">加法门</text>
+  <rect x="684" y="306" width="80" height="76" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+  <text x="724" y="346" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#059669">ReLU</text>
+  <text x="724" y="368" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="600" fill="#475569">开关门(开)</text>
+  <rect x="912" y="306" width="80" height="76" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>
+  <text x="952" y="346" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#d97706">×</text>
+  <text x="952" y="368" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="600" fill="#475569">乘法门 2</text>
+  <rect x="1136" y="306" width="80" height="76" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"/>
+  <text x="1176" y="346" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#7c3aed">− 8</text>
+  <text x="1176" y="368" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="600" fill="#475569">算误差</text>
+  <rect x="1336" y="306" width="80" height="76" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="1376" y="346" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#dc2626">(·)²</text>
+  <text x="1376" y="368" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="600" fill="#475569">平方 Loss</text>
+  <rect x="642" y="452" width="164" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.1"/>
+  <text x="724" y="471" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#059669">因为前向 z₁ = 5 &gt; 0</text>
+  <text x="724" y="487" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" fill="#475569">开关打开，梯度 ×1 放行</text>
+  <rect x="1120" y="452" width="388" height="120" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="1140" y="478" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">读图 3 秒口诀（绝不迷路）：</text>
+  <text x="1140" y="504" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#334155">1. 先从左往右算完所有蓝字，顺手把 x, z₁, h 存好；</text>
+  <text x="1140" y="528" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#334155">2. 再从最右 L=4 带着起传梯度 1 往左倒推红字；</text>
+  <text x="1140" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#dc2626">3. 经过每个节点只做一次乘法：上游红字 × 本站导数！</text>
+  <rect x="40" y="654" width="1520" height="200" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="686" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">二、拿到 3 个精确梯度立刻迈出 1 步（学习率 η = 0.01）：Loss 从 4.0000 暴跌到 0.0784！</text>
+  <line x1="58" y1="700" x2="1542" y2="700" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1447.8" y="666" width="94.2" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1494.9" y="682.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#059669">1 步降 98%</text>
+
+  <rect x="68" y="718" width="286" height="114" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="86" y="746" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">参数 w₁ 更新</text>
+  <text x="86" y="780" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f172a">3.00 − 0.01 × 16 = 2.84</text>
+  <text x="86" y="810" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" fill="#475569">梯度 +16 → 往小调</text>
+  <rect x="378" y="718" width="286" height="114" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="396" y="746" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">参数 b₁ 更新</text>
+  <text x="396" y="780" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f172a">−1.00 − 0.01 × 8 = −1.08</text>
+  <text x="396" y="810" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" fill="#475569">梯度 +8 → 往小调</text>
+  <rect x="688" y="718" width="286" height="114" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="706" y="746" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#2563eb">参数 w₂ 更新</text>
+  <text x="706" y="780" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f172a">2.00 − 0.01 × 20 = 1.80</text>
+  <text x="706" y="810" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" fill="#475569">梯度 +20 → 往小调</text>
+  <line x1="984" y1="775" x2="1018" y2="775" stroke="#059669" stroke-width="2.6" marker-end="url(#arrow-emerald)"/>
+  <rect x="1028" y="718" width="504" height="114" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+  <text x="1048" y="746" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#059669">重新前向验算：一次更新精准逼近目标 y* = 8！</text>
+  <text x="1048" y="776" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600" fill="#0f172a">新隐藏层 z₁ = 2.84×2 − 1.08 = 4.60 → h = 4.60</text>
+  <text x="1048" y="802" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#059669">新输出 y = 4.60×1.80 = 8.28  →  新 Loss = 0.28² = 0.0784</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" fill="#64748b">系统学习 · 第 10 讲教学示意图（全部数字与文末 PyTorch Autograd 代码输出 100% 一致）</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748b">Paper Radar Learn · 第 10 讲</text>
+</svg>

@@ -1,0 +1,285 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-29T08:35:00+08:00
+title: "模型档案：Ling-3.3-flash — 560B 总参 / 25B 激活的 7:1 KDA+CSA 混合线性 MoE、原生 1M 多模态与 DSpark 块并行投机草稿全拆解"
+featured: false
+draft: false
+category: foundation-models
+tags:
+  - 模型档案
+  - Ling-3.3-flash
+  - 混合线性注意力
+  - KDA
+  - CSA
+  - DSpark
+  - 投机解码
+  - foundation-models
+description: "严格按 30 天最新发布窗口筛选的开源多模态基座档案（2026-12-24 公开，MIT 协议）：逐行核验 inclusionAI/Ling-3.3-flash 官方 README、581 行 config.json、2685 行 modeling_bailing_moe_v3_3.py 与配套 6.43B/0.58B DSpark 草稿模型，精准对比 Ling-3.2→3.3 的三大结构跃迁（Gated MLA→4× 压缩稀疏 CSA、256K+YaRN→原生 1M、MTP→DSpark），完整转录 34 项基准（35 行指标×9 模型）与 15 项 DSpark 接受长度，并显式划清已披露一手事实与尚未披露黑箱。"
+paper:
+  title: "Ling-3.3-flash: 560B/25B Hybrid-Linear Multimodal MoE (KDA + CSA) with 1M Native Context & DSpark Speculative Decoding"
+  authors:
+    - inclusionAI (Ant Group)
+  venue: "HuggingFace Open Release (MIT, 2026-12-24, update 2026-12-25)"
+  paperUrl: https://huggingface.co/inclusionAI/Ling-3.3-flash
+  pdfUrl: https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/main/README.md
+  codeUrl: https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/main/modeling_bailing_moe_v3_3.py
+  score: 92
+  scoreNote: "MIT 宽松协议开源的 560B/25B 原生 1M 图文视频多模态旗舰：用 63 层 KDA 线性递归 + 9 层 4× 压缩稀疏 CSA 把百万上下文推理成本压到极低，同规模下 AA Intelligence Index 从 30 跳升至 41（+11），幻觉率直降 40%，且同步开源 15 项实测接受长度高达 3.10–4.67 的 DSpark 投机草稿模型与 SGLang/vLLM 生产配方；扣分项在于尚未发布独立长篇技术报告、预训练与 RL 配方黑箱、TDS 透明文档匿名返回 403 且硬核代码/STEM 仍落后前沿闭源模型。"
+---
+
+> [!NOTE]
+> 本文为「05 模型档案」2026-12-29 日更深度剖析，全面核验蚂蚁集团 `inclusionAI` 刚刚开源的原生多模态混合线性 MoE 旗舰 **`inclusionAI/Ling-3.3-flash`**（Hugging Face 首次公开发布 **`2026-12-24T06:30:25Z`**，最近更新 **`2026-12-25`**，**MIT 协议**），并联动拆解其配套投机解码草稿模型 **`inclusionAI/Ling-3.3-flash-dspark`** 及前代 **`inclusionAI/Ling-3.2-flash`**。
+> - **核心一手权重与源码**：[inclusionAI/Ling-3.3-flash (HF)](https://huggingface.co/inclusionAI/Ling-3.3-flash)、[inclusionAI/Ling-3.3-flash-dspark (HF)](https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark)、[ModelScope 镜像](https://modelscope.cn/models/inclusionAI/Ling-3.3-flash)、[SGLang 官方 Cookbook](https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.3-flash)
+> - **证据核验说明**：截至 `2026-12-29`，官方**尚未发布独立长篇 PDF 技术报告**，且 README 末尾所附训练内容透明摘要 `Ling-3.3-flash_TDS-Summary.pdf` 匿名访问返回 **HTTP 403**。因此本文严格基于本地落盘核验的官方 `README.md`、`config.json`（581 行）、`configuration_bailing_moe_v3_3.py`（370 行）、`modeling_bailing_moe_v3_3.py`（2,685 行）、`generation_config.json`、`preprocessor_config.json`、`dspark` 实仓配置与官方评测图 `benchmarks.png` 撰写，并在专节**逐项切分“已披露一手事实”与“尚未披露信息”**，绝不臆测任何未公开训练参数。
+
+## 本期 30 天候选模型严格时效审查（2026-11-29 至 2026-12-29）
+
+遵循「05 模型档案」**严格 30 天窗口、按首次正式公开时间从新到旧排序且去重**的选型纪律，本期候选审查结论如下：
+
+1. **锁定本期档案目标：`inclusionAI/Ling-3.3-flash`（`2026-12-24T06:30:25Z`，更新至 `2026-12-25`）**：当前 30 天窗口内**最新发布的完整开源通用多模态大模型家族**，MIT 协议完全开放主权重、FP8 量化配置、2,685 行自定义架构源码、34 项官方横评表与配套 DSpark 投机草稿权重，首次公开时间严格新于此前已建档的所有近期模型。
+2. **已于前几日建档的同窗模型（去重跳过）**：`tencent/Hy4.1-flash`（`2026-12-22T12:27:47Z`，已于 `2026-12-28` 建档）、`internlm/Sage-NCP-Preview-9B`（`2026-12-22T13:22:38Z`）、`Mi:dm K 3.0 Pro`（窗口早期）、`PrimeIntellect/INTELLECT-4`（`2026-12-18/19`）、`meta-models/Muse-Glimmer-1.5-30B`（`2026-12-18`）。
+3. **更晚发布但不符合通用基座建档标准的过滤项**：`vllm-sr/mobius-1-flash` 属于零样本语义路由/分类器（zero-shot classifier），非通用生成式基座；`Loyal-Puli-1.5-30B` 是基于已建档 `Muse-Glimmer-1.5` 的三值量化微调衍生模型（ternary finetune），而非独立新基座发布。因此本期毫无悬念锁定 **`inclusionAI/Ling-3.3-flash`**。
+
+---
+
+## 结论先行：30 秒看懂全文核心要点
+
+1. **极致“稀疏计算 + 线性状态”的 560B/25B 原生 1M 多模态主干**：总参 **560B**、单 Token 仅激活 **25B**（激活率 **`4.46%`**），MIT 开源，原生支持文本、图像与视频及 **1M（1,048,576）上下文**（`rope_scaling: null`，$\theta = 2\times 10^7$，**不再需要推理期 YaRN 外推**）。72 层语言主干按严格 **`7:1`** 交替排布 **`63` 层 KDA（Kimi Delta Attention 线性递归）+ `9` 层 CSA（压缩稀疏 MLA，层号 `[7,15,23,31,39,47,55,63,71]`）**，配合 `4` 层 Dense + `68` 层 `512` 路由/`1` 共享（Top-8 分组无 aux-loss Sigmoid 路由）MoE。
+2. **对照 `Ling-3.2-flash` 的三大底层架构跃迁（实仓 `config.json` Diff 实锤）**：参数规模一分未增，但 ① 把 9 层全局注意力从全稠密 Gated MLA 升级为 **`4×` 加权池化压缩稀疏 CSA（32 头索引器、Top-512 块 = 2,048 tokens、矩阵吸收 `w_kc`/`w_vc`）**；② 上下文从原生 256K+YaRN 4× 升级为**原生 1M**；③ 放弃默认关闭的内置 MTP，转而开源独立 **DSpark 块并行投机草稿模型**（`6.43B` 总参 / `0.58B` 激活，3 层 SWA-2048 MoE，带低秩 256 维 Markov 头与置信度头，15 项基准平均接受长度 **`3.985`**，最高达 **`4.671`**）。
+3. **同规模能力暴涨与客观短板定位**：在 **Artificial Analysis Intelligence Index v5.1.1** 上由 `Ling-3.2-flash` 的 `30` 跃升至 **`41`（+11 分）**；`Terminal-Bench-Science 0.1`（`19.1% → 39.0%`）、`HLE Diamond`（`18.5 → 37.1`）、`AutomationBench-AA v1.5`（`64.4 → 78.7`）、`GDP.pdf`（`24.8% → 38.0%`）全线大涨，`AA-Omniscience` 幻觉率**骤降 40%**（`34.7% → 20.8%`）。但在 34 项官方横评里也能清晰看到边界：其在 **Agentic 工作流与低幻觉**上极具性价比，但在**硬核代码（`FrontierCode-AA 2.0 = 23.9`、`SWE-Marathon v1.2 = 36.7`）与超高难 STEM（`HLE-Diamond = 37.1` vs `Claude Opus 5.5 67.9` / `Gemini 4 Neon 71.3`）** 仍明显落后于前沿闭源旗舰，且 `SkillsBench` 与 `Toolathlon` 存在官方自修评分细则需留意口径。
+4. **源码级考古彩蛋**：精读 2,685 行 `modeling_bailing_moe_v3_3.py` 发现，`Ling-3.3-flash` 末 8 层（`L64–L71`）对路由与共享专家同步启用 **`SwiGLU ±10` 激活限幅**，全仓自带 FP8 `128×128` 块级量化及精细的高精度白名单；同时代码里还预埋了 **`Attention Residual`、`LatentMoE`、`PowLU`（Power Adaptive Activation）与 `MTP`** 四个本次置为 `false/0` 的休眠开关，直接折射出蚂蚁 `BailingMoE V3.3` 统一研发底座的技术路线图！
+
+## 一句话结论
+
+**`Ling-3.3-flash` 是 2026 年底最具工程参考价值的 MIT 开源百万上下文多模态架构样本：它在维持 560B/25B 轻激活体量的前提下，把 87.5% 的层交给常数显存的 KDA 线性递归、把剩下 12.5% 的全局锚定层升级为 4× 压缩稀疏 CSA，并配齐面向 512K+ 场景训练的 DSpark 块并行草稿模型——在 Agentic 自动化与低幻觉文档场景交出越级答卷，同时也诚实暴露出 25B 激活体量在极限代码与前沿科学推理上的天花板。**
+
+---
+
+## 核心架构逐行拆解：`config.json` 与 `modeling_bailing_moe_v3_3.py` 源码审计
+
+**本节导读：不复述公关口径，直接核验实仓 581 行 `config.json` 与 2,685 行 PyTorch 模型源码，把 63 层 KDA、9 层 CSA、68 层分组路由 MoE、Qwen3-MoE ViT 视觉前端、FP8 白名单以及 6.43B DSpark 草稿模型全部拆到算子与维度级别。**
+
+<figure>
+  <img src="/paper-radar/images/ling-3-3-flash-560b-hybrid-linear-moe-model-archive/ling-3-3-flash-architecture-and-disclosure-audit.svg" alt="Ling-3.3-flash 560B/25B 7:1 KDA+CSA 混合线性 MoE、DSpark 投机架构与已披露/未披露边界审计图" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：左面板依据官方 config.json、modeling_bailing_moe_v3_3.py 与 dspark_config.json 还原 Qwen3-MoE ViT 前端、72 层 7:1 KDA+CSA 主干、512+1 分组路由 MoE、FP8 128×128 块级量化白名单、独立 DSpark 6.43B/0.58B 草稿模型及 Ling-3.2→3.3 精准 Diff；右面板以绿/红双栏显式划定已核验一手事实与尚未披露黑箱。</figcaption>
+</figure>
+
+**怎么看懂图 1**：先从左向右顺着数据流看主干——左上紫色是支持最高 `4,194,304` 像素（约 2048×2048）的 27 层 `Qwen3-MoE ViT`，蓝色是 `157,184` 词表与交错 `M-RoPE [8,12,12]`，左下琥珀色列出了原仓 FP8 量化特意“放过”的敏感权重；中间灰色大框内，每走 **7 层蓝色 KDA 线性递归**才穿过 **1 层青色 CSA 压缩稀疏 MLA**，全模型仅 **9 层**需要存 KV Cache，而右侧红色 DSpark 恰恰直接挂在最后 3 层 CSA `[55,63,71]` 的隐态上！最右边两张卡片则是技术选型必看的一手证据红绿清单。
+
+### 一、整体规格与 `Ling-3.2-flash → Ling-3.3-flash` 逐项 Diff
+
+通过将本地落盘的 `ling32_config.json` 与 `config.json` 逐键比对，两代模型保持完全一致的 **560B 总参 / 25B 激活、72 层、`hidden_size = 4096`、`vocab_size = 157,184`、`512` 路由专家 + `1` 共享专家（Top-8）与 27 层视觉编码器**，所有结构增量全部精准聚焦在“百万上下文稀疏化”与“投机解码解耦”两处：
+
+| 架构与能力维度 | Ling-3.2-flash（前代） | Ling-3.3-flash（本期） | 源码实锤与工程含义 |
+| :--- | :--- | :--- | :--- |
+| **参数量与激活比** | 560B 总参 / 25B 激活 | 560B 总参 / 25B 激活 | 完全同参数预算，性能提升纯靠架构与训练升级 |
+| **9 层全局注意力** | 全稠密 **Gated MLA** | **CSA**（4× 加权池化压缩稀疏 MLA） | `index_compress_ratio=4, index_topk=2048, 32 heads×128d`；百万窗全局注意力从 $O(L^2)$ 压成 $O(L)$ |
+| **1M 上下文机制** | 原生 **256K**（$\theta=6\times 10^6$）+ 推理期 **YaRN 4×** | **原生 1M**（`1,048,576`，$\theta=2\times 10^7$，`rope_scaling=null`） | 摆脱推理期 YaRN 外推配置，开箱即享 1M 原生长程保真 |
+| **层排布配置方式** | 标量 `layer_group_size: 8` | 72 元显式列表（`7 个 1 + 1 个 0` × 9） | 同样 7:1 排布（CSA 位于 `[7,15,23,31,39,47,55,63,71]`），但支持未来非均匀混排 |
+| **投机解码方案** | 内置 **MTP**（默认关闭） | 独立 **DSpark**（`6.43B/0.58B`，3 层 SWA-2048 MoE） | 解耦草稿权重（`num_nextn_predict_layers=0`），专训 512K 图文长程草稿 |
+| **AA Index v5.1.1** | `30`（v5.0.2 为 `33`） | **`41`（+11 分）** | 同规模下综合智能大幅跃迁 |
+| **核心指标跃迁** | TBS 0.1 `19.1%` / HLE-D `18.5` / AutoBench `64.4` / GDP.pdf `24.8%` / 幻觉 `34.7%` | TBS 0.1 **`39.0%`** / HLE-D **`37.1`** / AutoBench **`78.7`** / GDP.pdf **`38.0%`** / 幻觉 **`20.8%`** | 科学推理翻倍、工作流自动化 +14.3、幻觉率相对暴降 **40%** |
+
+### 二、63 层 KDA（Kimi Delta Attention）：常数状态缓存与数值护栏
+
+在 `modeling_bailing_moe_v3_3.py`（第 1277–1472 行）中，占比高达 **87.5%** 的 63 层线性注意力全部采用 `BailingMoeV3KimiDeltaAttention`（依赖 `fla-core` 内核）：
+- **投影与短卷积**：`q_proj / k_proj / v_proj` 均将 $4096 \to 8192$（`64` 头 × `128` 维），各自接入 `ShortConvolution(kernel_size=4, activation='silu')` 捕获局部 4-token 句法卷积特征。
+- **全秩门控（`no_kda_lora = true`）**：源码同时实现了低秩瓶颈门控（`f_a_proj / f_b_proj`）与全秩直投门控；`Ling-3.3-flash` 明确关闭低秩压缩，直接用全秩 `f_proj`（$4096 \to 8192$）生成衰减门 $g$、全秩 `g_proj`（$4096 \to 8192$）生成输出门、以及 `b_proj`（$4096 \to 64$，在 FP32 中过 Sigmoid）生成 Delta-Rule 更新步长 $\beta$。
+- **双模式核与严格数值稳定**：训练和长 Prefill（$q\_len > 64$）走 `chunk_kda`，解码与短步长（$q\_len \le 64$）切换至 `fused_recurrent_kda`；内核启用 `use_qk_l2norm_in_kernel = true`、**`kda_safe_gate = true`** 与 **`kda_lower_bound = -5.0`** 防止超长 1M 序列下状态矩阵发散，输出过 `FusedRMSNormGated(128, activation='sigmoid')`。最关键的是，KDA 层通过 `BailingKDALayerCache` 只维护固定大小的递归状态与卷积状态，**KV 显存与 1M 序列长度彻底无关**，且 `A_log` 与 `dt_bias` 被 `_keep_in_fp32_modules_strict` 强行锁死在 FP32！
+
+### 三、9 层 CSA（Compressed Sparse MLA）：如何把 1M 全局注意力锁进 2,048 预算？
+
+每隔 7 层 KDA，模型插入 1 层 `BailingMoeV3MultiLatentAttention`（0-based 层号 **`[7, 15, 23, 31, 39, 47, 55, 63, 71]`**）。这正是 `Ling-3.3-flash` 区别于 `Ling-3.2-flash` 的最大看点（源码第 1009–1259 行）：
+
+1. **MLA 低秩压缩底座**：`64` 头，`q_lora_rank = 1536`、`kv_lora_rank = 512`、`qk_nope_head_dim = 128`、`qk_rope_head_dim = 64`（交错 RoPE `rope_interleave = true`）、`v_head_dim = 128`，外加**逐头 Sigmoid 输出门控**（`gated_attention_proj_granularity_type = "head_wise"`，`g_proj: 4096 → 64`）。
+2. **`BailingCSAIndexer` 4× 加权块池化稀疏选址**：
+   - `index_compress_ratio = 4`（每 4 个连续 Token 聚合成 1 个压缩块），`index_topk = 2048` $\implies$ 每 Query 最多选 **`budget = 512` 个完整块**（加上当前尾部未满 4 token 的因果残块不计入预算）；
+   - **学习型块内加权池化（`index_weighted_pooling = true`）**：每个 Token 先算索引键 `wk(x)`（$4096 \to 128$）和门控打分 `wk_gate(x)`（$4096 \to 128$），加上 4 个块内相对位置偏置 `wk_gate_ape`（shape `4×128`），在块内 4 个位置上做 Softmax 加权求和，再经 `LayerNorm(128)` 与块首 Token 的前 64 维交错 RoPE 旋转：
+     $$
+     \mathbf{k}_{\text{block}} = \mathrm{RoPE}_{\text{interleave}}\!\left(\mathrm{LayerNorm}\!\left(\sum_{t=0}^{3} \mathrm{softmax}_t\!\big(W_{k,\text{gate}}\mathbf{x}_t + \mathbf{p}_t^{\text{ape}}\big) \odot W_k \mathbf{x}_t\right)\right)
+     $$
+   - **32 头索引打分与 Top-512 块筛选**：复用压缩后的 `q_lora`（1536 维）投出 `32` 个 `128` 维索引查询头 `wq_b(q_lora)`，与池化块键点积后经 **ReLU + Token 级头权重 `weights_proj(x)`** 加权汇总：
+     $$
+     s_{q, b} = \sum_{h=1}^{32} w_{q,h} \cdot \mathrm{ReLU}\!\left(\langle \mathbf{q}^{\text{idx}}_{q,h},\, \mathbf{k}_{\text{block}, b}\rangle\right)
+     $$
+     仅保留得分最高的 512 个完整块对应的 2,048 个 Token 参与后续主注意力计算！
+3. **直接矩阵吸收（Absorbed MLA）**：细看第 1135–1140 与 1203–1216 行源码——只要开启 CSA（`index_compress_ratio > 1`），层内直接注册吸收后的参数张量 **`w_kc`** `[64, 128, 512]` 与 **`w_vc`** `[64, 512, 128]`，把 `q_pass` 直接投影进 512 维 KV 潜空间与缓存的 `[latent(512), k_rot(64)]` 点积，彻底省去每步把 KV Cache 展开回 `64×256` 维的巨额显存带宽！
+
+### 四、MoE 路由、末 8 层 SwiGLU 限幅、休眠开关与视觉/FP8 细节
+
+- **4 Dense + 68 MoE（`512` 路由 + `1` 共享，Top-8）**：前 4 层（`L0–L3`）为稠密 SwiGLU（`intermediate_size = 10,240`）；后 68 层（`L4–L71`）采用无辅助损失分组路由 `noaux_tc`（`BailingMoeV3Gate`，源码第 389–452 行）：路由权重强制 **FP32** 计算 `sigmoid(logits) + expert_bias`（`expert_bias` 不走梯度，动态更新防塌缩），将 512 专家分为 **`n_group = 8` 组**（每组 64 专家），按组内 Top-2 之和挑出 **`topk_group = 4` 组**，再在候选 256 专家里选 **`Top-8`**，经归一化并乘 **`routed_scaling_factor = 2.5`** 后与 `1` 个共享专家（同为 `1280` 中间维）相加。
+- **末 8 层 SwiGLU 尖峰限幅**：`expert_swiglu_limit_list` 与 `share_expert_swiglu_limit_list` 在 `L0–L63` 全为 `0`（不截断），但在**最后 8 层（`L64–L71`）均设为 `10`**——源码第 383–385 行实锤为 `gate.clamp(max=10)` 且 `up.clamp(min=-10, max=10)`，精准压制深层 MoE 输出端的激活尖峰，保护 FP8 动态量化不崩盘。
+- **源码里的四个“休眠研究开关”**：`config.json` 与 `modeling_bailing_moe_v3_3.py` 保留了完整实现的 **`use_attention_residual: false`**（块级注意力残差 `BailingAttentionResidual`）、**`use_latent_moe: false`**（潜在空间降维 MoE，`scale_factor=4.0`）、**`use_power_adaptive_activation: false`**（自适应幂次激活 `PowLU`）以及 **`num_nextn_predict_layers: 0`**（MTP 层）。它们在 `Ling-3.3-flash` 中全部关闭，却清晰勾勒出 `BailingMoE V3.3` 统一架构池的下一代备选武器库。
+- **多模态视觉前端与 3D 交错 M-RoPE**：视觉编码器采用改编版 **`qwen3_moe_vit`**（27 层，`hidden=1152`，`intermediate=4304`，16 头，`patch=16`，`temporal_patch=2`，`2×2` 空间合并至 `4608` 维且 `disable_merger_proj = true`、`deepstack_visual_indexes = []`），经外置 2 层 GELU MLP `linear_proj`（`4608 → 4096 → 4096`）对齐语言主干。`preprocessor_config.json` 显示其动态分辨率跨度极大（`min_pixels = 4,096` 至 **`max_pixels = 4,194,304`**，支持 400 万像素高清文档与长视频帧间时间戳交错 `use_interleaved_frame_timestamp = true`）。位置编码使用 **`mrope_section = [8, 12, 12]`**（共 32 频对 = 64 维），空间 H/W 通道交错排布在时间通道之前，且以每帧时间坐标为中心对齐空间索引。
+- **原生 FP8 E4M3 块级量化白名单**：`config.json` 第 340–576 行显示，权重原生采用 **FP8 E4M3 动态激活 + `[128, 128]` 块级权重量化**，同时把全部数值敏感模块纳入 `modules_to_not_convert` 保持高精度：`model.visual`、`linear_proj`、`model.word_embeddings`、`lm_head`、全部 9 层 CSA 的 `indexer` 与 `g_proj`（以及兼容项 `kv_b_proj`）、全部 63 层 KDA 的 `b_proj`、以及全部 68 层 MoE 的 `mlp.gate`（注意第 574 行还含有一条匹配专家容器级的正则 `^model\.layers\.[0-9]+\.mlp\.experts$`，适配推理引擎权重转换器的容器过滤约定）。
+
+---
+
+## 配套 DSpark 投机解码草稿模型：架构与 15 项基准接受长度实测
+
+**本节导读：与其在 560B 主权重里硬塞 MTP 头，inclusionAI 选择开源独立的 6.43B/0.58B DSpark 块并行草稿模型——直接复用末 3 层 CSA 隐态，并用低秩 Markov 头建模 5 个并行草稿 Token 的内部依赖。**
+
+根据 `inclusionAI/Ling-3.3-flash-dspark` 的 `README.md` 与 `config.json`（`dspark_config` 第 581–616 行）逐项核验：
+- **网络规格（`LingV3ForCausalLMDSparkMLA`）**：不含共享词表与 LM Head，总参 **`6.43B`**、单 Token 激活 **`0.58B`**；共 **3 层全 MoE Transformer**（`first_k_dense_replace = 0`，每层 `128` 路由专家激活 `4` 个），直接读取主干**最后 3 层 CSA `[55, 63, 71]`** 的高层隐态。
+- **常数复杂度 SWA-2048 MLA**：草稿层沿用与主干一致的 MLA 几何（64 头、`q_lora=1536, kv_lora=512, qk=128+64, v=128`），但配合 **`swa_window_size = 2,048`** 滑动窗口，确保即使在 1M 上下文下草稿生成开销也恒定不变。
+- **块并行 + Markov 头 + 置信度头**：每轮并行提出 **`block_size = 5`** 个草稿 Token（使用 `mask_token_id = 156894`）；内置 **`markov_rank = 256`** 的低秩 Markov 头捕捉同块内 5 个 Token 之间的条件依赖，同时叠加前置归一化的 **Confidence Head**（`confidence_head_with_markov = true, confidence_head_pre_norm = true`）预估逐 Token 接受率用于自适应验证。
+- **训练配置**：在纯文本与多模态图文混合语料上采用 **FP8 混合精度**训练，序列长度高达 **`512K`**，公开发布 BF16 权重（`namespaced_safetensors`）并支持推理期量化为 FP8。
+
+下表完整汇总官方在 `5` 候选 Token、`temperature=1.0, top_p=0.95, top_k=20` 下实测的 **15 项基准 Token-Micro 接受长度 AL**（含 Bonus Token，理论上限 `6.0`，15 项算术均值 **`3.985`**）：
+
+| 任务分组 | 评测基准 | 接受长度 AL（5 Draft Tokens） | 特征解读 |
+| :--- | :--- | :---: | :--- |
+| **NLP · 数学与代码** | **HumanEval** / **MBPP** | **`4.671`** / **`4.608`** | 结构化代码模式高度可预测，逼近 5-draft 理论天花板 |
+| | **MATH-500** / **GSM8K** | **`4.624`** / **`4.616`** | 数学推演符号与步骤规律性强，单轮平均白赚 3.6+ token |
+| | **AIME 2025** / **LiveCodeBench** | `4.332` / `4.129` | 竞赛级难题下依然维持 &gt;4.1 的高接受率 |
+| **NLP · 开放对话** | **MT-Bench** / **Arena-Hard-v2** / **Alpaca** | `3.334` / `3.306` / `3.103` | 开放式高熵措辞使并行猜测命中率自然回落至 ~3.1–3.3 |
+| **VL · 多模态视觉** | **CharXiv** / **MathVision** / **MMMU-Pro** | **`4.289`** / `3.704` / `3.563` | 跨模态图表推理仍保持高接受率，验证 VL 混合训练有效 |
+| **Long Context** | **AA-LCR** / **HLE-NLP** / **HLE-VL** | **`4.346`** / `3.676` / `3.469` | 512K 长序列训练让长文档检索/抽取（AA-LCR）接受率达 4.35 |
+
+> **实测核验提醒**：`dspark_README.md` 仅披露了 15 项**接受长度 AL**，**尚未披露端到端 GPU 实际吞吐加速比（tok/s）与不同并发 Batch 下的延迟曲线**；由于草稿模型本身激活 `0.58B` 且需跑 3 层 MoE，在高并发大 Batch 下是否仍能跑赢验证开销，工程团队需在自家 H200/GB300 负载下实测确认。
+
+---
+
+## 34 项官方基准全量转录与横评定位：长板、短板与口径说明
+
+**本节导读：我们直接从官方 `benchmarks.png` 逐格核对转录全部 34 项基准（35 行指标）对比 8 款主流开源/闭源前沿模型的成绩，并结合 README 脚注还原每项评测的 Harness 与修改细则。**
+
+<figure>
+  <img src="/paper-radar/images/ling-3-3-flash-560b-hybrid-linear-moe-model-archive/ling-3-3-flash-benchmarks-and-dspark-acceptance.svg" alt="Ling-3.3-flash 官方横评 10 项代表性基准对比与 DSpark 15 项接受长度实测图" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：左面板横向对比 Ling-3.3-flash 与 DeepSeek-V4.1-Flash-1214、Kimi K3.1 Pro、Claude Opus 5.5 在 11 项跨领域代表性指标上的官方得分（底行 AA-Omniscience 幻觉率越低越好）；右面板顶部汇总 Ling-3.2→3.3 同规模跃迁，下方完整呈现 DSpark 在 15 项 NLP/VL/长上下文基准上的实测接受长度（依据官方 README.md、benchmarks.png 与 dspark_README.md 核验绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 2**：左侧先盯住蓝色柱（`Ling-3.3-flash`）的三个亮眼位置——`AutomationBench v1.5 (78.7)`、`EvolvingResearch-QUP (83.5)` 与最底部红底行的 **`Omniscience 幻觉率 20.8%`**（比 `DeepSeek-V4.1-Flash` 的 `64.2%` 和 `Claude Opus 5.5` 的 `50.3%` 低了一大截！），再诚实看它落后紫色柱（`Claude Opus 5.5`）的硬核区：`FrontierCode-AA 2.0 (23.9 vs 46.9)` 与 `Terminal-Bench-Sci 0.1 (39.0 vs 59.1)`。右侧 15 根条形图则一眼告诉你 DSpark 在哪最赚钱——数学与代码（蓝色）和长文档 `AA-LCR`（绿色）清一色冲破 `4.1–4.67`，而开放对话（琥珀色）落在 `3.1–3.3`。
+
+### 全量 34 项基准（35 行指标 × 9 模型）精准对照表
+
+| 类别 | 评测基准 | Ling-3.3-flash | MiniMax-M4 (max) | Kimi K3.1 Pro (max) | Qwen4-Max (xhigh) | DeepSeek-V4.1-Flash-1214 (max) | GLM-5.4 (max) | GPT 6.2 Sol (max) | Claude Opus 5.5 (max) | Gemini 4 Neon (xhigh) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Coding** | Terminal-Bench 4.1 | `61.1` | `58.6` | **69.2** | `49.5` | `55.6` | `46.5` | `60.1` | `59.1` | `65.2` |
+| | SWE-Atlas QnA | `65.6` | `62.9` | `56.7` | `61.3` | `63.4` | `56.5` | `46.2` | `65.9` | **67.7** |
+| | DeepSWE v1.1 | `74.3` | `74.0` | `75.5` | `75.7` | **80.5** | `63.7` | — | `74.2` | — |
+| | FrontierCode-AA 2.0 | `23.9` | `32.9` | `25.5` | `26.5` | `28.4` | `28.2` | `44.4` | **46.9** | `44.4` |
+| | NL2Repo | `56.2` | **71.5** | `60.2` | `65.8` | `62.5` | `59.1` | — | — | — |
+| | ProgramBench (Almost Solved) | `43.3` | `40.0` | — | — | `52.0` | — | **66.0** | `65.0` | `42.5` |
+| | SWE-Marathon v1.2 | `36.7` | `44.0` | `39.2` | `33.3` | `46.7` | `40.0` | `69.2` | **72.5** | `58.3` |
+| | CWE-Bench | `63.0` | `59.7` | `60.8` | `56.3` | **68.9** | `56.3` | `61.7` | `58.3` | — |
+| | DeepsecBench | `35.4` | `32.0` | `36.7` | `23.9` | `32.2` | `29.9` | **51.6** | `26.9` | — |
+| | FrontierSWE v2 | `33.2` | `38.8` | `34.4` | `26.5` | `39.7` | `29.6` | `48.8` | `62.3` | **62.4** |
+| | CyberGym-E2E | `82.4` | — | **94.7** | — | `79.2` | `77.1` | — | — | — |
+| **Agentic** | AutomationBench-AA v1.5 | `78.7` | `71.4` | `73.2` | `73.6` | `75.8` | `57.6` | `68.9` | `64.7` | **89.3** |
+| | SkillsBench* | `78.2` | **85.1** | `80.1` | `81.6` | `83.1` | `79.7` | — | — | — |
+| | Toolathlon* | `77.2` | `79.0` | `78.4` | **81.2** | `80.6` | `69.8` | — | `77.8` | — |
+| | DocOps | `61.3` | `60.6` | `55.4` | **63.7** | `60.3` | `61.8` | — | — | — |
+| | BrowseComp | `93.0` | **93.7** | `92.1` | `93.3` | `93.3` | `91.7` | `83.0` | `90.8` | — |
+| | Draco | `86.0` | `80.7` | `78.6` | `82.3` | `81.0` | `80.7` | — | **87.4** | — |
+| | OfficeQAPro v2 | `68.2` | `61.5` | `69.3` | `65.2` | **69.6** | `65.9` | `62.2` | `62.2` | — |
+| | EvolvingResearch-QUP | **83.5** | `79.7` | `81.7` | `79.5` | `80.4` | `74.1` | — | — | — |
+| | APEX-Agents v1.1 | `63.3` | `67.5` | `65.5` | `67.4` | `74.0` | `62.0` | `66.6` | `73.5` | **82.9** |
+| | Harvey LAB-AA v1.1 | `18.1` | `12.1` | **23.7** | `15.0` | `15.8` | `10.0` | `11.1` | `8.9` | `18.6` |
+| **STEM** | Terminal-Bench-Science 0.1 | `39.0` | `46.2` | `34.3` | `23.3` | `41.4` | `24.8` | `67.6` | `59.1` | **71.9** |
+| | AA-Omniscience v1.1 (Acc) | `34.0` | `41.0` | `48.9` | `43.7` | `38.8` | `26.0` | `61.6` | **65.5** | `60.5` |
+| | AA-Omniscience v1.1 (Halluc ↓) | `20.8` | `41.6` | `37.3` | `28.4` | `64.2` | **11.9** | `55.4` | `50.3` | `14.4` |
+| **VL 感知推理** | MMMU-Pro | `81.6` | `81.5` | `83.9` | `83.4` | `82.3` | `79.4` | `87.6` | **87.7** | — |
+| | BabyVision (w/CI) | `92.0` | `90.7` | `95.4` | `90.7` | `95.4` | `85.1` | — | **97.7** | — |
+| | ZeroBench (w/CI) | `58.0` | `49.0` | `63.0` | `50.0` | `54.0` | `39.0` | `63.0` | **65.0** | — |
+| | HLE-Diamond | `37.1` | `43.7` | `37.3` | `44.9` | `33.1` | `36.9` | `64.0` | `67.9` | **71.3** |
+| | MedXpertQA-MM | `80.3` | `66.2` | `77.6` | `80.3` | `74.3` | `67.4` | — | **86.0** | — |
+| **VL 文档智能** | Chartography_with_tools | `76.0` | `77.4` | **90.2** | `75.3` | `83.6` | `74.3` | `87.7` | `89.6` | — |
+| | GDP.pdf (AA v1.1) | `38.0` | `35.6` | **50.6** | `35.0` | `38.8` | `42.8` | `44.8` | `39.4` | `41.0` |
+| | JobBench | `65.6` | `68.9` | `61.2` | `68.5` | `70.8` | `70.3` | — | **75.4** | — |
+| **VL 智能体** | GDPval-AA v2.1 (Elo) | `1708.0` | `1746.5` | `1856.9` | `1815.1` | `1764.3` | `1709.3` | `1551.8` | **1866.3** | — |
+| | AA-Briefcase v1.1 (Elo) | `1633.0` | `1623.2` | `1662.5` | `1676.2` | `1632.1` | `1652.4` | `1606.6` | **1787.4** | `1690.7` |
+| | BlenderWorld | `67.3` | — | `75.5` | `63.5` | **77.1** | `69.7` | — | — | — |
+
+### 客观读数：优势区、短板区与必看评测口径边界
+
+- **三大突出优势区**：
+  1. **开放权重阵营的 Agentic 与研究工作流标杆**：在 **`EvolvingResearch-QUP`（`83.5`，全场第一）**、**`AutomationBench-AA v1.5`（`78.7`，仅次于 `Gemini 4 Neon 89.3`，领先全部开源对手及 `GPT 6.2 Sol` / `Claude Opus 5.5`）**、**`Draco`（`86.0`）**、**`BrowseComp`（`93.0`）** 与 **`OfficeQAPro v2`（`68.2`）** 上全部站稳第一梯队，且每 Token 仅激活 25B。
+  2. **极其克制的事实幻觉控制**：`AA-Omniscience v1.1` 幻觉率压低至 **`20.8%`**（全场第三低，仅高于 `GLM-5.4 11.9%` 与 `Gemini 4 Neon 14.4%`），在保持 `34.0%` 准确率的同时，幻觉率远低于 `DeepSeek-V4.1-Flash-1214 (64.2%)`、`GPT 6.2 Sol (55.4%)` 与 `Claude Opus 5.5 (50.3%)`。
+  3. **多模态医疗与复杂视觉感知性价比亮眼**：`MedXpertQA-MM` 拿到 **`80.3`**（与 `Qwen4-Max` 并列开源阵营最高）、`ZeroBench (w/CI)` 拿到 **`58.0`**（超过 `DeepSeek-V4.1-Flash 54.0` 与 `Qwen4-Max 50.0`）、`Terminal-Bench 4.1` 拿到 **`61.1`**（超 `DeepSeek-V4.1-Flash 55.6` 与 `GPT 6.2 Sol 60.1`）。
+- **三大诚实短板区**：
+  1. **硬核长程代码工程仍有差距**：在 `FrontierCode-AA 2.0`（`23.9`，垫底于全表同列）、`NL2Repo`（`56.2`）、`SWE-Marathon v1.2`（`36.7` vs `DeepSeek-V4.1-Flash 46.7` / `Claude Opus 5.5 72.5`）与 `FrontierSWE v2`（`33.2` vs `DeepSeek-V4.1-Flash 39.7` / `Gemini 4 Neon 62.4`）上明显落后，说明 25B 激活的 Flash 定位偏向高效工作流而非极限 SWE 攻坚。
+  2. **高难 STEM 与知识广度不及顶配旗舰**：`AA-Omniscience Accuracy`（`34.0`）、`HLE-Diamond`（`37.1`）与 `Terminal-Bench-Science 0.1`（`39.0`）虽较 `Ling-3.2-flash` 翻倍，但距 `GPT 6.2 Sol` / `Claude Opus 5.5` / `Gemini 4 Neon` 的 `59–72` 档位仍有 20–35 分代差。
+  3. **评测 Harness 与修改基准口径（*星号项需谨慎跨表引用）**：README 脚注诚实披露：① **`SkillsBench`** 改动了 `32/87` 题（修改 19 项评分细则、修正 13 项题干/材料），**`Toolathlon`** 改动了 `28/108` 题并加了防作弊护栏，**不可与外部未修改版本的公开榜单直接混比**；② `ProgramBench` 报的是 Almost Solved（测试通过率 $\ge 95\%$ 即计 1），且与 `SWE-Marathon v1.2`、`FrontierSWE v2`、`OfficeQAPro v2` 均依托 **Claude Code**（v2.1.152）评测脚手架；③ `BrowseComp` 启用 200k 上下文压缩与 Perplexity Search API 并扩展屏蔽了 HF/GitHub 镜像。
+
+---
+
+## 透明审计表：已披露一手事实 vs 尚未披露黑箱
+
+**本节导读：严格区分“官方已公开且可复核的硬证据”与“截至 2026-12-29 依然缺失的黑箱信息”，杜绝把模型卡当成完整技术论文。**
+
+| 审计维度 | 已披露一手事实（100% 源码/模型卡核验） | 尚未披露信息 / 当前证据缺口 |
+| :--- | :--- | :--- |
+| **协议与权重发布** | 主模型（FP8 E4M3 块量化）与 DSpark 草稿（BF16）均为 **MIT 协议**完整开源，同步上架 HF 与 ModelScope | 未发布 BF16 原生全精度主权重，亦未发布预训练中间 Checkpoints 或 Base（非对话）基座权重 |
+| **网络与算子架构** | 完整 `config.json`（581 行）与 `modeling_bailing_moe_v3_3.py`（2,685 行）详尽披露 63 KDA + 9 CSA、512+1 MoE、末 8 层 SwiGLU ±10、Qwen3-MoE ViT 与 M-RoPE `[8,12,12]` | 独立长篇 **PDF 技术报告尚未发布**；核心训练框架代码与生产级 CSA/KDA 融合 Triton/CUDA 内核实现细节未随模型仓附带 |
+| **预训练语料与日程** | 已知支持中英双语、原生图文与视频、原生 1M 位置长度；README 给出 `AI-Transparency` 链接索引 | **预训练总 Token 数、文本/代码/图像/视频数据配比、长上下文扩窗退火日程全部未披露**；且 `Ling-3.3-flash_TDS-Summary.pdf` 匿名访问返回 **HTTP 403**（无授权无法核验） |
+| **后训练与 RL 配方** | 默认开启思考链（`enable_thinking` 可关），推荐采样 `temperature=1.0, top_p=0.95, top_k=20`（`generation_config.json`），支持 `ling3` 推理与工具调用解析 | **SFT 数据构成、RLVR/Agentic RL 算法细节、奖励模型设计、测试时思考 Token 预算配比全部未披露** |
+| **训练算力与成本** | 仅披露 DSpark 草稿模型使用 FP8 混精在 512K 序列上训练 | **主模型与草稿模型的 GPU 型号、集群规模、总训练卡时与总成本全部未披露** |
+| **推理与部署生态** | 给出即用 Docker 镜像 `lmsysorg/sglang:ling-3.3-flash`（8×H200/B200 `tp=8`、4×GB300 `tp=4 --bf16-gemm-backend torch`、DSpark `block_size=4 / num_draft=5`、HiCache L2/L3 与 PD 分离）及 vLLM `tp=8 + EP + dspark(TRITON_MLA)` 配方 | **缺乏真实端到端吞吐（tok/s）、TTFT/TPOT 延迟实测数据与 DSpark 实际加速倍数**；另 README 第 18 行首图误贴了阿里内网代理链接 `intranetproxy.alipay.com`（外网不可达） |
+
+---
+
+## 工程启示
+
+1. **百万上下文多模态的“7:1 线性递归 + 压缩稀疏 MLA”黄金配比**：与 `Hy4.1 flash` 的 `3:1 SWA+Sparse MLA` 不同，`Ling-3.3-flash` 更进一步把 **87.5%（63/72）的层做成常数显存的 KDA 线性递归**，仅留 **9 层**做 4× 压缩稀疏 CSA，直接把 1M 上下文的 KV Cache 压到传统密集 Transformer 的零头；对于 8×141GB（H200/B200）或 4×GB300 单机部署 560B 级模型，这是让 1M 长文能跑进单节点的关键结构杠杆。
+2. **用“独立轻量级 MoE + 低秩 Markov 头”替代主干内置 MTP**：内置 MTP 往往绑定主干训练日程且在推理时默认关闭（如 `Ling-3.2-flash`）；将其拆成 **6.43B/0.58B 独立 DSpark 草稿模型**并直接挂在末 3 层 CSA 隐态上，不仅能按需单独做 512K 多模态强化训练，更能在代码/数学/长文档场景刷出 **`4.1–4.67`** 的单轮接受长度。
+3. **FP8 生产量化的“白名单思维”与末层激活限幅**：`Ling-3.3-flash` 的 `config.json` 堪称 FP8 量化避坑教科书——绝不能一刀切全模型量化，而必须为 **视觉前端、嵌入/输出头、MoE 路由器 `mlp.gate`、KDA 步长投影 `b_proj` + `A_log/dt_bias`、以及 CSA 的 `indexer` 与 `g_proj`** 保留高精度，并在最后 8 层 MoE 加上 `SwiGLU ±10` 限幅防激活爆炸。
+
+---
+
+## 推荐分与理由
+
+**推荐分：`92 / 100`**
+
+- **加分项**：`2026-12-24` 极新发布且采用最宽松的 **MIT 开源协议**；560B/25B 架构设计极具前瞻性（63 KDA + 9 CSA + 512+1 分组路由 + 独立 6.43B DSpark），源码与 FP8 配置 100% 透明可审计；同参量级下较前代 AA Index 狂涨 **+11 分**、幻觉率相对降 **40%**，SGLang/vLLM 部署配方即插即用。
+- **扣分项**：独立长篇技术报告缺失，预训练数据、RL 配方与算力成本全为黑箱，TDS 摘要 PDF 匿名 403；DSpark 未公布端到端实测加速比；硬核 SWE 代码与超高难科学推理距离闭源顶尖模型仍有显著差距。
+
+---
+
+## 思考题（点击展开参考推演）
+
+<details class="thought-question">
+<summary>Q1：为什么 Ling-3.3-flash 在 9 层 CSA 里同时保留了 4× 压缩索引器（Top-512 块 = 2048 tokens）和矩阵吸收（w_kc / w_vc），而不是直接用标准 FlashAttention？</summary>
+<div class="thought-answer">
+这是为了同时吃掉<strong>计算复杂度</strong>与<strong>显存带宽</strong>两头红利：① 在 1M 原生上下文中，即便只剩 9 层全局注意力，若做全稠密注意力，单步解码也要扫过百万 Token 的 KV Cache，带宽直接爆炸；<code>BailingCSAIndexer</code> 先按 4× 加权池化把候选空间压缩 4 倍，再用轻量 32 头索引器挑出 Top-512 块（至多 2,048 tokens），把主注意力算力锁死在常数级；② 而在 MLA 中，每个 Token 的 KV 缓存仅存 <code>512 + 64 = 576</code> 维低秩潜向量，若不吸收 <code>w_kc / w_vc</code>，就必须把选出的 2,048 个潜向量反复展开成 <code>64 × 256 = 16,384</code> 维（暴涨近 30 倍！）；直接通过 <code>w_kc</code> 把 Query 投进 512 维潜空间计算，才能保住 MLA 低显存读写的本质优势。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q2：仔细看 config.json，为什么 expert_swiglu_limit_list 只在最后 8 层（L64–L71）设为 10，而前 64 层全部设为 0（不限幅）？</summary>
+<div class="thought-answer">
+这是超深层 MoE 在大规模训练与 FP8 量化里的典型经验规律。Transformer 残差流随着层数加深（尤其是穿过 60 多层之后），隐藏状态范数与局部极值通道（massive activations / outlier channels）往往在接近最终 LM Head 的<strong>末段若干层</strong>剧烈放大；若在浅层和中层过早强制夹断 SwiGLU，容易伤及特征表达与梯度流，而在最后 8 层（<code>L64–L71</code>）对 <code>gate ≤ 10</code> 与 <code>up ∈ [-10, 10]</code> 做温和限幅，既几乎不损语义容量，又能精准削平送入 FP8 动态量化与 157K 大词表输出头前的异常尖峰。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q3：DSpark 草稿模型为什么只接入主干最后 3 层 CSA [55, 63, 71] 的隐态，并把自身注意力做成 SWA-2048，同时引入 256 维低秩 Markov 头？</summary>
+<div class="thought-answer">
+三大设计环环相扣：① <strong>选末 3 层 CSA</strong>：KDA 层缓存的是高度压缩的递归状态矩阵，而末 3 层 CSA <code>[55, 63, 71]</code> 保存了最具全局语义与精确检索能力的高层特征，给 3 层草稿模型提供最丰富的“语义跳板”；② <strong>SWA-2048 滑窗</strong>：草稿模型每轮要跑得极快，绝不能在 1M 上下文上再算一遍长程注意力，2048 滑窗既足够覆盖近期局部语境，又保证常数延迟；③ <strong>低秩 Markov 头（rank=256）</strong>：DSpark 是<strong>一次性并行</strong>提出 5 个候选 Token（block decoding），传统独立预测头忽略了第 <code>t+2</code> 个词强依赖于第 <code>t+1</code> 个词的联合分布，引入低秩 Markov 头建模块内相邻依赖，再配合 Confidence Head 做自适应截断，才在代码与数学基准上把 5-draft 接受长度推高到 <code>4.6+</code>。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q4：对比 Ling-3.3-flash（63 KDA + 9 CSA）与昨日建档的 Hy4.1 flash（30 SWA MLA + 12 Sparse MLA + 63.4B Engram），两家大厂的 1M 开源多模态路线有何本质分歧？</summary>
+<div class="thought-answer">
+两家瞄准了同一目标（低激活 + 1M 原生多模态 + 投机解码闭环），却走了截然不同的结构解耦路径：<strong>Hy4.1 flash（220B/11.7B）</strong>坚守全注意力家族（SWA+Sparse MLA），把参数冗余砸进 63.4B 零 FLOP 哈希查表的 Engram 并用 LatentMoE 压缩专家计算，配 0.85B 零额外 KV 的 DFly2.1 草稿头；而 <strong>Ling-3.3-flash（560B/25B）</strong>则把赌注押在<strong>重度线性递归（87.5% KDA）+ 极少全局稀疏锚点（12.5% CSA）</strong>与更大规模的 512 专家标准空间 MoE 上，并愿意为高接受率付出 6.43B/0.58B 的独立 DSpark MoE 草稿权重。前者极致省算力与单卡 KV，后者以更大总参和线性递归换取更强的长程 Agentic 吞吐与综合智能（AA Index 41）。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q5：为什么 Ling-3.3-flash 在 AA-Omniscience 上的幻觉率能做到全场第三低（20.8%），但 Accuracy 却只有 34.0%（低于 Kimi K3.1 Pro 的 48.9% 和 Claude Opus 5.5 的 65.5%）？</summary>
+<div class="thought-answer">
+这揭示了事实评测里极其关键的<strong>“弃权校准（Abstention Calibration）vs 参数知识容量”</strong>权衡：<code>AA-Omniscience</code> 同时考核答对率与瞎编率（幻觉率）。当模型面对超出自身记忆边界的冷门事实时，如果后训练强化了“不知道就诚实拒答”的奖励机制，就能把幻觉率大幅压低（如 <code>Ling-3.3-flash</code> 从 34.7% 压到 20.8%，<code>GLM-5.4</code> 更是压到 11.9%），代价是不会硬猜蒙分；但答对率上限最终仍受制于模型在预训练中实际记住了多少冷门长尾知识（25B 激活体量天然吃亏于更大激活量的闭源旗舰）。在金融、法律、企业文档等容错率极低的生产场景，这种“宁可拒答也不瞎编”的保守校准反而是极受欢迎的工程特质！
+</div>
+</details>
+
+---
+
+## 参考与一手来源链接
+
+- **Hugging Face 主模型仓库（MIT）**：[inclusionAI/Ling-3.3-flash](https://huggingface.co/inclusionAI/Ling-3.3-flash)
+- **官方模型卡与核心源码**：[README.md](https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/main/README.md)、[config.json](https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/main/config.json)、[configuration_bailing_moe_v3_3.py](https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/main/configuration_bailing_moe_v3_3.py)、[modeling_bailing_moe_v3_3.py](https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/main/modeling_bailing_moe_v3_3.py)
+- **配套 DSpark 投机解码草稿模型**：[inclusionAI/Ling-3.3-flash-dspark](https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark)
+- **前代对比基准模型**：[inclusionAI/Ling-3.2-flash](https://huggingface.co/inclusionAI/Ling-3.2-flash)
+- **部署与镜像链接**：[SGLang Ling-3.3-flash Cookbook](https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.3-flash)、[ModelScope: inclusionAI/Ling-3.3-flash](https://modelscope.cn/models/inclusionAI/Ling-3.3-flash)
+- **官方透明披露索引（注：PDF 文件匿名访问返回 HTTP 403）**：[inclusionAI/AI-Transparency](https://huggingface.co/inclusionAI/AI-Transparency)

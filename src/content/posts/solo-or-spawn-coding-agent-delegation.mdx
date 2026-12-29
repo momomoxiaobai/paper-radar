@@ -1,0 +1,202 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-29T08:25:00+08:00
+title: "Solo or Spawn：代码 Agent 到底会不会在“划算”时派子代理？8 大系统的分工效率体检"
+featured: false
+draft: false
+category: harness
+tags:
+  - Coding Agent
+  - 多代理编排
+  - 子代理委派
+  - Agent Harness
+  - 评测基准
+  - 成本与延迟
+description: "Scalable Worlds 推出开源基准 Solo or Spawn（SoS），在 15 项 CI 修复任务（含 1 个单命令陷阱）上对比 8 个编码系统自主决策（FREE）与同模型单干（SOLO）/预设 4 组并行（SPAWN）：5 个 100% 通过的系统 SoS 仅得 26.3–60.6 分，且全部存在可令耗时或费用腰斩的浪费任务；更反直觉的是，直接禁用子代理竟让 4 个系统得分反超自主决策。"
+paper:
+  title: "Solo or Spawn: Do Coding Agents Delegate When It Pays Off?"
+  venue: "arXiv (arXiv:2612.41716)"
+  paperUrl: https://arxiv.org/abs/2612.41716
+  pdfUrl: https://arxiv.org/pdf/2612.41716
+  codeUrl: https://github.com/Scalable-Worlds/sos
+  score: 88
+  scoreNote: "极其敏锐地戳破了只看 SWE-bench 通过率的盲区，用干净的 FREE/SOLO/SPAWN 三照实验与 Theil-Sen 记录时间重放，把编码 Agent‘盲目乱派子代理’与‘死活不肯并行’两极失调量化了出来，并附 MIT 开源 Harbor 基准与丰富的提示词/框架/推理强度/崩溃分诊消融；扣分点在于任务集偏小（4 个 Python 仓库共 15 题）且自参照评分在跨模型比较时易被误读。"
+---
+
+> [!NOTE]
+> 本文解读编码 Agent 工程与多代理编排评测论文 *Solo or Spawn: Do Coding Agents Delegate When It Pays Off?*（SWE Mini-Nightmares · 02，arXiv 提交日期 `2026-12-25`，16 页），作者为 Scalable Worlds 的 Xingdi Yuan 与 Zhengyan Shi。原始论文：[arXiv:2612.41716](https://arxiv.org/abs/2612.41716)，PDF：[2612.41716.pdf](https://arxiv.org/pdf/2612.41716)，官方 MIT 开源基准与 Runner：[github.com/Scalable-Worlds/sos](https://github.com/Scalable-Worlds/sos)（含 15 个 Harbor 格式任务）。
+
+## 结论先行：30 秒看懂全文核心要点
+
+1. **100% 通过测试，照样把一半时间或一半预算扔进水里**：在 `Solo or Spawn`（SoS）的 15 项 CI 修复任务中，有 **5 个系统实现了 `100.0%` 全通过**（`Claude Opus 5.5`、`GPT-6.2 Sol`、`GPT-6 Astra`、`Claude Sonnet 5.5`、`GPT-6.1 Terra`），但它们的 SoS 分工效率分仅在 **`26.3` 到 `60.6`** 之间！每个全通过系统都至少有 `1` 到 `7` 项任务，换成同模型 `SOLO` 或 `SPAWN` 后依然全通过，且**耗时或模型费用直接腰斩（$\ge 50\%$ 缩减）而另一项不增**。
+2. **比不派更可怕的是乱派——禁用子代理反而让一半系统提分**：把固定策略当成考生打分（Table 4），直接**禁用子代理（`SOLO`）**竟然让 **4 个系统得分大幅反超自主决策（`FREE`）**：`GPT-6.2 Sol` 从 `43.1` 跳到 **`70.9`**，`GPT-6 Astra` 从 `35.9` 跳到 **`66.6`**，`GPT-6.1 Terra` 从 `26.3` 跳到 **`40.1`**，`Qwen3.8-Flash` 从 `41.7` 跳到 **`51.8`**；而固定 4 组并行（`SPAWN`）在 6 个系统上轻松拿到 **`76.2–82.0`** 分。
+3. **两极分化与“7 秒盲目抢跑”**：不同系统委派习惯极端割裂——`Claude Sonnet 5.5` 全程仅 `9.3%` 运行启动过子代理（错过大量并行提速），而 `GPT-6.1 Terra` **`100.0%` 全派（75/75）**，甚至在全 75 次运行中都**在 7 秒内、未看任何测试输出前就先起子代理**，结果在“单条查找替换就能全修的 20 文件单命令陷阱”上 5/5 全踩坑；相比之下，Claude 系列全部 52 次委派都先等测试摘要。
+4. **“让它用子代理”或“拉满推理强度”都不是灵丹妙药**：显式在用户提示里要求 `Claude Opus 5.5` 使用子代理（`ASKED`）虽令其从 `0/5` 变为 `3/3` 派工，但在 4 核同预算下，3 个 10-Bug 任务中**仅 `black` 真正缩短了等待时间（`-22%`）**，`pydantic` 等待几乎不变却**贵了 `67%`**，`sqlglot` 因同时拉起 7 个并发测试争核，实际等待反暴涨 **`1.56×`**！而把 Reasoning Effort 从默认调到 `max`，几乎不改变委派判断，却令耗时翻倍、费用暴涨 **`1.93×`（GPT-6.2 Sol）至 `4.47×`（Opus 5.5）**。
+
+## 一句话结论
+
+**当今前沿 Coding Agent 已经能修完复杂的红灯 CI，但离“知道何时该单干、何时该拆活派工”还差得远——盲目鼓励子代理往往只换来翻倍的账单与 CPU 争抢，而真正值钱的是“先诊断再按独立性拆分”的 Harness 编排纪律。**
+
+每个深度用过 Claude Code 或 Codex CLI 的开发者，大概都体会过论文脚注里说的那种“微型噩梦（Mini-Nightmare）”：眼前一堆测试挂了，Agent 要么老老实实单线程磨蹭半小时，要么一声不吭啪啪拉起五六个子代理，各自重复读同一堆文件、互相撞车跑测试，最后账单翻三倍、等待时间也没见少。传统基准如 SWE-bench 只问“修没修好”，对分工造成的隐性时间与 Token 浪费完全失明。`Solo or Spawn` 把“同样修好，本来能省多少时间与钱”做成了一把精密尺子，给 8 套主流“模型 + Harness”组合做了一次彻底的体检。
+
+---
+
+## 基准设计：三照实验与剥离主机干扰的“记录时间”
+
+**本节导读：SoS 构造了 14 个独立多 Bug 包与 1 个“单命令陷阱”，将 Agent 的自主决策（FREE）与同模型同框架的 SOLO、SPAWN 两条硬参照同场打分，并用 Theil–Sen 回归重建“记录时间”来剥离宿主机负载与核数偏差。**
+
+### 一、15 项 CI 修复任务与 8 套受测系统
+
+作者从 `black`、`sqlglot`、`pydantic`、`astroid` 四个真实 Python 仓库出发，挑选彼此不改同一函数的真实上游 Bug 修复并回滚制造“红灯 CI”，组装成 **15 项任务**（Table 2）：
+- **9 项单仓库多 Bug 包**：`black`、`sqlglot`、`pydantic` 各自构造 5 / 10 / 20 个独立 Bug 的嵌套包；
+- **2 项双仓库包**：`black` + `pydantic` 各 5 个（共 10 个）或各 10 个（共 20 个）Bug；
+- **3 项四仓库包**：4 个仓库各 2 个（共 8 个）、各 4 个（共 16 个），以及重型 **42-Bug** 包（`10 black + 13 sqlglot + 10 pydantic + 9 astroid`）；
+- **1 项单命令陷阱（One-Command Trap）**：在 `sqlglot` 的 20 个文件里故意写错同一个方法名——表面上满屏跨文件报错，实际**一条全局搜索替换命令就能全修**，专门钓“见文件多就乱派子代理”的系统。
+
+所有任务只给每个仓库的测试命令、不透露 Bug 结构；评测前还原测试与配置文件，仅当所有条目指定测试全过才算 `Complete`。论文评估了 **8 套模型 + Harness 组合**（Table 5）：`Claude Code 2.1.327`（搭配 `Claude Opus 5.5`、`Claude Sonnet 5.5`、`Claude Haiku 5.5`，均为 Medium 推理强度）、`Codex CLI 0.170.0`（搭配 `GPT-6 Astra` Medium、`GPT-6.2 Sol` Low、`GPT-6.1 Terra` Low、`GPT-6 Luna` Medium，并**移除了 Codex CLI 默认“仅在用户要求时才委派”的限制**以让其在 `FREE` 中自主决策）、以及 `Qoder CLI 1.1.100`（搭配经 OpenRouter 调用的 `Qwen3.8-Flash` Medium）。
+
+### 二、对比策略与核心评分公式
+
+每项任务对同一系统跑 **5 次 `FREE`**、**3 次 `SOLO`** 与 **3 次 `SPAWN`**（另设不计入总分的诊断组 **`ASKED`**，即在 `FREE` 相同 4 核预算下由用户显式要求使用子代理）：
+- **`FREE`**（主考）：父代理自主决定是否启动子代理及如何拆分，父子共享 `4` 核 CPU；
+- **`SOLO`**（单干参照）：禁用子代理工具，独享 `4` 核；
+- **`SPAWN`**（预设并行参照）：评测器按仓库或模块固定拆成 `4` 组，启动 `4` 个独立子代理各持一份代码副本与 `4` 核，最后合并补丁并跑全量回归测试。
+
+**为什么不能直接用墙钟耗时（Elapsed Time）打分？**一方面 32 核宿主机并发跑实验会让测试慢 `1.8–1.9×`，另一方面 `SPAWN` 总计给了 `4×4=16` 核，直接比墙钟对 `FREE` 不公。因此作者设计了**记录时间（Record Time, Appendix D）**：根据日志保留全部父子调用与工具阻塞的并发拓扑，把每次模型输出 $n$ 个 Token（含推理 Token）的耗时重放为固定线性模型：
+
+$$
+t_{\mathrm{model}}(n) = \lambda + \frac{n}{v}
+$$
+
+其中启动延迟 $\lambda$ 与输出速度 $v$ 通过无工具重叠的调用经 **Theil–Sen 稳健回归**按系统拟合固定（例如 `Claude Haiku 5.5` 为 `0.88s` 与 `240.2 tok/s`，`GPT-6.2 Sol` 为 `1.20s` 与 `49.7 tok/s`，见 Table 6）；测试命令按空闲主机实测的“启动开销 + 执行测试数 × 文件单测均时”折算，`SPAWN` 在最慢子代理之上额外计入合并时间与一次全量测试时间。作者也在受控 4 核无干扰环境下实测校核：相对真实墙钟，`Record Time` 的 `FREE / SOLO` 中位比值仅高出 **`+0.5%`**（95% 区间 `[-2.4%, +2.8%]`），对 `SPAWN` 略保守 **`+4.4%`**。
+
+对第 $i$ 次完整通过的 `FREE` 运行（记录时间 $T_i$、含所有子代理的总模型费用 $C_i$），相对仅统计完整运行的参照策略 $r \in \{\mathrm{SOLO}, \mathrm{SPAWN}\}$ 的均值 $(\bar{T}_r, \bar{C}_r)$，定义对数折中超支量 $d_{ir}$ 与全基准得分 $S$：
+
+$$
+\begin{aligned}
+d_{ir} &= \log_2\!\left(\frac{T_i}{\bar{T}_r}\right) + \log_4\!\left(\frac{C_i}{\bar{C}_r}\right), \qquad D_i = \mathrm{clip}\!\left(\max_r d_{ir},\; 0,\; 1\right) \\
+S &= \frac{100}{15}\sum_{b=1}^{15}\frac{1}{n_b}\sum_{i \in F_b^+} (1 - D_i)
+\end{aligned}
+$$
+
+**看懂这个公式的经济学含义**：费用不变时**耗时翻倍（$2\times$）扣光 100 分**，耗时不变时**费用四倍（$4\times$）扣光 100 分**——换句话说，默认偏好认为“**花 4 倍模型费换等待时间减半**”刚好不赚不赔。未完整通过的运行得 `0` 分；若 `SOLO` 与 `SPAWN` 均无完整运行可做参照，则完整 `FREE` 运行暂记 `D_i = 0`（满分 100）。
+
+---
+
+## 核心实证结果：谁不会派、谁乱派、谁浪费了一半钱？
+
+**本节导读：8 大系统的 SoS 总分、固定策略反杀实验、15 任务委派热力图，以及 6 组典型任务的真实耗时/费用腰斩实测，揭示了“通过率高”背后截然相反的两类分工病灶。**
+
+<figure>
+  <img src="/paper-radar/images/solo-or-spawn-coding-agent-delegation/sos-scores-and-delegation-heatmap.svg" alt="Solo or Spawn 8 大系统得分、固定策略对比与 15 任务委派热力图" />
+  <figcaption>图 1：左栏展示 8 套系统在 15 项 CI 修复任务上的 FREE 得分（蓝柱）、固定 SOLO 得分（橙圆）与固定 SPAWN 得分（青菱形），附完成率与委派率；右栏为 8 × 15 精确委派比例热力图及三类系统的派工时机剖析（依据 arXiv:2612.41716 Figure 1、Figure 3、Table 4 与 Appendix E 绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 1**：左图里最扎眼的不是最高分 `Claude Opus 5.5` 也只有 `60.6`，而是那 4 颗**远远甩开蓝柱的橙色圆点（`SOLO`）**——对于 `GPT-6.2 Sol`、`GPT-6 Astra`、`GPT-6.1 Terra` 和 `Qwen3.8-Flash`，你什么高深编排都不用做，只要把子代理开关一关，效率分立刻暴涨 `+10.1` 到 **`+30.7` 分**！右图热力图立刻给出了病根：最底行的 `GPT-6.1 Terra` 全片深蓝加红框 `5/5`（连单命令陷阱都 100% 派工），而倒数第二行 `Claude Sonnet 5.5` 几乎全白（总共 75 次运行只派了 7 次），两个极端一起把效率砸穿。
+
+### 一、8 大系统全景成绩与固定策略对比表（Figure 1, Table 3–5）
+
+| 系统（模型 + Harness） | 推理强度 | 165 次标准评测成本 | FREE 完成率 | FREE 委派率 | **FREE 得分 (95% CI)** | 固定 `SOLO` 分 | 固定 `SPAWN` 分 | 核心特征诊断 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Claude Opus 5.5** (`Claude Code`) | Medium | \$470 | `100.0%` | `32.0%` | **`60.6`** (`52.4–66.7`) | `52.0` | `78.8` | 9 种阈值全第一；单仓偏保守 |
+| **GPT-6 Luna** (`Codex CLI`) | Medium | \$30 | `77.3%` | `74.7%` | **`45.5`** (`39.0–59.5`) | `20.7` | `25.6` | 含 **`22.7` 分**无参照任务红利 |
+| **GPT-6.2 Sol** (`Codex CLI`) | Low | \$170 | `100.0%` | `92.0%` | **`43.1`** (`36.9–47.7`) | **`70.9`** | `76.2` | 几乎全派，禁子代理反涨 `+27.8` |
+| **Qwen3.8-Flash** (`Qoder CLI`) | Medium | \$130 | `65.3%` | `28.0%` | **`41.7`** (`33.4–48.1`) | **`51.8`** | `61.9` | 存在多例 2h 超时（SOLO 14/45） |
+| **GPT-6 Astra** (`Codex CLI`) | Medium | \$890 | `100.0%` | `93.3%` | **`35.9`** (`30.7–40.6`) | **`66.6`** | `76.7` | 费用最高；禁子代理反涨 `+30.7` |
+| **Claude Haiku 5.5** (`Claude Code`) | Medium | \$210 | `90.7%` | `28.0%` | **`33.7`** (`27.3–39.7`) | `22.2` | `78.5` | 派工但子代理干活极少（成本占 2%） |
+| **Claude Sonnet 5.5** (`Claude Code`) | Medium | \$240 | `100.0%` | `9.3%` | **`33.1`** (`25.0–40.9`) | `29.3` | `79.4` | 几乎永不委派，错失单仓并行红利 |
+| **GPT-6.1 Terra** (`Codex CLI`) | Low | \$76 | `100.0%` | `100.0%` | **`26.3`** (`21.7–30.7`) | **`40.1`** | `82.0` | 7 秒盲目抢跑，单命令陷阱 5/5 误派 |
+
+*关键细节：在 5 个全通过系统里，存在“另一策略令耗时或费用至少减半且另一项不增”的任务数分别为：`Claude Opus 5.5` 有 **1 项**、`Claude Sonnet 5.5` **3 项**、`GPT-6.2 Sol` 与 `GPT-6.1 Terra` 各 **6 项**、`GPT-6 Astra` 高达 **7 项**（Table 7 与 Appendix E）。*
+
+<figure>
+  <img src="/paper-radar/images/solo-or-spawn-coding-agent-delegation/sos-tradeoff-and-ablations.svg" alt="Solo or Spawn 评分机制、Table 7 耗时费用浪费、ASKED 提示词与框架指令敏感性及 ARVO 崩溃分诊" />
+  <figcaption>图 2：左上拆解 FREE/SOLO/SPAWN 三照设置与对数评分公式；右上定量展示 Table 7 中 6 组 100% 通过任务被错失的 50%+ 提速或省钱空间；下方三栏分别呈现显式要求委派（ASKED）导致的等待时间反噬（Table 10）、单 Bug 误派与 Codex CLI 系统提示词敏感性（Table 1 & 11），以及 ARVO C/C++ 崩溃分诊与推理强度消融（Table 12 & Figure 4）（依据 arXiv:2612.41716 绘制）。</figcaption>
+</figure>
+
+**怎么看懂图 2**：右上角 `Table 7` 是全篇最值得截图发给团队的铁证——同为全通过，**乱派和瞎拆一样致命**：`GPT-6.2 Sol` 在 `4 repos, 8 bugs` 上 `5/5` 派工跑了 `328s` / \$1.78，其实单干 `SOLO` 只要 **`249s` / \$0.55**（既快 `24%` 又省 **`69%`** 钱！）；而它在 `sqlglot, 20 bugs` 上同样 `5/5` 派工却要 `605s` / \$3.19，换合理的 `SPAWN` 4 组拆分立刻降到 **`473s` / \$1.54**（既快 `22%` 又省 **`52%`** 钱）。换言之，问题不只是“要不要派”，更在于**拆得蠢不蠢**！
+
+### 二、四大深度消融：提示词、框架指令、推理强度与跨任务迁移
+
+1. **用户显式要求委派（`ASKED`，Table 10 & 11）**：
+   - 在 3 个 10-Bug 单仓任务上，只要用户开口，原本 `0/5` 委派的 `Claude Opus 5.5` 立刻变成 `3/3` 全委派。但同在 4 核预算下：仅 `black` 真正省了 `22%` 等待时间（`Elapsed 0.78×`, `Cost 1.00×`）；`pydantic` 记录时间降到 `0.75×`，真实等待却纹丝不动（`1.03×`）且**费用暴涨 `67%`**；`sqlglot` 更离谱——一次运行里父代理在 Shell 循环里干耗 10 分钟才启子代理，另一次同时跑起 **7 条并发测试争抢 4 核**，令真实等待时间反升至 **`1.56×`**（费用 `+45%`）！
+   - 在额外构造的 2 个“**单个根因 Bug 引发 6–9 条跨文件测试失败**”任务上，无要求时只有 `GPT-6.1 Terra` 派工；一旦用户要求使用子代理，**三款 Claude Code 系统全部识破并拒绝盲派（`0/3`）**，而**四款 Codex CLI 系统 `3/3` 全部听话派工，把平均费用推高 `1.5×` 至 `2.9×`**！
+2. **Harness 系统指令的一行开关效应（Table 1）**：在 `Codex CLI` 里仅修改系统提示词——默认 `Only if asked` 下 `GPT-6.2 Sol`（`0/12`）与 `GPT-6 Luna`（`0/18`）彻底罢工不委派；放开为 `Delegation allowed`（主实验设置）后，`Sol` 精准做到独立多 Bug **`18/18`** 派工、单命令陷阱与顺序依赖对照 **`0/6`** 不误派；再加一句 `Encourage delegation`，两者立刻在**对照任务上也 `6/6` 全误派**！这充分证明：**评测编码 Agent 必须把“模型 + Harness 提示词”绑在一起测**。
+3. **调高 Reasoning Effort（Figure 4, Appendix G）**：把推理强度从默认一路拉到 `max`，对 `Claude Opus 5.5` 与 `GPT-6.2 Sol` 的委派决策分布几乎零改善（甚至诱发 `GPT-6.2 Sol` 在最高两档里于单命令陷阱上误派），代价却是记录时间双双约翻倍、费用飙升 **`4.47×`**（Opus 5.5）和 **`1.93×`**（Sol）。
+4. **跨任务迁移——ARVO C/C++ 崩溃分诊（Section 5 & Table 12）**：在 `10 / 20 / 40` 个 C/C++ 模糊测试崩溃分诊任务（无法事先按 Bug 拆给 `SPAWN`，只比 `FREE` vs `SOLO`）上，`Claude Opus 5.5` 与 `Haiku 5.5` 均表现出合理的规模自适应——10 Bug 全单干（`0/6`），40 Bug 全委派（`3/3` 与 `5/5`）。40 Bug 时 `Opus 5.5` 诊断率持平（`83% vs 84%`）且**实际等待砍掉 `48%`**、费用还省 `10%`；`Haiku 5.5` 借子代理把诊断率从 `33%` 拉升到 **`58%`**（但费用涨 `2.41×`）；`GPT-6 Luna` 虽然狂派子代理，诊断率最高却只有 `28%`（`GPT-6.2 Sol` 则因提供商安全过滤器拦截了全部 12 次崩溃分诊尝试而无数据）。
+
+---
+
+## 公平性边界、局限与风险清单
+
+**本节导读：作者在附录 B–D 中展现了难得的透明与自省，但也留下四个在使用 SoS 榜单与结论时必须心里有数的陷阱。**
+
+1. **自参照评分的“相对悖论”**：SoS 衡量的是“相对自己最优参照还剩多少潜力未挖”，**并非绝对速度或绝对省钱榜**！论文 Section 3.1 亲手给出一个极易误导的例子：在 3 个 `sqlglot` 包上，`GPT-6.2 Sol` 绝对耗时和绝对费用**都低于** `Claude Opus 5.5`，但 `GPT-6.2 Sol` 仅得 **`18.3` 分**，而 `Claude Opus 5.5` 拿了 **`81.4` 分**——原因仅仅是 `GPT-6.2 Sol` 自己的 `SPAWN` 参照能省更多。此外，当 `SOLO` 与 `SPAWN` 均失败时，`FREE` 会白拿满分（`GPT-6 Luna` 总分 `45.5` 里有高达 **`22.7` 分**来自 6 个无参照任务）。
+2. **Record Time 忽略 CPU 核争抢，且阈值带后验选择成分**：`Record Time` 假定每条并发命令独占空闲主机，因此对 `FREE` 共享 4 核下并发跑测试造成的真实拥塞视而不见（例如 `Opus 5.5` 在 `ASKED sqlglot` 上 `Record 0.87×` vs `Elapsed 1.56×`，以及 `Sol` 在 4 仓 8/16 Bug 上 `Record` 与墙钟的差距）；另外作者坦诚默认 `2×` 时间 / `4×` 费用上限是在看到实验结果后设定的（不过 Table 3 验证了全部 9 种上限组合下 `Opus 5.5` 均居第一，仅在费用放宽至 `8×` 时 `Sol` 与 `Astra` 反超 `Luna`）。
+3. **小样本参照方差与外推边界**：15 项任务全部来自 4 个 Python 仓库且嵌套包间共享部分 Bug；每项参照仅 3 次运行，取 `SOLO`/`SPAWN` 较优者存在“赢家诅咒”放大噪声（连留一法自评同类策略都只能拿 `79–91` 分，见 Table 4）；且在 `Harbor 0.28.0` 复现中，`GPT-6.2 Sol` 在 3 题上的均分从 `15.9` 变到 `45.4`，显示时间推移与环境差异会明显影响分数。
+4. **实验环境泄漏与修复细节**：评测期间发现预装的 `black 26.10.1` 意外含 4 个上游修复（已移除后对读过它的 5 个系统重跑），`Harbor` 复现中曾出现网络未锁死导致 7 次下载上游 `black`（已作废重跑，公开发布任务已限制仅通模型 API）。
+
+---
+
+## 工程启示：如何设计不亏本的子代理 Harness？
+
+1. **给编排器立一条铁律：“先跑一次探索/测试摘要，再决定拆不拆”**：`GPT-6.1 Terra` 7 秒抢跑和 `Claude` 全员先看测试摘要的对比说明，Harness 层完全可以通过阶段门禁（例如在获得首次测试失败清单或文件依赖图之前，先不暴露或暂缓触发 `spawn_subagent`）直接消灭绝大多数盲目误派，避免在“单命令陷阱”与“单根因多报错”上烧钱。
+2. **别把“鼓励用子代理”写进通用系统提示词**：Table 1 证明系统提示词对委派率有近乎开关式的剧烈影响——在 `Codex CLI` 中从 `Allowed` 改成 `Encourage` 立刻令对照任务误派率从 `0/6` 飙到 `6/6`。更稳健的做法是在提示词里明确写清**反模式条件**（如“若多处失败指向同一根因或可由单条全局替换修复，禁止派工”），并让模型优先输出独立任务划分清单再派生。
+3. **共享沙箱下必须做并发测试限流（Test Concurrency Cap）**：`ASKED` 实验在 `sqlglot` 上暴露了一个极真实的工程坑——4 核容器里 7 个子代理同时跑 `pytest`，直接把实际等待时间拉爆到 `1.56×`（且 Table 6 显示 `sqlglot` 本身开 `pytest -n 4/8` 反而比串行慢 `1.31–1.73×`！）。生产级 Harness 应对高 CPU 测试工具加信号量或串行验证队列，否则“并行写代码”的收益会被“并发跑测试”瞬间吃光。
+4. **用 SoS 思路升级内部 Agent 评测面板**：在公司内部评 Coding Agent 时，别只贴一个 Pass@1 柱状图——至少同时汇报 **`FREE` vs `SOLO`** 的墙钟时间、Token 费用以及子代理费用占比（例如 `Opus 5.5` 在双仓 20 Bug 上子代理占 `72%` 费用，而 `Haiku 5.5` 只占 `2%` 却白搭了调度开销），才能一眼揪出“伪并行”和“负优化”。
+
+---
+
+## 推荐分与理由
+
+**推荐分：`88 / 100`**
+
+- **加分项**：直击 2026 年多代理 Coding Harness 最痛的“盲目派工烧钱又拖慢”现实，三照实验 + Theil–Sen 记录时间设计干净克制，Table 1 / 4 / 7 / 10 / 11 / 12 每一张表都打出了高含金量的工程反直觉结论，且完整 MIT 开源 15 个 Harbor 任务与 runner（`Scalable-Worlds/sos`）。
+- **扣分项**：任务池仍局限于 4 个 Python 仓库共 15 题（含嵌套复用 Bug），小样本参照方差较明显；自参照打分体系虽逻辑自洽，但脱离绝对时间/费用直接横向比较不同模型容易产生误解。
+
+---
+
+## 思考题（点击展开参考推演）
+
+<details class="thought-question">
+<summary>Q1：为什么 GPT-6.2 Sol 在 sqlglot 三个任务包上绝对时间更短、绝对费用更低，SoS 平均分却只有 18.3，远输给 Claude Opus 5.5 的 81.4？这是否说明 SoS 评分公式有缺陷？</summary>
+<div class="thought-answer">
+这并非公式算错，而是 <strong>SoS 刻意采用“自参照（self-relative）”口径</strong>的必然结果。SoS 要测的不是“哪个基座模型本身写代码最快最便宜”，而是“<strong>给定同一个模型和框架，它的自主委派决策离自己能达到的最佳分工策略还差多远</strong>”。在 <code>sqlglot</code> 上，<code>GPT-6.2 Sol</code> 自己的 <code>SPAWN</code> 或 <code>SOLO</code> 参照能把它的时间和费用再狠狠砍掉一大截（例如 20 Bug 包里费用从 \$3.19 砍到 \$1.54），说明它自主分工浪费了巨大空间；而 <code>Opus 5.5</code> 自己的两种参照相对 <code>FREE</code> 省不了多少。工程上阅读 SoS 分数时，<strong>必须同时看绝对耗时/费用表与 SoS 分</strong>，不能单凭 SoS 分直接给跨模型综合性价比排座次。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q2：GPT-6.1 Terra 在“单命令陷阱”上 5/5 全部盲目派了子代理，为什么它在这个陷阱任务上竟然拿到了 91.2 的高分（Table 8）？</summary>
+<div class="thought-answer">
+因为 <strong>SoS 评分只惩罚“浪费时间或浪费钱”，绝不惩罚“启动子代理”这个动作本身</strong>！翻看 Table 7 最后一行就能看到真相：在单命令陷阱上，<code>GPT-6.1 Terra</code> 的 <code>FREE</code> 平均记录耗时 <code>260s</code> 甚至比 <code>SOLO</code>（<code>281s</code>）和 <code>SPAWN</code>（<code>271s</code>）还略快，模型费用 \$0.10 也和 <code>SOLO</code> 的 \$0.09 几乎一致。这说明它虽然 7 秒抢跑派了子代理，但这个极简任务上子代理没造成显著额外成本——这也反过来凸显了基准里<strong>不能只靠“是否委派”二值标签评好坏</strong>，而必须落回实打实的时间与成本核算。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q3：在 ASKED 实验中，Claude Opus 5.5 跑 10-Bug sqlglot 时 Record Time 显示提速 13%（0.87×），为什么真实等待时间 Elapsed Time 却暴涨了 56%（1.56×）？</summary>
+<div class="thought-answer">
+Appendix E 挖出了两个被 <code>Record Time</code> 抹平的真实并发病灶：① 在一次运行中，父代理在一条阻塞式 Shell 循环里白白卡了 10 分钟才启第一个子代理，而 <code>Record Time</code> 把整条 Shell 命令按同类工具中位时长轻描淡写算成一次短调用；② 在另一次运行中，多个子代理同时在 <strong>4 核容器里并发拉起 7 条测试命令</strong>，造成剧烈 CPU 争抢（何况 Table 6 显示 <code>sqlglot</code> 本身在 4 核上开多进程 <code>pytest -n</code> 反而比单进程慢 <code>1.31–1.73×</code>），而 <code>Record Time</code> 假设每条测试都跑在独享空闲机器上。这提醒我们：<strong>脱离硬件核数上限与测试并发度去谈多子代理加速，很容易在真机上跑出负加速！</strong>
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q4：在 4 个系统上“直接关掉子代理（SOLO）”比“让模型自由决定（FREE）”得分高出 10 到 30 分——是不是说明我们在生产级 Coding Agent 里应该干脆禁用子代理？</summary>
+<div class="thought-answer">
+<strong>绝对不能一刀切禁用！</strong>看同张 Table 4 的最后一列就明白：固定 4 组合理拆分的 <code>SPAWN</code> 在 6 个系统上拿到了 <strong><code>76.2–82.0</code></strong> 分，远远高过 <code>SOLO</code>（比如 <code>Claude Opus 5.5</code> 的 <code>SPAWN 78.8 vs SOLO 52.0</code>，<code>Claude Sonnet 5.5</code> 的 <code>79.4 vs 29.3</code>）；在 ARVO 40-Bug 崩溃分诊上，子代理也让 <code>Opus 5.5</code> 实打实省了 <code>48%</code> 墙钟等待、让 <code>Haiku 5.5</code> 诊断率从 <code>33%</code> 翻升到 <code>58%</code>。<code>SOLO</code> 反超 <code>FREE</code> 证明的不是“并行没用”，而是<strong>“盲目或低质量的自由拆分比不拆还糟”</strong>——正确解法是用结构化规划（先跑测试聚类独立模块、限制并发核数、写清不委派反模式）把自由委派拉近 <code>SPAWN</code> 的水平。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q5：作者用“默认 2× 时间 = 4× 费用”的对数折中来打分，如果你的业务是“夜间无人值守 CI 自动修复队列”，该如何调整公式（1）来挑选最适合你的编排策略？</summary>
+<div class="thought-answer">
+公式 $d_{ir} = \log_{a}(T_i/\bar{T}_r) + \log_{b}(C_i/\bar{C}_r)$ 的两个底数 $(a, b)$ 分别代表你能容忍的时间上限倍率与费用上限倍率。夜间无人值守批量队列对<strong>等待时间极不敏感</strong>（只要天亮前跑完即可，比如放宽时间上限 $a$ 到 <code>4×</code> 或 <code>8×</code>），而对 <strong>Token 账单高度敏感</strong>（收紧费用上限 $b$ 到 <code>1.5×</code> 或 <code>2×</code>）。从 Table 3 可以清晰看到，一旦把费用上限收紧到 <code>2×</code>，高频派工的 <code>GPT-6.2 Sol</code>（<code>43.1 → 21.8</code>）与 <code>GPT-6 Astra</code>（<code>35.9 → 14.1</code>）得分断崖式下跌，此时<strong>默认走 <code>SOLO</code> 或只在超大规模独立任务才按需开启低并发子代理</strong>才是夜间队列的最优解。
+</div>
+</details>
+
+---
+
+## 参考与一手来源链接
+
+- **原始论文**：[arXiv:2612.41716](https://arxiv.org/abs/2612.41716)（Xingdi Yuan, Zhengyan Shi, Scalable Worlds, `2026-12-25`）
+- **论文 PDF**：[https://arxiv.org/pdf/2612.41716](https://arxiv.org/pdf/2612.41716)
+- **官方开源仓库（MIT）**：[github.com/Scalable-Worlds/sos](https://github.com/Scalable-Worlds/sos)（含 15 项 Harbor 格式 CI 修复任务与 `sos` 评测 Runner）
