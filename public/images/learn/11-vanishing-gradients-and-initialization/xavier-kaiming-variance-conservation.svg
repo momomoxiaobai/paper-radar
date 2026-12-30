@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Xavier 和 Kaiming 方差守恒推导与四大初始化工程实用规则">
+  <defs>
+    <marker id="arr_b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr_t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0d9488"/></marker>
+  </defs>
+  <rect x="0.0" y="0.0" width="1600.0" height="900.0" fill="#f8fafc"/>
+  <rect x="40.0" y="22.0" width="1520.0" height="82.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40.0" y="22.0" width="8.0" height="82.0" rx="4" fill="#0d9488"/>
+  <text x="68.0" y="57.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0f172a">信号守恒的数学密码：Xavier / Kaiming 推导与工业界 4 条初始化铁律</text>
+  <text x="68.0" y="86.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">左：1 个神经元加权求和的方差守恒手算（为什么除以 √n_in，ReLU 为何乘 √2）；右：新手必背的 4 条实用初始化防坑铁律</text>
+  <rect x="40.0" y="122.0" width="750.0" height="738.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">一、30 秒看懂方差守恒：为什么权重必须跟“宽度 n_in”挂钩？</text>
+  <line x1="58.0" y1="168.0" x2="772.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="634.0" y="134.0" width="138.0" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="703.0" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#0d9488">Var(z) = Var(x)</text>
+  <rect x="64.0" y="186.0" width="702.0" height="236.0" rx="10" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="84.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">单个神经元做加权求和：z = w₁x₁ + w₂x₂ + … + w_n · x_n（假设每个输入方差都 = 1）</text>
+  <circle cx="122.0" cy="248.0" r="17.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="122.0" y="253.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">x₁</text>
+  <line x1="140.0" y1="248.0" x2="284.0" y2="310.0" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr_b)"/>
+  <circle cx="122.0" cy="288.0" r="17.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="122.0" y="293.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">x₂</text>
+  <line x1="140.0" y1="288.0" x2="284.0" y2="310.0" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr_b)"/>
+  <text x="122.0" y="333.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#64748b">⋮</text>
+  <circle cx="122.0" cy="378.0" r="17.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="122.0" y="383.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">x_n</text>
+  <line x1="140.0" y1="378.0" x2="284.0" y2="310.0" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr_b)"/>
+  <text x="215.0" y="255.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">× wᵢ ~ (0, σ²)</text>
+  <circle cx="312.0" cy="310.0" r="28.0" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.2"/>
+  <text x="312.0" y="316.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#115e59">Σ</text>
+  <line x1="342.0" y1="310.0" x2="422.0" y2="310.0" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr_t)"/>
+  <rect x="426.0" y="272.0" width="146.0" height="76.0" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="499.0" y="300.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#115e59">线性输出 z</text>
+  <text x="499.0" y="326.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">Var(z) = n_in · σ²</text>
+  <line x1="574.0" y1="310.0" x2="616.0" y2="310.0" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr_t)"/>
+  <rect x="620.0" y="266.0" width="130.0" height="88.0" rx="10" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.6"/>
+  <text x="685.0" y="294.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350f">过 ReLU 后</text>
+  <text x="685.0" y="317.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#dc2626">砍掉一半负数!</text>
+  <text x="685.0" y="340.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">Var(h) = ½ n_in σ²</text>
+  <rect x="64.0" y="444.0" width="340.0" height="196.0" rx="10" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="84.0" y="474.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">情况 A：线性 / Tanh / Sigmoid</text>
+  <text x="84.0" y="502.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">不砍负数，要让输出方差 = 输入方差 = 1：</text>
+  <text x="84.0" y="534.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#1e3a8a">n_in · σ² = 1   ⇒   σ = 1 / √n_in</text>
+  <text x="84.0" y="566.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">再兼顾反向传播（宽度 n_out），取调和均值：</text>
+  <text x="84.0" y="594.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1e3a8a">Xavier:  σ = √( 2 / (n_in + n_out) )</text>
+  <text x="84.0" y="622.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="400" fill="#475569">小数字：n_in = n_out = 100 ⇒ σ = 0.10</text>
+  <rect x="426.0" y="444.0" width="340.0" height="196.0" rx="10" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.3"/>
+  <text x="446.0" y="474.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#115e59">情况 B：ReLU / LeakyReLU / SiLU</text>
+  <text x="446.0" y="502.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">一半负数被 ReLU 清零，方差直接减半：</text>
+  <text x="446.0" y="534.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#115e59">½ · n_in · σ² = 1   ⇒   σ = √(2 / n_in)</text>
+  <text x="446.0" y="566.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">这就是 PyTorch nn.Linear 的默认底层直觉！</text>
+  <text x="446.0" y="594.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#115e59">Kaiming:  σ = √( 2 / n_in )</text>
+  <text x="446.0" y="622.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="400" fill="#475569">小数字：n_in = 100 ⇒ σ ≈ 0.1414 (比 Xavier 大 √2×)</text>
+  <rect x="64.0" y="662.0" width="702.0" height="174.0" rx="8" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.1"/>
+  <text x="79.0" y="683.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#4c1d95">生活类比：100 人合唱 vs 1 万人合唱（为什么层越宽，单个权重越小？）</text>
+  <text x="79.0" y="701.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#4c1d95">如果一个神经元的输入宽度 n_in 从 100 涨到 10,000，相当于同时有 1 万个人对着麦克风说话！</text>
+  <text x="79.0" y="725.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#4c1d95">• 如果每个人的音量（权重标准差 σ）不调小，1 万人叠加的波动幅度会扩大 √10000 = 100 倍，瞬间爆音！</text>
+  <text x="79.0" y="752.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#4c1d95">• 按 √n_in 比例把每人音量压低（1/100），合起来的总音量就稳稳锁在 1.0——无论网络做多宽都绝不爆音！</text>
+  <text x="79.0" y="780.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.0" font-weight="700" fill="#4c1d95">• 记住这个核心直觉：宽度 n_in 变大 4 倍，单个权重初始幅度就要缩小 √4 = 2 倍！</text>
+  <rect x="810.0" y="122.0" width="750.0" height="738.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="830.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">二、写代码每天都会用到的 4 条权重初始化实用铁律</text>
+  <line x1="828.0" y1="168.0" x2="1542.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1446.0" y="134.0" width="96.0" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1494.0" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#d97706">新手防坑手册</text>
+  <rect x="832.0" y="184.0" width="706.0" height="148.0" rx="10" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.3"/>
+  <rect x="832.0" y="184.0" width="7.0" height="148.0" rx="3" fill="#dc2626"/>
+  <text x="854.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.8" font-weight="700" fill="#7f1d1d">铁律 1 · 严禁全零初始化（必须打破对称性！）</text>
+  <text x="854.0" y="240.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">如果把权重全设为 0，同一层 100 个神经元算出的输出、收到的梯度一模一样——</text>
+  <text x="854.0" y="266.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">训练一万步它们还是“100 个复制粘贴的双胞胎”，100 个神经元直接退化成 1 个！</text>
+  <text x="854.0" y="298.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#7f1d1d">例外：偏置 b 可以初始化为 0（因为随机权重 W 已经打破对称性）。</text>
+  <rect x="832.0" y="348.0" width="706.0" height="148.0" rx="10" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.3"/>
+  <rect x="832.0" y="348.0" width="7.0" height="148.0" rx="3" fill="#0d9488"/>
+  <text x="854.0" y="376.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.8" font-weight="700" fill="#115e59">铁律 2 · 看激活函数选配方（不要混用！）</text>
+  <text x="854.0" y="404.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">• 后面接 Tanh / Sigmoid / 纯线性输出层  →  用 Xavier (Glorot) 初始化</text>
+  <text x="854.0" y="430.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">• 后面接 ReLU / GELU / SiLU / SwiGLU    →  用 Kaiming (He) 初始化</text>
+  <text x="854.0" y="462.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#115e59">PyTorch 贴心提示：nn.Linear 默认就是 Kaiming Uniform，新手不乱改就不会踩大坑。</text>
+  <rect x="832.0" y="512.0" width="706.0" height="148.0" rx="10" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.3"/>
+  <rect x="832.0" y="512.0" width="7.0" height="148.0" rx="3" fill="#2563eb"/>
+  <text x="854.0" y="540.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.8" font-weight="700" fill="#1e3a8a">铁律 3 · 深层残差/大模型的特殊缩放（GPT-2 / Llama 标配）</text>
+  <text x="854.0" y="568.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">现代 LLM 往往堆 32–80 层残差块，每层都在往主干上做加法 x ← x + f(x)。</text>
+  <text x="854.0" y="594.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">如果不缩放，过 L 层残差加法后信号方差会滚雪球涨成 1 + 2L 倍！</text>
+  <text x="854.0" y="626.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">工业配方：将每个残差分支末层（W_o / W_down）初始化乘以 1 / √(2L)（GPT-2 经典法则）。</text>
+  <rect x="832.0" y="676.0" width="706.0" height="148.0" rx="10" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.3"/>
+  <rect x="832.0" y="676.0" width="7.0" height="148.0" rx="3" fill="#d97706"/>
+  <text x="854.0" y="704.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.8" font-weight="700" fill="#78350f">铁律 4 · 训练前 5 秒必做“梯度健康体检”</text>
+  <text x="854.0" y="732.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">刚搭好网络别急着烧 10 小时卡！先喂 1 个随机 Batch 跑一次前向 + backward()：</text>
+  <text x="854.0" y="758.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#0f172a">① 打印每层激活 std（应在 0.3~3.0）；② 打印每层 grad.norm()（不能某层 1e-8 或 NaN）；</text>
+  <text x="854.0" y="790.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#78350f">③ 配合梯度裁剪 clip_grad_norm_(params, max_norm=1.0) 给突发尖峰系上安全带！</text>
+</svg>

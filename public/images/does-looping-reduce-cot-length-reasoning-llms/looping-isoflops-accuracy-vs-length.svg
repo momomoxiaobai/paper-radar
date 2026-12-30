@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Iso-FLOPs comparison showing untied weights outperform shared looped weights on both macro accuracy and CoT length in all 7 pairs">
+  <defs>
+    <marker id="arr_tr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr_am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#d97706"/></marker>
+  </defs>
+  <rect x="0.0" y="0.0" width="1600.0" height="900.0" fill="#f8fafc"/>
+  <rect x="40.0" y="22.0" width="1520.0" height="82.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40.0" y="22.0" width="8.0" height="82.0" rx="4" fill="#2563eb"/>
+  <text x="68.0" y="57.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0f172a">严格等算力（Iso-FLOPs）对照：解绑权重在 7/7 组上同步碾压循环权重共享</text>
+  <text x="68.0" y="86.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">arXiv:2612.45939 · Tables 1–2 &amp; 4 · 6 Open Models, 16 Fine-Tuned Checkpoints, 8,720 Eval Trajectories / Model</text>
+  <rect x="40.0" y="122.0" width="795.0" height="748.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">1. 六基准等权宏平均准确率对比（Tables 1–2）：7/7 组解绑全胜</text>
+  <line x1="58.0" y1="168.0" x2="817.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="580.2" y="134.0" width="236.8" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="698.6" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#2563eb">AIME26 / HMMT×3 / IMO / GPQA</text>
+  <rect x="64.0" y="182.0" width="13.0" height="11.0" rx="2.5" fill="#334155"/>
+  <text x="82.0" y="192.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">Vanilla 原生基座</text>
+  <rect x="230.0" y="182.0" width="13.0" height="11.0" rx="2.5" fill="#d97706"/>
+  <text x="248.0" y="192.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">Shared 循环共享权重</text>
+  <rect x="425.0" y="182.0" width="13.0" height="11.0" rx="2.5" fill="#0d9488"/>
+  <text x="443.0" y="192.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">Untied / Growth 等算力解绑</text>
+  <text x="252.0" y="246.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">Nanbeige4.2-3B (R=2, 44L)</text>
+  <rect x="262.0" y="228.0" width="385.0" height="15.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="228.0" width="338.5" height="15.0" rx="3" fill="#d97706"/>
+  <text x="606.5" y="240.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#78350f">61.54%</text>
+  <rect x="262.0" y="246.0" width="385.0" height="16.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="240.0" width="349.0" height="16.0" rx="3" fill="#0d9488"/>
+  <text x="617.0" y="258.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="700" fill="#115e59">63.46%</text>
+  <rect x="670.0" y="230.0" width="142.0" height="26.0" rx="13.0" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="741.0" y="246.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#115e59">+1.91% | -36 tok</text>
+  <text x="252.0" y="328.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">Inkling-2-Mini (R=3, 48L)</text>
+  <rect x="262.0" y="310.0" width="385.0" height="15.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="310.0" width="247.9" height="15.0" rx="3" fill="#d97706"/>
+  <text x="515.9" y="322.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#78350f">45.08%</text>
+  <rect x="262.0" y="328.0" width="385.0" height="16.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="322.0" width="271.2" height="16.0" rx="3" fill="#0d9488"/>
+  <text x="539.2" y="340.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="700" fill="#115e59">49.31%</text>
+  <rect x="670.0" y="312.0" width="142.0" height="26.0" rx="13.0" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="741.0" y="328.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#115e59">+4.22% | -367 tok</text>
+  <text x="252.0" y="410.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">Ouro-1.4B (R=4, 96L)</text>
+  <rect x="262.0" y="392.0" width="385.0" height="15.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="392.0" width="152.9" height="15.0" rx="3" fill="#d97706"/>
+  <text x="420.9" y="404.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#78350f">27.80%</text>
+  <rect x="262.0" y="410.0" width="385.0" height="16.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="404.0" width="168.5" height="16.0" rx="3" fill="#0d9488"/>
+  <text x="436.5" y="422.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="700" fill="#115e59">30.64%</text>
+  <rect x="670.0" y="394.0" width="142.0" height="26.0" rx="13.0" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="741.0" y="410.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#115e59">+2.84% | -468 tok</text>
+  <text x="252.0" y="492.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">Ouro-2.6B (R=4, 192L)</text>
+  <rect x="262.0" y="474.0" width="385.0" height="15.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="474.0" width="240.3" height="15.0" rx="3" fill="#d97706"/>
+  <text x="508.3" y="486.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#78350f">43.69%</text>
+  <rect x="262.0" y="492.0" width="385.0" height="16.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="486.0" width="263.4" height="16.0" rx="3" fill="#0d9488"/>
+  <text x="531.5" y="504.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="700" fill="#115e59">47.90%</text>
+  <rect x="670.0" y="476.0" width="142.0" height="26.0" rx="13.0" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="741.0" y="492.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#115e59">+4.21% | -441 tok</text>
+  <line x1="64.0" y1="530.0" x2="810.0" y2="530.0" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="68.0" y="525.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.4" font-weight="700" fill="#1e3a8a">Method 1：预训练循环模型无损展开（SFT前 logit 差 = 0.0）</text>
+  <text x="808.0" y="525.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.4" font-weight="700" fill="#4c1d95">Method 2：标准基座改造</text>
+  <text x="252.0" y="574.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">Qwen3-4B LoopRes (72L)</text>
+  <rect x="262.0" y="546.0" width="385.0" height="14.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="546.0" width="128.8" height="14.0" rx="3" fill="#334155"/>
+  <text x="396.8" y="557.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#334155">23.42%</text>
+  <rect x="262.0" y="563.0" width="385.0" height="15.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="563.0" width="166.1" height="15.0" rx="3" fill="#d97706"/>
+  <text x="434.1" y="575.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#78350f">30.20%</text>
+  <rect x="262.0" y="581.0" width="385.0" height="16.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="581.0" width="205.6" height="16.0" rx="3" fill="#0d9488"/>
+  <text x="473.6" y="593.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="700" fill="#115e59">37.39%</text>
+  <rect x="670.0" y="558.0" width="142.0" height="26.0" rx="13.0" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="741.0" y="574.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#115e59">+7.19% | -1,005 tok</text>
+  <text x="252.0" y="656.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">Qwen3.5-2B LoopRes (48L)</text>
+  <rect x="262.0" y="628.0" width="385.0" height="14.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="628.0" width="139.5" height="14.0" rx="3" fill="#334155"/>
+  <text x="407.5" y="639.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#334155">25.36%</text>
+  <rect x="262.0" y="645.0" width="385.0" height="15.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="645.0" width="199.3" height="15.0" rx="3" fill="#d97706"/>
+  <text x="467.3" y="657.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#78350f">36.24%</text>
+  <rect x="262.0" y="663.0" width="385.0" height="16.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="663.0" width="218.0" height="16.0" rx="3" fill="#0d9488"/>
+  <text x="486.0" y="675.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="700" fill="#115e59">39.64%</text>
+  <rect x="670.0" y="640.0" width="142.0" height="26.0" rx="13.0" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="741.0" y="656.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#115e59">+3.40% | -240 tok</text>
+  <text x="252.0" y="738.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">Qwen3.5-2B GLM-5.4 (33L)</text>
+  <rect x="262.0" y="710.0" width="385.0" height="14.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="710.0" width="139.5" height="14.0" rx="3" fill="#334155"/>
+  <text x="407.5" y="721.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#334155">25.36%</text>
+  <rect x="262.0" y="727.0" width="385.0" height="15.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="727.0" width="154.9" height="15.0" rx="3" fill="#d97706"/>
+  <text x="422.9" y="739.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#78350f">28.16%</text>
+  <rect x="262.0" y="745.0" width="385.0" height="16.0" rx="3" fill="#f1f5f9"/>
+  <rect x="262.0" y="745.0" width="169.6" height="16.0" rx="3" fill="#0d9488"/>
+  <text x="437.6" y="757.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="700" fill="#115e59">30.83%</text>
+  <rect x="670.0" y="722.0" width="142.0" height="26.0" rx="13.0" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="741.0" y="738.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#115e59">+2.67% | -219 tok</text>
+  <rect x="64.0" y="796.0" width="745.0" height="56.0" rx="8" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="79.0" y="817.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#115e59">核心结论：循环带来的 CoT 缩短并非“参数共享潜空间推理”，而是额外深度算力 + 参数容量红利</text>
+  <text x="79.0" y="835.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#115e59">在相同 FLOPs 下解绑每圈权重，准确率额外大涨 +1.91% 至 +7.19%，总长度反而更短（-36 至 -1,005 tokens）。</text>
+  <rect x="860.0" y="122.0" width="700.0" height="748.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="880.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">2. 准确率–长度帕累托轨迹：全部向量一致向“左上”移动</text>
+  <line x1="878.0" y1="168.0" x2="1542.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1404.0" y="134.0" width="138.0" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1473.0" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#7c3aed">更高准确率 + 更短总 CoT</text>
+  <rect x="935.0" y="198.0" width="595.0" height="455.0" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <line x1="966.3" y1="198.0" x2="966.3" y2="653.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="966.3" y="671.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">18K</text>
+  <line x1="1091.6" y1="198.0" x2="1091.6" y2="653.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1091.6" y="671.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">20K</text>
+  <line x1="1216.8" y1="198.0" x2="1216.8" y2="653.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1216.8" y="671.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">22K</text>
+  <line x1="1342.1" y1="198.0" x2="1342.1" y2="653.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1342.1" y="671.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">24K</text>
+  <line x1="1467.4" y1="198.0" x2="1467.4" y2="653.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1467.4" y="671.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">26K</text>
+  <line x1="935.0" y1="653.0" x2="1530.0" y2="653.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="925.0" y="657.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">20%</text>
+  <line x1="935.0" y1="558.2" x2="1530.0" y2="558.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="925.0" y="562.2" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">30%</text>
+  <line x1="935.0" y1="463.4" x2="1530.0" y2="463.4" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="925.0" y="467.4" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">40%</text>
+  <line x1="935.0" y1="368.6" x2="1530.0" y2="368.6" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="925.0" y="372.6" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">50%</text>
+  <line x1="935.0" y1="273.8" x2="1530.0" y2="273.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="925.0" y="277.8" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">60%</text>
+  <text x="1232.5" y="693.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">全样本平均 CoT 长度（Tokens，越左越短）</text>
+  <text x="888.0" y="425.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">宏平均准确率</text>
+  <line x1="1439.1" y1="620.6" x2="1397.6" y2="556.3" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr_am)"/>
+  <line x1="1397.6" y1="556.3" x2="1334.7" y2="488.2" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arr_tr)"/>
+  <circle cx="1439.1" cy="620.6" r="5.5" fill="#334155" stroke="#fff" stroke-width="1.4"/>
+  <circle cx="1397.6" cy="556.3" r="5.5" fill="#d97706" stroke="#fff" stroke-width="1.4"/>
+  <circle cx="1334.7" cy="488.2" r="6.8" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+  <text x="1316.7" y="474.2" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.4" font-weight="700" fill="#115e59">Qwen3-4B LoopRes</text>
+  <line x1="1455.8" y1="602.2" x2="1337.0" y2="499.1" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr_am)"/>
+  <line x1="1337.0" y1="499.1" x2="1321.9" y2="466.8" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arr_tr)"/>
+  <circle cx="1455.8" cy="602.2" r="5.5" fill="#334155" stroke="#fff" stroke-width="1.4"/>
+  <circle cx="1337.0" cy="499.1" r="5.5" fill="#d97706" stroke="#fff" stroke-width="1.4"/>
+  <circle cx="1321.9" cy="466.8" r="6.8" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+  <text x="1303.9" y="448.8" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.4" font-weight="700" fill="#115e59">Qwen3.5-2B LoopRes</text>
+  <line x1="1455.8" y1="602.2" x2="1417.1" y2="575.6" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr_am)"/>
+  <line x1="1417.1" y1="575.6" x2="1403.4" y2="550.3" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arr_tr)"/>
+  <circle cx="1455.8" cy="602.2" r="5.5" fill="#334155" stroke="#fff" stroke-width="1.4"/>
+  <circle cx="1417.1" cy="575.6" r="5.5" fill="#d97706" stroke="#fff" stroke-width="1.4"/>
+  <circle cx="1403.4" cy="550.3" r="6.8" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+  <text x="1415.4" y="542.3" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.4" font-weight="700" fill="#115e59">Qwen3.5-2B GLM-5.4</text>
+  <line x1="1012.0" y1="259.2" x2="1009.8" y2="241.0" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arr_tr)"/>
+  <circle cx="1012.0" cy="259.2" r="5.5" fill="#d97706" stroke="#fff" stroke-width="1.4"/>
+  <circle cx="1009.8" cy="241.0" r="6.8" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+  <text x="1023.8" y="237.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="700" fill="#1e3a8a">Nanbeige4.2-3B</text>
+  <line x1="1203.8" y1="415.3" x2="1180.8" y2="375.2" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arr_tr)"/>
+  <circle cx="1203.8" cy="415.3" r="5.5" fill="#d97706" stroke="#fff" stroke-width="1.4"/>
+  <circle cx="1180.8" cy="375.2" r="6.8" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+  <text x="1168.8" y="365.2" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="700" fill="#1e3a8a">Inkling-2-Mini</text>
+  <line x1="1270.0" y1="428.4" x2="1242.5" y2="388.5" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arr_tr)"/>
+  <circle cx="1270.0" cy="428.4" r="5.5" fill="#d97706" stroke="#fff" stroke-width="1.4"/>
+  <circle cx="1242.5" cy="388.5" r="6.8" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+  <text x="1254.5" y="378.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="700" fill="#1e3a8a">Ouro-2.6B</text>
+  <line x1="1470.9" y1="579.1" x2="1441.6" y2="552.1" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arr_tr)"/>
+  <circle cx="1470.9" cy="579.1" r="5.5" fill="#d97706" stroke="#fff" stroke-width="1.4"/>
+  <circle cx="1441.6" cy="552.1" r="6.8" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+  <text x="1429.6" y="568.1" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="700" fill="#1e3a8a">Ouro-1.4B</text>
+  <rect x="950.0" y="212.0" width="165.0" height="26.0" rx="13.0" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="1032.5" y="228.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#115e59">帕累托更优区 (高准+短链)</text>
+  <rect x="885.0" y="706.0" width="650.0" height="144.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="903.0" y="732.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">为什么这个实验对照堪称“显微镜级干净”？（§3 &amp; Table 4）</text>
+  <text x="903.0" y="758.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#475569">1. 零初始化偏差：Method 1 展开前后的预训练模型前向 logit 最大差值严格为 0.0000。</text>
+  <text x="903.0" y="782.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#475569">2. 相同训练分布：全部 16 个模型使用完全相同的 13,324 条 801 数学 SFT 轨迹（均长 24.4K）。</text>
+  <text x="903.0" y="806.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#475569">3. 大样本稳健性：每个模型评估 8,720 条采样轨迹（AIME26/HMMT×3 avg@32, IMO/GPQA avg@8）。</text>
+  <text x="903.0" y="830.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#1e3a8a">4. 推翻旧叙事：Shared 并无独特压缩优势；同等推理 FLOPs 下，参数解绑才是无损更优解。</text>
+</svg>

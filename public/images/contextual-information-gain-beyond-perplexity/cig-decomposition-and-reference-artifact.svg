@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="CIG decomposition showing warmup exhaustion, reference bank coverage artifact, and constant-LR post-Chinchilla gains">
+  <defs>
+    <marker id="arr_b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr_t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0d9488"/></marker>
+  </defs>
+  <rect x="0.0" y="0.0" width="1600.0" height="900.0" fill="#f8fafc"/>
+  <rect x="40.0" y="22.0" width="1520.0" height="82.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40.0" y="22.0" width="8.0" height="82.0" rx="4" fill="#2563eb"/>
+  <text x="68.0" y="57.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0f172a">CIG 上下文信息增益分解：预热后无条件项耗尽与 12-Doc 参考库伪影</text>
+  <text x="68.0" y="86.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">arXiv:2612.45730 · Eq. (1), Fig. 1, Tables 1–2 &amp; 9–11 · 790 fp32 Checkpoints Across 7 Open Model Suites</text>
+  <rect x="40.0" y="122.0" width="745.0" height="748.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">1. CIG 精确分解与两阶段动力学（Eq. 1 &amp; Table 2）</text>
+  <line x1="58.0" y1="168.0" x2="767.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="591.0" y="134.0" width="176.0" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="679.0" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#2563eb">bpb · fp32 1,800 tok</text>
+  <rect x="64.0" y="184.0" width="697.0" height="94.0" rx="10" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="84.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">条件交叉熵的零误差分解（单位：bits per byte）</text>
+  <text x="84.0" y="240.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.2" font-weight="700" fill="#0f172a">s_ctx(t) = -log2 p(x_t | x_&lt;t)   =   s_ref(t)  -  g(t)</text>
+  <text x="84.0" y="264.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#475569">其中 s_ref(t) = -log2 q_bar(x_t)（800篇参考文档无条件均值），g(t) = 上下文信息增益 CIG</text>
+  <text x="64.0" y="306.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0f172a">无条件词频项占总损失下降的比例（800-doc 参考库，未覆盖率 &lt;= 2.1%）</text>
+  <rect x="64.0" y="318.0" width="13.0" height="11.0" rx="2.5" fill="#d97706"/>
+  <text x="82.0" y="328.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">早期预热 0 -&gt; 1,000 步（40.1%–53.6%）</text>
+  <rect x="355.0" y="318.0" width="13.0" height="11.0" rx="2.5" fill="#0d9488"/>
+  <text x="373.0" y="328.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">预热后主训练（13/15 曲线 &lt; 3%）</text>
+  <rect x="600.0" y="318.0" width="13.0" height="11.0" rx="2.5" fill="#dc2626"/>
+  <text x="618.0" y="328.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">异常小模型</text>
+  <text x="325.0" y="370.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="600" fill="#0f172a">Pythia 14M–12B 早期预热 (0–1k步, 12条)</text>
+  <rect x="335.0" y="355.0" width="315.0" height="22.0" rx="4" fill="#f1f5f9"/>
+  <rect x="335.0" y="355.0" width="245.7" height="22.0" rx="4" fill="#d97706"/>
+  <line x1="545.5" y1="366.0" x2="616.4" y2="366.0" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="545.5" y1="360.0" x2="545.5" y2="372.0" stroke="#0f172a" stroke-width="2"/>
+  <line x1="616.4" y1="360.0" x2="616.4" y2="372.0" stroke="#0f172a" stroke-width="2"/>
+  <text x="588.7" y="370.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.4" font-weight="700" fill="#d97706">40.1%–53.6%</text>
+  <text x="325.0" y="414.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="600" fill="#0f172a">Pythia 160M–12B (std+dedup, 11条主段)</text>
+  <rect x="335.0" y="399.0" width="315.0" height="22.0" rx="4" fill="#f1f5f9"/>
+  <rect x="335.0" y="399.0" width="8.4" height="22.0" rx="4" fill="#0d9488"/>
+  <text x="351.4" y="414.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.4" font-weight="700" fill="#0d9488">&lt; 3.0% (最低 0.4%)</text>
+  <text x="325.0" y="458.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="600" fill="#0f172a">Pythia 14M / 31M (超小基座主段)</text>
+  <rect x="335.0" y="443.0" width="315.0" height="22.0" rx="4" fill="#f1f5f9"/>
+  <rect x="335.0" y="443.0" width="11.6" height="22.0" rx="4" fill="#0d9488"/>
+  <text x="354.6" y="458.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.4" font-weight="700" fill="#0d9488">&lt; 3.0%</text>
+  <text x="325.0" y="502.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="600" fill="#0f172a">Pythia 70M-std (主段异常)</text>
+  <rect x="335.0" y="487.0" width="315.0" height="22.0" rx="4" fill="#f1f5f9"/>
+  <rect x="335.0" y="487.0" width="33.1" height="22.0" rx="4" fill="#dc2626"/>
+  <text x="376.1" y="502.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.4" font-weight="700" fill="#dc2626">+6.3% (未解异常)</text>
+  <text x="325.0" y="546.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="600" fill="#0f172a">Pythia 70M-dedup (主段异常)</text>
+  <rect x="335.0" y="531.0" width="315.0" height="22.0" rx="4" fill="#f1f5f9"/>
+  <rect x="335.0" y="531.0" width="44.6" height="22.0" rx="4" fill="#dc2626"/>
+  <text x="387.6" y="546.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.4" font-weight="700" fill="#dc2626">+8.5% (未解异常)</text>
+  <line x1="350.8" y1="346.0" x2="350.8" y2="570.0" stroke="#115e59" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="354.8" y="583.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#115e59">3% 阈值线</text>
+  <rect x="64.0" y="604.0" width="697.0" height="178.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="82.0" y="630.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">恒定学习率 + 恒定配比窗口：超 Chinchilla 37x–173x 仍持续收获真实 CIG（Table 1）</text>
+  <text x="82.0" y="666.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">Apertus-8B (&lt;=7.04T)</text>
+  <rect x="256.0" y="650.0" width="122.0" height="23.0" rx="11.5" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="317.0" y="665.3" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1e3a8a">37x Chinchilla</text>
+  <rect x="392.0" y="653.0" width="140.0" height="17.0" rx="3" fill="#e2e8f0"/>
+  <rect x="392.0" y="653.0" width="126.9" height="17.0" rx="3" fill="#2563eb"/>
+  <text x="544.0" y="666.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="600" fill="#1e3a8a">+0.0145 bpb/dbl [0.0103, 0.0181]</text>
+  <text x="82.0" y="704.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">SmolLM2-1.7B</text>
+  <rect x="256.0" y="688.0" width="122.0" height="23.0" rx="11.5" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="317.0" y="703.3" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1e3a8a">173x Chinchilla</text>
+  <rect x="392.0" y="691.0" width="140.0" height="17.0" rx="3" fill="#e2e8f0"/>
+  <rect x="392.0" y="691.0" width="94.5" height="17.0" rx="3" fill="#2563eb"/>
+  <text x="544.0" y="704.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="600" fill="#1e3a8a">+0.0108 bpb/dbl [0.0083, 0.0125]</text>
+  <text x="82.0" y="742.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">SmolLM3-3B</text>
+  <rect x="256.0" y="726.0" width="122.0" height="23.0" rx="11.5" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="317.0" y="741.3" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1e3a8a">132x Chinchilla</text>
+  <rect x="392.0" y="729.0" width="140.0" height="17.0" rx="3" fill="#e2e8f0"/>
+  <rect x="392.0" y="729.0" width="83.1" height="17.0" rx="3" fill="#2563eb"/>
+  <text x="544.0" y="742.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="600" fill="#1e3a8a">+0.0095 bpb/dbl [0.0077, 0.0112]</text>
+  <rect x="64.0" y="796.0" width="697.0" height="56.0" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.1"/>
+  <text x="79.0" y="817.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#7f1d1d">精度红线（§2.2）：评测 CIG 必须使用 fp32！</text>
+  <text x="79.0" y="835.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#7f1d1d">bf16 累积误差在 1,800 token 处可达 +0.76 bit，直接反转 Pythia 6.9B vs 12B 的大小排序符号。</text>
+  <rect x="815.0" y="122.0" width="745.0" height="748.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="835.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">2. 参考库覆盖率伪影：12 篇为何制造 17%–26% 假漂移（Tables 10–11）</text>
+  <line x1="833.0" y1="168.0" x2="1542.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1388.8" y="134.0" width="153.2" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1465.4" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#7c3aed">r^2 = 0.989–0.998</text>
+  <rect x="890.0" y="200.0" width="625.0" height="345.0" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <line x1="890.0" y1="545.0" x2="1515.0" y2="545.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="880.0" y="549.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">0%</text>
+  <line x1="890.0" y1="487.5" x2="1515.0" y2="487.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="880.0" y="491.5" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">5%</text>
+  <line x1="890.0" y1="430.0" x2="1515.0" y2="430.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="880.0" y="434.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">10%</text>
+  <line x1="890.0" y1="372.5" x2="1515.0" y2="372.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="880.0" y="376.5" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">15%</text>
+  <line x1="890.0" y1="315.0" x2="1515.0" y2="315.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="880.0" y="319.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">20%</text>
+  <line x1="890.0" y1="257.5" x2="1515.0" y2="257.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="880.0" y="261.5" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">25%</text>
+  <line x1="890.0" y1="200.0" x2="1515.0" y2="200.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="880.0" y="204.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">30%</text>
+  <line x1="890.0" y1="200.0" x2="890.0" y2="545.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="890.0" y="563.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">0%</text>
+  <line x1="994.2" y1="200.0" x2="994.2" y2="545.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="994.2" y="563.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">5%</text>
+  <line x1="1098.3" y1="200.0" x2="1098.3" y2="545.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1098.3" y="563.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">10%</text>
+  <line x1="1202.5" y1="200.0" x2="1202.5" y2="545.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1202.5" y="563.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">15%</text>
+  <line x1="1306.7" y1="200.0" x2="1306.7" y2="545.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1306.7" y="563.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">20%</text>
+  <line x1="1410.8" y1="200.0" x2="1410.8" y2="545.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1410.8" y="563.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">25%</text>
+  <line x1="1515.0" y1="200.0" x2="1515.0" y2="545.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1515.0" y="563.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#64748b">30%</text>
+  <text x="1202.5" y="585.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">参考库未覆盖目标词比例（Uncovered Target Token Share, %）</text>
+  <text x="840.0" y="372.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">表观无条件斜率占比 (%)</text>
+  <line x1="890.0" y1="542.7" x2="1494.2" y2="251.8" stroke="#7c3aed" stroke-width="2.6" stroke-dasharray="7,4"/>
+  <rect x="892.0" y="493.0" width="55.0" height="50.0" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.3" fill-opacity="0.7"/>
+  <text x="958.0" y="513.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#115e59">800-doc 参考库 q_800</text>
+  <text x="958.0" y="531.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#475569">未覆盖 &lt;=2.1% -&gt; 真实漂移 &lt;3%（截距 +-0.4%）</text>
+  <rect x="1421.2" y="232.2" width="82.0" height="122.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3" fill-opacity="0.7"/>
+  <text x="1409.2" y="250.2" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#7f1d1d">12-doc 小参考库 q_B</text>
+  <text x="1409.2" y="268.2" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#7f1d1d">未覆盖 26.6%–28.7%</text>
+  <text x="1409.2" y="286.2" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#7f1d1d">制造 17.2%–26.0% 假斜率</text>
+  <circle cx="919.2" cy="530.0" r="6.2" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="927.5" cy="523.1" r="6.2" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="933.8" cy="517.4" r="6.2" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1025.4" cy="478.3" r="6.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1123.3" cy="433.4" r="6.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1254.6" cy="371.4" r="6.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1448.3" cy="290.9" r="6.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1465.0" cy="264.4" r="6.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1483.8" cy="248.3" r="6.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="1456.7" cy="331.1" r="6.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="840.0" y="608.0" width="695.0" height="174.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="858.0" y="634.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="700" fill="#0f172a">数学机制：为什么未覆盖词会让无条件项“偷吃”条件增益？</text>
+  <text x="858.0" y="660.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="600" fill="#4c1d95">1. 期望恒等式：E_P[-log2 q_bar] = H(P) + KL(P || q_bar)。</text>
+  <text x="858.0" y="684.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">2. 当参考池仅有 12 篇文档时，27% 的待测词从未在参考上下文中被强激活，q_bar(v) 极度偏低。</text>
+  <text x="858.0" y="706.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">3. 随着训练推进，模型尾部平滑度上升导致 KL 项虚假下降，在 12-doc 库上伪造 17%–26% 无条件贡献。</text>
+  <text x="858.0" y="728.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#115e59">4. 扩充至 800 篇参考文档后，未覆盖率降至 &lt;=2.1%，回归截距落在 +-0.4%，伪影完全消除。</text>
+  <text x="858.0" y="756.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#78350f">附：权重指纹审计额外揪出 2 处公开仓库污染（Pythia-2.8B 损坏、1.4B-dedup step26000=终版）</text>
+  <rect x="840.0" y="796.0" width="695.0" height="56.0" rx="8" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.1"/>
+  <text x="855.0" y="817.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#4c1d95">评测协议硬启示：先查参考库覆盖率与权重指纹，再谈基座动力学</text>
+  <text x="855.0" y="835.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#4c1d95">若跳过参考池规模审计，任何基于稀疏词频对照的 PPL 分解都会把尾部平滑误判为词频学习。</text>
+</svg>

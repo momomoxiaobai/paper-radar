@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="SEAMS three-stage adaptive scope evolution architecture, fixed-scope collapse on ALFWorld, and Terminal-Bench 2.1 ablation study">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/></marker>
+    <marker id="arr_t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0d9488"/></marker>
+  </defs>
+  <rect x="0.0" y="0.0" width="1600.0" height="900.0" fill="#f8fafc"/>
+  <rect x="40.0" y="22.0" width="1520.0" height="82.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40.0" y="22.0" width="8.0" height="82.0" rx="4" fill="#0d9488"/>
+  <text x="68.0" y="57.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0f172a">SEAMS 自适应修改范围架构：原子拆解、隔离探针与动态冻结/扩展闭环</text>
+  <text x="68.0" y="86.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">arXiv:2612.44407 · Figs. 1–2 &amp; Table 3 · Harness Self-Evolution with Adaptive Modification Scope</text>
+  <rect x="40.0" y="122.0" width="765.0" height="748.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">1. SEAMS 三阶段自适应演化闭环（§3 &amp; Fig. 2）</text>
+  <line x1="58.0" y1="168.0" x2="787.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="626.2" y="134.0" width="160.8" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="706.6" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#0d9488">|U|=25 原子单元 · 60 轮</text>
+  <rect x="64.0" y="186.0" width="715.0" height="92.0" rx="10" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="84.0" y="214.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.0" font-weight="700" fill="#1e3a8a">Stage 1 · 原子级脚手架拆解（Atomic Decomposition）</text>
+  <text x="84.0" y="240.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">将 NexAU 拆解为 25 个跨 6 层（提示词/工具/记忆/子代理/上下文/中间件）的可独</text>
+  <text x="84.0" y="262.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">立修改单元 U，并维护依赖图。</text>
+  <line x1="421.0" y1="278.0" x2="421.0" y2="302.0" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+  <rect x="64.0" y="302.0" width="715.0" height="92.0" rx="10" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.3"/>
+  <text x="84.0" y="330.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.0" font-weight="700" fill="#4c1d95">Stage 2 · 隔离初探筛选（Initial Probe）</text>
+  <text x="84.0" y="356.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">对全部 25 单元逐一隔离试改（每单元仅 4 题快速评估），取 delta &gt;= 0 者构建高</text>
+  <text x="84.0" y="378.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">质量初始活跃集 S_0。</text>
+  <line x1="421.0" y1="394.0" x2="421.0" y2="418.0" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+  <rect x="64.0" y="418.0" width="715.0" height="92.0" rx="10" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.3"/>
+  <text x="84.0" y="446.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.0" font-weight="700" fill="#115e59">Stage 3 · 自适应范围演化（Adaptive Scope Evolution）</text>
+  <text x="84.0" y="472.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">核心迭代：仅在 S_t 内提议改动 -&gt; 评测 delta -&gt; 硬崩溃立即回滚+冻结；可运行</text>
+  <text x="84.0" y="494.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">负改动累积保留以破局！</text>
+  <rect x="64.0" y="540.0" width="715.0" height="224.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="84.0" y="566.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">Stage 3 内部状态机：冻结、扩张与试用期规则（杜绝盲改与早锁）</text>
+  <rect x="86.0" y="588.0" width="198.0" height="90.0" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="185.0" y="614.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#115e59">Active 活跃集 S_t</text>
+  <text x="185.0" y="636.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="400" fill="#0f172a">滑窗追踪近 5 次独立改动</text>
+  <text x="185.0" y="656.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="400" fill="#475569">每 3 轮审一次(最多冻1个)</text>
+  <rect x="322.0" y="588.0" width="200.0" height="90.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="422.0" y="614.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#7f1d1d">Frozen 冻结池</text>
+  <text x="422.0" y="636.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="400" fill="#7f1d1d">&gt;=3 次负分且净和 &lt;= -2</text>
+  <text x="422.0" y="656.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="400" fill="#475569">或硬崩溃立即回滚冻结</text>
+  <rect x="560.0" y="588.0" width="198.0" height="90.0" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+  <text x="659.0" y="614.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#78350f">Probationary 试用期</text>
+  <text x="659.0" y="636.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="400" fill="#0f172a">Scope Reviewer 扩&lt;=3单元</text>
+  <text x="659.0" y="656.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="400" fill="#475569">含依赖闭包 + 2轮冷却</text>
+  <line x1="284.0" y1="622.0" x2="322.0" y2="622.0" stroke="#dc2626" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="560.0" y1="646.0" x2="522.0" y2="646.0" stroke="#334155" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <path d="M 659,678 L 659,708 L 185,708 L 185,678" fill="none" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr_t)"/>
+  <text x="422.0" y="701.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#115e59">一旦拿到 delta &gt; 0 立即转正进入 Active；连续失败则返回冻结</text>
+  <text x="86.0" y="744.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#4c1d95">关键反直觉设计：不回滚可运行的小幅负改动（允许借道跨过局部鞍点，消融回滚反而掉 -3.37 pp！）</text>
+  <rect x="64.0" y="780.0" width="715.0" height="72.0" rx="8" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="79.0" y="801.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#115e59">核心洞察：改 Harness 不是“开放权限越多越强”，而是在探索空间与信噪比之间动态控温</text>
+  <text x="79.0" y="819.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#115e59">小基座需收窄范围防止改坏主流程；强基座可在后期通过 Scope Reviewer 逐步解锁更多协同模块。</text>
+  <rect x="830.0" y="122.0" width="730.0" height="328.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="850.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">2. 固定范围为何必然崩塌：ALFWorld 开放单元数 vs 性能（Fig. 1）</text>
+  <line x1="848.0" y1="168.0" x2="1542.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1419.2" y="134.0" width="122.8" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1480.6" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#dc2626">70% -&gt; 42% 陡崖</text>
+  <rect x="900.0" y="190.0" width="615.0" height="190.0" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1"/>
+  <line x1="900.0" y1="360.2" x2="1515.0" y2="360.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="892.0" y="364.2" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="400" fill="#64748b">40%</text>
+  <line x1="900.0" y1="320.6" x2="1515.0" y2="320.6" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="892.0" y="324.6" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="400" fill="#64748b">50%</text>
+  <line x1="900.0" y1="281.0" x2="1515.0" y2="281.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="892.0" y="285.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="400" fill="#64748b">60%</text>
+  <line x1="900.0" y1="241.5" x2="1515.0" y2="241.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="892.0" y="245.5" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="400" fill="#64748b">70%</text>
+  <line x1="900.0" y1="201.9" x2="1515.0" y2="201.9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="892.0" y="205.9" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="400" fill="#64748b">80%</text>
+  <text x="940.0" y="398.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0f172a">1 单元</text>
+  <text x="1073.0" y="398.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0f172a">3 单元</text>
+  <text x="1206.0" y="398.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0f172a">6 单元</text>
+  <text x="1339.0" y="398.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0f172a">12 单元</text>
+  <text x="1472.0" y="398.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0f172a">25 单元</text>
+  <path d="M 940.0,241.5 L 1073.0,257.3 L 1206.0,289.0 L 1339.0,324.6 L 1472.0,352.3" fill="none" stroke="#dc2626" stroke-width="3.2"/>
+  <circle cx="940.0" cy="241.5" r="6.0" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+  <text x="940.0" y="230.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#7f1d1d">70%</text>
+  <circle cx="1073.0" cy="257.3" r="6.0" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+  <text x="1073.0" y="246.3" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#7f1d1d">66%</text>
+  <circle cx="1206.0" cy="289.0" r="6.0" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+  <text x="1206.0" y="278.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#7f1d1d">58%</text>
+  <circle cx="1339.0" cy="324.6" r="6.0" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+  <text x="1339.0" y="313.6" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#7f1d1d">49%</text>
+  <circle cx="1472.0" cy="352.3" r="6.0" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+  <text x="1472.0" y="341.3" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#7f1d1d">42%</text>
+  <line x1="910.0" y1="225.6" x2="1505.0" y2="225.6" stroke="#0d9488" stroke-width="2.6" stroke-dasharray="6,4"/>
+  <text x="1499.0" y="217.6" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#115e59">SEAMS 自适应控域：避免组合爆炸，稳居高位</text>
+  <rect x="830.0" y="468.0" width="730.0" height="402.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="850.0" y="500.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">3. Terminal-Bench 2.1 完整消融实验（Table 3，相对 SEAMS 掉点 pp）</text>
+  <line x1="848.0" y1="514.0" x2="1542.0" y2="514.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1446.0" y="480.0" width="96.0" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1494.0" y="496.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#7c3aed">每一环均不可删</text>
+  <rect x="855.0" y="530.0" width="13.0" height="11.0" rx="2.5" fill="#2563eb"/>
+  <text x="873.0" y="540.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">Qwen3.5 (完整 SEAMS 32.58%)</text>
+  <rect x="1165.0" y="530.0" width="13.0" height="11.0" rx="2.5" fill="#7c3aed"/>
+  <text x="1183.0" y="540.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">DeepSeek-V4-Flash (完整 SEAMS 69.66%)</text>
+  <line x1="1495.0" y1="558.0" x2="1495.0" y2="782.0" stroke="#334155" stroke-width="1.5"/>
+  <text x="1090.0" y="585.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0f172a">去原子拆解 (w/o Atomic)</text>
+  <rect x="1171.5" y="568.0" width="323.5" height="14.0" rx="3" fill="#2563eb"/>
+  <text x="1165.5" y="579.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1e3a8a">-10.11</text>
+  <rect x="1459.2" y="585.0" width="35.8" height="14.0" rx="3" fill="#7c3aed"/>
+  <text x="1453.2" y="596.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#4c1d95">-1.12</text>
+  <text x="1090.0" y="629.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0f172a">去隔离初探 (w/o Probe)</text>
+  <rect x="1351.3" y="612.0" width="143.7" height="14.0" rx="3" fill="#2563eb"/>
+  <text x="1345.3" y="623.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1e3a8a">-4.49</text>
+  <rect x="1459.2" y="629.0" width="35.8" height="14.0" rx="3" fill="#7c3aed"/>
+  <text x="1453.2" y="640.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#4c1d95">-1.12</text>
+  <text x="1090.0" y="673.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0f172a">去动态演化 (w/o Adaptive)</text>
+  <rect x="1423.3" y="656.0" width="71.7" height="14.0" rx="3" fill="#2563eb"/>
+  <text x="1417.3" y="667.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1e3a8a">-2.24</text>
+  <rect x="1315.2" y="673.0" width="179.8" height="14.0" rx="3" fill="#7c3aed"/>
+  <text x="1309.2" y="684.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#4c1d95">-5.62</text>
+  <text x="1090.0" y="717.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0f172a">随机冻/解 (Random Frz/Unfrz)</text>
+  <rect x="1171.5" y="700.0" width="323.5" height="14.0" rx="3" fill="#2563eb"/>
+  <text x="1165.5" y="711.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1e3a8a">-10.11</text>
+  <rect x="1315.2" y="717.0" width="179.8" height="14.0" rx="3" fill="#7c3aed"/>
+  <text x="1309.2" y="728.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#4c1d95">-5.62</text>
+  <text x="1090.0" y="761.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0f172a">回滚负改动 (Rollback Neg)</text>
+  <rect x="1387.2" y="744.0" width="107.8" height="14.0" rx="3" fill="#2563eb"/>
+  <text x="1381.2" y="755.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1e3a8a">-3.37</text>
+  <rect x="1387.2" y="761.0" width="107.8" height="14.0" rx="3" fill="#7c3aed"/>
+  <text x="1381.2" y="772.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#4c1d95">-3.37</text>
+  <rect x="855.0" y="796.0" width="680.0" height="58.0" rx="8" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.1"/>
+  <text x="870.0" y="829.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#4c1d95">鲜明互补性：弱基座最依赖原子拆解（去之暴跌 -10.11 pp），强基座最依赖动态范围扩展（去之跌 -5.62 pp）</text>
+</svg>

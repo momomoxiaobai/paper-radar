@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="深层网络连乘效应与不同初始化方法在 24 层 ReLU 网络中的激活标准差变化对比">
+  <rect x="0.0" y="0.0" width="1600.0" height="900.0" fill="#f8fafc"/>
+  <rect x="40.0" y="22.0" width="1520.0" height="82.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40.0" y="22.0" width="8.0" height="82.0" rx="4" fill="#2563eb"/>
+  <text x="68.0" y="57.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0f172a">深层网络的“连乘放大器”效应：为什么差一点点就会梯度消失或爆炸？</text>
+  <text x="68.0" y="86.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">左：一维 50 层连乘曲线（0.8^L 归零 vs 1.0^L 守恒 vs 1.2^L 爆炸）；右：24 层 ReLU 网络在 4 种初始化下的激活标准差演化</text>
+  <rect x="40.0" y="122.0" width="750.0" height="738.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">一、1 维直觉：每层哪怕只偏离 1.0 二十个百分点，50 层后会怎样？</text>
+  <line x1="58.0" y1="168.0" x2="772.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="676.0" y="134.0" width="96.0" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="724.0" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#2563eb">连乘定律</text>
+  <rect x="112.0" y="198.0" width="646.0" height="360.0" rx="8" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="112.0" y="178.0" width="13.0" height="11.0" rx="2.5" fill="#dc2626"/>
+  <text x="130.0" y="188.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">每层 ×1.2（梯度爆炸）</text>
+  <rect x="310.0" y="178.0" width="13.0" height="11.0" rx="2.5" fill="#16a34a"/>
+  <text x="328.0" y="188.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">每层 ×1.0（理想守恒）</text>
+  <rect x="508.0" y="178.0" width="13.0" height="11.0" rx="2.5" fill="#2563eb"/>
+  <text x="526.0" y="188.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">每层 ×0.8（梯度消失）</text>
+  <line x1="112.0" y1="525.3" x2="758.0" y2="525.3" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="102.0" y="529.3" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">10^-5</text>
+  <line x1="112.0" y1="466.4" x2="758.0" y2="466.4" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="102.0" y="470.4" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">10^-3</text>
+  <line x1="112.0" y1="407.5" x2="758.0" y2="407.5" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="102.0" y="411.5" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">10^-1</text>
+  <line x1="112.0" y1="378.0" x2="758.0" y2="378.0" stroke="#334155" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="102.0" y="382.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">1</text>
+  <line x1="112.0" y1="348.5" x2="758.0" y2="348.5" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="102.0" y="352.5" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">10^1</text>
+  <line x1="112.0" y1="289.6" x2="758.0" y2="289.6" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="102.0" y="293.6" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">10^3</text>
+  <line x1="112.0" y1="230.7" x2="758.0" y2="230.7" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="102.0" y="234.7" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">10^5</text>
+  <line x1="112.0" y1="198.0" x2="112.0" y2="558.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="112.0" y="576.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">L=0</text>
+  <line x1="241.2" y1="198.0" x2="241.2" y2="558.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="241.2" y="576.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">L=10</text>
+  <line x1="370.4" y1="198.0" x2="370.4" y2="558.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="370.4" y="576.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">L=20</text>
+  <line x1="499.6" y1="198.0" x2="499.6" y2="558.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="499.6" y="576.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">L=30</text>
+  <line x1="628.8" y1="198.0" x2="628.8" y2="558.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="628.8" y="576.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">L=40</text>
+  <line x1="758.0" y1="198.0" x2="758.0" y2="558.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="758.0" y="576.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">L=50</text>
+  <rect x="114.0" y="200.0" width="642.0" height="48.0" rx="4" fill="#dc2626" fill-opacity="0.07"/>
+  <text x="126.0" y="222.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#dc2626">爆炸危险区（&gt; 10^4 → 上溢 NaN）</text>
+  <rect x="114.0" y="508.0" width="642.0" height="48.0" rx="4" fill="#2563eb" fill-opacity="0.07"/>
+  <text x="126.0" y="538.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">消失死寂区（&lt; 10^-4 → 浅层参数冻住学不动）</text>
+  <path d="M 112.0 378.0 L 124.9 375.7 L 137.8 373.3 L 150.8 371.0 L 163.7 368.7 L 176.6 366.3 L 189.5 364.0 L 202.4 361.7 L 215.4 359.3 L 228.3 357.0 L 241.2 354.7 L 254.1 352.3 L 267.0 350.0 L 280.0 347.7 L 292.9 345.3 L 305.8 343.0 L 318.7 340.7 L 331.6 338.4 L 344.6 336.0 L 357.5 333.7 L 370.4 331.4 L 383.3 329.0 L 396.2 326.7 L 409.2 324.4 L 422.1 322.0 L 435.0 319.7 L 447.9 317.4 L 460.8 315.0 L 473.8 312.7 L 486.7 310.4 L 499.6 308.0 L 512.5 305.7 L 525.4 303.4 L 538.4 301.0 L 551.3 298.7 L 564.2 296.4 L 577.1 294.0 L 590.0 291.7 L 603.0 289.4 L 615.9 287.0 L 628.8 284.7 L 641.7 282.4 L 654.6 280.0 L 667.6 277.7 L 680.5 275.4 L 693.4 273.0 L 706.3 270.7 L 719.2 268.4 L 732.2 266.1 L 745.1 263.7 L 758.0 261.4" fill="none" stroke="#dc2626" stroke-width="3.2"/>
+  <path d="M 112.0 378.0 L 124.9 378.0 L 137.8 378.0 L 150.8 378.0 L 163.7 378.0 L 176.6 378.0 L 189.5 378.0 L 202.4 378.0 L 215.4 378.0 L 228.3 378.0 L 241.2 378.0 L 254.1 378.0 L 267.0 378.0 L 280.0 378.0 L 292.9 378.0 L 305.8 378.0 L 318.7 378.0 L 331.6 378.0 L 344.6 378.0 L 357.5 378.0 L 370.4 378.0 L 383.3 378.0 L 396.2 378.0 L 409.2 378.0 L 422.1 378.0 L 435.0 378.0 L 447.9 378.0 L 460.8 378.0 L 473.8 378.0 L 486.7 378.0 L 499.6 378.0 L 512.5 378.0 L 525.4 378.0 L 538.4 378.0 L 551.3 378.0 L 564.2 378.0 L 577.1 378.0 L 590.0 378.0 L 603.0 378.0 L 615.9 378.0 L 628.8 378.0 L 641.7 378.0 L 654.6 378.0 L 667.6 378.0 L 680.5 378.0 L 693.4 378.0 L 706.3 378.0 L 719.2 378.0 L 732.2 378.0 L 745.1 378.0 L 758.0 378.0" fill="none" stroke="#16a34a" stroke-width="3.2"/>
+  <path d="M 112.0 378.0 L 124.9 380.9 L 137.8 383.7 L 150.8 386.6 L 163.7 389.4 L 176.6 392.3 L 189.5 395.1 L 202.4 398.0 L 215.4 400.8 L 228.3 403.7 L 241.2 406.5 L 254.1 409.4 L 267.0 412.3 L 280.0 415.1 L 292.9 418.0 L 305.8 420.8 L 318.7 423.7 L 331.6 426.5 L 344.6 429.4 L 357.5 432.2 L 370.4 435.1 L 383.3 437.9 L 396.2 440.8 L 409.2 443.7 L 422.1 446.5 L 435.0 449.4 L 447.9 452.2 L 460.8 455.1 L 473.8 457.9 L 486.7 460.8 L 499.6 463.6 L 512.5 466.5 L 525.4 469.3 L 538.4 472.2 L 551.3 475.1 L 564.2 477.9 L 577.1 480.8 L 590.0 483.6 L 603.0 486.5 L 615.9 489.3 L 628.8 492.2 L 641.7 495.0 L 654.6 497.9 L 667.6 500.7 L 680.5 503.6 L 693.4 506.4 L 706.3 509.3 L 719.2 512.2 L 732.2 515.0 L 745.1 517.9 L 758.0 520.7" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+  <circle cx="241.2" cy="354.7" r="5.0" fill="#dc2626"/>
+  <text x="249.2" y="346.7" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#dc2626">6.19×</text>
+  <circle cx="758.0" cy="261.4" r="5.0" fill="#dc2626"/>
+  <text x="746.0" y="279.4" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#dc2626">9,100× (L=50)</text>
+  <circle cx="241.2" cy="406.5" r="5.0" fill="#2563eb"/>
+  <text x="249.2" y="421.5" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#2563eb">0.107×</text>
+  <circle cx="758.0" cy="520.7" r="5.0" fill="#2563eb"/>
+  <text x="746.0" y="508.7" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#2563eb">0.000014× (L=50)</text>
+  <rect x="62.0" y="594.0" width="226.0" height="118.0" rx="10" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="175.0" y="622.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1e3a8a">×0.8 逐层衰减</text>
+  <text x="175.0" y="650.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0f172a">10层剩 10.7% · 50层剩 0.0014%</text>
+  <text x="175.0" y="682.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#475569">前几层梯度≈0，彻底罢工</text>
+  <rect x="302.0" y="594.0" width="226.0" height="118.0" rx="10" fill="#dcfce7" stroke="#86efac" stroke-width="1.2"/>
+  <text x="415.0" y="622.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#14532d">×1.0 信号守恒</text>
+  <text x="415.0" y="650.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0f172a">10层=1.0 · 50层=1.0</text>
+  <text x="415.0" y="682.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#475569">每一层都能稳稳收到清晰梯度</text>
+  <rect x="542.0" y="594.0" width="226.0" height="118.0" rx="10" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="655.0" y="622.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#7f1d1d">×1.2 逐层放大</text>
+  <text x="655.0" y="650.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0f172a">10层涨 6.2× · 50层涨 9,100×</text>
+  <text x="655.0" y="682.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#475569">FP16/BF16 直接溢出变 NaN</text>
+  <rect x="62.0" y="732.0" width="706.0" height="108.0" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.1"/>
+  <text x="77.0" y="753.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#78350f">为什么深层网络天生怕连乘？（链式法则直觉）</text>
+  <text x="77.0" y="771.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#78350f">反向传播把每一层的权重矩阵 W_l 与激活斜率一路相乘：∂L/∂x_0 = (∂L/∂x_L) · ∏ W_l · f'(z_l)。</text>
+  <text x="77.0" y="816.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#78350f">就像 50 个人玩传话筒：每人把音量调低 20%，传到第 50 人就听不见；每人喊大 20%，最后震破耳膜！</text>
+  <rect x="810.0" y="122.0" width="750.0" height="738.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="830.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">二、24 层 ReLU 实测（宽度 256）：四种权重初始化的激活标准差</text>
+  <line x1="828.0" y1="168.0" x2="1542.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1434.4" y="134.0" width="107.6" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1488.2" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#0d9488">宽度 d=256 实测</text>
+  <rect x="886.0" y="224.0" width="646.0" height="344.0" rx="8" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="834.0" y="180.0" width="13.0" height="11.0" rx="2.5" fill="#dc2626"/>
+  <text x="852.0" y="190.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">随机过大 (σ=0.15)</text>
+  <rect x="1012.0" y="180.0" width="13.0" height="11.0" rx="2.5" fill="#0d9488"/>
+  <text x="1030.0" y="190.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">Kaiming He (√(2/d))</text>
+  <rect x="1204.0" y="180.0" width="13.0" height="11.0" rx="2.5" fill="#d97706"/>
+  <text x="1222.0" y="190.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">Xavier (√(1/d))</text>
+  <rect x="1372.0" y="180.0" width="13.0" height="11.0" rx="2.5" fill="#7c3aed"/>
+  <text x="1390.0" y="190.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">随机过小 (σ=0.01)</text>
+  <line x1="886.0" y1="536.0" x2="1532.0" y2="536.0" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="876.0" y="540.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">10^-5</text>
+  <line x1="886.0" y1="480.0" x2="1532.0" y2="480.0" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="876.0" y="484.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">10^-3</text>
+  <line x1="886.0" y1="424.0" x2="1532.0" y2="424.0" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="876.0" y="428.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">10^-1</text>
+  <line x1="886.0" y1="396.0" x2="1532.0" y2="396.0" stroke="#334155" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="876.0" y="400.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">1.0</text>
+  <line x1="886.0" y1="368.0" x2="1532.0" y2="368.0" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="876.0" y="372.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">10^1</text>
+  <line x1="886.0" y1="312.0" x2="1532.0" y2="312.0" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="876.0" y="316.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">10^3</text>
+  <line x1="886.0" y1="256.0" x2="1532.0" y2="256.0" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="876.0" y="260.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">10^5</text>
+  <line x1="886.0" y1="224.0" x2="886.0" y2="568.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="886.0" y="586.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">L=0</text>
+  <line x1="993.7" y1="224.0" x2="993.7" y2="568.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="993.7" y="586.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">L=4</text>
+  <line x1="1101.3" y1="224.0" x2="1101.3" y2="568.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="1101.3" y="586.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">L=8</text>
+  <line x1="1209.0" y1="224.0" x2="1209.0" y2="568.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="1209.0" y="586.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">L=12</text>
+  <line x1="1316.7" y1="224.0" x2="1316.7" y2="568.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="1316.7" y="586.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">L=16</text>
+  <line x1="1424.3" y1="224.0" x2="1424.3" y2="568.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="1424.3" y="586.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">L=20</text>
+  <line x1="1532.0" y1="224.0" x2="1532.0" y2="568.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="1532.0" y="586.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#64748b">L=24</text>
+  <path d="M 886.0 396.0 L 912.9 392.0 L 939.8 385.4 L 966.8 378.5 L 993.7 372.2 L 1020.6 365.8 L 1047.5 359.6 L 1074.4 352.2 L 1101.3 345.5 L 1128.2 339.3 L 1155.2 332.6 L 1182.1 325.6 L 1209.0 318.3 L 1235.9 313.3 L 1262.8 307.3 L 1289.8 300.5 L 1316.7 294.1 L 1343.6 287.4 L 1370.5 281.6 L 1397.4 274.6 L 1424.3 269.2 L 1451.2 261.6 L 1478.2 254.8 L 1505.1 248.7 L 1532.0 242.0" fill="none" stroke="#dc2626" stroke-width="3.0"/>
+  <path d="M 886.0 396.0 L 912.9 398.4 L 939.8 398.1 L 966.8 397.4 L 993.7 397.5 L 1020.6 397.8 L 1047.5 397.9 L 1074.4 398.5 L 1101.3 397.8 L 1128.2 397.5 L 1155.2 397.6 L 1182.1 396.9 L 1209.0 396.2 L 1235.9 395.1 L 1262.8 396.3 L 1289.8 395.8 L 1316.7 395.1 L 1343.6 396.5 L 1370.5 397.1 L 1397.4 397.2 L 1424.3 398.1 L 1451.2 397.0 L 1478.2 396.2 L 1505.1 395.1 L 1532.0 397.2" fill="none" stroke="#0d9488" stroke-width="3.0"/>
+  <path d="M 886.0 395.9 L 912.9 402.5 L 939.8 406.9 L 966.8 411.1 L 993.7 414.8 L 1020.6 419.9 L 1047.5 424.1 L 1074.4 427.6 L 1101.3 431.7 L 1128.2 436.7 L 1155.2 441.0 L 1182.1 445.2 L 1209.0 449.6 L 1235.9 454.7 L 1262.8 459.2 L 1289.8 463.1 L 1316.7 467.2 L 1343.6 472.8 L 1370.5 476.7 L 1397.4 482.0 L 1424.3 485.1 L 1451.2 490.1 L 1478.2 492.9 L 1505.1 497.2 L 1532.0 501.2" fill="none" stroke="#d97706" stroke-width="3.0" stroke-dasharray="7,4"/>
+  <path d="M 886.0 395.9 L 912.9 424.7 L 939.8 451.1 L 966.8 477.3 L 993.7 503.9 L 1020.6 530.5 L 1047.5 550.0 L 1074.4 550.0 L 1101.3 550.0 L 1128.2 550.0 L 1155.2 550.0 L 1182.1 550.0 L 1209.0 550.0 L 1235.9 550.0 L 1262.8 550.0 L 1289.8 550.0 L 1316.7 550.0 L 1343.6 550.0 L 1370.5 550.0 L 1397.4 550.0 L 1424.3 550.0 L 1451.2 550.0 L 1478.2 550.0 L 1505.1 550.0 L 1532.0 550.0" fill="none" stroke="#7c3aed" stroke-width="3.0"/>
+  <text x="1370.5" y="303.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#dc2626">σ=0.15: 冲破 10^5 爆炸</text>
+  <text x="1526.0" y="385.2" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#115e59">Kaiming: 始终稳守 ≈ 0.91</text>
+  <text x="1526.0" y="519.2" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#78350f">Xavier 用在 ReLU: 掉到 0.0002</text>
+  <text x="1082.4" y="542.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#7c3aed">σ=0.01: 6层就归零</text>
+  <rect x="832.0" y="600.0" width="706.0" height="134.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="834.0" y="602.0" width="702.0" height="26.0" rx="6" fill="#dbeafe"/>
+  <text x="846.0" y="622.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#1e3a8a">初始化方案</text>
+  <text x="1002.0" y="622.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#1e3a8a">权重标准差 (d=256)</text>
+  <text x="1188.0" y="622.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#1e3a8a">经过 24 层 ReLU 后激活 std</text>
+  <text x="1396.0" y="622.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#1e3a8a">训练结局</text>
+  <text x="846.0" y="647.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">随手写 0.01</text>
+  <text x="1002.0" y="647.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="400" fill="#0f172a">0.0100</text>
+  <text x="1188.0" y="647.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="400" fill="#0f172a">&lt; 10^-6（几乎全 0）</text>
+  <text x="1396.0" y="647.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">信号彻底死光</text>
+  <text x="846.0" y="672.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">随手写 0.15</text>
+  <text x="1002.0" y="672.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="400" fill="#0f172a">0.1500</text>
+  <text x="1188.0" y="672.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="400" fill="#0f172a">&gt; 10^+6（指数级暴走）</text>
+  <text x="1396.0" y="672.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">直接炸出 NaN</text>
+  <text x="846.0" y="697.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">Xavier (Glorot)</text>
+  <text x="1002.0" y="697.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="400" fill="#0f172a">√(1/256) = 0.0625</text>
+  <text x="1188.0" y="697.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="400" fill="#0f172a">0.0002（每层缩 √0.5）</text>
+  <text x="1396.0" y="697.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">Tanh 完美，ReLU 偏小</text>
+  <rect x="834.0" y="706.0" width="702.0" height="24.0" rx="4" fill="#ccfbf1"/>
+  <text x="846.0" y="722.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#115e59">Kaiming (He)</text>
+  <text x="1002.0" y="722.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#115e59">√(2/256) = 0.0884</text>
+  <text x="1188.0" y="722.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#115e59">0.91（全程守恒 ≈ 1）</text>
+  <text x="1396.0" y="722.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#115e59">深层 ReLU 稳健起飞！</text>
+  <rect x="832.0" y="750.0" width="706.0" height="90.0" rx="8" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="847.0" y="771.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#115e59">为什么 Xavier 用在 ReLU 上会慢慢变小，而 Kaiming 多乘一个 √2 就瞬间拉平？</text>
+  <text x="847.0" y="789.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#115e59">因为 ReLU 把一半负数全砍成 0，每过一层信号方差直接腰斩（×0.5）！Kaiming 在分子放 2 正好把砍掉的一半补回来！</text>
+</svg>

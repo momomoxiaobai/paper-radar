@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="BatchNorm、LayerNorm 与 RMSNorm 的归一化维度对比与手算数值步骤">
+  <rect x="0.0" y="0.0" width="1600.0" height="900.0" fill="#f8fafc"/>
+  <rect x="40.0" y="22.0" width="1520.0" height="82.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40.0" y="22.0" width="8.0" height="82.0" rx="4" fill="#2563eb"/>
+  <text x="68.0" y="57.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0f172a">归一化切片全景：BatchNorm vs LayerNorm vs RMSNorm 一图看穿</text>
+  <text x="68.0" y="86.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">左：在 [Batch B, Token T, Dim d] 张量里它们分别沿哪根轴求统计量；右：用 4 个整数 [2, 4, 6, 8] 手算 LayerNorm 与 RMSNorm</text>
+  <rect x="40.0" y="122.0" width="750.0" height="738.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">一、切方向看本质：为什么 CV 爱 BatchNorm，而大模型全面改用 LayerNorm / RMSNorm？</text>
+  <line x1="58.0" y1="168.0" x2="772.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="656.8" y="134.0" width="115.2" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="714.4" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#2563eb">[B, T, d] 切片</text>
+  <rect x="62.0" y="184.0" width="338.0" height="356.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="231.0" y="212.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.2" font-weight="700" fill="#d97706">BatchNorm（竖着切：跨样本）</text>
+  <text x="231.0" y="232.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#475569">同一特征维 d₂，把全班样本混一起算均值/方差</text>
+  <text x="163.0" y="258.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#64748b">d1</text>
+  <text x="209.0" y="258.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#64748b">d2</text>
+  <text x="255.0" y="258.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#64748b">d3</text>
+  <text x="301.0" y="258.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#64748b">d4</text>
+  <text x="347.0" y="258.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#64748b">d5</text>
+  <text x="132.0" y="290.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#475569">样本1·词1</text>
+  <rect x="142.0" y="268.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="188.0" y="268.0" width="42.0" height="34.0" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2.0"/>
+  <text x="209.0" y="290.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#d97706">★</text>
+  <rect x="234.0" y="268.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="280.0" y="268.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="326.0" y="268.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="132.0" y="328.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#475569">样本1·词2</text>
+  <rect x="142.0" y="306.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="188.0" y="306.0" width="42.0" height="34.0" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2.0"/>
+  <text x="209.0" y="328.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#d97706">★</text>
+  <rect x="234.0" y="306.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="280.0" y="306.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="326.0" y="306.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="132.0" y="366.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#475569">样本2·词1</text>
+  <rect x="142.0" y="344.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="188.0" y="344.0" width="42.0" height="34.0" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2.0"/>
+  <text x="209.0" y="366.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#d97706">★</text>
+  <rect x="234.0" y="344.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="280.0" y="344.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="326.0" y="344.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="132.0" y="404.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#475569">样本2·词2</text>
+  <rect x="142.0" y="382.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="188.0" y="382.0" width="42.0" height="34.0" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2.0"/>
+  <text x="209.0" y="404.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#d97706">★</text>
+  <rect x="234.0" y="382.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="280.0" y="382.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="326.0" y="382.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="184.0" y="264.0" width="50.0" height="156.0" rx="7" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6,3"/>
+  <text x="78.0" y="456.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#7f1d1d">致命 3 大短板（文本大模型用不了）：</text>
+  <text x="78.0" y="478.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">1. 句子长短不一，Padding 空白词污染均值；</text>
+  <text x="78.0" y="498.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">2. 显存紧张时 Batch=1~2，跨样本统计剧烈抖动；</text>
+  <text x="78.0" y="518.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">3. 训练与推理行为不一致（推理靠移动平均）。</text>
+  <rect x="426.0" y="184.0" width="338.0" height="356.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="595.0" y="212.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.2" font-weight="700" fill="#0d9488">LayerNorm / RMSNorm（横着切：单 Token）</text>
+  <text x="595.0" y="232.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#475569">只看当前这 1 个词自己的 d 维向量，完全独立！</text>
+  <text x="527.0" y="258.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#64748b">d1</text>
+  <text x="573.0" y="258.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#64748b">d2</text>
+  <text x="619.0" y="258.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#64748b">d3</text>
+  <text x="665.0" y="258.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#64748b">d4</text>
+  <text x="711.0" y="258.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#64748b">d5</text>
+  <text x="496.0" y="290.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#475569">样本1·词1</text>
+  <rect x="506.0" y="268.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="552.0" y="268.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="598.0" y="268.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="644.0" y="268.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="690.0" y="268.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="496.0" y="328.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#475569">样本1·词2</text>
+  <rect x="506.0" y="306.0" width="42.0" height="34.0" rx="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.0"/>
+  <text x="527.0" y="328.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0d9488">★</text>
+  <rect x="552.0" y="306.0" width="42.0" height="34.0" rx="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.0"/>
+  <text x="573.0" y="328.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0d9488">★</text>
+  <rect x="598.0" y="306.0" width="42.0" height="34.0" rx="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.0"/>
+  <text x="619.0" y="328.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0d9488">★</text>
+  <rect x="644.0" y="306.0" width="42.0" height="34.0" rx="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.0"/>
+  <text x="665.0" y="328.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0d9488">★</text>
+  <rect x="690.0" y="306.0" width="42.0" height="34.0" rx="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.0"/>
+  <text x="711.0" y="328.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0d9488">★</text>
+  <text x="496.0" y="366.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#475569">样本2·词1</text>
+  <rect x="506.0" y="344.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="552.0" y="344.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="598.0" y="344.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="644.0" y="344.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="690.0" y="344.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="496.0" y="404.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#475569">样本2·词2</text>
+  <rect x="506.0" y="382.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="552.0" y="382.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="598.0" y="382.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="644.0" y="382.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="690.0" y="382.0" width="42.0" height="34.0" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="502.0" y="302.0" width="234.0" height="42.0" rx="7" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-dasharray="6,3"/>
+  <text x="442.0" y="456.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#115e59">天生契合大模型的 3 大优势：</text>
+  <text x="442.0" y="478.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">1. 句子多长、有没有 Padding 互不干扰；</text>
+  <text x="442.0" y="498.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">2. Batch=1 单条对话推理也能精确归一化；</text>
+  <text x="442.0" y="518.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">3. 训练与推理公式 100% 相同，无隐藏状态！</text>
+  <rect x="62.0" y="560.0" width="704.0" height="118.0" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="77.0" y="581.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#1e3a8a">生活类比：给全班考试成绩做“拉齐调分”</text>
+  <text x="77.0" y="599.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#1e3a8a">• BatchNorm = “按科目竖着拉齐”（把全班 50 人的数学卷放一起算平均分，全班只来 1 个人就没法算！）</text>
+  <text x="77.0" y="624.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#1e3a8a">• LayerNorm = “按个人横着拉齐”（只看小明自己的语数外理化 5 门课，算出他的个人均值和波动，不靠别人！）</text>
+  <text x="77.0" y="650.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#1e3a8a">• RMSNorm  = “极简版个人拉齐”（省掉“减个人平均分”这步，直接把个人分数除以均方根 RMS，更快还一样稳！）</text>
+  <rect x="62.0" y="696.0" width="704.0" height="144.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="64.0" y="698.0" width="700.0" height="28.0" rx="6" fill="#dbeafe"/>
+  <text x="76.0" y="720.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#1e3a8a">归一化层</text>
+  <text x="206.0" y="720.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#1e3a8a">是否减均值 μ</text>
+  <text x="336.0" y="720.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#1e3a8a">是否除标准差/RMS</text>
+  <text x="480.0" y="720.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#1e3a8a">可学习参数</text>
+  <text x="610.0" y="720.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#1e3a8a">代表时代 / 模型</text>
+  <text x="76.0" y="751.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">BatchNorm</text>
+  <text x="206.0" y="751.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">是（跨 Batch）</text>
+  <text x="336.0" y="751.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">是（跨 Batch）</text>
+  <text x="480.0" y="751.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">γ, β + 移动统计</text>
+  <text x="610.0" y="751.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">ResNet / 经典 CNN</text>
+  <text x="76.0" y="782.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">LayerNorm</text>
+  <text x="206.0" y="782.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">是（单 Token 内）</text>
+  <text x="336.0" y="782.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">是（单 Token 内）</text>
+  <text x="480.0" y="782.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">缩放 γ + 平移 β</text>
+  <text x="610.0" y="782.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">BERT / GPT-2 / GPT-3</text>
+  <rect x="64.0" y="795.0" width="700.0" height="28.0" rx="4" fill="#ccfbf1"/>
+  <text x="76.0" y="813.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#115e59">RMSNorm</text>
+  <text x="206.0" y="813.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#115e59">否（直接省掉！）</text>
+  <text x="336.0" y="813.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#115e59">是（均方根 RMS）</text>
+  <text x="480.0" y="813.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#115e59">仅缩放 γ（省 β）</text>
+  <text x="610.0" y="813.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#115e59">Llama / Qwen / DeepSeek</text>
+  <rect x="810.0" y="122.0" width="750.0" height="738.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="830.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">二、小数字手算对决：把词向量 x = [2, 4, 6, 8] 分别送进 LayerNorm 与 RMSNorm</text>
+  <line x1="828.0" y1="168.0" x2="1542.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1446.0" y="134.0" width="96.0" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1494.0" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#0d9488">手算验算</text>
+  <rect x="834.0" y="184.0" width="702.0" height="54.0" rx="10" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.3"/>
+  <text x="1185.0" y="217.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#4c1d95">输入单个 Token 向量（d = 4 维，设 γ = 1, β = 0, ε ≈ 0）：  x = [ 2,  4,  6,  8 ]</text>
+  <rect x="834.0" y="256.0" width="340.0" height="444.0" rx="10" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="1004.0" y="286.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#1e3a8a">LayerNorm（平移 + 缩放）</text>
+  <rect x="850.0" y="306.0" width="308.0" height="102.0" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="864.0" y="330.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#1e3a8a">Step 1 · 算均值 μ（第 1 遍扫数据）</text>
+  <text x="864.0" y="358.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">μ = (2 + 4 + 6 + 8) / 4 = 5.0</text>
+  <text x="864.0" y="386.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#2563eb">中心化：x − μ = [-3, -1, +1, +3]</text>
+  <rect x="850.0" y="422.0" width="308.0" height="102.0" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="864.0" y="446.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#1e3a8a">Step 2 · 算方差 σ² 与标准差（第 2 遍）</text>
+  <text x="864.0" y="474.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">σ² = (9 + 1 + 1 + 9) / 4 = 5.0</text>
+  <text x="864.0" y="502.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#2563eb">σ = √5 ≈ 2.2361</text>
+  <rect x="850.0" y="538.0" width="308.0" height="102.0" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="864.0" y="562.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#1e3a8a">Step 3 · 除标准差输出</text>
+  <text x="864.0" y="590.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">y = (x − 5) / 2.2361</text>
+  <text x="864.0" y="618.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#2563eb">y = [-1.342, -0.447, +0.447, +1.342]</text>
+  <text x="1004.0" y="678.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">性质：均值恒 = 0，方差恒 = 1（2 次归约）</text>
+  <rect x="1196.0" y="256.0" width="340.0" height="444.0" rx="10" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.3"/>
+  <text x="1366.0" y="286.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#115e59">RMSNorm（只缩放，省去减均值！）</text>
+  <rect x="1212.0" y="306.0" width="308.0" height="102.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="1226.0" y="330.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#115e59">Step 1 · 直接算平方均值（只需扫 1 遍！）</text>
+  <text x="1226.0" y="358.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">mean(x²) = (4 + 16 + 36 + 64) / 4 = 30</text>
+  <text x="1226.0" y="386.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0d9488">RMS(x) = √30 ≈ 5.4772</text>
+  <rect x="1212.0" y="422.0" width="308.0" height="102.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="1226.0" y="446.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#115e59">Step 2 · 直接除以 RMS 输出</text>
+  <text x="1226.0" y="474.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="400" fill="#0f172a">y = x / 5.4772</text>
+  <text x="1226.0" y="502.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0d9488">y = [0.365, 0.730, 1.095, 1.461]</text>
+  <rect x="1212.0" y="538.0" width="308.0" height="102.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="1226.0" y="562.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#115e59">核心加速秘密（为什么大模型全换它？）</text>
+  <text x="1226.0" y="590.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#0f172a">• 省掉均值同步归约，访存带宽压力大减</text>
+  <text x="1226.0" y="618.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="700" fill="#0d9488">• 实测 GPU 算子提速 10%–40%，精度不掉！</text>
+  <text x="1366.0" y="678.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#115e59">性质：向量均方根恒 = 1（缩放不变性！）</text>
+  <rect x="834.0" y="718.0" width="702.0" height="122.0" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.1"/>
+  <text x="849.0" y="739.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#78350f">别忘了两个隐藏细节：ε（防除零保命垫片）与可学习缩放 γ（给模型反悔权）</text>
+  <text x="849.0" y="757.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#78350f">1. 分母永远写成 √(RMS² + ε)（常见 ε = 10^-5 或 10^-6）：防止某一步全零向量导致 0/0 直接变 NaN！</text>
+  <text x="849.0" y="784.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#78350f">2. 归一化完一定要乘可学习参数 γ（初始全为 1）：如果某个通道确实需要大声说话，模型可以自己把 γ 调大，</text>
+  <text x="849.0" y="808.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#78350f">   不会因为硬归一而丧失表达能力！（注：乘以常数的输入 100·x 过 RMSNorm 结果完全不变——这就是缩放不变性）</text>
+</svg>

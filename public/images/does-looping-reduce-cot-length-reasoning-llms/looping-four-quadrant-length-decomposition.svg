@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Four-quadrant paired CoT length decomposition showing correctness flips account for 61.8 to 91.9 percent of shortening plus CC_EOS and selection bias">
+  <rect x="0.0" y="0.0" width="1600.0" height="900.0" fill="#f8fafc"/>
+  <rect x="40.0" y="22.0" width="1520.0" height="82.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40.0" y="22.0" width="8.0" height="82.0" rx="4" fill="#d97706"/>
+  <text x="68.0" y="57.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0f172a">CoT 变短的统计真相：四象限配对分解、32K 截断幻觉与辛普森悖论</text>
+  <text x="68.0" y="86.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">arXiv:2612.45939 · Eq. (7), Figs. 3–5 &amp; Tables 7–10 · Paired Decomposition of Overall Length Reduction</text>
+  <rect x="40.0" y="122.0" width="760.0" height="748.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">1. 总长度缩减的四象限精确拆解（Eq. 7 &amp; Tables 7–8）</text>
+  <line x1="58.0" y1="168.0" x2="782.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="651.6" y="134.0" width="130.4" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="716.8" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#d97706">正确率翻转占 62%–92%</text>
+  <rect x="64.0" y="184.0" width="712.0" height="114.0" rx="10" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="84.0" y="210.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="700" fill="#78350f">配对四象限精确恒等式（将两模型在相同 (题目, 采样位) 的结果配对）</text>
+  <text x="84.0" y="236.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.0" font-weight="700" fill="#0f172a">Delta L_bar  =  Delta_flip (W-&gt;C / C-&gt;W)  +  Delta_CC (同对)  +  Delta_WW (同错)</text>
+  <text x="84.0" y="262.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="600" fill="#7f1d1d">核心不对称：答对均值仅 11.5K–14.4K tok；答错均值高达 29.5K–30.7K tok（80.4%–87.2% 撞 32K 截断！）</text>
+  <text x="84.0" y="284.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#115e59">=&gt; 每出现一次 W-&gt;C 翻转，立省 8,600–10,100 tokens，瞬间主导整体均长下降！</text>
+  <text x="64.0" y="324.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">各项总长度缩短中，由“错翻对”(Delta_flip) 解释的占比（%）：</text>
+  <rect x="64.0" y="338.0" width="13.0" height="11.0" rx="2.5" fill="#2563eb"/>
+  <text x="82.0" y="348.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">Delta_flip（正确率翻转主导）</text>
+  <rect x="320.0" y="338.0" width="13.0" height="11.0" rx="2.5" fill="#0d9488"/>
+  <text x="338.0" y="348.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">Delta_CC + Delta_WW（同对真实变短为主）</text>
+  <text x="310.0" y="387.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0f172a">Qwen3.5-2B GLM-5.4 (Van-&gt;Sh)</text>
+  <rect x="320.0" y="371.0" width="322.7" height="24.0" rx="4" fill="#2563eb"/>
+  <rect x="642.7" y="371.0" width="32.3" height="24.0" rx="4" fill="#0d9488"/>
+  <text x="481.3" y="387.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#ffffff">90.9%</text>
+  <text x="683.0" y="387.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#475569">-618 tok</text>
+  <text x="310.0" y="441.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0f172a">Qwen3-4B LoopRes (Van-&gt;Sh)</text>
+  <rect x="320.0" y="425.0" width="256.3" height="24.0" rx="4" fill="#2563eb"/>
+  <rect x="576.3" y="425.0" width="98.7" height="24.0" rx="4" fill="#0d9488"/>
+  <text x="448.2" y="441.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#ffffff">72.2%</text>
+  <text x="625.7" y="441.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#ffffff">27.8%</text>
+  <text x="683.0" y="441.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#475569">-662 tok</text>
+  <text x="310.0" y="495.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0f172a">Qwen3.5-2B LoopRes (Van-&gt;Sh)</text>
+  <rect x="320.0" y="479.0" width="219.4" height="24.0" rx="4" fill="#2563eb"/>
+  <rect x="539.4" y="479.0" width="135.6" height="24.0" rx="4" fill="#0d9488"/>
+  <text x="429.7" y="495.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#ffffff">61.8%</text>
+  <text x="607.2" y="495.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#ffffff">38.2%</text>
+  <text x="683.0" y="495.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#475569">-1,897 tok</text>
+  <text x="310.0" y="549.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0f172a">7 组等算力解绑最低值 (Sh-&gt;Untied)</text>
+  <rect x="320.0" y="533.0" width="286.8" height="24.0" rx="4" fill="#2563eb"/>
+  <rect x="606.8" y="533.0" width="68.2" height="24.0" rx="4" fill="#0d9488"/>
+  <text x="463.4" y="549.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#ffffff">80.8%</text>
+  <text x="640.9" y="549.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#ffffff">19.2%</text>
+  <text x="683.0" y="549.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#475569">全组 &gt;80.8%</text>
+  <text x="310.0" y="603.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0f172a">Qwen3-4B LoopRes (Sh-&gt;Grow)</text>
+  <rect x="320.0" y="587.0" width="300.0" height="24.0" rx="4" fill="#2563eb"/>
+  <rect x="620.0" y="587.0" width="55.0" height="24.0" rx="4" fill="#0d9488"/>
+  <text x="470.0" y="603.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#ffffff">84.5%</text>
+  <text x="647.5" y="603.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#ffffff">15.5%</text>
+  <text x="683.0" y="603.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#475569">-1,005 tok</text>
+  <text x="310.0" y="657.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0f172a">Ouro-2.6B 展开 (Sh-&gt;Untied)</text>
+  <rect x="320.0" y="641.0" width="326.2" height="24.0" rx="4" fill="#2563eb"/>
+  <rect x="646.2" y="641.0" width="28.8" height="24.0" rx="4" fill="#0d9488"/>
+  <text x="483.1" y="657.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#ffffff">91.9%</text>
+  <text x="683.0" y="657.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#475569">-441 tok</text>
+  <rect x="64.0" y="706.0" width="712.0" height="144.0" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="79.0" y="727.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#1e3a8a">为什么论文专门做“严格自然结束 + 同对子集 (CC_EOS)”检验？</text>
+  <text x="79.0" y="745.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#1e3a8a">剔除 32K 截断与错翻对后，只有比较两模型都做对且都自然输出 EOS 的同一批题，才能回答“模型思考本身到底有没有变短”。</text>
+  <rect x="825.0" y="122.0" width="735.0" height="748.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="845.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">2. 真实同对缩短（CC_EOS）与非配对辛普森悖论（Tables 9–10）</text>
+  <line x1="843.0" y1="168.0" x2="1542.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1411.6" y="134.0" width="130.4" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1476.8" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#0d9488">算力红利 vs 难度选择偏差</text>
+  <text x="850.0" y="188.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">A. 同对且自然结束样本（CC_EOS）长度变化：算力加码确有真实缩短，解绑同样更短</text>
+  <line x1="1345.0" y1="206.0" x2="1345.0" y2="492.0" stroke="#334155" stroke-width="1.5"/>
+  <text x="1345.0" y="200.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#334155">0%</text>
+  <text x="1062.0" y="228.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#0f172a">Qwen3.5-2B LoopRes (Van-&gt;Sh)</text>
+  <rect x="1132.2" y="215.0" width="212.8" height="20.0" rx="4" fill="#2563eb"/>
+  <text x="1126.2" y="229.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#2563eb">-19.0%</text>
+  <text x="1355.0" y="229.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="600" fill="#475569">p &lt; 0.0001</text>
+  <text x="1062.0" y="268.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#0f172a">Qwen3.5-2B LoopRes (Van-&gt;Grow)</text>
+  <rect x="1108.7" y="255.0" width="236.3" height="20.0" rx="4" fill="#0d9488"/>
+  <text x="1102.7" y="269.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0d9488">-21.1%</text>
+  <text x="1355.0" y="269.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="600" fill="#475569">p &lt; 0.0001</text>
+  <text x="1062.0" y="308.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#0f172a">Qwen3-4B LoopRes (Van-&gt;Grow)</text>
+  <rect x="1149.0" y="295.0" width="196.0" height="20.0" rx="4" fill="#0d9488"/>
+  <text x="1143.0" y="309.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0d9488">-17.5%</text>
+  <text x="1355.0" y="309.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="600" fill="#475569">p &lt; 0.0001</text>
+  <text x="1062.0" y="348.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#0f172a">Qwen3.5-2B GLM-5.4 (Van-&gt;Sh)</text>
+  <rect x="1258.8" y="335.0" width="86.2" height="20.0" rx="4" fill="#2563eb"/>
+  <text x="1252.8" y="349.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#2563eb">-7.7%</text>
+  <text x="1355.0" y="349.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="600" fill="#475569">p = 0.0034</text>
+  <text x="1062.0" y="388.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#0f172a">Qwen3-4B LoopRes (Sh-&gt;Grow, 等算力!)</text>
+  <rect x="1259.9" y="375.0" width="85.1" height="20.0" rx="4" fill="#7c3aed"/>
+  <text x="1253.9" y="389.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#7c3aed">-7.6%</text>
+  <text x="1355.0" y="389.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="600" fill="#475569">p = 0.0002</text>
+  <text x="1062.0" y="428.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#0f172a">其余 5 组等算力解绑 (Sh-&gt;Untied)</text>
+  <rect x="1318.1" y="415.0" width="26.9" height="20.0" rx="4" fill="#7c3aed"/>
+  <text x="1312.1" y="429.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#7c3aed">-2.4%</text>
+  <text x="1355.0" y="429.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="600" fill="#475569">持平或更短</text>
+  <text x="1062.0" y="468.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#0f172a">唯一例外：Nanbeige4.2-3B 轨迹均值</text>
+  <rect x="1345.0" y="455.0" width="32.5" height="20.0" rx="4" fill="#d97706"/>
+  <text x="1385.5" y="469.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="700" fill="#d97706">+2.9% (按题检验 p=0.255)</text>
+  <rect x="850.0" y="514.0" width="685.0" height="250.0" rx="10" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.3"/>
+  <text x="870.0" y="542.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="700" fill="#7f1d1d">B. 评测警钟：非配对“正确回复均长 L_c”为何在 7/7 解绑组里反常上升？</text>
+  <rect x="870.0" y="560.0" width="305.0" height="132.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="886.0" y="584.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#78350f">旧模型 Shared 的答对池 C_sh</text>
+  <text x="886.0" y="608.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• 只答对较简单题目（平均 ~11K tok）</text>
+  <text x="886.0" y="630.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#475569">• 难题全做错（撞 32K 截断，归入 W）</text>
+  <text x="886.0" y="654.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#78350f">=&gt; 非配对正确均长 L_c 看起来偏短</text>
+  <text x="886.0" y="676.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#64748b">   (但它把难题都藏进了错误池！)</text>
+  <rect x="1208.0" y="560.0" width="308.0" height="132.0" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="1224.0" y="584.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#115e59">更强模型 Untied 的答对池 C_un</text>
+  <text x="1224.0" y="608.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• 旧题答得一样短甚至更短 (CC_EOS&lt;=0)</text>
+  <text x="1224.0" y="630.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#115e59">• 新攻克大量难题（答对需 ~18K tok）</text>
+  <text x="1224.0" y="654.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#7f1d1d">=&gt; 混池后 L_c 反而抬高（7/7全升！）</text>
+  <text x="1224.0" y="676.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#7f1d1d">   (典型辛普森选择偏差！)</text>
+  <text x="870.0" y="722.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">结论：论文与榜单若只报全体均长 L_bar 或非配对 L_c，会把“能力更强”误读为“循环潜推理更简洁”</text>
+  <text x="870.0" y="744.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#475569">或反过来把“新攻克难题”污蔑为“思维链啰嗦”；规范评测必须报告四象限拆解 + CC_EOS（Table 10）。</text>
+  <rect x="850.0" y="782.0" width="685.0" height="68.0" rx="8" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="865.0" y="803.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#115e59">后训练评测标准建议：任何“缩短推理链”论文都应强制附带四象限表</text>
+  <text x="865.0" y="821.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#115e59">若删去 32K 截断与错翻对后 CC_EOS 不降反升，所谓压缩只是准确率上升的统计投影。</text>
+</svg>

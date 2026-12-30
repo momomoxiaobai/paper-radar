@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="LLaDA3.0-Live benchmarks across AAIndex conversational dynamics, sub-1s FDB latencies, CUDA Graph throughput, audio/text/delegation scores, and weak spots">
+  <rect x="0.0" y="0.0" width="1600.0" height="900.0" fill="#f8fafc"/>
+  <rect x="40.0" y="22.0" width="1520.0" height="82.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40.0" y="22.0" width="8.0" height="82.0" rx="4" fill="#0d9488"/>
+  <text x="68.0" y="57.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0f172a">LLaDA3.0-Live 全维度基准画像：全双工三延迟破 1 秒、5.21x 吞吐与真实短板</text>
+  <text x="68.0" y="86.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">arXiv:2612.44721 · Figs. 4, 6–7 &amp; Tables 4, 6–10 · Conversational Dynamics, Latency, Delegation &amp; TTS</text>
+  <rect x="40.0" y="122.0" width="745.0" height="368.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">1. 全双工交互核心战绩：AAIndex 94.3 开源第一 &amp; FDB 三延迟唯一全 &lt;1s</text>
+  <line x1="58.0" y1="168.0" x2="767.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="621.4" y="134.0" width="145.6" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="694.2" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#0d9488">Fig. 6 · 实时对话硬指标</text>
+  <text x="64.0" y="188.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a">AAIndex 对话动力学（总分 94.3 &gt; GPT-Realtime 93.9）</text>
+  <text x="225.0" y="221.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#0f172a">停顿处理 Pause</text>
+  <rect x="236.0" y="209.0" width="210.0" height="17.0" rx="4" fill="#f1f5f9"/>
+  <rect x="236.0" y="209.0" width="193.2" height="17.0" rx="4" fill="#2563eb"/>
+  <text x="437.2" y="222.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#2563eb">92%</text>
+  <text x="225.0" y="257.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#0f172a">轮次接管 Turn-taking</text>
+  <rect x="236.0" y="245.0" width="210.0" height="17.0" rx="4" fill="#f1f5f9"/>
+  <rect x="236.0" y="245.0" width="203.7" height="17.0" rx="4" fill="#0d9488"/>
+  <text x="447.7" y="258.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#0d9488">97%</text>
+  <text x="225.0" y="293.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#0f172a">打断响应 Interruption</text>
+  <rect x="236.0" y="281.0" width="210.0" height="17.0" rx="4" fill="#f1f5f9"/>
+  <rect x="236.0" y="281.0" width="191.1" height="17.0" rx="4" fill="#7c3aed"/>
+  <text x="435.1" y="294.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#7c3aed">91%</text>
+  <text x="225.0" y="329.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#0f172a">实时附和 Backchannel</text>
+  <rect x="236.0" y="317.0" width="210.0" height="17.0" rx="4" fill="#f1f5f9"/>
+  <rect x="236.0" y="317.0" width="203.7" height="17.0" rx="4" fill="#0d9488"/>
+  <text x="447.7" y="330.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#0d9488">97%</text>
+  <rect x="500.0" y="182.0" width="260.0" height="168.0" rx="10" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.3"/>
+  <text x="630.0" y="206.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#115e59">FDB 延迟三联（唯一全 &lt; 1.0 s）</text>
+  <rect x="518.0" y="224.0" width="224.0" height="32.0" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1"/>
+  <text x="532.0" y="245.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#0f172a">轮次接管 Turn</text>
+  <text x="728.0" y="245.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.4" font-weight="700" fill="#115e59">0.73 s</text>
+  <rect x="518.0" y="264.0" width="224.0" height="32.0" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1"/>
+  <text x="532.0" y="285.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#0f172a">打断即停 Stop</text>
+  <text x="728.0" y="285.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.4" font-weight="700" fill="#115e59">0.60 s</text>
+  <rect x="518.0" y="304.0" width="224.0" height="32.0" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1"/>
+  <text x="532.0" y="325.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#0f172a">打断后回复 Reply</text>
+  <text x="728.0" y="325.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.4" font-weight="700" fill="#115e59">0.99 s</text>
+  <rect x="64.0" y="368.0" width="696.0" height="102.0" rx="10" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="84.0" y="392.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.0" font-weight="700" fill="#1e3a8a">自投机块扩散消融（Fig. 7）：不仅提速 2.63 TPF（省 62% 前向），而且各项能力反升！</text>
+  <rect x="84.0" y="406.0" width="158.0" height="50.0" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="163.0" y="424.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#475569">音频理解均分</text>
+  <text x="163.0" y="444.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#1e3a8a">69.22 -&gt; 73.61 (+4.39)</text>
+  <rect x="252.0" y="406.0" width="158.0" height="50.0" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="331.0" y="424.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#475569">AAIndex 动力学</text>
+  <text x="331.0" y="444.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#1e3a8a">91.40 -&gt; 94.30 (+2.90)</text>
+  <rect x="420.0" y="406.0" width="158.0" height="50.0" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="499.0" y="424.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#475569">FDB v3 委派</text>
+  <text x="499.0" y="444.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#1e3a8a">50.0% -&gt; 53.0% (+3.0%)</text>
+  <rect x="588.0" y="406.0" width="158.0" height="50.0" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="667.0" y="424.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#475569">单卡 H20-3e 吞吐</text>
+  <text x="667.0" y="444.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#1e3a8a">426.33 TPS (5.21x Step2)</text>
+  <rect x="40.0" y="508.0" width="745.0" height="362.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60.0" y="540.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">2. 通用音频与纯文本推理：1.3B 激活参数守住强基座底盘（Table 4）</text>
+  <line x1="58.0" y1="554.0" x2="767.0" y2="554.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="636.6" y="520.0" width="130.4" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="701.8" y="536.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#2563eb">对比 7B–9B Dense</text>
+  <rect x="64.0" y="568.0" width="13.0" height="11.0" rx="2.5" fill="#334155"/>
+  <text x="82.0" y="578.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">MiniCPM-o 4.5 (9B Dense)</text>
+  <rect x="275.0" y="568.0" width="13.0" height="11.0" rx="2.5" fill="#d97706"/>
+  <text x="293.0" y="578.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">AmphionLive (9B Duplex)</text>
+  <rect x="495.0" y="568.0" width="13.0" height="11.0" rx="2.5" fill="#0d9488"/>
+  <text x="513.0" y="578.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">LLaDA3.0-Live (7.9B/1.3B)</text>
+  <text x="215.0" y="620.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0f172a">MMAU (通用音频)</text>
+  <rect x="225.0" y="597.0" width="470.0" height="11.0" rx="2.5" fill="#f1f5f9"/>
+  <rect x="225.0" y="597.0" width="361.4" height="11.0" rx="2.5" fill="#334155"/>
+  <text x="592.4" y="607.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#334155">76.9</text>
+  <rect x="225.0" y="611.0" width="470.0" height="11.0" rx="2.5" fill="#f1f5f9"/>
+  <rect x="225.0" y="611.0" width="298.9" height="11.0" rx="2.5" fill="#d97706"/>
+  <text x="529.9" y="621.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#d97706">63.6</text>
+  <rect x="225.0" y="625.0" width="470.0" height="11.0" rx="2.5" fill="#f1f5f9"/>
+  <rect x="225.0" y="625.0" width="370.8" height="11.0" rx="2.5" fill="#0d9488"/>
+  <text x="601.8" y="635.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0d9488">78.9</text>
+  <text x="215.0" y="672.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0f172a">BBA (音频推理)</text>
+  <rect x="225.0" y="649.0" width="470.0" height="11.0" rx="2.5" fill="#f1f5f9"/>
+  <rect x="225.0" y="649.0" width="398.1" height="11.0" rx="2.5" fill="#334155"/>
+  <text x="629.1" y="659.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#334155">84.7</text>
+  <rect x="225.0" y="663.0" width="470.0" height="11.0" rx="2.5" fill="#f1f5f9"/>
+  <rect x="225.0" y="663.0" width="243.9" height="11.0" rx="2.5" fill="#d97706"/>
+  <text x="474.9" y="673.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#d97706">51.9</text>
+  <rect x="225.0" y="677.0" width="470.0" height="11.0" rx="2.5" fill="#f1f5f9"/>
+  <rect x="225.0" y="677.0" width="461.1" height="11.0" rx="2.5" fill="#0d9488"/>
+  <text x="692.1" y="687.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0d9488">98.1</text>
+  <text x="215.0" y="724.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0f172a">MATH-500 (数学)</text>
+  <rect x="225.0" y="701.0" width="470.0" height="11.0" rx="2.5" fill="#f1f5f9"/>
+  <rect x="225.0" y="701.0" width="373.2" height="11.0" rx="2.5" fill="#334155"/>
+  <text x="604.2" y="711.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#334155">79.4</text>
+  <rect x="225.0" y="715.0" width="470.0" height="11.0" rx="2.5" fill="#f1f5f9"/>
+  <rect x="225.0" y="715.0" width="309.3" height="11.0" rx="2.5" fill="#d97706"/>
+  <text x="540.3" y="725.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#d97706">65.8</text>
+  <rect x="225.0" y="729.0" width="470.0" height="11.0" rx="2.5" fill="#f1f5f9"/>
+  <rect x="225.0" y="729.0" width="375.1" height="11.0" rx="2.5" fill="#0d9488"/>
+  <text x="606.1" y="739.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0d9488">79.8</text>
+  <text x="215.0" y="776.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0f172a">HumanEval+ (代码)</text>
+  <rect x="225.0" y="753.0" width="470.0" height="11.0" rx="2.5" fill="#f1f5f9"/>
+  <rect x="225.0" y="753.0" width="172.0" height="11.0" rx="2.5" fill="#334155"/>
+  <text x="403.0" y="763.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#334155">36.6</text>
+  <rect x="225.0" y="767.0" width="470.0" height="11.0" rx="2.5" fill="#f1f5f9"/>
+  <rect x="225.0" y="767.0" width="292.3" height="11.0" rx="2.5" fill="#d97706"/>
+  <text x="523.3" y="777.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#d97706">62.2</text>
+  <rect x="225.0" y="781.0" width="470.0" height="11.0" rx="2.5" fill="#f1f5f9"/>
+  <rect x="225.0" y="781.0" width="343.9" height="11.0" rx="2.5" fill="#0d9488"/>
+  <text x="574.9" y="791.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0d9488">73.2</text>
+  <text x="215.0" y="828.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#0f172a">AIME-25 (竞赛数学)</text>
+  <rect x="225.0" y="805.0" width="470.0" height="11.0" rx="2.5" fill="#f1f5f9"/>
+  <rect x="225.0" y="805.0" width="83.9" height="11.0" rx="2.5" fill="#334155"/>
+  <text x="314.9" y="815.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#334155">17.9</text>
+  <rect x="225.0" y="819.0" width="470.0" height="11.0" rx="2.5" fill="#f1f5f9"/>
+  <rect x="225.0" y="819.0" width="76.1" height="11.0" rx="2.5" fill="#d97706"/>
+  <text x="307.1" y="829.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#d97706">16.2</text>
+  <rect x="225.0" y="833.0" width="470.0" height="11.0" rx="2.5" fill="#f1f5f9"/>
+  <rect x="225.0" y="833.0" width="156.7" height="11.0" rx="2.5" fill="#0d9488"/>
+  <text x="387.7" y="843.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0d9488">33.3</text>
+  <rect x="815.0" y="122.0" width="745.0" height="452.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="835.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">3. 异步任务委派（FDB v3 / τ-Voice）与流式 TTS 鲁棒性（Tables 6–10）</text>
+  <line x1="833.0" y1="168.0" x2="1542.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1446.0" y="134.0" width="96.0" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1494.0" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#7c3aed">长板极长，短板清晰</text>
+  <text x="840.0" y="188.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.0" font-weight="700" fill="#0f172a">A. 工具调用与多轮语音 Agent（Tables 9–10）</text>
+  <text x="1165.0" y="221.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="700" fill="#0f172a">FDB v3 工具选择 F1 (胜 GPT-Realtime 87.6%)</text>
+  <rect x="1175.0" y="209.0" width="295.0" height="16.0" rx="3" fill="#f1f5f9"/>
+  <rect x="1175.0" y="209.0" width="276.7" height="16.0" rx="3" fill="#0d9488"/>
+  <text x="1459.7" y="221.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0d9488">93.8%</text>
+  <text x="1165.0" y="254.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="700" fill="#0f172a">FDB v3 参数准确率 (弱于 GPT-Realtime 68.0%)</text>
+  <rect x="1175.0" y="242.0" width="295.0" height="16.0" rx="3" fill="#f1f5f9"/>
+  <rect x="1175.0" y="242.0" width="178.5" height="16.0" rx="3" fill="#d97706"/>
+  <text x="1361.5" y="254.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#d97706">60.5%</text>
+  <text x="1165.0" y="287.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="700" fill="#0f172a">FDB v3 端到端 Pass@1 (三后端一致)</text>
+  <rect x="1175.0" y="275.0" width="295.0" height="16.0" rx="3" fill="#f1f5f9"/>
+  <rect x="1175.0" y="275.0" width="156.3" height="16.0" rx="3" fill="#2563eb"/>
+  <text x="1339.3" y="287.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#2563eb">53.0%</text>
+  <text x="1165.0" y="320.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="700" fill="#0f172a">τ-Voice Airline (机票场景)</text>
+  <rect x="1175.0" y="308.0" width="295.0" height="16.0" rx="3" fill="#f1f5f9"/>
+  <rect x="1175.0" y="308.0" width="92.3" height="16.0" rx="3" fill="#2563eb"/>
+  <text x="1275.3" y="320.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#2563eb">31.3%</text>
+  <text x="1165.0" y="353.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="700" fill="#0f172a">τ-Voice Telecom (开源第 1)</text>
+  <rect x="1175.0" y="341.0" width="295.0" height="16.0" rx="3" fill="#f1f5f9"/>
+  <rect x="1175.0" y="341.0" width="81.4" height="16.0" rx="3" fill="#0d9488"/>
+  <text x="1264.4" y="353.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0d9488">27.6%</text>
+  <text x="1165.0" y="386.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="700" fill="#0f172a">τ-Voice Retail (显著短板 vs Amphion 21.1%)</text>
+  <rect x="1175.0" y="374.0" width="295.0" height="16.0" rx="3" fill="#f1f5f9"/>
+  <rect x="1175.0" y="374.0" width="15.9" height="16.0" rx="3" fill="#dc2626"/>
+  <text x="1198.9" y="386.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#dc2626">5.4%</text>
+  <line x1="840.0" y1="412.0" x2="1535.0" y2="412.0" stroke="#e2e8f0" stroke-width="1.3"/>
+  <text x="840.0" y="436.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.0" font-weight="700" fill="#0f172a">B. 流式语音合成 TTS 硬指标（Tables 6–7）：鲁棒性 CER 压至 1.67%！</text>
+  <rect x="840.0" y="450.0" width="342.0" height="46.0" rx="8" fill="#ccfbf1" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="854.0" y="469.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#115e59">Seed-TTS 错词率</text>
+  <text x="854.0" y="487.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="600" fill="#0f172a">1.10% CER / 1.56% WER</text>
+  <rect x="1194.0" y="450.0" width="342.0" height="46.0" rx="8" fill="#dcfce7" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1208.0" y="469.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#14532d">400 例极端鲁棒集</text>
+  <text x="1208.0" y="487.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="600" fill="#0f172a">1.67% (Qwen3 3.52 / GPT 5.31)</text>
+  <rect x="840.0" y="506.0" width="342.0" height="46.0" rx="8" fill="#dbeafe" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="854.0" y="525.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#1e3a8a">长音频 320s 一致性</text>
+  <text x="854.0" y="543.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="600" fill="#0f172a">ECAPA 0.896 | 0 断流卡顿</text>
+  <rect x="1194.0" y="506.0" width="342.0" height="46.0" rx="8" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1208.0" y="525.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#78350f">指令可控性 &amp; 方言</text>
+  <text x="1208.0" y="543.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="600" fill="#0f172a">音高/语速/情绪 100% | 方言 58.4%</text>
+  <rect x="815.0" y="592.0" width="745.0" height="278.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="835.0" y="624.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">4. 模型档案综合评估：开源全双工的新标杆与三大待补短板</text>
+  <line x1="833.0" y1="638.0" x2="1542.0" y2="638.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1446.0" y="604.0" width="96.0" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1494.0" y="620.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#d97706">客观选型指南</text>
+  <rect x="840.0" y="654.0" width="340.0" height="194.0" rx="9" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="856.0" y="680.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#115e59">强项（可直接落地场景）</text>
+  <text x="856.0" y="706.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• 超低延迟全双工语音客服与随身助手</text>
+  <text x="856.0" y="730.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• 1.3B 激活 + CUDA Graph 426 TPS</text>
+  <text x="856.0" y="754.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• 复杂符号/金额/中英混读播报 (1.67%)</text>
+  <text x="856.0" y="778.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• 非阻塞异步挂起后台重型 Agent 工具</text>
+  <text x="856.0" y="804.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#115e59">• Apache-2.0 全套权重+协议可商用</text>
+  <rect x="1196.0" y="654.0" width="340.0" height="194.0" rx="9" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="1212.0" y="680.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#7f1d1d">短板（工程上必须兜底）</text>
+  <text x="1212.0" y="706.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• 多步骤参数填槽弱（Arg Acc 60.5%）</text>
+  <text x="1212.0" y="730.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• 复杂零售策略遵循崩溃（Retail 5.4%）</text>
+  <text x="1212.0" y="754.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• 方言遵从率仍低（58.4%），需微调</text>
+  <text x="1212.0" y="778.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• 文本知识面略逊同级纯文本 (MMLU-Pro 50)</text>
+  <text x="1212.0" y="804.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#7f1d1d">• 缺高并发与量化退化官方实测数据</text>
+</svg>

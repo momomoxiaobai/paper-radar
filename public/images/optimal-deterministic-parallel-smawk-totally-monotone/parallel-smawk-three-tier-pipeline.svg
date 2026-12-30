@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Historical complexity frontier for parallel SMAWK and Ding 2026 three-tier deterministic optimal parallel algorithm">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="0.0" y="0.0" width="1600.0" height="900.0" fill="#f8fafc"/>
+  <rect x="40.0" y="22.0" width="1520.0" height="82.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40.0" y="22.0" width="8.0" height="82.0" rx="4" fill="#2563eb"/>
+  <text x="68.0" y="57.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0f172a">完全单调矩阵并行搜索 32 年破冰：确定性 O(N) 工作量与 O(log N) 跨度</text>
+  <text x="68.0" y="86.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">arXiv:2612.46010 · Theorems 1–3 &amp; Corollary 6.3 · Solving Raman &amp; Vishkin (SODA 1994) Open Problem</text>
+  <rect x="40.0" y="122.0" width="745.0" height="748.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">1. 39 年演进史：从串行 SMAWK 到确定性双最优并行算法</text>
+  <line x1="58.0" y1="168.0" x2="767.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="629.0" y="134.0" width="138.0" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="698.0" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#2563eb">攻克 SODA 1994 悬案</text>
+  <rect x="64.0" y="184.0" width="697.0" height="34.0" rx="6" fill="#334155"/>
+  <text x="80.0" y="206.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#fff">里程碑工作</text>
+  <text x="320.0" y="206.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#fff">模型/属性</text>
+  <text x="448.0" y="206.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#fff">工作量 Work</text>
+  <text x="565.0" y="206.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#fff">跨度 Span</text>
+  <text x="655.0" y="206.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#fff">状态</text>
+  <rect x="64.0" y="224.0" width="697.0" height="46.0" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="80.0" y="252.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#0f172a">1987 · Aggarwal et al. (SMAWK)</text>
+  <text x="320.0" y="252.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">串行</text>
+  <text x="448.0" y="252.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#0f172a">O(N)</text>
+  <text x="565.0" y="252.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#0f172a">O(N)</text>
+  <text x="655.0" y="252.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.4" font-weight="400" fill="#64748b">线性串行最优</text>
+  <rect x="64.0" y="278.0" width="697.0" height="46.0" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="80.0" y="306.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#0f172a">1990 · Atallah &amp; Kosaraju</text>
+  <text x="320.0" y="306.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">确定性 EREW</text>
+  <text x="448.0" y="306.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#0f172a">O(N log N)</text>
+  <text x="565.0" y="306.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#0f172a">O(log N)</text>
+  <text x="655.0" y="306.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.4" font-weight="400" fill="#64748b">工作量多 log 因子</text>
+  <rect x="64.0" y="332.0" width="697.0" height="46.0" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="80.0" y="360.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#0f172a">1991 · Aggarwal &amp; Park</text>
+  <text x="320.0" y="360.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">确定性 CREW</text>
+  <text x="448.0" y="360.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#0f172a">O(N log log N)</text>
+  <text x="565.0" y="360.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#0f172a">O(log^2 N)</text>
+  <text x="655.0" y="360.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.4" font-weight="400" fill="#64748b">非工作最优</text>
+  <rect x="64.0" y="386.0" width="697.0" height="46.0" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="80.0" y="414.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#0f172a">1994 · Raman &amp; Vishkin</text>
+  <text x="320.0" y="414.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">随机化 PRAM</text>
+  <text x="448.0" y="414.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#0f172a">O(N) 期望</text>
+  <text x="565.0" y="414.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#0f172a">O(log^2 N)</text>
+  <text x="655.0" y="414.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.4" font-weight="400" fill="#64748b">提出确定性公开难题</text>
+  <rect x="64.0" y="440.0" width="697.0" height="46.0" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="80.0" y="468.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#0f172a">2024 · Cordon (SPAA'24)</text>
+  <text x="320.0" y="468.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">并行 GLWS</text>
+  <text x="448.0" y="468.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#0f172a">O(n log n)</text>
+  <text x="565.0" y="468.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#0f172a">O(k log^2 n)</text>
+  <text x="655.0" y="468.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.4" font-weight="400" fill="#64748b">每层多双 log 因子</text>
+  <rect x="64.0" y="494.0" width="697.0" height="46.0" rx="7" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="80.0" y="522.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#115e59">2026 · Ding (本文 Thm 3)</text>
+  <text x="320.0" y="522.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">确定性 Fork-Join</text>
+  <text x="448.0" y="522.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#115e59">O(N) 严格</text>
+  <text x="565.0" y="522.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#1e3a8a">O(log N) 严格</text>
+  <text x="655.0" y="522.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.4" font-weight="700" fill="#115e59">双最优 (Prop 2.1)!</text>
+  <rect x="64.0" y="548.0" width="697.0" height="46.0" rx="7" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="80.0" y="576.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#115e59">2026 · Ding (Cor 6.3)</text>
+  <text x="320.0" y="576.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">确定性 CREW PRAM</text>
+  <text x="448.0" y="576.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#115e59">O(N) 严格</text>
+  <text x="565.0" y="576.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#1e3a8a">O(log^2 N) 时间</text>
+  <text x="655.0" y="576.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.4" font-weight="700" fill="#115e59">终结 32 年悬案!</text>
+  <rect x="64.0" y="622.0" width="697.0" height="152.0" rx="10" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="84.0" y="648.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="700" fill="#78350f">核心理论基石（Prop. 2.1, Prop. 3.2, Lemma 4.1）</text>
+  <text x="84.0" y="676.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#0f172a">• 下界匹配（Prop. 2.1）：任意全单调矩阵行最小算法必满足 Work = Omega(N) 且 Span = Omega(log N)。</text>
+  <text x="84.0" y="700.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#0f172a">• 隐式 BST 行走（Alg. 1 Separate）：对 b = 8H 列对做 &lt;=7 次查询/对，无需排序即找近似中位点 s。</text>
+  <text x="84.0" y="724.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#0f172a">• 弱逆序修剪（Lemma 4.1）：用 L 与 H 列表构造弱逆序对，每轮确定性砍掉 &gt;= m/128 列！</text>
+  <text x="84.0" y="748.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="600" fill="#78350f">• 轮数下界（Prop. 3.2）：确定性近似中位数定位本身存在 Omega(log R) 轮信息论下界。</text>
+  <rect x="64.0" y="790.0" width="697.0" height="62.0" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="79.0" y="811.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#1e3a8a">核心困难为何悬置 32 年？SMAWK 的 REDUCE 栈操作本质串行，而分治裁剪容易丢失 O(N) 线性总工作量</text>
+  <text x="79.0" y="829.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#1e3a8a">本文放弃随机采样，改用“隐式 BST 近似划分 + 双进度索引 + 几何分块递推”一次性打通确定性双最优。</text>
+  <rect x="815.0" y="122.0" width="745.0" height="748.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="835.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">2. 三层确定性算法流水线：如何把 O(log^2 N) 压至 O(log N)</text>
+  <line x1="833.0" y1="168.0" x2="1542.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1411.6" y="134.0" width="130.4" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1476.8" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#0d9488">零随机化 · 严格最坏情况界</text>
+  <rect x="840.0" y="186.0" width="695.0" height="198.0" rx="10" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="860.0" y="214.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#1e3a8a">Tier 1 · Separate + Prune + BasicSearch（Theorem 1）</text>
+  <rect x="860.0" y="226.0" width="655.0" height="28.0" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="874.0" y="245.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.4" font-weight="700" fill="#0f172a">Work = O(N)  |  Span = O(log^2 N)</text>
+  <text x="860.0" y="276.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• Alg 1 Separate：把 b=8H 列对沿隐式二叉搜索树下行（&lt;=7次查询/对），输出分离点 </text>
+  <text x="872.0" y="292.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="400" fill="#475569">s 与两列 H-列表 L, H。</text>
+  <text x="860.0" y="310.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• Alg 2–3 Prune / BasicSearch：结合 Lemma 4.1 弱逆序每轮删去 &gt;=</text>
+  <text x="872.0" y="326.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="400" fill="#475569">m/128 列，配 L^2 高度带状串行 SMAWK。</text>
+  <text x="860.0" y="344.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• 角色：充当高层次的线性工作量“底盘”，但单用它跨度仍停留在 O(log^2 N)。</text>
+  <line x1="1187.0" y1="384.0" x2="1187.0" y2="410.0" stroke="#334155" stroke-width="2.4" marker-end="url(#arr)"/>
+  <rect x="840.0" y="410.0" width="695.0" height="198.0" rx="10" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.4"/>
+  <text x="860.0" y="438.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#4c1d95">Tier 2 · 窄矩阵快速查询索引 Index（Theorem 2）</text>
+  <rect x="860.0" y="450.0" width="655.0" height="28.0" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="874.0" y="469.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.4" font-weight="700" fill="#0f172a">Build: O(m) Work, O(L) Span  |  Query: O(L) Work, O(log L) Span</text>
+  <text x="860.0" y="500.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• 适用对象：宽度受控子矩阵 m &lt;= L^alpha（其中 L = log N）。</text>
+  <text x="860.0" y="534.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• 双进度收缩：每步要么把候选行压低，要么把列宽确定性缩至 31/32，构造深度受限于 D = ceil(</text>
+  <text x="872.0" y="550.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="400" fill="#475569">sqrt(L))。</text>
+  <text x="860.0" y="568.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• 角色：把任意一行在子块内的最优点定位时间压到仅 O(log L) 跨度，消除内层 log N 乘法！</text>
+  <line x1="1187.0" y1="608.0" x2="1187.0" y2="634.0" stroke="#334155" stroke-width="2.4" marker-end="url(#arr)"/>
+  <rect x="840.0" y="634.0" width="695.0" height="198.0" rx="10" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.4"/>
+  <text x="860.0" y="662.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#115e59">Tier 3 · 分块边界合并 Boundaries + OptimalSearch（Theorem 3）</text>
+  <rect x="860.0" y="674.0" width="655.0" height="28.0" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1"/>
+  <text x="874.0" y="693.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.4" font-weight="700" fill="#0f172a">Work = O(N)  |  Span = O(log N)  [CREW PRAM: O(log^2 N)]</text>
+  <text x="860.0" y="724.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• 几何分块：以 B = L^6 列为基块，外层每次按 k = 2^ceil(p/3) 路归并，递归深度 </text>
+  <text x="872.0" y="740.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="400" fill="#475569">&lt;= 3*eta（常数级！）</text>
+  <text x="860.0" y="758.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• Alg 5 Boundaries：每层并行调用 Index 查询边界切分点，所有子问题工作量严格相加为</text>
+  <text x="872.0" y="774.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="400" fill="#475569"> O(t_0 L^6) = O(n)。</text>
+  <text x="860.0" y="792.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="400" fill="#0f172a">• 跨度收敛：每层耗费 O(log k * log L) 几何级数求和，总跨度精准压到 O(L) = O(</text>
+  <text x="872.0" y="808.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="400" fill="#475569">log N)！</text>
+</svg>

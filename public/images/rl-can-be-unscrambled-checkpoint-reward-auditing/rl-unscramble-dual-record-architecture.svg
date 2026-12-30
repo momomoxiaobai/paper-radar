@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Dual-record auditing mechanism across input embedding, output matrix, LoRA adapters, forward lift, and optimizer boundary test on 8B math">
+  <defs>
+    <marker id="arr_p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0.0" y="0.0" width="1600.0" height="900.0" fill="#f8fafc"/>
+  <rect x="40.0" y="22.0" width="1520.0" height="82.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40.0" y="22.0" width="8.0" height="82.0" rx="4" fill="#7c3aed"/>
+  <text x="68.0" y="57.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0f172a">RL 权重解混的双重记录机制与优化器边界：25 kB 一比特摘要对抗 120B 伪造日志</text>
+  <text x="68.0" y="86.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">arXiv:2612.45376 · Figs. 3–4, 20–21, Eqs. (1)–(3) &amp; App. A · Reading Training Rewards &amp; Missing Steps from Weights</text>
+  <rect x="40.0" y="122.0" width="745.0" height="748.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">1. 训练记录的四条物理读取通道（Eqs. 1–3, §3–7, App. A）</text>
+  <line x1="58.0" y1="168.0" x2="767.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="613.8" y="134.0" width="153.2" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="690.4" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#7c3aed">免 GPU 静态审计 + 单次前向</text>
+  <rect x="64.0" y="184.0" width="697.0" height="148.0" rx="10" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.3"/>
+  <text x="84.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#115e59">通道 A：输入嵌入表 Input Embedding（单向成员时钟，仅全参未绑定）</text>
+  <rect x="84.0" y="224.0" width="657.0" height="36.0" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1"/>
+  <text x="98.0" y="247.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">词 v 行移动 &lt;=&gt; 必有含 v 的样本进入更新（510万行测试 0 误报！）</text>
+  <text x="84.0" y="286.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">利用 Adam 动量尾流 phi_i = beta1^k 推算步数：435/449 隐藏步精确到单</text>
+  <text x="84.0" y="308.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">步，揪出缺失的 Step 50。</text>
+  <rect x="64.0" y="348.0" width="697.0" height="148.0" rx="10" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="84.0" y="376.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#1e3a8a">通道 B：输出矩阵 lm_head（岭回归线性解混，免运行模型）</text>
+  <rect x="84.0" y="388.0" width="657.0" height="36.0" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="98.0" y="411.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">(Delta U u)_v ~= gamma_v * sum_i phi_i (b_i + g) c_iv，其中 c_iv = sum (1 - p_it(v))</text>
+  <text x="84.0" y="450.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">2.5万–3.2万方程解 8 千条回复优势 b_i；压缩成每词 2 bit（38 kB/ckpt，</text>
+  <text x="84.0" y="472.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">1-bit 19–25 kB）几无损！</text>
+  <rect x="64.0" y="512.0" width="697.0" height="148.0" rx="10" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.3"/>
+  <text x="84.0" y="540.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#4c1d95">通道 C：普通 LoRA 末层残差写入矩阵（冻结词表时启用）</text>
+  <rect x="84.0" y="552.0" width="657.0" height="36.0" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="98.0" y="575.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">Delta B ~= sum_i v_i z_i^T，通过末 10–20 层写入残差流的方向间接投影回复奖励</text>
+  <text x="84.0" y="614.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">每步存 ckpt 时准确度达 95.6%–99.9%；390 步长跑加 1 个中点 ckpt 可将</text>
+  <text x="84.0" y="636.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">检出率从 146 救至 197/200。</text>
+  <rect x="64.0" y="676.0" width="697.0" height="148.0" rx="10" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.3"/>
+  <text x="84.0" y="704.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#78350f">通道 D：单次前向重打分 Lift 与 Ville 超鞅检验（需运行模型）</text>
+  <rect x="84.0" y="716.0" width="657.0" height="36.0" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1"/>
+  <text x="98.0" y="739.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">统计量 lift = sum(p'/p - 1) / sqrt(sum(p'/p - 1)^2)；未训练回复连乘 &gt;= 100 概率严格 &lt;= 1%</text>
+  <text x="84.0" y="778.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">Coding-32B 排序准确率 99.6%（10步内）/ 95%（97步后）；无视 LoRA 或</text>
+  <text x="84.0" y="800.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">权重绑定限制。</text>
+  <rect x="815.0" y="122.0" width="745.0" height="748.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="835.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">2. 现代训练栈边界：Pure Muon 击穿与中点检查点救援（Fig. 21）</text>
+  <line x1="833.0" y1="168.0" x2="1542.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1320.4" y="134.0" width="221.6" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1431.2" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#2563eb">Qwen3-8B GSM8K &amp; Tests-32B</text>
+  <text x="840.0" y="190.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">A. 同日志全参 8B 数学测试：12 个惩罚声明的准确判别（bf16 完整权重 vs 19 kB 一比特摘要）</text>
+  <text x="1078.0" y="226.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">AdamW (4模型, 48声明)</text>
+  <rect x="1090.0" y="212.0" width="340.0" height="20.0" rx="4" fill="#f1f5f9"/>
+  <rect x="1090.0" y="212.0" width="340.0" height="20.0" rx="4" fill="#0d9488"/>
+  <circle cx="1430.0" cy="222.0" r="5.5" fill="#0f172a" stroke="#fff" stroke-width="1.4"/>
+  <text x="1440.0" y="226.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#0d9488">48/48</text>
+  <text x="1078.0" y="268.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">Hybrid Muon + AdamW词表</text>
+  <rect x="1090.0" y="254.0" width="340.0" height="20.0" rx="4" fill="#f1f5f9"/>
+  <rect x="1090.0" y="254.0" width="340.0" height="20.0" rx="4" fill="#0d9488"/>
+  <circle cx="1430.0" cy="264.0" r="5.5" fill="#0f172a" stroke="#fff" stroke-width="1.4"/>
+  <text x="1440.0" y="268.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#0d9488">24/24</text>
+  <text x="1078.0" y="310.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">EMA 权重平均 (0.90)</text>
+  <rect x="1090.0" y="296.0" width="340.0" height="20.0" rx="4" fill="#f1f5f9"/>
+  <rect x="1090.0" y="296.0" width="340.0" height="20.0" rx="4" fill="#0d9488"/>
+  <circle cx="1430.0" cy="306.0" r="5.5" fill="#0f172a" stroke="#fff" stroke-width="1.4"/>
+  <text x="1440.0" y="310.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#0d9488">24/24</text>
+  <text x="1078.0" y="352.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">KL惩罚 + 2-epoch PPO</text>
+  <rect x="1090.0" y="338.0" width="340.0" height="20.0" rx="4" fill="#f1f5f9"/>
+  <rect x="1090.0" y="338.0" width="325.8" height="20.0" rx="4" fill="#2563eb"/>
+  <circle cx="1430.0" cy="348.0" r="5.5" fill="#0f172a" stroke="#fff" stroke-width="1.4"/>
+  <text x="1440.0" y="352.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#2563eb">23/24 (1b:24/24)</text>
+  <text x="1078.0" y="394.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">Pure Muon 直改 lm_head</text>
+  <rect x="1090.0" y="380.0" width="340.0" height="20.0" rx="4" fill="#f1f5f9"/>
+  <rect x="1090.0" y="380.0" width="212.5" height="20.0" rx="4" fill="#dc2626"/>
+  <circle cx="1330.8" cy="390.0" r="5.5" fill="#0f172a" stroke="#fff" stroke-width="1.4"/>
+  <text x="1440.0" y="394.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#dc2626">15/24 (1b:17/24)</text>
+  <text x="1078.0" y="436.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">PPO 失稳 (KL 炸至 23.6)</text>
+  <rect x="1090.0" y="422.0" width="340.0" height="20.0" rx="4" fill="#f1f5f9"/>
+  <rect x="1090.0" y="422.0" width="141.7" height="20.0" rx="4" fill="#dc2626"/>
+  <circle cx="1231.7" cy="432.0" r="5.5" fill="#0f172a" stroke="#fff" stroke-width="1.4"/>
+  <text x="1440.0" y="436.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#dc2626">5/12</text>
+  <rect x="840.0" y="466.0" width="695.0" height="68.0" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.1"/>
+  <text x="855.0" y="487.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#7f1d1d">为什么只有 Pure Muon 直改 lm_head 会失效？</text>
+  <text x="855.0" y="505.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#7f1d1d">Newton-Schulz 正交化拍平奇异值（sigma_1/sigma_5=1.06）破坏轴 u；输入嵌入 0/145,522 仍零误报！</text>
+  <text x="840.0" y="566.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#0f172a">B. 普通 LoRA 长跑（Tests-32B, 390步）引入 1 个中点检查点（Step 200）的救援效果</text>
+  <rect x="840.0" y="580.0" width="13.0" height="11.0" rx="2.5" fill="#d97706"/>
+  <text x="858.0" y="590.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">仅首尾检查点 (0 -&gt; 390)</text>
+  <rect x="1080.0" y="580.0" width="13.0" height="11.0" rx="2.5" fill="#0d9488"/>
+  <text x="1098.0" y="590.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#475569">双窗口 (0 -&gt; 200 -&gt; 390, z&gt;3.205)</text>
+  <text x="1045.0" y="625.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">全步伪造 (200份)</text>
+  <rect x="1058.0" y="609.0" width="380.0" height="13.0" rx="3" fill="#f1f5f9"/>
+  <rect x="1058.0" y="609.0" width="277.4" height="13.0" rx="3" fill="#d97706"/>
+  <text x="1341.4" y="619.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#78350f">146/200</text>
+  <rect x="1058.0" y="625.0" width="380.0" height="13.0" rx="3" fill="#f1f5f9"/>
+  <rect x="1058.0" y="625.0" width="374.3" height="13.0" rx="3" fill="#0d9488"/>
+  <text x="1438.3" y="635.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#115e59">197/200</text>
+  <text x="1045.0" y="669.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">半步伪造 (200份)</text>
+  <rect x="1058.0" y="653.0" width="380.0" height="13.0" rx="3" fill="#f1f5f9"/>
+  <rect x="1058.0" y="653.0" width="106.4" height="13.0" rx="3" fill="#d97706"/>
+  <text x="1170.4" y="663.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#78350f">56/200</text>
+  <rect x="1058.0" y="669.0" width="380.0" height="13.0" rx="3" fill="#f1f5f9"/>
+  <rect x="1058.0" y="669.0" width="267.9" height="13.0" rx="3" fill="#0d9488"/>
+  <text x="1331.9" y="679.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#115e59">141/200</text>
+  <text x="1045.0" y="713.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">仅凭假日志校准 (40份)</text>
+  <rect x="1058.0" y="697.0" width="380.0" height="13.0" rx="3" fill="#f1f5f9"/>
+  <rect x="1058.0" y="697.0" width="218.5" height="13.0" rx="3" fill="#d97706"/>
+  <text x="1282.5" y="707.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#78350f">23/40</text>
+  <rect x="1058.0" y="713.0" width="380.0" height="13.0" rx="3" fill="#f1f5f9"/>
+  <rect x="1058.0" y="713.0" width="361.0" height="13.0" rx="3" fill="#0d9488"/>
+  <text x="1425.0" y="723.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#115e59">38/40</text>
+  <text x="1045.0" y="757.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Step-250 安慰剂对照</text>
+  <rect x="1058.0" y="741.0" width="380.0" height="13.0" rx="3" fill="#f1f5f9"/>
+  <rect x="1058.0" y="757.0" width="380.0" height="13.0" rx="3" fill="#f1f5f9"/>
+  <rect x="1058.0" y="757.0" width="4.0" height="13.0" rx="3" fill="#0d9488"/>
+  <text x="1068.0" y="767.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#115e59">1/200</text>
+  <rect x="840.0" y="792.0" width="695.0" height="58.0" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="855.0" y="813.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#1e3a8a">后半程梯度放大会让 Adam 压低后期信号 4 倍（Step 225 仅剩 Step 75 的 1/4）</text>
+  <text x="855.0" y="831.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#1e3a8a">只需在训练中点多留 1 份检查点（或 640 B/步 LoRA 符号摘要），即可将普通 LoRA 检出率拉回 98.5%。</text>
+</svg>

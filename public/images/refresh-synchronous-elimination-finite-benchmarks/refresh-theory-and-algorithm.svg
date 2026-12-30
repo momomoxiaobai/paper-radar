@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="REFRESH winning cone geometry, Theorem 2 joint vs pairwise optimality, Algorithm 1 betting architecture, and Table 4 ablation breakdown">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="0.0" y="0.0" width="1600.0" height="900.0" fill="#f8fafc"/>
+  <rect x="40.0" y="22.0" width="1520.0" height="82.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40.0" y="22.0" width="8.0" height="82.0" rx="4" fill="#2563eb"/>
+  <text x="68.0" y="57.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0f172a">REFRESH 理论几何与算法架构：有限总体鞅淘汰、多对手协同与增益拆解</text>
+  <text x="68.0" y="86.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">arXiv:2612.46254 · Theorems 1–2, Lemma 1, Algorithm 1 &amp; Table 4 · Optimal Synchronous Elimination on Finite Benchmarks</text>
+  <rect x="40.0" y="122.0" width="745.0" height="748.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">1. 渐近最优理论：Mahalanobis 投影与双对手协同（Thms 1–2）</text>
+  <line x1="58.0" y1="168.0" x2="767.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="583.4" y="134.0" width="183.6" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="675.2" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#2563eb">精确界 f_i = 1/(1+d_i^2)</text>
+  <rect x="64.0" y="184.0" width="697.0" height="250.0" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <path d="M 260,390 L 420,210 L 670,210 L 670,390 Z" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.4" fill-opacity="0.65"/>
+  <text x="555.0" y="240.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a">获胜锥 W_i = {z : z_i &gt;= z_j}</text>
+  <circle cx="155.0" cy="345.0" r="7.0" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+  <text x="155.0" y="372.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#115e59">真实均值差 g</text>
+  <circle cx="325.0" cy="317.0" r="7.0" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+  <line x1="162.0" y1="343.0" x2="318.0" y2="319.0" stroke="#2563eb" stroke-width="2.8" marker-end="url(#arr)"/>
+  <text x="240.0" y="312.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#1e3a8a">多对手联合距离 d_i</text>
+  <line x1="235.0" y1="210.0" x2="345.0" y2="415.0" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="230.0" y="224.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#78350f">单对手半空间 H_{i,b}</text>
+  <circle cx="272.0" cy="279.0" r="6.0" fill="#d97706" stroke="#fff" stroke-width="1.5"/>
+  <line x1="160.0" y1="339.0" x2="266.0" y2="283.0" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <text x="192.0" y="282.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#78350f">成对距离 c_i &lt;= d_i</text>
+  <rect x="445.0" y="268.0" width="298.0" height="146.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="460.0" y="292.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">Theorem 1 &amp; 2 三大反直觉结论：</text>
+  <text x="460.0" y="316.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e3a8a">• 最优抽样比：f_i = 1 / (1 + d_i^2)</text>
+  <text x="460.0" y="340.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#475569">• Lemma 1：每个支撑对手满足 d_j &lt; d_i</text>
+  <text x="460.0" y="360.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="600" fill="#115e59">  =&gt; f_j &gt; f_i，在淘汰 i 前必定仍存活！</text>
+  <text x="460.0" y="384.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="600" fill="#7f1d1d">• 关键限制：f_b = p_b（联合比较永不减少</text>
+  <text x="460.0" y="404.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#475569">  总轮次，只在互补题面上提早踢掉弱模型）</text>
+  <text x="64.0" y="466.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Algorithm 1 (REFRESH) 双账户有限总体鞅博弈架构</text>
+  <rect x="64.0" y="482.0" width="697.0" height="66.0" rx="9" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="84.0" y="508.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#115e59">① 有限总体校正分差</text>
+  <text x="84.0" y="531.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#0f172a">Y_ij = D_ij + (S_j - S_i)/r，利用已查均值收紧无放回方差</text>
+  <line x1="412.0" y1="548.0" x2="412.0" y2="564.0" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="64.0" y="564.0" width="697.0" height="66.0" rx="9" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="84.0" y="590.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#1e3a8a">② 双轨资金池（90% + 10%）</text>
+  <text x="84.0" y="613.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#0f172a">90% 均分 7 个固定档位领跑者账户 (0.01..0.8)；10% 倍增点非负岭回归联合账户</text>
+  <line x1="412.0" y1="630.0" x2="412.0" y2="646.0" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="64.0" y="646.0" width="697.0" height="66.0" rx="9" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="84.0" y="672.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#4c1d95">③ 零 K 惩罚 Ville 停止线</text>
+  <text x="84.0" y="695.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#0f172a">只对唯一真冠军 i* 施加非负超鞅界 E[W_i*] &lt;= 1 =&gt; 淘汰阈值固定 1/alpha（无需 K 因子！）</text>
+  <rect x="64.0" y="744.0" width="697.0" height="108.0" rx="8" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="79.0" y="765.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#115e59">为什么 REFRESH 比带 K 联合界方法省出大量预算？（Lemma 2）</text>
+  <text x="79.0" y="783.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#115e59">竞争淘汰只要保证“真冠军不被误踢”即满足 P(错误) &lt;= alpha，而真冠军只有 1 个！因此每个候选者直接用 1/alpha（如 20）即可。</text>
+  <rect x="815.0" y="122.0" width="745.0" height="748.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="835.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">2. 实证消融真相：省下的查询预算究竟来自哪里？（Table 4）</text>
+  <line x1="833.0" y1="168.0" x2="1542.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1426.8" y="134.0" width="115.2" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1484.4" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#d97706">公开库 vs 互补合成组</text>
+  <text x="840.0" y="192.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#475569">在 464 张公开评测表（14,848 次运行）中，三大机制各自贡献的查询节省（百分点 pp）</text>
+  <rect x="840.0" y="216.0" width="695.0" height="122.0" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="858.0" y="240.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">① 有限总体校正 (W/O-FPC -&gt; REFRESH)</text>
+  <text x="892.0" y="263.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#475569">A-R</text>
+  <rect x="904.0" y="252.0" width="480.0" height="14.0" rx="3" fill="#e2e8f0"/>
+  <rect x="904.0" y="252.0" width="186.0" height="14.0" rx="3" fill="#2563eb"/>
+  <text x="1098.0" y="263.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#2563eb">-6.20 pp</text>
+  <text x="892.0" y="283.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#475569">A-N</text>
+  <rect x="904.0" y="272.0" width="480.0" height="14.0" rx="3" fill="#e2e8f0"/>
+  <rect x="904.0" y="272.0" width="411.0" height="14.0" rx="3" fill="#2563eb"/>
+  <text x="1323.0" y="283.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#2563eb">-13.70 pp</text>
+  <text x="892.0" y="303.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#475569">B-R</text>
+  <rect x="904.0" y="292.0" width="480.0" height="14.0" rx="3" fill="#e2e8f0"/>
+  <rect x="904.0" y="292.0" width="173.7" height="14.0" rx="3" fill="#2563eb"/>
+  <text x="1085.7" y="303.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#2563eb">-5.79 pp</text>
+  <text x="892.0" y="323.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#475569">B-N</text>
+  <rect x="904.0" y="312.0" width="480.0" height="14.0" rx="3" fill="#e2e8f0"/>
+  <rect x="904.0" y="312.0" width="430.2" height="14.0" rx="3" fill="#2563eb"/>
+  <text x="1342.2" y="323.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#2563eb">-14.34 pp</text>
+  <rect x="840.0" y="354.0" width="695.0" height="122.0" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="858.0" y="378.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">② 去掉 K 联合界 (K-SPLIT -&gt; REFRESH)</text>
+  <text x="892.0" y="401.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#475569">A-R</text>
+  <rect x="904.0" y="390.0" width="480.0" height="14.0" rx="3" fill="#e2e8f0"/>
+  <rect x="904.0" y="390.0" width="129.3" height="14.0" rx="3" fill="#0d9488"/>
+  <text x="1041.3" y="401.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0d9488">-4.31 pp</text>
+  <text x="892.0" y="421.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#475569">A-N</text>
+  <rect x="904.0" y="410.0" width="480.0" height="14.0" rx="3" fill="#e2e8f0"/>
+  <rect x="904.0" y="410.0" width="186.9" height="14.0" rx="3" fill="#0d9488"/>
+  <text x="1098.9" y="421.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0d9488">-6.23 pp</text>
+  <text x="892.0" y="441.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#475569">B-R</text>
+  <rect x="904.0" y="430.0" width="480.0" height="14.0" rx="3" fill="#e2e8f0"/>
+  <rect x="904.0" y="430.0" width="133.8" height="14.0" rx="3" fill="#0d9488"/>
+  <text x="1045.8" y="441.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0d9488">-4.46 pp</text>
+  <text x="892.0" y="461.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#475569">B-N</text>
+  <rect x="904.0" y="450.0" width="480.0" height="14.0" rx="3" fill="#e2e8f0"/>
+  <rect x="904.0" y="450.0" width="205.8" height="14.0" rx="3" fill="#0d9488"/>
+  <text x="1117.8" y="461.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0d9488">-6.86 pp</text>
+  <rect x="840.0" y="492.0" width="695.0" height="122.0" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="858.0" y="516.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="700" fill="#0f172a">③ 多对手联合 vs 单领跑 (ONEREFRESH -&gt; REFRESH)</text>
+  <text x="892.0" y="539.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#475569">A-R</text>
+  <rect x="904.0" y="528.0" width="480.0" height="14.0" rx="3" fill="#e2e8f0"/>
+  <rect x="904.0" y="528.0" width="4.0" height="14.0" rx="3" fill="#d97706"/>
+  <text x="916.0" y="539.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#d97706">-0.07 pp</text>
+  <text x="892.0" y="559.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#475569">A-N</text>
+  <rect x="904.0" y="548.0" width="480.0" height="14.0" rx="3" fill="#e2e8f0"/>
+  <rect x="904.0" y="548.0" width="6.3" height="14.0" rx="3" fill="#d97706"/>
+  <text x="918.3" y="559.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#d97706">-0.21 pp</text>
+  <text x="892.0" y="579.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#475569">B-R</text>
+  <rect x="904.0" y="568.0" width="480.0" height="14.0" rx="3" fill="#e2e8f0"/>
+  <rect x="904.0" y="568.0" width="4.0" height="14.0" rx="3" fill="#d97706"/>
+  <text x="916.0" y="579.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#d97706">-0.05 pp</text>
+  <text x="892.0" y="599.0" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#475569">B-N</text>
+  <rect x="904.0" y="588.0" width="480.0" height="14.0" rx="3" fill="#e2e8f0"/>
+  <rect x="904.0" y="588.0" width="6.9" height="14.0" rx="3" fill="#d97706"/>
+  <text x="918.9" y="599.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#d97706">-0.23 pp</text>
+  <rect x="840.0" y="638.0" width="695.0" height="146.0" rx="10" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="858.0" y="664.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.6" font-weight="700" fill="#78350f">关键边界：多对手联合比较何时才真正发威？（§4.2 &amp; Table 11）</text>
+  <text x="858.0" y="690.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">• 常规公开榜单（强弱高度正相关）：联合仅省 0.05–0.23 pp（胜 307 / 平 54 / 负 103）。</text>
+  <text x="858.0" y="714.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#0f172a">• 筛选后的高互补公开子集（alpha=0.01）：BBH -1.64 pp、MMLU -1.40 pp、MMLU-Pro -1.31 pp。</text>
+  <text x="858.0" y="738.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#7f1d1d">• 互补 8 模型合成题表（2 位弱模型各自只被两位领跑者合围）：60.84% -&gt; 50.19%（-10.66 pp）！</text>
+  <text x="858.0" y="762.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#78350f">• 工程结论：无放回有限总体校正 + 去掉 K 因子是普适主角；联合账户是低成本（10%资金）保险。</text>
+  <rect x="840.0" y="798.0" width="695.0" height="54.0" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.1"/>
+  <text x="855.0" y="819.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#14532d">极致轻量：整套 REFRESH 算法在 12 模型上单次运行 CPU 仅耗时 0.08–0.68 毫秒</text>
+  <text x="855.0" y="837.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#14532d">与大语言模型单题推理耗时相比几乎为零，可直接作为任意离线评测 Harness 的调度核心。</text>
+</svg>

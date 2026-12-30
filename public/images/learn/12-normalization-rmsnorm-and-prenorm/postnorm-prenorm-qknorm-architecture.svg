@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Post-Norm 与 Pre-RMSNorm 残差流对比以及 QK-Norm 抑制注意力熵坍塌示意图">
+  <defs>
+    <marker id="arr_s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/></marker>
+    <marker id="arr_g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#16a34a"/></marker>
+    <marker id="arr_r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr_p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0.0" y="0.0" width="1600.0" height="900.0" fill="#f8fafc"/>
+  <rect x="40.0" y="22.0" width="1520.0" height="82.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40.0" y="22.0" width="8.0" height="82.0" rx="4" fill="#7c3aed"/>
+  <text x="68.0" y="57.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0f172a">放哪儿比长啥样更关键：Post-Norm vs Pre-RMSNorm 与 QK-Norm 防炸机制</text>
+  <text x="68.0" y="86.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.2" font-weight="400" fill="#475569">左：Post-Norm 把归一化卡在主干高速路上导致难训，Pre-Norm 腾出无损“梯度直通车”；右：现代大模型标配 QK-Norm 驯服注意力尖峰</text>
+  <rect x="40.0" y="122.0" width="750.0" height="738.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">一、位置决定生死：Post-Norm（旧）vs Pre-RMSNorm（现代标配）</text>
+  <line x1="58.0" y1="168.0" x2="772.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="641.6" y="134.0" width="130.4" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="706.8" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#2563eb">Transformer 拓扑</text>
+  <rect x="62.0" y="184.0" width="340.0" height="526.0" rx="10" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="232.0" y="212.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#7f1d1d">Post-Norm（2017 原版 / BERT）</text>
+  <text x="232.0" y="232.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#0f172a">y = Norm( x + SubLayer(x) )</text>
+  <rect x="172.0" y="626.0" width="120.0" height="38.0" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="232.0" y="650.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">输入 x_l</text>
+  <path d="M 232 626 L 232 590 L 146 590 L 146 544" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arr_s)"/>
+  <rect x="86.0" y="474.0" width="120.0" height="62.0" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="146.0" y="502.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">Attention</text>
+  <text x="146.0" y="522.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#475569">或 SwiGLU</text>
+  <path d="M 146 474 L 146 436 L 204 436" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arr_s)"/>
+  <path d="M 232 626 L 232 590 L 312 590 L 312 436 L 260 436" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arr_s)"/>
+  <text x="324.0" y="514.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#475569">残差</text>
+  <circle cx="232.0" cy="436.0" r="22.0" fill="#ffffff" stroke="#334155" stroke-width="2.0"/>
+  <text x="232.0" y="443.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0f172a">+</text>
+  <line x1="232.0" y1="414.0" x2="232.0" y2="378.0" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr_r)"/>
+  <rect x="132.0" y="322.0" width="200.0" height="50.0" rx="8" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+  <text x="232.0" y="344.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">LayerNorm 关卡！</text>
+  <text x="232.0" y="362.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#fee2e2">卡在主干高速路正中央</text>
+  <line x1="232.0" y1="322.0" x2="232.0" y2="290.0" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr_r)"/>
+  <rect x="172.0" y="250.0" width="120.0" height="34.0" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="232.0" y="272.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">输出 x_{l+1}</text>
+  <text x="232.0" y="686.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="700" fill="#7f1d1d">每过 1 层主干都要被缩放一次，</text>
+  <text x="232.0" y="703.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="400" fill="#7f1d1d">深层极易梯度爆/失，离了精细 Warmup 就训崩！</text>
+  <rect x="426.0" y="184.0" width="340.0" height="526.0" rx="10" fill="#dcfce7" stroke="#86efac" stroke-width="1.2"/>
+  <text x="596.0" y="212.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#14532d">Pre-RMSNorm（Llama / Qwen 标配）</text>
+  <text x="596.0" y="232.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#0f172a">y = x + SubLayer( RMSNorm(x) )</text>
+  <rect x="536.0" y="626.0" width="120.0" height="38.0" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="596.0" y="650.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">输入 x_l</text>
+  <path d="M 596 626 L 596 594 L 690 594 L 690 326 L 624 326" fill="none" stroke="#16a34a" stroke-width="4.0" marker-end="url(#arr_g)"/>
+  <text x="704.0" y="456.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#14532d">无损</text>
+  <text x="704.0" y="474.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#14532d">梯度</text>
+  <text x="704.0" y="492.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#14532d">高速!</text>
+  <path d="M 596 626 L 596 594 L 516 594 L 516 562" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arr_s)"/>
+  <rect x="448.0" y="514.0" width="136.0" height="42.0" rx="8" fill="#0d9488" stroke="#115e59" stroke-width="1.4"/>
+  <text x="516.0" y="540.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff">RMSNorm（支路）</text>
+  <line x1="516.0" y1="514.0" x2="516.0" y2="474.0" stroke="#334155" stroke-width="1.8" marker-end="url(#arr_s)"/>
+  <rect x="456.0" y="408.0" width="120.0" height="60.0" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="516.0" y="434.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">Attention</text>
+  <text x="516.0" y="454.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#475569">或 SwiGLU</text>
+  <path d="M 516 408 L 516 326 L 568 326" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arr_s)"/>
+  <circle cx="596.0" cy="326.0" r="22.0" fill="#ffffff" stroke="#16a34a" stroke-width="2.4"/>
+  <text x="596.0" y="333.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#14532d">+</text>
+  <line x1="596.0" y1="304.0" x2="596.0" y2="286.0" stroke="#16a34a" stroke-width="3.2" marker-end="url(#arr_g)"/>
+  <rect x="536.0" y="250.0" width="120.0" height="34.0" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="596.0" y="272.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#14532d">输出 x_{l+1}</text>
+  <text x="596.0" y="686.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="700" fill="#14532d">主干高速路全程无障碍（导数直通 1），</text>
+  <text x="596.0" y="703.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="400" fill="#14532d">80 层千亿模型也能稳稳开训（仅末尾补 1 层 Final Norm）!</text>
+  <rect x="62.0" y="728.0" width="704.0" height="112.0" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="77.0" y="749.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#1e3a8a">为什么 Pre-Norm 偶尔也被称为“带点小代价的稳定器”？</text>
+  <text x="77.0" y="767.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#1e3a8a">Pre-Norm 极其好训，但主干向量会随层数变深越加越大，深层支路相对变“温柔”（所以 Gemma-2 等模型开始探索双侧 Norm）。</text>
+  <text x="77.0" y="818.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">记住：Pre-RMSNorm 仍是今天 95% 开源大模型的绝对基石——它把深层训练从“玄学炼丹”变成了“稳健工程”。</text>
+  <rect x="810.0" y="122.0" width="750.0" height="738.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="830.0" y="154.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">二、2025–2026 大模型新标配：QK-Norm 怎么掐灭“注意力爆炸”？</text>
+  <line x1="828.0" y1="168.0" x2="1542.0" y2="168.0" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="1373.6" y="134.0" width="168.4" height="24.0" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1457.8" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="600" fill="#7c3aed">Qwen3 / Gemma / ViT</text>
+  <rect x="832.0" y="184.0" width="706.0" height="224.0" rx="10" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="852.0" y="212.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#7f1d1d">痛点：哪怕用了 Pre-RMSNorm，为什么千亿模型训到一半还是会突然 Loss Spike（炸炉）？</text>
+  <rect x="852.0" y="236.0" width="140.0" height="72.0" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="922.0" y="264.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">归一化后输入</text>
+  <text x="922.0" y="288.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#475569">||x|| ≈ 1</text>
+  <line x1="992.0" y1="272.0" x2="1018.0" y2="272.0" stroke="#dc2626" stroke-width="2.0" marker-end="url(#arr_r)"/>
+  <rect x="1022.0" y="236.0" width="152.0" height="72.0" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1098.0" y="264.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">乘投影 W_Q, W_K</text>
+  <text x="1098.0" y="288.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#475569">权重慢慢变大!</text>
+  <line x1="1174.0" y1="272.0" x2="1200.0" y2="272.0" stroke="#dc2626" stroke-width="2.0" marker-end="url(#arr_r)"/>
+  <rect x="1204.0" y="236.0" width="152.0" height="72.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="1280.0" y="264.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">点积 Q·Kᵀ / √d</text>
+  <text x="1280.0" y="288.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#7f1d1d">分数飙到 +80!</text>
+  <line x1="1356.0" y1="272.0" x2="1382.0" y2="272.0" stroke="#dc2626" stroke-width="2.0" marker-end="url(#arr_r)"/>
+  <rect x="1386.0" y="236.0" width="134.0" height="72.0" rx="8" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+  <text x="1453.0" y="264.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Softmax 坍塌</text>
+  <text x="1453.0" y="288.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" fill="#fee2e2">变 0/1 尖刺!</text>
+  <text x="852.0" y="336.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#0f172a">真实后果：Softmax 只要收到一个极大的点积（比如 [80, 1, 1]），输出概率立刻变成 [1.000, 0.000, 0.000]——</text>
+  <text x="852.0" y="360.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#7f1d1d">注意力彻底“死盯 1 个词”（熵坍塌），梯度瞬间卡死，接着训练 Loss 突然垂直飙升（Loss Spike）！</text>
+  <text x="852.0" y="386.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#475569">（类比：麦克风前装了稳压器，但后面的功放旋钮 W_Q/W_K 被一路拧大，最后喇叭还是破音了！）</text>
+  <rect x="832.0" y="428.0" width="706.0" height="260.0" rx="10" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.3"/>
+  <text x="852.0" y="456.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.0" font-weight="700" fill="#4c1d95">解法：在算点积 Q·Kᵀ 之前，给每个注意力头的 Q 和 K 各套一层轻巧 RMSNorm！</text>
+  <rect x="852.0" y="474.0" width="666.0" height="44.0" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="1185.0" y="502.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.0" font-weight="700" fill="#4c1d95">Attention(Q, K, V) = Softmax(  RMSNorm(Q) · RMSNorm(K)ᵀ / √d_head  ) · V</text>
+  <rect x="852.0" y="532.0" width="666.0" height="40.0" rx="7" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.0"/>
+  <text x="868.0" y="557.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#4c1d95">1. 给点积套上物理上限：</text>
+  <text x="1038.0" y="557.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#0f172a">Q 和 K 都被拉回标准长度，点积大小彻底受控，再也不会飙出 +80 离群尖峰！</text>
+  <rect x="852.0" y="580.0" width="666.0" height="40.0" rx="7" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.0"/>
+  <text x="868.0" y="605.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#4c1d95">2. 参数开销几乎为零：</text>
+  <text x="1038.0" y="605.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#0f172a">只增加 2 × d_head 个缩放参数（如 256 个数），占百亿模型不到 0.0001%！</text>
+  <rect x="852.0" y="628.0" width="666.0" height="40.0" rx="7" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.0"/>
+  <text x="868.0" y="653.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#4c1d95">3. 现代前沿标配实证：</text>
+  <text x="1038.0" y="653.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.3" font-weight="400" fill="#0f172a">ViT-22B、Gemma-2/3/4、Qwen3、OLMo-2 全线采用，大幅允许更高学习率且稳如磐石！</text>
+  <rect x="832.0" y="708.0" width="706.0" height="132.0" rx="8" fill="#ccfbf1" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="847.0" y="729.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#115e59">一张现代大模型单层 Block 里的“归一化全家福”（翻源码一眼认出！）</text>
+  <text x="847.0" y="747.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.4" font-weight="400" fill="#115e59">• 进 Attention 前：Pre-RMSNorm（稳定输入）  →  算 QKᵀ 前：QK-Norm（稳住注意力打分）</text>
+  <text x="847.0" y="774.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#115e59">• 进 SwiGLU FFN 前：Pre-RMSNorm（稳定 FFN 输入）</text>
+  <text x="847.0" y="798.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#115e59">• 全部 L 层走完、进最终词表分类头 lm_head 前：最后再加 1 层 Final RMSNorm！</text>
+  <text x="847.0" y="824.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#115e59">这一套“Pre-RMSNorm + QK-Norm + Final RMSNorm”组合拳，就是今天最前沿开源大模型的真实工业配方！</text>
+</svg>

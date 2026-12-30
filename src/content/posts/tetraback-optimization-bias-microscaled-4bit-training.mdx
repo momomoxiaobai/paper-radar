@@ -1,0 +1,242 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-30T08:15:00+08:00
+title: "TetraBack：揭开微尺度 4-bit 训练激活暴涨 7 倍的梯度偏置真相，94B 多模态反超 W8A8"
+featured: false
+draft: false
+category: llm
+tags:
+  - 4-bit训练
+  - MXFP4
+  - NVFP4
+  - STE优化偏置
+  - 量化感知训练
+  - DeepSeek-AI
+description: "深度解读清华与 DeepSeek-AI 联合新作 arXiv:2612.45839：标准 STE 丢弃了 MXFP4 每组 32 元素共享尺度的跨元素梯度，导致 Pre-FFN RMSNorm 径向梯度反转与激活 RMS 暴涨 7–100 倍；TetraBack 零推理开销补回稀疏最大元尺度反传，在 94B 多模态上反超 W8A8。"
+paper:
+  title: "TetraBack: Identifying and Correcting Optimization Bias in Microscaled 4-bit Training"
+  venue: "arXiv:2612.45839 (2026-12-29)"
+  paperUrl: "https://arxiv.org/abs/2612.45839"
+  pdfUrl: "https://arxiv.org/pdf/2612.45839"
+  score: 93
+  scoreNote: "极高水准的底层训练机制发现与工程验证：把 4-bit QAT 长期困扰社区的激活漂移归因到精准的反向传播链式法则漏洞，给出零推理开销的单行闭式修正，并一路扩展验证到 94B 多模态（566B tokens）、NVFP4 与 Llama/Qwen/OLMo 四大家族。"
+---
+
+> [!NOTE]
+> **论文档案与来源核验**：本文解读 [TetraBack: Identifying and Correcting Optimization Bias in Microscaled 4-bit Training](https://arxiv.org/abs/2612.45839)（Yuxiang Chen、Pengle Zhang、Weiyu Huang、Damai Dai、Zhenda Xie、Wei Zhang、Jianfei Chen、Yixuan Wei，清华大学与 **DeepSeek-AI** 联合出品，首次公开日期 **2026-12-29**，全文 36 页）。论文暂未公布独立代码仓库 URL，但在 Appendix H（第 36 页）提供了完整可运行的伪代码核函数实现，故本文不设 `codeUrl`。文中公式、径向梯度测量、94B 预训练/SFT 基准及跨架构数据均核验自原文 §§2–4、Tables 1–8 及 Figs. 1–14。
+
+## 核心结论速览
+
+- **4-bit 微尺度训练（MXFP4 W4A4）的顽疾不只是“前向舍入噪声”，而是反向传播漏掉了共享尺度路径**：在 MXFP4（32 元素一组共享 UE8M0 指数尺度 $S_g$）QAT 训练中，即使反向全程用 BF16，MoE 输出 RMS 仍会一路漂移到 W4A16/BF16 的 **~7 倍**（无 SwiGLU 限幅时暴涨至 **$10^2$ 倍**！），Pre-FFN RMSNorm 权重单调膨胀，MoE-3B 损失差距从 **0.10% 恶化到 0.97%**。
+- **因果病根：标准矩阵级 STE 把径向 Norm 梯度符号彻底反转**：由于标准直通估计器（STE）省略了 $X_{g,j} \to M_g \to S_g \to \{\hat{X}_{g,i}\}_{i=0}^{31}$ 的跨元素共享尺度微分路径，Pre-FFN RMSNorm 收到的径向梯度均值从 BF16/W4A16 的 **$-0.6 \times 10^{-6}$** 翻转为 **$+0.5 \times 10^{-6}$**，把每步 log-RMS 推成 **$+55.0 \times 10^{-6}$**（正常为 $-37.0 \times 10^{-6}$）。传统前向止痛方案（OutControl 10%、HCP 10%、末两层 A8）均无法根治这一反向偏置。
+- **TetraBack 闭式修正零推理开销，收复率是对角线修正的 4.1 倍**：通过线性代理 $\tilde{S}_g(M_g) = M_g / 4.5$（MidSTE）补回整组 32 元素的尺度反传，仅需在反向中做一次长度 32 的点积并稀疏叠加到组内最大绝对值位置 $j_g^*$（**前向完全不变，推理零开销**）。三随机种子对比显示，TetraBack 收复了 **44.50%** 训练损失差与 **48.85%** Pile 验证损失差，分别是 Hu et al. (2025) 仅对角线修正（10.76% / 16.06%）的 **4.1 倍和 3.0 倍**！
+- **从 3B 一路扩到 94B 多模态（566B tokens），均分与 SFT 反超 W8A8**：横跨 DeepSeek-V4.1-Flash 风格 MoE 10B / 21B / 46B / 94B，TetraBack 稳定收复最高 **41%** 的 W4A4-to-W4A8 训练损失差。在 **MoE-94B** 上，21 项公开基准总均分从 W4A4 的 **58.40%** 升至 **59.09%（$+0.69 \pm 0.24$ pp）**，甚至反超 W8A8（**58.61%**），Pile 全 22/22 子集全部改善；SFT 后优势进一步放大——IFEval Strict **$+3.14$ pp**（34.87% > W8A8 32.47%）、GSM8K **$+2.78$ pp**、MATH-500 **$+2.40$ pp**。
+- **跨硬件格式、跨架构、跨模块全线泛化**：同等原理无缝泛化至 **NVFP4**（block=16，收复 **36.1%** 差距）、**Llama 3.2-1.24B Dense**（**60.0%**）、**Qwen3 MoE 3B**（**42.2%**）、**OLMo2-1.6B Post-Norm**（**31.2%**）以及 **FFN + Attention Q/K/V/O 全量化**（**34.3%**）。
+
+## 一句话结论
+
+微尺度 4-bit 量化训练（MXFP4/NVFP4）之所以会在中后期越训越飘，本质是因为直通估计器（STE）把“组内最大元牵一发动全身改变全组量化网格”的反向梯度给扔掉了；TetraBack 用每组一次 32 维点积把这笔梯度稀疏还给最大元，零推理开销根治 RMS 漂移并在 94B 多模态上实现 4-bit 追平乃至反超 8-bit。
+
+---
+
+## 一、问题背景：为什么 MXFP4 量化训练的激活值会莫名其妙膨胀 7 倍？
+
+**本节导读：Blackwell 与新一代 AI 芯片原生的 MXFP4/NVFP4 微尺度格式大幅压低了单组量化误差，但在长程 W4A4 训练中，损失差距却随步数异常扩大——作者用精准的可控干预首先锁定“Pre-FFN RMSNorm 膨胀”是有害优化偏差而非表征自发演化。**
+
+随着英伟达 Blackwell 架构原生支持微尺度（Microscaled）4-bit 浮点格式——包括 **MXFP4**（32 元素一组，E2M1 数值 + 8-bit 2 的整数次幂共享尺度 UE8M0）和 **NVFP4**（16 元素一组，E4M3 共享尺度），原生 W4A4 预训练与量化感知训练（QAT）成为降低大模型训练成本的最前沿战场。
+
+然而，清华与 DeepSeek-AI 团队在 MoE-3B 路由专家 FFN 上执行标准 MXFP4 W4A4 QAT 时（注意：**反向矩阵乘已经用 BF16 执行，排除了低精度反传舍入噪声**），观察到了三个极其诡异的异常现象（§2，Figs. 1, 3, 4）：
+
+1. **MoE 输出 RMS 暴涨 7 倍（乃至 100 倍）**：虽然初期与 W4A16/BF16 非常接近，但随训练推进，W4A4 的 MoE 输出均方根（RMS）一路失控拉升至正常水平的 **~7 倍**；若去掉 SwiGLU 限幅（Fig. 14），激活 RMS 甚至直接飙升 **$10^2$ 倍**！
+2. **精准定向的 Norm 权重膨胀**：只有位于量化 FFN 之前的 **Pre-FFN RMSNorm** 权重 $\gamma$ 持续单调上涨；同层的 Pre-Attention RMSNorm 却纹丝不动——直到作者把 Attention 的 Q/K/V/O 也一起量化为 W4A4，Pre-Attention Norm 才立刻跟着膨胀起来！
+3. **验证损失差距越拉越大**：MoE-3B 的 W4A4 与 W4A16 相对训练损失差从早期的 **0.10%** 一路恶化到 **0.97%**。
+
+这个异常膨胀究竟是模型为了适应 4-bit 量化而“主动学出的有益技巧”，还是优化器出了毛病？作者在 Fig. 4 做了一刀切式的**可控干预实验**：强行约束 Pre-FFN RMSNorm 的尺度（去掉可学习 $\gamma$，或把输出 RMS 锁死在 1，或强制钉在 W4A16 的同层 RMS 上）。结果极其干净：**施加约束后，W4A4 的训练损失立刻显著下降（改善），而完全相同的约束加在 W4A16 上却中性甚至有害！** 这就铁板钉钉地证明：激活漂移是 4-bit 训练独有的**有害优化偏差（Optimization Bias）**。
+
+---
+
+## 二、核心机制与公式推导：被 STE 丢弃的跨元素共享尺度路径
+
+**本节导读：MXFP4 的共享尺度 $S_g$ 把组内 32 个元素强耦合在了一起；标准 STE 把 $S_g$ 当常数处理，漏掉了最大元改变 $S_g$ 进而重塑全组 32 个量化误差的梯度项，而这笔漏项恰恰产生了系统性的负偏差，最终把上游 Norm 的径向梯度符号反了过来。**
+
+### 2.1 MXFP4 分组量化前向定义
+
+沿矩阵乘归约维度将激活张量 $X$ 切分成长度为 32 的分组 $X_g = (X_{g,0}, \dots, X_{g,31})$。记组内最大绝对值及其索引为：
+
+$$
+M_g = \max_{0 \le i \le 31} |X_{g,i}|, \qquad j_g^* = \arg\max_{0 \le i \le 31} |X_{g,i}|
+$$
+
+MXFP4 将 E2M1 满量程上限 6 映射到 2 的整数次幂共享尺度 $S_g$（UE8M0），确保 $3 S_g < M_g \le 6 S_g$：
+
+$$
+S_g = 2^{\lceil \log_2 (M_g / 6) \rceil}, \qquad \hat{X}_{g,i} = S_g \cdot \operatorname{Round}_{\text{E2M1}}\!\left(\frac{X_{g,i}}{S_g}\right)
+$$
+
+### 2.2 精确链式法则 vs 标准 STE 漏项
+
+对损失 $\mathcal{L}$ 关于原始激活 $X_{g,j}$ 求偏导，链式法则展开为两项：
+
+$$
+\frac{\partial \mathcal{L}}{\partial X_{g,j}} = \underbrace{\frac{\partial \mathcal{L}}{\partial \hat{X}_{g,j}} \frac{\partial \hat{X}_{g,j}}{\partial X_{g,j}}}_{\text{直接路径 (Direct Path)}} + \underbrace{\left(\sum_{i=0}^{31} \frac{\partial \mathcal{L}}{\partial \hat{X}_{g,i}} \frac{\partial \hat{X}_{g,i}}{\partial S_g}\right) \frac{\partial S_g}{\partial M_g} \frac{\partial M_g}{\partial X_{g,j}}}_{\text{跨元素共享尺度路径 (Cross-Element Scale Path)}}
+$$
+
+**标准矩阵级 STE** 粗暴地令 $\frac{\partial \mathcal{L}}{\partial X_{g,j}} \approx \frac{\partial \mathcal{L}}{\partial \hat{X}_{g,j}}$，把后面的**整个跨元素共享尺度路径直接丢进了垃圾桶**！
+
+为什么这一项非但不能丢，反而是制造漂移的罪魁祸首？我们来把里头的三个因子逐一算清楚：
+
+1. **量化输出对共享尺度的偏导 $\frac{\partial \hat{X}_{g,i}}{\partial S_g}$**：在区间内将取整函数 $\operatorname{Round}_{\text{E2M1}}(u)$ 视作分段常值（或应用 STE 于内层除法 $u_i = X_{g,i} / S_g$），利用 $\hat{X}_{g,i} = S_g \cdot q_i$（其中 $q_i = \operatorname{Round}_{\text{E2M1}}(X_{g,i}/S_g)$）与 $\frac{\partial}{\partial S_g}\left(S_g \cdot \frac{X_{g,i}}{S_g}\right) = 0$ 的直通近似，得到：
+
+$$
+\frac{\partial \hat{X}_{g,i}}{\partial S_g} = q_i + S_g \cdot \underbrace{\frac{\partial q_i}{\partial u_i}}_{\approx 1} \cdot \left(-\frac{X_{g,i}}{S_g^2}\right) \approx \frac{\hat{X}_{g,i} - X_{g,i}}{S_g}
+$$
+
+**这一项的物理直觉惊人地清晰**：$\hat{X}_{g,i} - X_{g,i}$ 正是元素 $i$ 的量化误差！当共享尺度 $S_g$ 增大时，所有被向上舍入的元素变得更大、向下舍入的元素变得更小，误差被等比放大。
+
+2. **共享尺度对最大绝对值的平滑代理 $\frac{\partial \tilde{S}_g}{\partial M_g}$**：由于 $S_g = 2^{\lceil \log_2(M_g / 6)\rceil}$ 是阶跃函数，真实导数几乎处处为 0。既然 $M_g$ 始终落在区间 $(3 S_g, 6 S_g]$ 内，其几何/算术中点约为 $4.5 S_g$，作者提出**中点直通代理（MidSTE）**：令 $\tilde{S}_g(M_g) = M_g / 4.5$，于是 $\frac{\partial \tilde{S}_g}{\partial M_g} = \frac{1}{4.5}$！（论文同时也对比了 FullSTE $1/6$ 与 ExpSTE $S_g / M_g$。）
+
+3. **最大值对各元素的稀疏路由 $\frac{\partial M_g}{\partial X_{g,j}}$**：只有组内绝对值最大的那个元素 $j = j_g^*$ 拥有非零偏导 $\mathbf{1}\{j = j_g^*\} \operatorname{sign}(X_{g,j})$！
+
+把三项拼合，就得到了 **TetraBack 的核心闭式更新公式（Eq. 4）**：
+
+$$
+\frac{\partial \mathcal{L}}{\partial X_{g,j}} \approx \frac{\partial \mathcal{L}}{\partial \hat{X}_{g,j}} + \mathbf{1}\{j = j_g^*\} \frac{\operatorname{sign}(X_{g,j})}{4.5 \, S_g} \sum_{i=0}^{31} \frac{\partial \mathcal{L}}{\partial \hat{X}_{g,i}} \left(\hat{X}_{g,i} - X_{g,i}\right)
+$$
+
+<figure>
+  <img src="/paper-radar/images/tetraback-optimization-bias-microscaled-4bit-training/tetraback-scale-ste-and-drift-mechanism.svg" alt="TetraBack 反向尺度路径推导、径向 RMSNorm 梯度反转与对角线 STE 对比" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：MXFP4 分组量化前向与被标准 STE 遗漏的跨元素共享尺度反传通路（Eq. 4）、TetraBack 对比对角线修正（Table 8），以及 Pre-FFN RMSNorm 径向梯度符号反转导致 7×–100× RMS 漂移的因果链（Figs. 3, 6, 10）。</figcaption>
+</figure>
+
+**怎么看懂图 1**：左半图把反向传播的“断路”画得一清二楚——上面蓝路是所有实现都有的逐元素直通，下面红路是最大元 $j_g^*$ 经过共享尺度 $S_g$ 影响全部 32 个量化输出 $\hat{X}_{g,i}$ 的耦合通路；标准 STE 把下方红路一刀剪断，TetraBack 则仅用每组一次 32 维点积把红路梯度精准送回 $j_g^*$，因此**前向零改动、推理零开销**。右半图给出惊人的诊断测量：标准 W4A4 下 Pre-FFN RMSNorm 的径向梯度从正常的 $-0.6\times 10^{-6}$ 反转为 $+0.5\times 10^{-6}$，驱动 log-RMS 每步上涨 $+55.0\times 10^{-6}$；接上 TetraBack 后，径向梯度精确复原为 $-0.6\times 10^{-6}$，log-RMS 回归 $-39.1\times 10^{-6}$！
+
+### 2.3 为什么省略尺度梯度会让激活值“越来越大”，且为什么权重侧加 TetraBack 没用？
+
+论文在 §3、§4.5 及附录 E/G 做了极具深度的二阶机制分析：
+- **径向梯度反号的微观力学**：在量化 FFN（尤其是下投影 Linear2，同层耦合 $H_{i \leftarrow i} < 0$ 最强）处，组内最大异常元 $X_{g, j_g^*}$ 拉高了全组共享尺度 $S_g$，从而扩大了同组其余 31 个常规元素的离散量化步长与舍入损失。原本这条共享尺度反传通路会对最大元施加一个**向内收缩的径向拉力**（告诉上游 Norm：“别把异常值撑这么大，你在害惨同组另外 31 个兄弟！”）。标准 STE 把这个收缩拉力砍掉后，留下的偏置梯度的径向分量变成净推力（$+0.5\times 10^{-6}$），经由 Adam 累积持续把 Pre-FFN Norm 权重 $\gamma$ 越推越高，形成恶性正反馈循环！
+- **为什么权重侧不需要 TetraBack（Table 4）**：论文同样尝试把 Eq. (4) 应用在权重张量的 MXFP4 量化反传上，结果 MoE-3B 损失反而从 `1.9304` 轻微变为 `1.9315`。原因一目了然——**权重梯度直接更新线性层参数本身，根本不向上游残差流和持久化 RMSNorm 反向传播**，因此不会触发跨层径向漂移。
+- **为什么完胜 Hu et al. (2025) 对角线修正（Table 8）**：此前工作仅保留了单个元素自身对尺度的对角项（$i = j_g^*$），扔掉了同组其余 31 个元素的交叉项（$i \ne j_g^*$）。在 3 随机种子消融上，对角项仅收复 **10.76%** 训练差距与 **16.06%** Pile 验证差距，而 TetraBack 补全全部 32 元素求和后直接跃升至 **44.50%** 与 **48.85%**（提升 **4.1× / 3.0×**），实锤证明**跨元素耦合才是真正的主导项**！
+
+---
+
+## 三、全尺度实验验证：从 3B 到 94B 多模态、SFT 放大与跨架构泛化
+
+**本节导读：DeepSeek-AI 与清华团队没有止步于玩具小模型，而是沿 3B → 10B → 21B → 46B → 94B（566B 多模态 token）全尺度验证，并在 94B 预训练与 SFT 评测中双双反超 W8A8，同时验证了 NVFP4、Llama、Qwen3、OLMo2 与 Attention 量化全线普适。**
+
+### 3.1 代理形式消融与 MoE-3B 诊断（§4.1 & Table 4）
+
+在 MoE-3B（DeepSeek-V4 架构，39.3B tokens）上对比三种尺度导数代理（基线 W4A16 损失 `1.9195`，标准 W4A4 损失 `1.9382`）：
+- **FullSTE**（$\tilde{S}_g' = 1/6$）：`1.9324`
+- **MidSTE**（$\tilde{S}_g' = 1/4.5$，本文默认）：**`1.9304`**
+- **ExpSTE**（$\tilde{S}_g' = S_g / M_g$）：**`1.9301`**
+
+MidSTE 与 ExpSTE 几乎等价且均明显优于 FullSTE（因为 $M_g$ 均匀分布在 $(3S_g, 6S_g]$ 内，中点 $4.5$ 对应最小均方近似误差），而 MidSTE 甚至不需要额外除法，计算更轻。
+
+### 3.2 扩展规律（3B → 94B）与 MoE-94B 多模态重磅成绩单（Tables 1–2, 5–6）
+
+在 DeepSeek-V4.1-Flash 风格的 MoE 家族上（10B/60B tok、21B/126B tok、46B/277B tok、**94B 多模态 / 566B tok，含 1/8 多模态 + 7/8 纯文本**），TetraBack 在所有规模下均稳定收复最高 **41%** 的 W4A4 相对 W4A8 的训练损失差。
+
+下表汇总 **MoE-94B 多模态（566B tokens）** 的预训练与 SFT 后训练核心评估结果（Tables 1, 2, 5, 6）：
+
+| 评测维度 / 基准 | W8A8 (8-bit 基线) | MXFP4 W4A4 (标准) | **W4A4 + TetraBack** | TetraBack 相对 W4A4 增益 |
+| :--- | :---: | :---: | :---: | :---: |
+| Pile 验证损失（22 个子集） | 1.9073 | 1.9216 | **1.9178** | **22/22 子集全部改善** |
+| 纯文本 13 项公开基准均值 | 58.46% | 58.15% | **58.74%** | **$+0.59 \pm 0.30$ pp（超 W8A8）** |
+| 多模态 8 项公开基准均值 | 58.85% | 58.81% | **59.66%** | **$+0.85 \pm 0.40$ pp（超 W8A8）** |
+| **21 项综合总均值** | 58.61% | 58.40% | **59.09%** | **$+0.69 \pm 0.24$ pp（超 W8A8）** |
+| **SFT · IFEval Strict**（3 种子） | 32.47% | 31.73% | **34.87%** | **$+3.14$ pp（大幅反超 W8A8！）** |
+| **SFT · IFEval Loose**（3 种子） | — | — | 全面领先 | **$+2.65$ pp** |
+| **SFT · GSM8K**（3 种子） | 68.79% | 65.93% | **68.71%** | **$+2.78$ pp（追平 W8A8）** |
+| **SFT · MATH-500**（3 种子） | 25.07% | 23.00% | **25.40%** | **$+2.40$ pp（反超 W8A8！）** |
+
+**为什么 SFT 后的增益反而比预训练阶段更炸裂？** 因为标准 W4A4 在预训练里积攒下的 7 倍激活 RMS 畸变与膨胀 Pre-FFN Norm 就像埋在权重里的结构性内伤——进入需要精细指令跟随（IFEval）与长链数学推理（GSM8K/MATH-500）的 SFT 阶段后，病态激活尺度严重损害微调动力学；TetraBack 在预训练源头把径向梯度矫正回来，让 4-bit 底座拥有了与 8-bit 同样健康的数值几何，于是后训练弹性瞬间释放。
+
+<figure>
+  <img src="/paper-radar/images/tetraback-optimization-bias-microscaled-4bit-training/tetraback-scaling-94b-and-generalization.svg" alt="TetraBack 在 MoE-94B 多模态预训练与 SFT 的全面反超，以及跨 NVFP4/Llama/Qwen/OLMo 的普适性" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：MoE-94B 多模态（566B tokens）预训练 21 项基准与 SFT 三种子核心对比（Tables 1–2, 5–6），以及跨 NVFP4、Llama 3.2、Qwen3 MoE、OLMo2、Attention 量化与前向修补手段的普适评估（Tables 3, 7 &amp; Fig. 9）。</figcaption>
+</figure>
+
+**怎么看懂图 2**：左半图展示 94B 规模下 W4A4 + TetraBack 如何在纯文本、多模态、总均值以及 SFT 后的 IFEval / GSM8K / MATH-500 上全面反扑并压过 W8A8；右半图则排除了“只对 DeepSeek 架构凑效”的疑虑——在 NVFP4、稠密 Llama 3.2（60.0% 差距收复）、Qwen3 MoE（42.2%）、Post-Norm 的 OLMo2（31.2%）乃至全模块 FFN+Attention 量化（34.3%）上无一失手。右下表则把 TetraBack 与三大常见前向补救措施（OutControl 10%、HCP 10%、末两层 A8）摆在一起：前向手段全都有推理代价且根治不了 Norm 漂移，唯独 TetraBack 从反向根治且零推理开销。
+
+### 3.3 跨格式与跨架构泛化全览（Tables 3 & 7、Fig. 9）
+
+- **NVFP4 兼容**：组宽改为 16、尺度格式改为 E4M3 后，沿用完全相同的共享尺度反传逻辑，收复 **36.1%** 相对 W4A16 的差距（`1.9269 → 1.9239`）；
+- **稠密与异构架构**：`Llama 3.2-1.24B` 收复 **60.0%** 验证损失差、`Qwen3 MoE 3B` 收复 **42.2%**、甚至连采用 Post-Norm + QK-Norm 的 `OLMo2-1.6B` 也稳定收复 **31.2%**；
+- **全量线性层量化**：当 Attention 的 Q/K/V/O 投影与 FFN 同步量化为 MXFP4 时，Pre-Attention Norm 也会爆发同样漂移，接入 TetraBack 后同时治好两处 Norm，收复 **34.3%** Pile 验证差距。
+
+---
+
+## 四、局限性、公平性审查与工程风险
+
+**本节导读：TetraBack 几乎是 4-bit QAT 管线的“免费午餐”，但落地时仍需看清两点现实边界：反传核函数的显存访存开销，以及它针对的是“激活前向伪量化 QAT”而非“反向梯度也做 4-bit 量化”的完整 FP4 反向硬件流水线。**
+
+1. **反向核函数实现与额外访存开销**：虽然前向与推理零开销，但反向执行 Eq. (4) 需要在反传时获取前向量化误差 $(\hat{X}_{g,i} - X_{g,i})$ 及组内最大元索引 $j_g^*$（可以重算或由前向缓存极轻量的索引/重算激活），并增加一次组内归约点积与稀疏叠加。Appendix H 给出了融合算子伪代码，实际端到端训练吞吐开销取决于 Triton/CUDA 核函数融合质量（论文未报告完整的 H100/B200 端到端 TFLOPS 耗时差百分比）。
+2. **仅补全前向量化的反向导数，剩余 ~55% 差距来自固有信息损失**：TetraBack 修正的是 STE 的结构性优化偏置（收复 31%–60% 损失差距），但 E2M1 本身仅有 16 个离散表示点、极度粗糙的前向舍入噪声依然存在（例如 94B Pile 损失上 `1.9178` 仍略高于 W8A8 的 `1.9073`，尽管下游 21 项评测反超）。
+3. **尚未与纯 FP4 反向 GEMM（激活/梯度双 4-bit）完整耦合测试**：本文实验的反向矩阵乘主要在 BF16 下执行以干净隔离 STE 偏置；当反向矩阵乘本身也采用随机舍入 FP4（如 B200 全链路 MXFP4 训练）时，TetraBack 与反向低比特量化噪声的交互仍需进一步实测。
+
+---
+
+## 五、给大模型底层训练与 Infra 团队的落地启示
+
+**本节导读：任何正在推进 MXFP4/NVFP4 预训练或 QAT 的团队，都应该把 TetraBack 设为激活伪量化反传的默认标配，同时把 Pre-FFN RMSNorm 的 $\gamma$ 曲线与 MoE 输出 RMS 加入监控告警。**
+
+1. **把“Pre-FFN Norm $\gamma$ 与激活 RMS 曲线”设为低比特训练的一号健康指标**：不要只盯着 train loss！一旦发现 Pre-FFN Norm 权重单调起飞而 Pre-Attn Norm 纹丝不动、MoE 输出 RMS 悄悄膨胀到 3×–7×，别急着调学习率或加 weight decay——那就是微尺度 STE 尺度梯度缺失的典型症状。
+2. **直接在 QAT/FP4 反向 Triton 核里落地 Eq. (4)**：只需在激活量化反向核内融合进一条 `warp-shuffle` 长度 32（MXFP4）或 16（NVFP4）的点积归约，把 $\frac{\operatorname{sign}(X_{g,j^*})}{4.5 S_g}\sum_i g_i(\hat{X}_i - X_i)$ 写回 $j_g^*$ 位置即可；**不要**对权重侧启用 TetraBack，以免徒增算力且略损损失。
+3. **先治反向偏置，再叠加前向异常值保护**：既然 OutControl / HCP 等前向高开销手段无法根除 Norm 漂移，工程上应先部署零推理代价的 TetraBack 稳住训练动力学，只有在极端敏感层再酌情考虑混合精度兜底。
+
+---
+
+## 六、综合推荐分与理由
+
+**综合评分：93 / 100**
+
+- **物理洞察与数学优雅度（96/100）**：用一条简短而精确的链式法则，把困扰微尺度 4-bit 训练的 7× 激活漂移与径向 Norm 梯度反号严丝合缝地串联起来，并给出零推理开销的单行修正，直觉与数学同样震撼。
+- **大规模工业实证（94/100）**：DeepSeek-AI 与清华联合把验证直接拉到 94B 多模态（566B tokens）+ SFT 三种子 + NVFP4 + 四大开源架构，含金量拉满。
+- **扣分项（-7 分）**：尚未公开独立 GitHub 仓库与融合 CUDA/Triton 核函数的实测训练墙钟开销（ms/step）；主要聚焦前向量化 QAT，未评测全链路 FP4 反向 GEMM 耦合。
+
+---
+
+## 七、可折叠深度思考题
+
+<details class="thought-question">
+<summary>思考题 1：为什么在 MXFP4 组量化中，组内最大绝对值元素 j*_g 的梯度要聚合组内其余 31 个元素的量化误差？用直觉解释这个交叉项的符号。</summary>
+<div class="thought-answer">
+因为 MXFP4 的共享缩放因子 $S_g = 2^{\lceil \log_2(|X_{g, j_g^*}|/6) \rceil}$ 完全由组内最大的那一个异常值 $X_{g, j_g^*}$ 独自决定！当 $X_{g, j_g^*}$ 增大时，$S_g$ 被迫抬高，整组另外 31 个常规小数值被迫除以一个更大的 $S_g$ 后落入更粗糙的 E2M1 格点，量化误差 $\hat{X}_{g,i} - X_{g,i}$ 随之恶化。链式法则精确表达了这一外部性：其他 31 个元素因为量化变粗承受的损失变化 $\sum_{i=0}^{31} \frac{\partial \mathcal{L}}{\partial \hat{X}_{g,i}}(\hat{X}_{g,i} - X_{g,i})$，必须作为一笔“惩罚账单”由造成尺度膨胀的罪魁祸首 $j_g^*$ 买单。当标准 STE 把这笔账单免掉时，最大元就肆无忌惮地越长越大，最终拖垮上游 RMSNorm。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 2：为什么同样把 TetraBack 加到权重的 MXFP4 量化反传上不仅没有帮助，反而让 MoE-3B 损失从 1.9304 轻微恶化到 1.9315？</summary>
+<div class="thought-answer">
+核心在于梯度流向的拓扑不对称。激活张量 $X$ 是上游残差流与 Pre-FFN RMSNorm 的直接输出，激活上的 STE 偏置会源源不断地向后回传给上游持久化缩放参数（RMSNorm $\gamma$）和更浅层权重，导致上游激活尺度发生跨层、跨步的正反馈漂移（7×–100× 膨胀）。而线性层权重 $W$ 属于计算图的叶节点（leaf tensor），它的梯度只作用于自身并立刻被 AdamW 与 weight decay 消化，**不会向上游任何 RMSNorm 或前置层反传**；强行在权重侧叠加密集离散尺度代理噪声，既没有“漂移”可治，反而会给权重优化引入额外方差。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 3：既然 M_g 位于 (3 S_g, 6 S_g] 区间内，为什么 MidSTE（系数 1/4.5）和 ExpSTE（S_g / M_g）的效果都显著优于直接用上界导数 FullSTE（1/6）？</summary>
+<div class="thought-answer">
+由于 UE8M0 共享尺度是 2 的离散整数次幂，实际最大绝对值 $M_g$ 落在 $(3S_g, 6S_g]$ 区间内部，期望比例 $S_g / M_g$ 分布在 $[1/6, 1/3)$ 之间，而不是永远贴着右端点 $1/6$。如果采用 FullSTE（$1/6$），等价于把尺度导数系统性地低估了约 $25\%\text{--}33\%$，导致补回的径向收缩拉力偏弱、仍有残余偏置。而 MidSTE 取区间中点 $4.5$（导数 $1/4.5 \approx 0.222$）与精确逐组倒数 ExpSTE（$S_g / M_g$）在统计期望上近乎无偏地匹配了真实尺度的平均增长斜率，因此两者在 MoE-3B 上几乎打平（1.9304 vs 1.9301）并明显压过 FullSTE（1.9324）。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 4：为什么论文中 OutControl (10%)、HCP (10%) 和“末两层用 A8”这些常见的前向异常值保护方案，全都没能阻止 Pre-FFN RMSNorm 漂移？</summary>
+<div class="thought-answer">
+前向异常值保护的思路是“既然最大异常值会把整组精度毁掉，那我就把最大的 10% 异常值或敏感层切出来用高精度算”。但只要其余 90% 的常规分组依然使用标准矩阵级 STE 做微尺度 4-bit 量化，每一个普通 32 元素组里依然存在各自的组内最大元 $j_g^*$，依然缺失跨越其余 31 元素的共享尺度反传梯度，因此径向梯度偏正的系统性推力依然存在于每一层、每一个步长中，继续把 Pre-FFN Norm 权重 $\gamma$ 缓缓推高。前向修补治的是单步表象噪声，TetraBack 治的才是持续积累的优化器梯度方向偏置。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>思考题 5：如果把 MXFP4 换成更细粒度的 NVFP4（组宽 16、尺度格式为更高精度的 E4M3 而非 2 的幂 UE8M0），为什么 TetraBack 依然有效且能收复 36.1% 差距？系数该如何调整？</summary>
+<div class="thought-answer">
+虽然 NVFP4 用更密集的 E4M3 浮点数表示共享尺度 $S_g$（大幅缩小了阶跃量化误差，使 $S_g \approx M_g / 6$ 几乎连续成立），但它**依然是每 16 个元素共享同一个由最大元 $M_g$ 决定的缩放因子**！只要反向继续用标准矩阵级 STE 忽略 $X_{g, j_g^*} \to M_g \to S_g \to \{\hat{X}_{g,i}\}_{i=0}^{15}$ 这条跨元素耦合链路，完全相同的径向优化偏置就依然存在。移植到 NVFP4 时，只需把求和范围改为 16 元素，并把尺度代理导数换成对应的连续系数 $1/6$（因为 E4M3 尺度紧贴 $M_g / 6$，不再有 2 的整数次幂半倍偏移），即可直接复用完全相同的稀疏回传核函数。
+</div>
+</details>
+
+---
+
+## 八、原始资料与核验链接
+
+- **论文主页（arXiv）**：[https://arxiv.org/abs/2612.45839](https://arxiv.org/abs/2612.45839)（HTTP 200，2026-12-29 公开）
+- **论文全文 PDF**：[https://arxiv.org/pdf/2612.45839](https://arxiv.org/pdf/2612.45839)（36 页完整版，含 Appendix H 反向融合伪代码）
+- **代码仓库说明**：论文暂未公开独立 GitHub 链接，完整数学推导与伪代码核函数见原文 §3 与 Appendix H。

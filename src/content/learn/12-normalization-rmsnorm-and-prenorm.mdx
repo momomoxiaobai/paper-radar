@@ -1,0 +1,208 @@
+---
+lessonNumber: 12
+stage: "02"
+stageLabel: 神经网络与深度学习核心机制
+title: 第 12 讲 · 归一化层进化论：BatchNorm、LayerNorm、RMSNorm 与 Pre-Norm / QK-Norm
+description: 权重初始化只管开局第 0 步，训练中途每层信号照样会跑偏！这一讲用“全班调分 vs 个人调分”秒懂 BatchNorm 与 LayerNorm 的维度差异，解释为什么文本大模型彻底抛弃 BatchNorm；手算 4 个整数 [2, 4, 6, 8] 彻底看透现代标配 RMSNorm 为什么少算一步却更快更稳；再一图拆解 Post-Norm 与 Pre-Norm 的梯度高速路之争，以及 2025–2026 前沿模型标配 QK-Norm 如何掐灭注意力炸炉！
+pubDatetime: 2026-12-30T09:05:00+08:00
+readingTime: 24 分钟
+prerequisites:
+  - 第 01 讲 · 向量、矩阵与线性变换
+  - 第 11 讲 · 梯度消失/爆炸与权重初始化
+keywords:
+  - BatchNorm 与 LayerNorm
+  - RMSNorm 均方根归一化
+  - Post-Norm 与 Pre-Norm
+  - QK-Norm 注意力稳压器
+  - 缩放不变性与训练稳定
+---
+
+> [!NOTE]
+> **学习目标**：上一讲的 Xavier / Kaiming 初始化像是“起跑前的发令校准”，但训练跑上几千步之后，每一层权重都在变，激活数值依然会越跑越偏。归一化层（Normalization）就是装在每一层中间的 **“实时自动稳压器”**！这一讲我们一口气配齐看懂今天所有主流大模型源码必会的 **5 个核心知识点**：① 为什么 CV 用 BatchNorm 而大模型必须换 LayerNorm、② **LayerNorm vs RMSNorm** 4 个整数手算拆解、③ 可学习缩放 $\gamma$ 与防除零 $\varepsilon$ 的真实作用、④ **Post-Norm vs Pre-Norm** 的梯度直通车之争、⑤ 现代旗舰（Qwen3 / Gemma / OLMo-2）标配 **QK-Norm** + 18 行 PyTorch 手写验证！
+
+## 结论先行：30 秒看清本讲要掌握的 5 个核心概念
+
+- **BatchNorm 是“跨样本竖着切”，天生不适合文本大模型**：它把同一个 Batch 里所有样本的同一特征维混在一起算均值和方差；可文本句子长短不一（大量 Padding 空白）、显存紧张时 Batch 很小，而且训练和推理统计口径不一致，大模型一用就崩。
+- **LayerNorm 是“单 Token 横着切”，彻底解耦 Batch 大小**：只看**当前这 1 个词**自己的 $d$ 维向量，把它拉成均值 `0`、方差 `1`。句子多长、Batch 是 `1` 还是 `1024`，结果完全一样，训练和推理公式 100% 相同！
+- **现代大模型几乎全从 LayerNorm 换成了更轻更快的 RMSNorm**：研究发现归一化真正起作用的是**缩放不变性**而不是“减均值”；RMSNorm 干脆省掉减均值与偏置 $\beta$，只除以均方根 $\text{RMS}(x)$ 并乘可学习缩放 $\gamma$，**少扫一遍数据、GPU 提速 10%–40% 且精度不掉**！
+- **放哪儿比长啥样更致命——Pre-Norm 打通“无损梯度高速路”**：2017 年原版 Transformer 把 Norm 放在残差加法**之后**（Post-Norm），每层主干都被截断缩放，极难训练；现代大模型一律改成放在子层**之前**（Pre-RMSNorm），留出一条畅通无阻的梯度直通主干，80 层模型也能稳健开训！
+- **QK-Norm 是 2025–2026 大模型的新标配保险丝**：即使有了 Pre-Norm，注意力内部 $QK^\top$ 点积在训练中后期仍可能飙出离群大值导致 Softmax 坍塌炸炉；在点积前给 $Q$ 和 $K$ 各加一层轻巧的 RMSNorm（参数开销不到 `0.0001%`），就能把注意力尖峰稳稳摁住！
+
+---
+
+## 一、从 BatchNorm 到 LayerNorm：切的方向不同，命运天差地别
+
+**本节导读：别被各种 `Norm` 绕晕——它们做的数学运算几乎一模一样，唯一的核心差别就是“把谁凑成一组算均值和方差”。**
+
+假设一个 Batch 里有 $B$ 条句子、每句 $T$ 个词（Token）、每个词用 $d$ 维向量表示，张量形状是 `[B, T, d]`（呼应第 01 讲！）。
+
+> **生活类比：给全班学生的 5 门考试成绩做“拉齐调分”**
+> - **BatchNorm（按科目竖着拉齐）**：把全班 50 个人的**数学卷**叠在一起，算出全班数学平均分和标准差，再统一调分。这在图片（CNN）里很好用，因为每张图片尺寸一致、同一个通道有固定物理含义（比如“检测红色边缘”）。
+> - **LayerNorm（按个人横着拉齐）**：根本不管别人考多少，只看**小明自己**的语、数、外、理、化 5 门课，算出他个人的均值和波动，独立完成调分！
+
+一旦把 BatchNorm 搬进语言大模型，立刻会撞上 **3 个躲不开的硬伤**：
+1. **句子长短不一**：第 1 句话 5 个词、第 2 句话 500 个词，短句后面补满的空白填充（Padding）会严重污染跨样本均值。
+2. **小 Batch 统计剧烈抖动**：训百亿大模型时单张 GPU 的微批大小（Micro-Batch）经常只有 `1` 或 `2`；全班只来 1 个人，根本算不出靠谱的“全班平均分”！
+3. **训练和推理口径割裂**：上线服务时用户一次只发 1 条对话（`B = 1`），BatchNorm 只能被迫改用训练期攒下的历史移动平均，经常引发分布偏移。
+
+而 **LayerNorm** 把统计范围彻底收缩到**单个 Token 内部的 $d$ 维特征**上：不管句长多少、不管 Batch 是 `1` 还是 `1024`，每个词独立归一化、互不打架，训练和线上推理跑的还是同一行代码！
+
+<figure>
+  <img src="/paper-radar/images/learn/12-normalization-rmsnorm-and-prenorm/batchnorm-layernorm-rmsnorm-cube.svg" alt="BatchNorm 与 LayerNorm/RMSNorm 切片维度对比以及向量 [2, 4, 6, 8] 的手算演示" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：左面板对比 BatchNorm（跨样本按特征列归一化）与 LayerNorm/RMSNorm（单 Token 内部按特征行归一化）及四大特性速查表；右面板用 4 个简单整数 x = [2, 4, 6, 8] 逐行手算展示 LayerNorm 与 RMSNorm 的计算步骤与速度秘密。</figcaption>
+</figure>
+
+**怎么看懂图 1**：左半边盯着红色/青色虚线框的方向——BatchNorm **竖着框**（跨样本），LayerNorm/RMSNorm **横着框**（只看 1 个词）；右半边跟着 `[2, 4, 6, 8]` 的 3 步 vs 2 步手算走一遍，马上就能体会 RMSNorm 到底省了哪一刀！
+
+---
+
+## 二、LayerNorm vs RMSNorm：手算 `[2, 4, 6, 8]`，看穿大模型为什么全换 RMSNorm
+
+**本节导读：翻开今天 Llama、Qwen、DeepSeek、Mistral、Gemma 的源码，你几乎再也见不到传统 `nn.LayerNorm`，清一色全是 `RMSNorm`。下面这组 4 维小数字手算，带你 1 分钟看透它的全部细节。**
+
+设当前这个词的 4 维特征向量为 $x = [2,\, 4,\, 6,\, 8]$，且初始可学习缩放 $\gamma = [1, 1, 1, 1]$、平移 $\beta = [0, 0, 0, 0]$（先忽略极小防除零项 $\varepsilon$）：
+
+### 1. 传统 LayerNorm（平移中心化 + 尺度缩放）
+
+$$
+\text{LayerNorm}(x) = \gamma \odot \frac{x - \mu}{\sqrt{\sigma^2 + \varepsilon}} + \beta, \qquad \mu = \frac{1}{d}\sum_{i=1}^{d} x_i, \quad \sigma^2 = \frac{1}{d}\sum_{i=1}^{d} (x_i - \mu)^2
+$$
+
+代入 $x = [2, 4, 6, 8]$ 手算：
+1. **算均值 $\mu$**：$\mu = \frac{2+4+6+8}{4} = \mathbf{5.0}$，减去均值得到 $[-3, -1, +1, +3]$；
+2. **算方差 $\sigma^2$**：$\sigma^2 = \frac{(-3)^2 + (-1)^2 + 1^2 + 3^2}{4} = \frac{20}{4} = \mathbf{5.0}$，标准差 $\sigma = \sqrt{5} \approx \mathbf{2.2361}$；
+3. **除以标准差**：$y_{\text{LN}} = \frac{[-3, -1, +1, +3]}{2.2361} \approx \mathbf{[-1.342,\; -0.447,\; +0.447,\; +1.342]}$。
+
+### 2. 现代标配 RMSNorm（只缩放，干脆省掉减均值！）
+
+2019 年 Zhang & Sennrich 发现：LayerNorm 之所以好用，核心功劳来自**把向量长度拉回稳定尺度（缩放不变性）**，而“减去均值 $\mu$ 把中心拉回 0”这一步几乎对最终效果没贡献，反倒在 GPU 上多耗了一次跨线程同步归约！于是他们直接砍掉均值 $\mu$ 和偏置 $\beta$，只算**均方根（Root Mean Square, RMS）**：
+
+$$
+\text{RMSNorm}(x) = \gamma \odot \frac{x}{\sqrt{\frac{1}{d}\sum_{i=1}^{d} x_i^2 + \varepsilon}}
+$$
+
+同样代入 $x = [2, 4, 6, 8]$ 手算：
+1. **直接算平方均值**：$\text{mean}(x^2) = \frac{2^2 + 4^2 + 6^2 + 8^2}{4} = \frac{4+16+36+64}{4} = \mathbf{30.0}$，均方根 $\text{RMS}(x) = \sqrt{30} \approx \mathbf{5.4772}$；
+2. **直接除以 RMS**：$y_{\text{RMS}} = \frac{[2, 4, 6, 8]}{5.4772} \approx \mathbf{[0.365,\; 0.730,\; 1.095,\; 1.461]}$。
+
+**验算一下神奇的“缩放不变性”**：如果把输入整整放大 `100` 倍变成 $[200, 400, 600, 800]$，它的 RMS 也同步放大 `100` 倍变成 `547.72`——分子分母的 `100` 自动约掉，输出依然一模一样是 **`[0.365, 0.730, 1.095, 1.461]`**！无论前面一层把信号吹大 100 倍还是压小 100 倍，经过 RMSNorm 瞬间被稳稳按回标准音量！
+
+> **千万别忽略两个看似不起眼的小零件**：
+> - **$\varepsilon$（如 `1e-5` 或 `1e-6`）**：防除零保命垫片！万一某一步输入向量恰好全是 `0`，分母没有 $\varepsilon$ 就会算出 `0 / 0 = NaN`，一瞬间毁掉整张训练卡。
+> - **可学习缩放参数 $\gamma$（初始化全为 `1`）**：给模型的“反悔权”！硬把所有通道都压到同样音量太死板了；带上 $\gamma$ 后，如果模型在训练中发现第 17 号通道确实代表极其重要的语义、需要大声一点，它可以自己把 $\gamma_{17}$ 学大，既享受到稳压保护，又不损失表达能力！
+
+---
+
+## 三、位置决定生死：Post-Norm vs Pre-RMSNorm，为什么早年 Transformer 那么难训？
+
+**本节导读：同样是归一化层，仅仅把它挪了一个位置（从残差加法后面挪到子层前面），就彻底改变了百层大模型的命运！看懂图 2 左半边，你就懂了现代 Transformer 架构里最重要的一次工程进化。**
+
+<figure>
+  <img src="/paper-radar/images/learn/12-normalization-rmsnorm-and-prenorm/postnorm-prenorm-qknorm-architecture.svg" alt="Post-Norm 与 Pre-RMSNorm 残差流结构对比以及 QK-Norm 抑制注意力熵坍塌机制" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：左面板对比 2017 年原版 Post-Norm（归一化关卡截断主干高速路）与现代大模型标配 Pre-RMSNorm（主干直通无障碍、归一化放在支路入口）；右面板展示千亿模型中 Q·Kᵀ 点积失控引发 Softmax 尖峰坍塌的链条，以及 QK-Norm 如何以极低参数成本稳住注意力打分。</figcaption>
+</figure>
+
+**怎么看懂图 2**：先看左半边对比红框（Post-Norm）和绿框（Pre-Norm）里那条从底往上走的**主干线**：
+
+1. **Post-Norm（2017 原版 Transformer / BERT）**：公式是 $x_{l+1} = \text{Norm}\big(x_l + \text{SubLayer}(x_l)\big)$。
+   - **致命毛病**：归一化层像一道“收费站关卡”，死死**横跨在主干高速路正中央**！反向传播时梯度每往回走 1 层，就必须穿过一次归一化的缩放导数；叠到几十层之后，靠近输出的浅层和深层梯度量级失衡，稍微把学习率调大一点或者少做了一点 Warmup，开局直接训崩！
+2. **Pre-RMSNorm（GPT-2 之后至今的绝对主流：Llama / Qwen / DeepSeek）**：公式是 $x_{l+1} = x_l + \text{SubLayer}\big(\text{RMSNorm}(x_l)\big)$。
+   - **神来之笔**：把归一化挪进左边支路的入口，让右侧那条绿色残差主干变成一条**全程零关卡的直通高速公路**！反向传播时，梯度沿着主干原封不动地直达最底层（每一层主干导数都是干净利落的 `+1`），就算堆到 80 层、120 层，也能稳稳收敛！
+   - **配套细节**：因为最后一层输出没再经过主干上的 Norm，所以 Pre-Norm 架构会在所有 $L$ 层跑完之后、送进最终词表分类头（`lm_head`）之前，统一补上 **1 层 Final RMSNorm**。
+
+---
+
+## 四、2025–2026 前沿标配：QK-Norm 怎么给注意力装上“防炸保险丝”？
+
+**本节导读：Pre-RMSNorm 已经够稳了，为什么翻开 Qwen3、Gemma-2/3/4、OLMo-2、ViT-22B 的源码，会在 Attention 内部又多看到两行 `q_norm` 和 `k_norm`？答案超级接地气！**
+
+看看图 2 右上半部分的“炸炉链条”：
+1. 输入 $x$ 虽然刚过完 Pre-RMSNorm，长度很老实（$\approx 1$）；
+2. 但接下来它要乘上投影矩阵 $W_Q$ 和 $W_K$ 生成查询 $Q$ 和键 $K$。随着训练步数拉长、学习率偏高，权重矩阵 $W_Q, W_K$ 的数值会慢慢长大；
+3. 到了算注意力打分 $Q K^\top / \sqrt{d_{\text{head}}}$ 时，两个变长的向量做点积，结果可能突然飙到 `+80` 甚至 `+200`！
+4. **Softmax 只要碰到极端大数，就会瞬间变成 `[1.000, 0.000, 0.000]` 的 0/1 针刺**（叫“注意力熵坍塌”），梯度瞬间卡死，紧接着监控曲线上就蹦出一根冲天而起的 **Loss Spike（损失尖峰）**！
+
+**解法简单到令人拍案叫绝——QK-Norm**：在把 $Q$ 和 $K$ 拿去做点积之前，顺手给每个注意力头的 $Q$ 和 $K$ 各套一层轻巧的 **RMSNorm**：
+
+$$
+\text{Attention}(Q, K, V) = \operatorname{Softmax}\!\left(\frac{\operatorname{RMSNorm}(Q)\,\operatorname{RMSNorm}(K)^\top}{\sqrt{d_{\text{head}}}}\right) V
+$$
+
+这样一来，不管权重 $W_Q, W_K$ 在训练中途怎么膨胀，送进点积之前的 $Q$ 和 $K$ 都被牢牢摁回标准长度，点积分数彻底有了物理天花板，Softmax 永远保持健康平滑的梯度！而它付出的代价小到可以忽略——每层只多出 `2 × d_head`（比如 256 个）缩放参数，在百亿大模型里占比不到 **`0.0001%`**，堪称性价比最高的稳定性神技！
+
+---
+
+## 五、18 行 PyTorch 动手实战：手写 RMSNorm 并验证缩放不变性与 QK-Norm
+
+**本节导读：不用背任何库函数名字，下面 18 行极简 PyTorch 代码带你亲手实现一个工业级 `RMSNorm`，当场验算 `[2, 4, 6, 8]` 的手算结果，并亲眼看它如何秒杀 `100×` 放大冲击！**
+
+```python
+import torch, torch.nn as nn
+
+class SimpleRMSNorm(nn.Module):
+    def __init__(self, dim: int, eps: float = 1e-6):
+        super().__init__()
+        self.eps = eps                                # 防除零保命垫片，避免 0/0 出现 NaN
+        self.gamma = nn.Parameter(torch.ones(dim))    # 可学习缩放参数 γ，初始全为 1（给模型反悔权）
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        rms = torch.sqrt(x.pow(2).mean(dim=-1, keepdim=True) + self.eps)  # 只沿最后一维 d 算均方根
+        return (x / rms) * self.gamma                 # 除以 RMS 再乘 γ，彻底省掉“减均值”！
+
+x = torch.tensor([[2.0, 4.0, 6.0, 8.0]])              # 模拟 1 个词的 4 维向量 [2, 4, 6, 8]
+ln = nn.LayerNorm(4, eps=1e-6)                        # PyTorch 官方 LayerNorm（均值 0、方差 1）
+rms_norm = SimpleRMSNorm(4, eps=1e-6)                 # 我们刚刚手写的 5 行 RMSNorm！
+
+print("LayerNorm 输出:", [round(v, 3) for v in ln(x)[0].tolist()])        # [-1.342, -0.447, 0.447, 1.342]
+print("RMSNorm   输出:", [round(v, 3) for v in rms_norm(x)[0].tolist()])  # [ 0.365,  0.730, 1.095, 1.461]
+print("输入放大100倍后:", [round(v, 3) for v in rms_norm(x * 100)[0].tolist()])  # 依然分毫不差！
+```
+
+---
+
+## 六、自测思考题（点击展开参考答案）
+
+<details class="thought-question">
+<summary>Q1：为什么给单个用户做在线对话推理（Batch Size = 1）时，LayerNorm / RMSNorm 完全不受影响，而 BatchNorm 却没法按当前 Batch 现场算均值方差？</summary>
+<div class="thought-answer">
+因为 <strong>BatchNorm 是沿着 Batch 维度（跨不同样本）算统计量</strong>：当 <code>Batch Size = 1</code> 时，全班只来了 1 个人，当前值的“均值”就是它自己、方差直接等于 <code>0</code>，根本没法归一化（只能强行改用训练期存下来的历史移动平均）。<br />
+而 <strong>LayerNorm / RMSNorm 是沿着单个词自己的隐藏维度 d（比如 4096 维）算统计量</strong>：哪怕一次只进来 1 条对话、1 个词，它内部照样有 4096 个数字可以稳稳算出均值/均方根，完全不依赖别人！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q2：动手心算 RMSNorm！如果某个词向量是 x = [3, 4]（2 维，γ = [1, 1]，忽略 ε），它的 RMS 是多少？归一化后的输出向量是什么？如果把 x 改成 [30, 40]，输出会变吗？</summary>
+<div class="thought-answer">
+两步心算搞定：<br />
+• 平方均值：$\text{mean}(x^2) = \frac{3^2 + 4^2}{2} = \frac{9 + 16}{2} = \mathbf{12.5}$，所以 $\text{RMS}(x) = \sqrt{12.5} \approx \mathbf{3.5355}$；<br />
+• 归一化输出：$y = \left[\frac{3}{3.5355},\, \frac{4}{3.5355}\right] \approx \mathbf{[0.849,\; 1.131]}$；<br />
+• 改成 <code>[30, 40]</code> 后，RMS 也精准放大 10 倍变成 <code>35.355</code>，分子分母约掉 10，输出<strong>丝毫不变，依然是 <code>[0.849, 1.131]</code></strong>！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q3：对比 LayerNorm 和 RMSNorm 的缩放不变性与平移不变性：如果给输入向量每个元素都加上常数 +10（变成 x + 10），哪一个输出完全不变，哪一个输出会变？</summary>
+<div class="thought-answer">
+• <strong>LayerNorm 输出完全不变（具备平移不变性）</strong>：因为均值 $\mu$ 也会同步增加 `+10`，做完减法 $(x + 10) - (\mu + 10) = x - \mu$，常数 `+10` 被彻底抵消！<br />
+• <strong>RMSNorm 输出会变（不具备平移不变性，只具备缩放不变性）</strong>：因为 RMSNorm 省掉了减均值步骤，整体加 `+10` 会把每个维度的相对比例拉近，结果就会改变。实践证明大模型里缩放不变性才是核心，放弃平移不变性换取 10%–40% 算子加速非常划算！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q4：在 Pre-RMSNorm 架构的 Transformer 里，既然每一层子模块前面都已经做了 RMSNorm，为什么所有开源大模型（如 Llama / Qwen）在最后一层跑完之后，还非得再加一层“Final RMSNorm”才送进分类头 lm_head？</summary>
+<div class="thought-answer">
+看一眼图 2 的绿色箭头就秒懂了！在 Pre-Norm 里，每一层做的都是 $x_{l+1} = x_l + \text{SubLayer}(\text{RMSNorm}(x_l))$——<strong>归一化只加在支路入口，主干残差流本身一路上一直在做加法、从未被归一化过！</strong><br />
+走完 32 层或 80 层后，主干向量 $x_L$ 累加了几十次子层输出，幅度可能已经滚大了很多；所以在最后送进 <code>lm_head</code> 预测词表概率之前，必须加上一层 <strong>Final RMSNorm</strong> 把主干最终状态稳稳拉回标准尺度！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q5：假设某同学在训练自己的小型 Transformer 时，发现前 5,000 步 Loss 很稳，但第 6,000 步突然监控到某层 Attention 的 Q·Kᵀ 最大值飙到 +120，随后 Loss 剧烈震荡。按本讲内容，最轻巧、几乎零参数成本的对症药方是什么？</summary>
+<div class="thought-answer">
+直接对症下药加 <strong>QK-Norm</strong>！在每层注意力计算点积之前，给投影出来的 $Q$ 和 $K$ 各自套上一层轻量的 <code>RMSNorm(head_dim)</code>（对每个头独立归一化）。这样即使 $W_Q, W_K$ 权重在训练中后期慢慢长大，进入点积的 $Q$ 和 $K$ 尺度也被强制锁死在常量级，彻底杜绝 `+120` 这种离群点积击穿 Softmax，同时几乎不增加额外参数和显存开销！
+</div>
+</details>
+
+---
+
+**下一讲预告**：刚刚在对比 Post-Norm 和 Pre-Norm 时，你已经提前瞥见了支撑百层大模型最核心的那根脊梁——**残差连接（Residual Connection）**！下一讲 **[第 13 讲 · 残差连接与“残差流”视角：为什么能把网络稳定堆到上百层？](/paper-radar/learn/13-residual-connections-and-residual-stream/)** 将带你跳出传统的“堆砖头”视角，用今天前沿研究者最爱的 **“残差总线（Residual Stream）”** 模型彻底看清注意力与 FFN 是如何协同读写的！
