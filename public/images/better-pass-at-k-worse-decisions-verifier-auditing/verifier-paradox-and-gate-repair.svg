@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Pass@k 越高决策越惨：误停阻塞 E_k 锁死重排器上限，零调用修门控狂拉 +23 pp">
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="22" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="22" width="8" height="82" rx="4" fill="#dc2626"/>
+  <text x="68" y="57" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0f172a">Pass@k 越高决策越惨：误停阻塞 E_k 锁死重排器上限，零调用修门控狂拉 +23 pp</text>
+  <text x="68" y="86" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" fill="#475569">arXiv:2612.48338 · Theorem 3.3, Table 1, Table 13 &amp; Figs. 1, 4 · LiveCodeBench, MATH-500 &amp; EvalPlus</text>
+  <rect x="40.0" y="120.0" width="745.0" height="740.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60.0" y="151.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.8" font-weight="700" fill="#0f172a">1. 为何 Pass@k 暴涨却决策暴跌？Task 3469 与跨基准上限（Table 13）</text><line x1="58.0" y1="165.0" x2="767.0" y2="165.0" stroke="#e2e8f0" stroke-width="1.2"/><rect x="642.4" y="132.0" width="126.6" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="705.7" y="148.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#dc2626">Fixed-Gate Ceiling</text>
+  <rect x="64.0" y="182.0" width="696.0" height="152.0" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="84.0" y="208.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#7f1d1d">实证奇观 · LiveCodeBench Task 3469（N=100, A=16 通过, C=4 真对, 慢兜底 p_t=1.0）</text>
+  <rect x="84.0" y="222.0" width="208.0" height="72.0" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.4"/>
+  <text x="188.0" y="242.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#0f172a">真值 Pass@k</text>
+  <text x="188.0" y="264.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.2" font-weight="700" fill="#065f46">4.0% → 79.2%</text>
+  <text x="188.0" y="284.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#065f46">+75.2 pp ↑</text>
+  <rect x="308.0" y="222.0" width="208.0" height="72.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="412.0" y="242.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#0f172a">均匀级联精度 A_W</text>
+  <text x="412.0" y="264.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.2" font-weight="700" fill="#7f1d1d">88.0% → 25.1%</text>
+  <text x="412.0" y="284.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#7f1d1d">-62.9 pp ↓</text>
+  <rect x="532.0" y="222.0" width="208.0" height="72.0" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="636.0" y="242.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#0f172a">神谕上限 A_best</text>
+  <text x="636.0" y="264.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.2" font-weight="700" fill="#92400e">88.0% → 79.3%</text>
+  <text x="636.0" y="284.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="700" fill="#92400e">-8.7 pp ↓ (无解!)</text>
+  <text x="84.0" y="320.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="700" fill="#7f1d1d">元凶拆解（k=1→32）：选择稀释 D_k (0→54.3 pp 可救) + 误停阻塞 E_k (12.0→20.7 pp 挡死慢模型，神谕也救不了!)</text>
+  <text x="64.0" y="364.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">跨基准 1→32 缩放收益对比：均匀选择 vs 现有重排器 vs 全体固定门控神谕上限 ΔA_ceil（pp）</text>
+  <rect x="278" y="380" width="228.0" height="388" fill="#fee2e2" fill-opacity="0.28"/>
+  <line x1="506.0" y1="378" x2="506.0" y2="770" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <text x="278.0" y="788.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">-10 pp</text>
+  <text x="392.0" y="788.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">-5 pp</text>
+  <text x="506.0" y="788.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">+0 pp</text>
+  <text x="620.0" y="788.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">+5 pp</text>
+  <text x="734.0" y="788.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="400" fill="#64748b">+10 pp</text>
+  <text x="268.0" y="415.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="700" fill="#7f1d1d">MATH PRM≥0.95 (SymPy)</text>
+  <line x1="309.5" y1="410" x2="473.9" y2="410" stroke="#cbd5e1" stroke-width="4"/>
+  <circle cx="309.5" cy="410" r="6" fill="#dc2626"/>
+  <circle cx="433.7" cy="410" r="6" fill="#d97706"/>
+  <polygon points="473.9,402 480.9,410 473.9,418 466.9,410" fill="#7f1d1d"/>
+  <text x="485.9" y="414.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#7f1d1d">-1.41</text>
+  <text x="268.0" y="467.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="700" fill="#7f1d1d">LCB 36 对中位 (27/36&lt;0)</text>
+  <line x1="390.2" y1="462" x2="484.3" y2="462" stroke="#cbd5e1" stroke-width="4"/>
+  <circle cx="390.2" cy="462" r="6" fill="#dc2626"/>
+  <circle cx="394.5" cy="462" r="6" fill="#d97706"/>
+  <polygon points="484.3,454 491.3,462 484.3,470 477.3,462" fill="#7f1d1d"/>
+  <text x="496.3" y="466.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#7f1d1d">-0.95</text>
+  <text x="268.0" y="519.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#0f172a">MBPP+ Q3-14B (生成单测)</text>
+  <line x1="477.5" y1="514" x2="529.7" y2="514" stroke="#cbd5e1" stroke-width="4"/>
+  <circle cx="482.1" cy="514" r="6" fill="#dc2626"/>
+  <circle cx="477.5" cy="514" r="6" fill="#d97706"/>
+  <polygon points="529.7,506 536.7,514 529.7,522 522.7,514" fill="#059669"/>
+  <text x="541.7" y="518.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#065f46">+1.04</text>
+  <text x="268.0" y="571.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#0f172a">MATH PRM≥0.99 (SymPy)</text>
+  <line x1="551.6" y1="566" x2="561.4" y2="566" stroke="#cbd5e1" stroke-width="4"/>
+  <circle cx="551.6" cy="566" r="6" fill="#dc2626"/>
+  <circle cx="555.0" cy="566" r="6" fill="#d97706"/>
+  <polygon points="561.4,558 568.4,566 561.4,574 554.4,566" fill="#059669"/>
+  <text x="573.4" y="570.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#065f46">+2.43</text>
+  <text x="268.0" y="623.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#0f172a">MBPP+ Min3 (生成单测)</text>
+  <line x1="445.6" y1="618" x2="566.6" y2="618" stroke="#cbd5e1" stroke-width="4"/>
+  <circle cx="445.6" cy="618" r="6" fill="#dc2626"/>
+  <circle cx="462.5" cy="618" r="6" fill="#d97706"/>
+  <polygon points="566.6,610 573.6,618 566.6,626 559.6,618" fill="#059669"/>
+  <text x="578.6" y="622.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#065f46">+2.66</text>
+  <text x="268.0" y="675.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#0f172a">MATH PRM≥0.90 (SymPy)</text>
+  <line x1="326.1" y1="670" x2="600.4" y2="670" stroke="#cbd5e1" stroke-width="4"/>
+  <circle cx="326.1" cy="670" r="6" fill="#dc2626"/>
+  <circle cx="555.9" cy="670" r="6" fill="#d97706"/>
+  <polygon points="600.4,662 607.4,670 600.4,678 593.4,670" fill="#059669"/>
+  <text x="612.4" y="674.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#065f46">+4.14</text>
+  <text x="268.0" y="727.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#0f172a">HE+ Min3 (公开单测)</text>
+  <line x1="550.2" y1="722" x2="649.0" y2="722" stroke="#cbd5e1" stroke-width="4"/>
+  <circle cx="550.2" cy="722" r="6" fill="#dc2626"/>
+  <circle cx="576.2" cy="722" r="6" fill="#d97706"/>
+  <polygon points="649.0,714 656.0,722 649.0,730 642.0,722" fill="#059669"/>
+  <text x="661.0" y="726.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#065f46">+6.27</text>
+  <rect x="64.0" y="814.0" width="130.0" height="22.0" rx="11.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/><text x="129.0" y="828.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.0" font-weight="700" fill="#7f1d1d">红圆: 均匀 ΔA_W</text>
+  <rect x="204.0" y="814.0" width="136.0" height="22.0" rx="11.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/><text x="272.0" y="828.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.0" font-weight="700" fill="#92400e">橙圆: 现有重排器</text>
+  <rect x="350.0" y="814.0" width="198.0" height="22.0" rx="11.0" fill="#d1fae5" stroke="#059669" stroke-width="1.2"/><text x="449.0" y="828.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.0" font-weight="700" fill="#065f46">菱形: 全体固定门控神谕上限</text>
+  <text x="560.0" y="829.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.6" font-weight="700" fill="#7f1d1d">上限&lt;0 → 任何重排器全军覆没！</text>
+  <rect x="815.0" y="120.0" width="745.0" height="740.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="835.0" y="151.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.8" font-weight="700" fill="#0f172a">2. 零调用“修门控”奇迹：MATH-500 暴涨 +23 pp（Table 1）</text><line x1="833.0" y1="165.0" x2="1542.0" y2="165.0" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1434.4" y="132.0" width="109.6" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1489.2" y="148.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#059669">0 额外 LLM 调用</text>
+  <text x="840.0" y="190.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.0" font-weight="700" fill="#0f172a">① 仅追加“必须有解析最终答案”规则 → 32 路均匀级联准确率 A_W(32) 暴涨：</text>
+  <text x="1020.0" y="230.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#0f172a">SymPy · PRM≥0.90</text>
+  <rect x="1030" y="212" width="395" height="24" rx="4" fill="#f1f5f9"/>
+  <rect x="1030" y="212" width="288.8" height="24" rx="4" fill="#059669"/>
+  <rect x="1030" y="212" width="99.7" height="24" rx="4" fill="#334155"/>
+  <text x="1326.8" y="229.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#065f46">51.4→72.9% (+21.5)</text>
+  <text x="1020.0" y="284.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#0f172a">SymPy · PRM≥0.95</text>
+  <rect x="1030" y="266" width="395" height="24" rx="4" fill="#f1f5f9"/>
+  <rect x="1030" y="266" width="289.1" height="24" rx="4" fill="#059669"/>
+  <rect x="1030" y="266" width="160.4" height="24" rx="4" fill="#334155"/>
+  <text x="1327.1" y="283.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#065f46">58.3→72.9% (+14.7)</text>
+  <text x="1020.0" y="338.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#0f172a">math_verify · PRM≥0.90</text>
+  <rect x="1030" y="320" width="395" height="24" rx="4" fill="#f1f5f9"/>
+  <rect x="1030" y="320" width="324.9" height="24" rx="4" fill="#059669"/>
+  <rect x="1030" y="320" width="123.1" height="24" rx="4" fill="#334155"/>
+  <text x="1362.9" y="337.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#065f46">54.0→77.0% (+23.0)</text>
+  <text x="1020.0" y="392.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.0" font-weight="700" fill="#0f172a">math_verify · PRM≥0.95</text>
+  <rect x="1030" y="374" width="395" height="24" rx="4" fill="#f1f5f9"/>
+  <rect x="1030" y="374" width="325.1" height="24" rx="4" fill="#059669"/>
+  <rect x="1030" y="374" width="188.1" height="24" rx="4" fill="#334155"/>
+  <text x="1363.1" y="391.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700" fill="#065f46">61.4→77.0% (+15.6)</text>
+  <text x="840.0" y="456.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.0" font-weight="700" fill="#0f172a">② 误差机制坍塌：误停阻塞 E₃₂（深红）与选择稀释 D₃₂（琥珀）同步归零级：</text>
+  <text x="1020.0" y="498.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="600" fill="#0f172a">SymPy · PRM≥0.90</text>
+  <rect x="1030" y="480" width="309.4" height="14" rx="3" fill="#dc2626" fill-opacity="0.35"/>
+  <rect x="1030" y="480" width="31.6" height="14" rx="3" fill="#dc2626"/>
+  <text x="1347.4" y="491.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#7f1d1d">E₃₂: 11.25 → 1.15 pp</text>
+  <rect x="1030" y="498" width="331.1" height="14" rx="3" fill="#d97706" fill-opacity="0.35"/>
+  <rect x="1030" y="498" width="16.5" height="14" rx="3" fill="#d97706"/>
+  <text x="1369.1" y="509.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#92400e">D₃₂: 12.04 → 0.60 pp</text>
+  <text x="1020.0" y="556.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="600" fill="#0f172a">SymPy · PRM≥0.95</text>
+  <rect x="1030" y="538" width="251.6" height="14" rx="3" fill="#dc2626" fill-opacity="0.35"/>
+  <rect x="1030" y="538" width="31.6" height="14" rx="3" fill="#dc2626"/>
+  <text x="1289.6" y="549.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#7f1d1d">E₃₂: 9.15 → 1.15 pp</text>
+  <rect x="1030" y="556" width="198.3" height="14" rx="3" fill="#d97706" fill-opacity="0.35"/>
+  <rect x="1030" y="556" width="15.1" height="14" rx="3" fill="#d97706"/>
+  <text x="1236.3" y="567.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#92400e">D₃₂: 7.21 → 0.55 pp</text>
+  <text x="1020.0" y="614.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="600" fill="#0f172a">math_verify · PRM≥0.90</text>
+  <rect x="1030" y="596" width="292.0" height="14" rx="3" fill="#dc2626" fill-opacity="0.35"/>
+  <rect x="1030" y="596" width="3.0" height="14" rx="3" fill="#dc2626"/>
+  <text x="1330.0" y="607.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#7f1d1d">E₃₂: 10.62 → 0.10 pp</text>
+  <rect x="1030" y="614" width="351.5" height="14" rx="3" fill="#d97706" fill-opacity="0.35"/>
+  <rect x="1030" y="614" width="8.8" height="14" rx="3" fill="#d97706"/>
+  <text x="1389.5" y="625.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#92400e">D₃₂: 12.78 → 0.32 pp</text>
+  <text x="1020.0" y="672.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="600" fill="#0f172a">math_verify · PRM≥0.95</text>
+  <rect x="1030" y="654" width="234.6" height="14" rx="3" fill="#dc2626" fill-opacity="0.35"/>
+  <rect x="1030" y="654" width="3.0" height="14" rx="3" fill="#dc2626"/>
+  <text x="1272.6" y="665.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#7f1d1d">E₃₂: 8.53 → 0.10 pp</text>
+  <rect x="1030" y="672" width="204.6" height="14" rx="3" fill="#d97706" fill-opacity="0.35"/>
+  <rect x="1030" y="672" width="7.2" height="14" rx="3" fill="#d97706"/>
+  <text x="1242.6" y="683.0" text-anchor="start" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#92400e">D₃₂: 7.44 → 0.26 pp</text>
+  <rect x="840.0" y="728.0" width="696.0" height="112.0" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="860.0" y="754.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#115e59">法医级病根（Sec. 5.1 &amp; App. H.7）与 PRM≥0.99 阴性对照：</text>
+  <text x="860.0" y="780.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="600" fill="#0f172a">• PRM≥0.90 放行的 3,279 / 3,695 个错解竟无解析答案（截断未闭合 &lt;/think&gt; 仍拿 ~0.97 PRM 分）！</text>
+  <text x="860.0" y="804.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#065f46">• 加上解析门控后，PRM≥0.95 的固定门控上限从 -1.41 pp 翻正至 +3.15 pp（SymPy）！</text>
+  <text x="860.0" y="826.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">• 对照验证：PRM≥0.99 中 156/174 错解有完整错答，加同一规则仅动 +0.37 pp（精准命中病灶）。</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" fill="#64748b">数据来源：Yuhan Rui et al. (2026-12-30), arXiv:2612.48338 原文 Table 1 与 Table 13</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" fill="#64748b">Paper Radar · 2026-12-31</text>
+</svg>

@@ -1,0 +1,267 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-31T08:10:00+08:00
+title: "跨越 46 年的图论里程碑：Chuzhoy 与 Khanna 给出一般图最大匹配近线性时间确定性完整证明"
+featured: false
+draft: false
+category: classic-algorithms
+tags:
+  - 经典算法
+  - 图论
+  - 最大匹配
+  - 近线性时间
+  - 最大流最小割
+  - 确定性算法
+description: "深度解读 arXiv:2612.48720（78 页，Julia Chuzhoy, Sanjeev Khanna, Junkai Song）：全面重写、简化并完全去随机化 2026 年 10 月 OpenAI 内部模型稿件，将一般图最大匹配推进至确定性 (n+m)^(1+o(1)) 时间；剖析因子临界“箱子-物品”二分对偶、Hall 严条件把奇圈变成最小割、L 层账本债务级联与 ℓ₁-IPM 动态维护。"
+paper:
+  title: "Maximum Matching in General Graphs in Almost-Linear Time: An Exposition of an OpenAI Result"
+  venue: "arXiv:2612.48720 (2026-12-30)"
+  paperUrl: "https://arxiv.org/abs/2612.48720"
+  pdfUrl: "https://arxiv.org/pdf/2612.48720"
+  score: 97
+  scoreNote: "载入算法史册的里程碑式重访与严谨化工程：两位图论宗师（Chuzhoy & Khanna）亲手逐行重构、大幅简化并彻底去随机化了突破 46 年 Micali–Vazirani O(m√n) 稀疏图壁垒的近线性一般图最大匹配算法，结构优雅得令人叹服。"
+---
+
+> [!NOTE]
+> **论文档案与来源核验**：本文精读 [Maximum Matching in General Graphs in Almost-Linear Time: An Exposition of an OpenAI Result](https://arxiv.org/abs/2612.48720)（Julia Chuzhoy、Sanjeev Khanna、Junkai Song，分别来自芝加哥丰田技术研究所 TTIC 与纽约大学库朗数学研究所，提交日期 **2026-12-30**，封面日期 2026-12-31，全文 78 PDF 页 / 75 编页）。本文为纯理论算法证明，无配套开源代码仓库（注：文末提及仍在待核验中的 OpenAI 后续带权匹配稿件仓库，与本文无权确定性算法无关），故不附 `codeUrl`。文中全部定义、不变量、定理、复杂度与历史对照表均核验自原文 Sections 1–12 与 Appendices A–B。
+
+## 核心结论速览
+
+- **攻克盘踞稀疏一般图 46 年的 $O(m\sqrt{n})$ 历史壁垒**：二分图最大匹配早在 2022–2023 年就借最大流内点法跨入近线性时间 $m^{1+o(1)}$，但一般图（非二分图）由于奇圈（花，Blossom）和 Rothvoß 证明的匹配多面体指数级扩展复杂度，46 年来一直卡死在 1980 年 Micali–Vazirani 的 $O(m\sqrt{n})$（即便结合 2026 年 10 月最新矩阵乘指数 $\omega = 9/4$ 的代数算法，稀疏图上仍远劣于 $O(m\sqrt{n})$）。2026 年 10 月 OpenAI 内部模型放出了一份随机 $(n+m)^{1+o(1)}$ 稿件，而 **Julia Chuzhoy、Sanjeev Khanna 与 Junkai Song** 在这份 78 页长文中**重写并逐行核验了全部证明，大幅简化了核心组件，并一举将其升级为确定性 $(n+m)^{1+o(1)}$ 算法（Theorem 1.1）**！
+- **核心神来之笔——用“箱子–物品”二分图把奇圈（花）直接变成最大流里的最小割**：算法在运行中动态维护一张以**箱子（Bins $\mathcal{B}$：奇数顶点的因子临界子图，行为像缩点后的花）**为左侧、**物品（Items $I$：各自匹配到不同箱子的普通顶点）**为右侧的二分图 $H$，并强制维持**严格 Hall 条件（主不变量 $\mathbf{I1}$：$h(X) = |X| - |A(X)| \ge 1$）**。在此不变量下，任意一条连结两只箱子的边 $(u, u')$ 瞬间转化为流网络 $N$ 中一个**容量为 2 的最大流问题**，且只有两种结局：① **流 $= 2$（两箱同时可释放）** → 立刻增广匹配 $|M^*| \mathrel{+}= 1$ 并将两箱移入储备区 $R$；② **流 $= 1$（存在容量 1 的最小割 $(J, J')$）** → 最小割直接锁定紧集合 $X = J\cap\mathcal{B}$ 与被俘物品 $A(X)$，把它们一口气合并成一只更大的因子临界箱子 $B^\star$！**那些原本阻挠流方法用于一般图的奇集，反过来竟然是由最大流算法里的最小割亲手找出来的！**
+- **定量 Hall 条件与动态树把单次 `ProcFreeOrCut` 从 $O(n)$ 压到 $\tilde{O}(\beta)$**：单靠 $\mathbf{I1}$ 只能跑到 $\tilde{O}(n^3)$。为了做到近线性，算法引入 $1/\beta$-整数分数匹配（账本 Ledger）强制**定量 Hall 条件 $h(X) \ge w(X)/\beta$**，立刻把所有紧箱子集合的权重封顶在 $\le \beta$、2 步流扩展倍率拉到 $1 + 1/\beta$，并借支撑森林 $F$ 与去掉 3 度物品的子森林 $\hat{F}$，在最坏 $\tilde{O}(\beta)$（合并时仅 $\tilde{O}(|X|)$）时间内直接完成释放或找到最小割！
+- **$L = \lceil\sqrt{\log n}\rceil$ 层账本债务级联 + 两大确定性近线性流黑盒实现确定性 $(n+m)^{1+o(1)}$**：为在删边/剥离/合并中动态维持账本，作者构造 $L = \lceil\sqrt{\log n}\rceil$ 层嵌套账本 $\Lambda_0, \dots, \Lambda_L$——债务预算向下按 $n^{1-i/L}$ 几何收紧直至底层 $\operatorname{debt}_L \equiv 0$，容量裕度向上按 $\alpha_i = L-i+1$ 逐层加厚；一旦某层债务超阈 $\Phi_j \ge \tau_j$，触发 `ProcCleanup(j)` 从上一层借来额外裕度，在局部 $O(\beta P)$ 子图上调用确定性精确最大流（`[vdBCK+23]`）清理债务或切出稀疏割 $X$ 丢弃（且奇妙地**同步严格削减所有更高层 $i < j$ 的债务**，将全轮总清理顶点数死锁在 $N_{\text{purge}} \le 2n$！）；顶层 $\Lambda_0$ 则由基于 `[KMPGS26]` 确定性动态最小比率圈的 $\ell_1$-IPM 数据结构 `DS0` 实时驱动，单轮耗时严格 $n^{1+o(1)}$！
+- **清醒界定与待解前沿**：论文清楚划分了与 2026 年 10 月 OpenAI 随机稿件的四项差异（确定性、全人工重构验证、渐进简化、聚焦无权匹配），并诚实标明三大未解前沿——**带权匹配仍未核验**（2026 年 12 月 `GPT-6.3 Astra` 刚产出一份带权稿件尚未验证）、$n^{o(1)}$ 能否压进多对数 $\tilde{O}(m)$、以及当前极高隐含常数使其纯属理论突破。
+
+## 一句话结论
+
+**这篇 78 页的经典重构不仅彻底核实并去随机化了 46 年来一般图最大匹配最伟大的复杂度跃迁，更留下了一个足以写进未来算法教科书的绝妙范式：用严格 Hall 不变量与因子临界箱子把非二分奇圈还原成二分最大流最小割，再用多层账本债务级联与 $\ell_1$-IPM 把整座大厦跑进确定性 $(n+m)^{1+o(1)}$ 时间。**
+
+---
+
+## 一、历史坐标：为什么二分图早就近线性了，一般图却卡了 46 年？
+
+**本节导读：回顾从 1965 年 Edmonds 缩花到 2026 年底近线性突破的 61 年演进，先搞清楚“奇圈”与“多面体扩展复杂度”究竟是怎样把最大流挡在一般图门外的。**
+
+在**二分图**上，度约束多面体天然全单模（每个极点都是整数匹配），最大匹配直接一步归约到单位容量最大流——于是随着内点法与动态最小比率圈的爆炸性进展，二分图最大匹配在 2022 年（`[CKL+22]` 随机 $m^{1+o(1)}$）与 2023 年（`[vdBCK+23]` 确定性 $m^{1+o(1)}$）双双步入近线性时代。
+
+可在**一般图**（允许奇圈）上，这条路被两座大山死死封住：
+1. **组合障碍**：奇圈上的交替路会出现“同一顶点既当偶点又当奇点”的奇偶纠缠，必须像 Edmonds（1965）那样动态维护层层嵌套的**花（Blossom）**；
+2. **多面体障碍**：Edmonds 匹配多面体必须加入指数多条奇集约束 $\sum_{e\in E(U)} x_e \le \frac{|U|-1}{2}$，而 Rothvoß（2017）证明它不存在任何多项式规模的紧凑扩展表示——直接用传统 LP/流内点法走不通！
+
+| 年代 | 代表工作 | 一般图最大匹配时间复杂度 | 核心技术范式 |
+| :---: | :--- | :---: | :--- |
+| 1965 | Edmonds `[Edm65b]` | $O(n^4)$ | 缩花（Blossom）组合算法开山之作 |
+| 1974–1985 | Kameda–Munro / Gabow / Lawler / Gabow–Tarjan | $O(n^3) \to O(nm)$ | 紧凑数据结构与并查集优化缩花 |
+| 1975 | Even–Kariv `[EK75]` | $O(n^{5/2})$ | 分阶段最短增广路（稠密图） |
+| **1980** | **Micali–Vazirani `[MV80]`** *(证明完备历时至 2024)* | **$O(m\sqrt{n})$** | **盘踞稀疏一般图 46 年的经典壁垒** |
+| 2004–2026 | Mucha–Sankowski / Harvey + 最新 $\omega = 9/4$ | $O_\delta(n^{9/4+\delta})$（随机） | 矩阵求逆代数法（仅在 $m > n^{7/4+\delta}$ 胜出） |
+| 2026.10.29 | Li–Li–Zhang `[LLZ26]` | $n^{2+o(1)}$（随机） | 偏对称流（Skew-Symmetric Flows） |
+| 2026.10.06 | OpenAI 内部模型稿 `[Ope26a]` | $(n+m)^{1+o(1)}$（随机，$\ge 2/3$） | 箱子–物品二分图 + 多层账本（AI 产出，待核验） |
+| **2026.12.30** | **Chuzhoy–Khanna–Song（本文）** | **$(n+m)^{1+o(1)}$（确定性！）** | **重写核验、简化结构并彻底去随机化** |
+
+---
+
+## 二、核心思想第一层：先忘掉复杂数据结构，看懂“箱子–物品”二分对偶！
+
+**本节导读：整篇 78 页论文最令人拍案叫绝的直觉，完全藏在前 5 节那个只用纯图论就能跑通的 $\tilde{O}(n^3)$ 组合原型里——它连“嵌套花”的繁琐分类讨论都彻底消灭了！**
+
+### 2.1 外层归约：最大度 $\le 3$ 与增广步长折半（Section 2，Theorem 2.1）
+
+算法先用标准线性归约（Claim 2.2）把任意图 $G(n,m)$ 在 $O(m)$ 时间内变成最大度 $\Delta(\hat{G}) \le 3$、顶点数 $\hat{n} = 4m - n \le 4m$ 的图 $\hat{G}$（把每个度 $d_v$ 顶点拆成 $2d_v-1$ 长度的路径，$d_v$ 个奇点各挂一条原边），精确满足 $\nu(\hat{G}) = \nu(G) + (2m - n)$。
+
+随后只需解决 **Theorem 2.1（单轮进度定理）**：给定最大度 $\le 3$ 的 $n$ 顶点图、当前匹配 $M$ 和猜测亏格 $\Delta$，在确定性 $n^{1+o(1)}$ 时间内输出新匹配 $M'$，保证只要真实亏格 $\operatorname{def}(M) := \nu(G)-|M| \ge \Delta$，就有：
+
+$$
+|M'| \ge |M| + \frac{\Delta}{n^{o(1)}}
+$$
+
+外层做 $O(\log n)$ 档折半循环（每档最多跑 $O(n^{o(1)})$ 轮），即得全图确定性 $(n+m)^{1+o(1)}$！单轮内部再一分为二：当 $\Delta \le 8c\sqrt{\log n}$ 时直接跑至多 $\Delta$ 次 Gabow 缩花（$\tilde{O}(n)$）；当 $\Delta > 8c\sqrt{\log n}$ 时设定**单次增广算力预算**：
+
+$$
+\beta = \left\lceil \frac{c n \sqrt{\log n}}{\Delta} \right\rceil \le \frac{n}{4}, \qquad \text{本轮止盈目标：}|M^*| - |M| \ge \left\lfloor \frac{n}{4\beta} \right\rfloor = \Omega\!\left(\frac{\Delta}{\sqrt{\log n}}\right)
+$$
+
+只要平均每次增广花 $\beta \cdot n^{o(1)}$ 摊还时间，凑齐 $n/(4\beta)$ 次增广总计就恰好是 $n^{1+o(1)}$！
+
+### 2.2 $(S, I, R, D)$ 四分划、严格 Hall 条件 $\mathbf{I1}$ 与两结局操作（Sections 3–5）
+
+在最大度 $\le 3$ 的图上，算法把所有顶点动态切分成四块：
+- **箱子集合 $\mathcal{B}$（并集 $S$）**：每个箱子 $B \in \mathcal{B}$ 是一个奇数大小的**因子临界子图（Factor-Critical）**——不管你抠掉 $B$ 里的哪一个顶点 $v$，剩下的 $B\setminus\{v\}$ 都有完美匹配（称为 **$v$-亏缺 $B$-匹配**）！定义箱子权重 $w_B = \frac{|B|+1}{2}$（即 $|B| = 2w_B - 1$），每个箱子附带一棵不可变递归合并树 $\mathrm{DS}(B)$（总大小 $O(|B|)$），可在 $\tilde{O}(|B|)$ 内抽出任意指定顶点 $r$ 的亏缺匹配（Claim 4.6）。
+- **物品集合 $I$**：每个物品 $u \in I$ 通过一条匹配边 $e_u$ 唯一配对到一只箱子 $B_u \in \mathcal{B}$（未配对物品的箱子称为**自由箱子 $\mathcal{F}$**）。把每只箱子缩成左部超点，得到**箱子–物品二分多重图 $H = (\mathcal{B} \cup I, E_H)$**（每个物品 $\deg_H(u) \le 3$），$M_H = \{e_u : u \in I\}$ 覆盖所有物品。
+- **储备区 $R$**：自带内部完美匹配 $M_R$；连接 $S$ 和 $R$ 的边叫**边界边**。
+- **丢弃集 $D$**（纯组合原型中 $D=\emptyset$，高效算法中单调增长且保证 $|D| \le \Delta/2$）。
+
+它们共同代表当前大匹配 $M^* = M_S \cup M_R \cup M_H$，其全局亏格精确满足（Eq. 3）：
+
+$$
+\operatorname{def}(M^*) = \frac{|\mathcal{B}| - |I| + |D| - \big(n - 2\nu(G)\big)}{2}
+$$
+
+**核心秘密**：把 $M_H$ 换成 $H$ 里**任意其他覆盖全部物品的匹配**，都不会改变 $|M^*|$ 大小！
+
+现在构造有向单位容量流网络 $N$：把 $M_H$ 边定向为“箱子 $\to$ 物品”，非 $M_H$ 边定向为“物品 $\to$ 箱子”，再把所有自由箱子 $\mathcal{F}$ 连向汇点 $t$。对任意箱子子集 $X \subseteq \mathcal{B}$，记其**被俘物品** $A(X) = \{u\in I : N_H(u) \subseteq X\}$、**Hall 盈余** $h(X) = |X| - |A(X)|$。算法铁律维持**主不变量 $\mathbf{I1}$（严格 Hall 条件）**：
+
+$$
+\forall \emptyset \neq X \subseteq \mathcal{B}: \qquad h(X) = |X| - |A(X)| \ge 1
+$$
+
+**Claim 4.1 瞬间把一般图连通到最大流**：① 含 $X$ 且不含 $t$ 的最小割值精确等于 $h(X)$（在 $J = X \cup A(X)$ 取到）；② **$\mathbf{I1}$ 成立当且仅当每一只箱子在 $N$ 里都有去往汇点 $t$ 的有向路径（均可被释放变成自由箱子）！**
+
+于是只要图里还存在连接不同箱子 $B, B'$ 的**箱–箱边 $(u, u')$**，就调用 `ProcFreeOrCut(B, B')` 在 $N$ 里测试从 $\{B, B'\}$ 到 $t$ 的最大流（只能是 `2` 或 `1`）：
+1. **结局 1（最大流 $= 2$：两箱同时可释放）$\to$ 增广并清出（Gain-and-Purge）**：沿两条点不相交增广路重配 $M_H$ 使 $B, B'$ 同时变自由箱子，各自抽出 $u$-亏缺与 $u'$-亏缺内部匹配，用 $(u, u')$ 把它们缝成完美匹配 $M_Z$ 整块移入储备区 $R$！箱子数净减 2 $\implies$ **$|M^*|$ 严格 $+1$**！
+2. **结局 2（最大流 $= 1$：找到极小 $|J|$ 的容量 1 割 $(J, J')$）$\to$ 广义缩花合并（Consolidation）**：设 $X = J \cap \mathcal{B}, A = A(X)$，则 $h(X)=1$（$|A|=|X|-1$）且有唯一出边离开出口箱 $B_0$。**Lemma 4.2 & Claim 4.3 证明**：把整坨 $B^\star = (\bigcup_{\hat{B}\in X}\hat{B}) \cup A$ 合并成**一只新箱子**，顶点数恰为 $2\sum_{\hat{B}\in X} w_{\hat{B}} - 1$（奇数）且**必然因子临界**！（想露哪个点？若 $r$ 在箱子 $\hat{B}$ 里，沿单路把自由空位移到 $B_0$；若 $r$ 在物品 $A$ 里，在 $N[J\setminus\{r\}]$ 里必存在两条不相交路同时释放 $B, B'$ 并靠 $(u, u')$ 完美闭合！）合并复用最大子箱 $B_{\max}$ 的节点编号（启发式按秩合并），全轮总合并工作量 $C = \sum |B^\star\setminus B_{\max}| = O(n\log n)$！
+
+如果没有箱–箱边，就挑一条边界边 $(v, y)$（$v\in B, y\in R, (y,z)\in M_R$）做**剥离（Peeling）**：把 $y$ 塞进 $I$、把 $\{z\}$ 变成单点新箱子，保持 $\mathbf{I1}$ 与 $|M^*|$ 不变。**如果连边界边都没了（且 $D=\emptyset$）**：所有离开任意箱子的边都只能落进 $I$，于是 **$I$ 直接就是 Tutte–Berge 最优屏障**，严密证明 $M^*$ 已经是全图最大匹配！
+
+<figure>
+  <img src="/paper-radar/images/general-graph-maximum-matching-almost-linear-time/bin-item-flow-cut-duality.svg" alt="一般图最大匹配箱子-物品二分流割对偶与流等于 2 增广 / 流等于 1 合并两结局图解" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：一般图还原为二分最大流的核心机制——左侧呈现四分划 (S, I, R, D)、因子临界箱子与有向流网络 N；右上与右下分别解剖 Bin–Bin 边触发的“流=2 增广清出”与“流=1 最小割广义缩花”两大结局及底栏核心不变量（Sections 3–6）。</figcaption>
+</figure>
+
+**怎么看懂图 1**：先看左栏那张把一般图奇圈装进蓝箱子后的二分图 $H$——红色实线是当前匹配 $M_H$（箱 $\to$ 物），蓝色实线是非匹配边（物 $\to$ 箱），绿点 $t$ 连着自由箱子。当金色粗弧 $(u, u')$ 触发 `ProcFreeOrCut(B, B')` 时，右半边一分为二：右上绿框流 $=2$ 立刻缝合完美匹配推入储备区 $R$、匹配数 $+1$；右下紫框流 $=1$ 用容量 1 最小割直接兜出紧集 $X \cup A(X)$ 打包成一只更大的因子临界新箱，干净利落地替代了 60 年来最让人头疼的嵌套花分类！
+
+---
+
+## 三、核心思想第二层：定量 Hall 账本、$L$ 层债务级联与确定性 $\ell_1$-IPM
+
+**本节导读：把 $\tilde{O}(n^3)$ 压到确定性 $(n+m)^{1+o(1)}$ 的全部工程魔法，浓缩为三层递进——用 $1/\beta$-分数账本与森林 $\hat{F}$ 把流查询降到 $\tilde{O}(\beta)$、用 $L=\lceil\sqrt{\log n}\rceil$ 层嵌套账本把动态清理摊还成近线性、再接入两块确定性近线性流黑盒。**
+
+### 3.1 定量 Hall 条件与 $\tilde{O}(\beta)$ 森林查询 `ProcFreeOrCut`（Section 6）
+
+只靠 $h(X) \ge 1$，一次合并可能吞掉 $O(n)$ 顶点，找增广路也要扫全图。为此引入**单层有效账本（Valid Ledger）**：给二分图每条边分配 $1/\beta$-整数分数流 $x_e \ge 0$，满足：
+- **L1（物品全送出）**：$\forall u \in I,\; \sum_{e\in\delta_H(u)} x_e = 1$；
+- **L2（定量箱子裕度）**：$\forall B \in \mathcal{B},\; \operatorname{gap}(B) := 1 - \operatorname{load}(B) \ge \frac{w_B}{\beta}$；
+- **L3（森林支撑）**：正流边构成无环森林 $F \subseteq H$（由交替消圈保证），每棵树以箱子为根。
+
+**Claim 6.2 & Cor. 6.3 立刻爆出惊人推论**：任意箱子集 $X$ 必满足**定量 Hall 条件 $h(X) \ge w(X)/\beta$**！这意味着：① 任何紧集（$h(X)=1$）的权重绝不超过 $\beta$（所以单次合并和清出规模全被锁死在 $\le 4\beta$！）；② 流网络里每走 2 步权重至少放大 $(1 + 1/\beta)$ 倍！
+
+更妙的是，借助森林 $F$ 和**删掉所有 3 度物品边后的子森林 $\hat{F}$**（Claim 6.5）：让每个物品选它的第一条孩子边定义隐式匹配 $M_H$。查询 $(B, B')$ 时若在不同树直接 $\tilde{O}(1)$ 换根释放；若在同树则以 $B$ 为根，观察 $B$ 在 $\hat{F}$ 中的连通块 $K$（**Obs. 6.4 证明 $|V(K)| \le 2\beta - 1$**！）。树外任何箱子只需往 $B$ 走撞到第一个 3 度物品翻向另一孩子就能在 $\tilde{O}(\beta)$ 内释放而不扰动 $K$；若 $B' \in K$，仅在 $K$ 内做局部搜寻找第一条通往 $K$ 外的标记物品即可在 $\tilde{O}(\beta)$ 释放，找不到标记物品时已访问集合直接就是精确最小割（仅耗 $\tilde{O}(|X|)$）！
+
+### 3.2 $L = \lceil\sqrt{\log n}\rceil$ 层账本债务级联与神奇的“高层减债”（Sections 7 & 10）
+
+每次增广和剥离都会破坏账本容量，不能每次都重算全局最大流！算法建立 $L = \lceil\sqrt{\log n}\rceil$ 层嵌套账本 $\Lambda_0, \Lambda_1, \dots, \Lambda_L$（容量系数 $\alpha_i = L - i + 1$ 逐层递减至 $\alpha_L = 1$），允许每只箱子欠下非负债务 $\operatorname{debt}_i(B) \ge 0$ 满足：
+
+$$
+\operatorname{gap}_i(B) + \operatorname{debt}_i(B) \ge \alpha_i \frac{w_B}{\beta}, \qquad \Phi_i := \sum_{B\in\mathcal{B}} \operatorname{debt}_i(B) < \tau_i := \frac{\big(2(L-i)+1\big)\lceil n^{1 - i/L}\rceil}{\beta}
+$$
+
+- **底层 $i = L$**：$\tau_L = 1/\beta$，由于 $1/\beta$-整数性，强制 **$\operatorname{debt}_L(B) \equiv 0$**——$\Lambda_L$ 永远是一张零债务、可随时支撑 $\tilde{O}(\beta)$ 查询的完美账本！所有 $1 \le i \le L$ 的森林 $F_i, \hat{F}_i$ 用持久化 Top Tree（在平衡 BST 上路径拷贝模拟内存字，Lemma 7.5）做到确定性 $O(\log^2 n)$ 操作和 **$O(1)$ 整林拷贝**！
+- **零顶层债务剥离（Eq. 4）**：只允许在顶层裕度 $\operatorname{slack}(B) \ge (\alpha_0 + 2)/\beta$ 的箱子上剥离边界边，新边流设 $(\alpha_0+1)/\beta$，做到**$\Delta\Phi_0 = 0$（顶层债务只在增广时每步涨 $\le 2$，全轮封顶 $n/(2\beta) < \tau_0$！）**。
+- **局部清理 `ProcCleanup(j)` 与神奇的高层减债（Theorem 7.4 & Eqs. 5–7）**：每当最浅层 $j \ge 1$ 债务爆表 $\Phi_j \ge \tau_j$，直接从上一层 $\Lambda_{j-1}$（天生多出 $+w_B/\beta$ 容量裕度且总债务 $P \le \tau_j n^{o(1)}$）出发，借 $\ell_1$-IPM 二分展开构造仅 $O(\beta P)$ 大小的局部流网络，跑一遍确定性精确整数最大流 **`[vdBCK+23]`**（耗时 $\beta\tau_j n^{o(1)}$）：
+  - 若满流（$F^* = \beta P$）：一次性把 $\Phi_j = \dots = \Phi_L$ 全部清零并 $O(1)$ 指针拷贝到下方各层；
+  - 若不满流（$F^* < \beta P$）：最小割吐出一个稀疏箱子集 $X$（满足 $h(X) < \alpha_j w(X)/\beta$），算法把 $X \cup I(X)$ 彻底清出，仅向丢弃集 $D$ 增加 $|D'| \le h(X) < \alpha_j w(X)/\beta$，最神奇的是**这次清出同时让所有更高层 $0 \le i < j$ 的总债务严格净减少**：
+
+$$
+\Phi_i - \Phi'_i > (j - i)\frac{w(X)}{\beta}
+$$
+
+因为顶层债务 $\Phi_0$ 始终 $\ge 0$ 且全轮累计涨幅不超过 $n/(2\beta)$，这个铁打的势能账本立刻把全轮所有清理割掉的总权重死锁在 **$\sum w(X) < n/2$**（Claim 7.11），进而保证丢弃集 $|D| \le Ln/(2\beta) \le \Delta/2$、全轮总清出顶点数 **$N_{\text{purge}} \le 2n$**（Theorem 7.8），第 $j$ 层清理总次数 $N_c^j = O(\frac{\alpha_j n}{\beta\tau_j})$！
+
+### 3.3 顶层驱动器 `DS0` 与确定性 $\ell_1$-IPM（Sections 8, 9, 11）
+
+顶层 $\Lambda_0$ 不维护森林，而是包装在动态流数据结构 `DS0` 中，把箱子边流平移为 $f_e = \beta x_e^0 - \xi$（$\xi = 1/(8N)$）并挂接松弛边 $s_B$，用 **`[KMPGS26]` 确定性动态最小比率圈神谕**驱动 $\ell_1$-IPM 势能推进（每步要么找到高质量圈使势能 $\Delta\Psi \ge q^2/2000$，要么认证不存在优圈）。一旦某个挂着边界边的箱子松弛近似流达到 $\hat{s}_B \ge 2(\alpha_0+1)$，`DS0` 立刻报警放行一次零顶层债剥离；若报警全灭且 IPM 认证无圈，辅助最大流最小割定理配合亏格下界立刻证得 $\operatorname{def}(M) < \Delta$ 或已达止盈目标！合并所有项（Eq. 10），单轮总确定性运行时间为：
+
+$$
+(P + n)\, n^{o(1)} + \tilde{O}\!\big(\beta N_{\text{gain}} + N_{\text{peel}} + N_{\text{purge}} + C\big) + n^{o(1)} \sum_{j=1}^{L} N_c^j \beta \tau_j = n^{1+o(1)}
+$$
+
+<figure>
+  <img src="/paper-radar/images/general-graph-maximum-matching-almost-linear-time/multilevel-ledger-and-deterministic-ipm.svg" alt="L 层嵌套账本债务级联架构、高层减债势能反馈与确定性 KMPGS26 和 vdBCK23 双黑盒引擎" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：完整确定性 (n+m)^(1+o(1)) 算法体系架构——左：外层折半循环与单轮预算会计；中：L=⌈√log n⌉ 层嵌套账本的容量裕度递增 vs 债务阈值几何收紧与双向反馈箭；右：顶层 DS0（KMPGS26 ℓ₁-IPM）与局部清理 ProcCleanup（vdBCK23 精确流）双确定性引擎（Sections 7–11）。</figcaption>
+</figure>
+
+**怎么看懂图 2**：视线聚焦中间那座 $L = \lceil\sqrt{\log n}\rceil$ 层高塔——越往顶层，容量系数 $\alpha_i$ 越厚（$1 \to L+1$），但允许暂存的债务 $\tau_i$ 也越大；越往底层，允许债务几何暴跌直到最底层 $\Lambda_L$ 强制零债。左侧蓝色向下箭头是债务满溢触发的 `ProcCleanup(j)`，而右侧绿色向上箭头是整套摊还证明的点睛之笔——每次清出稀疏割 $X$，都会反向给上层（一直到 $\Lambda_0$）巨额“还债”，从而用 $\Phi_0 \le n/(2\beta)$ 一举锁死全轮清出总数 $\le 2n$！
+
+---
+
+## 四、与 2026 年 10 月 OpenAI 稿件的对照及未解前沿
+
+**本节导读：这份工作既是 AI 辅助重大理论发现后“人类宗师独立严格化与升华”的典范，也清晰标定了匹配算法接下来三个硬骨头方向。**
+
+1. **相对 2026 年 10 月 OpenAI 稿件 `[Ope26a]` 的四大实质进展**：
+   - **彻底去随机化**：`[Ope26a]` 是成功概率 $\ge 2/3$ 的随机算法；本文借确定性 `[vdBCK+23]`、`[KMPGS26]`（并修正了 `[KMPGS26]` Lemma 5.4 的不等号方向笔误！）与确定性持久化 Top Tree，实现 **100% 确定性 $(n+m)^{1+o(1)}$**；
+   - **全自包含人工逐行重构核验**：除两大已发表确定性流黑盒外，全部 75 页定理与引理均由作者重写校验；
+   - **结构大幅简化**：按“纯组合 $\tilde{O}(n^3)$ $\to$ 单层账本 $\to$ 多层账本 + IPM”三步递进展开；
+   - **范围差异**：`[Ope26a]` 还涵盖 $f$-factor 推广，本文聚焦无权最大基数匹配。
+2. **三大未解问题与工程边界**：
+   - **带权一般图匹配尚未核验（Section 1.3）**：2026 年 12 月 `GPT-6.3 Astra` 在与作者多轮协作后产出了一份多项式整数权 $(n+m)^{1+o(1)}$ 稿件，但作者明确标注**尚未完成核验**，将另作专文审查；实数权重仍停留在 $O(nm + n^2\log n)$。
+   - **$n^{o(1)}$ 能否压到多对数 $\tilde{O}(m)$**：$L = \lceil\sqrt{\log n}\rceil$ 带来的 $2^{\sqrt{\log n}}$ 因子和 `[KMPGS26]` 内部的 $\exp(O(\log^{20/21}m\log\log m))$ 因子皆为超多对数，真正 $\tilde{O}(m)$ 仍是圣杯。
+   - **纯理论算法、离工程实现尚远**：度-3 拆点膨胀 $4m$、BST 模拟持久化 Top Tree、$\epsilon = N^{-20}$ 网格算术与动态顶稀疏化常数极大，实际工程请继续使用高度调优的 Blossom V / Micali–Vazirani 变体。
+
+---
+
+## 五、对算法研究与工程思维的启示
+
+**本节导读：哪怕你明天不会去写 $\epsilon = N^{-20}$ 的 $\ell_1$-IPM，这篇论文里的三种思想范式对任何系统与算法设计都有极强迁移价值。**
+
+1. **把“组合异类”封装进满足对偶不变量的抽象超点**：不去跟嵌套奇圈肉搏，而是抽象出“因子临界箱子”这种只要保持奇数可亏缺接口就能被外层当普通单点对待的结构——软件工程里叫完美接口封装，图论里叫把非二分归约回二分最大流！
+2. **多层分级延迟清理（Multi-Level Lazy Cleanup）**：在动态图、分布式索引与缓存系统里，不要每次局部更新都全局重构；按 $n^{1-i/L}$ 几何梯度设置 $L = \lceil\sqrt{\log n}\rceil$ 层债务水位线，越底层越紧、越顶层越宽，把最坏更新平摊成近常数！
+3. **AI 发现 + 人类宗师形式化核验的科研新范式**：OpenAI 模型给出了关键算法构想，而 Chuzhoy 与 Khanna 的逐行重写不仅消除了验证疑虑、纠出了引用黑盒引理的符号笔误，更借机实现了强得多的确定性定理——这大概就是 2026 年以后理论计算机科学的常态合作模式。
+
+---
+
+## 六、综合推荐分与理由
+
+**推荐分：97 / 100**
+
+- **亮点**：46 年稀疏一般图最大匹配壁垒的历史性突破、人类顶级图论大师亲手逐行重构简化并彻底去随机化的自包含 78 页定本，箱子–物品流割对偶与多层债务高层减债势能堪称当代算法设计艺术品。
+- **扣分项**：仍含 $n^{o(1)}$ 超多对数因子且工程常数巨大；带权版本留待后续核验。
+
+---
+
+## 七、可折叠深度思考题
+
+<details class="thought-question">
+<summary>Q1：为什么传统最大流算法不能直接解一般图最大匹配，而本文构造的“箱子–物品二分图 H”却能把一般图的奇圈障碍转化为最大流里的最小割？</summary>
+<div class="thought-answer">
+传统最大流要求图是二分的（或流值可分解为简单 $s\text{-}t$ 路径），但在一般图里一条从自由点出发的交替路一旦钻进奇圈，同一个点既可以偶数步到达也可以奇数步到达，直接破坏了二分性与单向流方向。<br />
+本文的妙招是<strong>用严格 Hall 条件（$\mathbf{I1}: h(X) \ge 1$）把奇圈动态“隔离”进一个个因子临界箱子 $\mathcal{B}$ 里</strong>：外部只看到左部箱子和右部物品构成的<strong>纯二分图 $H$</strong>！当两个箱子之间出现边 $(u, u')$ 时，若在 $H$ 对应的有向流网络 $N$ 里流 $=2$，说明无需缩花直接找到真增广路；若流 $=1$，容量 1 的最小割 $(J, J')$ 精确切出一块 $h(X)=1$ 的紧集合 $X \cup A(X)$——由 Lemma 4.2 & Claim 4.3，这块集合加上边 $(u, u')$ <strong>自动构成一个更大的因子临界奇集</strong>，缩成一个新箱子后继续维持纯二分图 $H$ 与不变量 $\mathbf{I1}$！换言之，流网络不仅没被奇圈打败，反而替我们自动找出了广义奇集！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q2：为什么算法要在第 2 节开头先把任意输入图 G(n, m) 拆成最大度 ≤ 3 的图 Ĝ（顶点数膨胀到 4m - n）？如果不做这一步，后面哪两个关键机制会立刻失效？</summary>
+<div class="thought-answer">
+最大度 $\le 3$ 至少保护了全篇两个生死攸关的性质：<br />
+1. <strong>隐式匹配与森林 $\hat{F}$ 的极简结构（Section 6.2）</strong>：因为每个物品 $u \in I$ 在 $H$ 中的度数 $\deg_H(u) \le 3$，且在严格 Hall 条件下每个物品至少连 2 只不同箱子，所以支撑森林 $F$ 里<strong>每个物品只有 1 个或 2 个孩子（度为 2 或 3）</strong>！删掉 3 度物品形成子森林 $\hat{F}$ 后，任何从树外箱子出发撞上 3 度物品只需简单翻转到它的另一条孩子边，就能在不触动 $B$ 所在连通块 $K$ 的前提下 $\tilde{O}(\beta)$ 释放目标箱子。<br />
+2. <strong>`DS0` 零流插边安全借流（Section 9）</strong>：每个物品把总流量 `1` 分给至多 3 条边，故最大兄弟边流量必 $\ge 1/3$，插入新边时可以无痛偷借 $\xi/\beta$ 而不破坏边流下界！同时 $\hat{n} \le 4m$ 确保对 $\hat{n}$ 成立的 $\hat{n}^{1+o(1)}$ 直接等价于 $(n+m)^{1+o(1)}$。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q3：在多级账本的 `ProcCleanup(j)` 清理中，如果局部最大流没满（$F^* < \beta P$）而把稀疏割 $X \cup I(X)$ 整块清出丢掉，凭什么能保证全轮丢掉的顶点数不会越丢越多、把整个图丢空导致匹配亏格失控？</summary>
+<div class="thought-answer">
+全靠全篇最精妙的一条势能不等式——<strong>高层严格减债（Eq. 7）</strong>！<br />
+当第 $j$ 层清理找不到满流时，最小割给出的箱子集 $X$ 必定违背第 $j$ 层容量要求，即 $h(X) < \alpha_j w(X)/\beta$。把 $X \cup I(X)$ 从图中删除时，虽然向丢弃集 $D$ 增加了至多 $h(X)$ 个暴露点，但同时把所有挂在 $X$ 上的旧债务全消掉了——而在任意更高层 $0 \le i < j$，因为高层的容量系数 $\alpha_i = \alpha_j + (j - i)$ 严格更厚，净释放出的余裕直接让高层总债务严格下降：<br />
+$$\Phi_i - \Phi'_i > (j - i)\frac{w(X)}{\beta} \ge \frac{w(X)}{\beta} \qquad (\text{取 } i = 0 \text{ 得 } \Delta\Phi_0 < -j\frac{w(X)}{\beta} \le -\frac{w(X)}{\beta})$$
+又因为顶层总债务 $\Phi_0$ 剥离时不涨（$\Delta\Phi_0 = 0$）、合并时不涨、仅在增广时每步涨 $\le 2$（全轮最多 $n/(4\beta)$ 次增广 $\implies$ 总涨幅 $\le n/(2\beta)$），且 $\Phi_0$ 永不为负，所以全轮所有清出割的权重之和必然死锁在 <strong>$\sum w(X) < n/2$</strong>，进而 $|D| < L \cdot \frac{n}{2\beta} \le \frac{\Delta}{2}$——绝不会丢空，丢掉的点数连亏格的一半都不到！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q4：在广义缩花合并（Consolidation）中，算法合并了一整坨集合 $B^\star = \bigl(\bigcup_{\hat{B} \in X} \hat{B}\bigr) \cup A(X)$ 后，凭什么能在 $\tilde{O}(|B^\star \setminus B_{\max}|)$ 时间内更新二分图 $H$，从而把全轮所有合并总工作量压进 $O(n \log n)$？</summary>
+<div class="thought-answer">
+这是经典的<strong>启发式按大小合并（Small-to-Large Merging）</strong>与不可变合并树 $\mathrm{DS}(B)$ 的珠联璧合：<br />
+• 合并时，算法<strong>直接复用最大子箱 $B_{\max}$ 在二分图 $H$ 里的节点编号和邻接边</strong>，只需把其余较小子箱 $X \setminus \{B_{\max}\}$ 和被俘物品 $A(X)$ 的关联边重定向到 $B_{\max}$ 上，因此单次更新只花 $\tilde{O}(|B^\star \setminus B_{\max}|)$ 时间！<br />
+• 每次有顶点被归入 $B^\star \setminus B_{\max}$ 时，它所在箱子的大小至少翻倍（$|B^\star| \ge 2|B_{\text{old}}|$）；整个一轮里所有顶点数不超过 $n$，故每个顶点最多只经历 $O(\log n)$ 次“作为小块被吞并”，全轮总合并工作量 $C = \sum |B^\star \setminus B_{\max}| = O(n \log n)$！同理，在递归树 $\mathrm{DS}(B^*)$ 里抽出任意 $r$-亏缺匹配也因每点至多落入非最大分支 $1+\log|B^*|$ 次而仅需 $\tilde{O}(|B^*|)$（Claim 4.6）。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q5：为什么本文最终复杂度里依然带着一个 $n^{o(1)}$ 因子而不是漂亮的 $O(m \operatorname{polylog} n)$？这个 $n^{o(1)}$ 来自算法中的哪两处根本源头？</summary>
+<div class="thought-answer">
+$n^{o(1)}$ 来自内外两重结构性源头，缺一不可：<br />
+1. <strong>外层 $L$-层账本的几何层级比</strong>：作者取层数 $L = \lceil\sqrt{\log n}\rceil$，相邻两层债务阈值之比 $\tau_{j-1}/\tau_j \approx n^{1/L} = 2^{\sqrt{\log n}} = n^{o(1)}$！由于每层清理需要从上一层借债启动，单次清理工作量放大了 $n^{1/L}$ 倍（而 $L$ 又进入 $\alpha_0 = L+1$，令 $L = \sqrt{\log n}$ 恰好平衡 $L$ 与 $n^{1/L}$）；<br />
+2. <strong>底层确定性动态最小比率圈黑盒 `[KMPGS26]`</strong>：确定性动态 $\ell_1$-IPM 内部的图稀疏化质量因子为 $\chi = \exp(O(\log^{20/21} m \log\log m)) = m^{o(1)}$，步长 $q = 1/(8\gamma) = m^{-o(1)}$，本身就带着超多对数 $m^{o(1)}$ 开销。<br />
+因此要真正攻克 $\tilde{O}(m)$ 一般图最大匹配，不仅需要压缩账本层级，还需要先突破确定性近线性最大流本身的多对数壁垒！
+</div>
+</details>
+
+---
+
+## 原始文献与核验链接
+
+- **论文页面（arXiv）**：[Maximum Matching in General Graphs in Almost-Linear Time: An Exposition of an OpenAI Result (`arXiv:2612.48720`)](https://arxiv.org/abs/2612.48720)
+- **PDF 原文**：[https://arxiv.org/pdf/2612.48720](https://arxiv.org/pdf/2612.48720)
+- **代码仓库**：本文为纯理论算法证明，无配套开源代码实现。

@@ -1,0 +1,267 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-31T08:50:00+08:00
+title: "Pass@k 越高，决策反而越惨？揭开验证器级联的“固定门控上限”与省九成标注的 FH-Audit 审计法"
+featured: false
+draft: false
+category: posttrain-eval
+tags:
+  - 后训练评测
+  - 验证器评测
+  - Pass@k
+  - 重排器上限
+  - 级联路由
+  - 有限样本审计
+description: "深度解读 arXiv:2612.48338（38 页长文）：揭示为何提高采样数 k 会让快慢级联甚至在“神谕重排器”下仍劣于 k=1，给出从 aggregate pass@k 推导的紧部分识别界、全部固定门控重排器的精确精度上限，以及省去 71%–96% 人工真值标注的 First-Hit Maclaurin Audit（FH-Audit）与零标注 TV-Cost 剪枝。"
+paper:
+  title: "Better Pass@k, Worse Decisions: Identifiability and Auditing of Verifier-Guided Selection"
+  venue: "arXiv:2612.48338 (2026-12-30)"
+  paperUrl: "https://arxiv.org/abs/2612.48338"
+  pdfUrl: "https://arxiv.org/pdf/2612.48338"
+  score: 95
+  scoreNote: "2026 年底后训练评测与测试时计算审计领域的里程碑式长文：从“为何 Pass@32 飙升 75 点、级联却暴跌 63 点”的惊人悖论出发，打通部分识别理论、精确固定门控上限、不可行性下界、Maclaurin 有限样本安全审计（0 错误）与真实零调用修门控 +23 pp 奇迹。"
+---
+
+> [!NOTE]
+> **论文档案与来源核验**：本文精读 [Better Pass@k, Worse Decisions: Identifiability and Auditing of Verifier-Guided Selection](https://arxiv.org/abs/2612.48338)（Yuhan Rui、Guanyu Zhu、Dongsheng Hou、Yanqiao Chen、Xiang Chen、Tianze Zhou、Xiaoye Cheng、Zhuoqun Wu、Ziyao Lin、Junxi Zhang、Athena Zhuoming Zhong，首次公开日期 **2026-12-30**，全文 38 页含附录 A–H；原稿未标注作者所属机构）。附录 F.1 提及配套发布仓库包含 408 项通过测试，但预印本 PDF 正文及附录中未印出具体仓库 URL，故本文不附 `codeUrl`。文中全部定理、命题、误差分解与跨 LiveCodeBench / MATH-500 / EvalPlus / MMLU-Pro 的 42+ 配置实验均核验自原文 Tables 1–4、Figs. 1–6 与 Appendix Tables 7–26。
+
+## 核心结论速览
+
+- **颠覆测试时缩放直觉的惊悚悖论**：多采样本必定单调拉高 `pass@k` ($P_k$)，但接入验证器级联后部署准确率却可能断崖暴跌——**哪怕给你一个偷看标准答案的“神谕重排器（Oracle Reranker）”，在 $k=32$ 时照样可能输给 $k=1$！** 论文用 `LiveCodeBench` Task 3469 给出震撼实证：把采样从 $k=1$ 拉到 $32$，真值 `pass@k` 从 **4.00% 飙升至 79.23%（+75.23 pp）**，均匀级联准确率却从 **88.00% 暴跌至 25.08%（-62.92 pp）**，连神谕固定门控上限也只有 **79.3%（仍低于 $k=1$ 的 88.0%）**！
+- **揭开 `pass@k` 盲区与“错误放行”的双重机制**：汇总曲线 $(W_k, P_k)$ 丢掉了任务内交集 $n_t^\cap$，导致 `LiveCodeBench` $k=100$ 下 **30/30（100%）同模式策略对完全不可排序**、识别区间宽达 **17.42 pp**。而在快慢级联里，错误通过验证的样本制造两种性质截然不同的损失：**选择稀释 $D_k^\psi$**（错解与正解同批过关，靠好重排器可救）与 **误停阻塞 $E_k$**（错解独自过关触发早退、拦死了高可靠慢模型兜底，**任何固定门控重排器都救不了！**）。
+- **一条零模型调用的“修门控”直接狂涨 +23 个点**：在 `MATH-500` 上，作者发现 `PRM ≥ 0.90` 放行的 **3,279 / 3,695** 个错误轨迹竟连最终答案都没解析出来（被截断的未闭合 `</think>` 照样拿到 `0.97` 高 PRM 分！）。仅仅把门控改成 `PRM ≥ 0.90/0.95 + 必须有解析答案`（**零额外 LLM 调用**），32 路级联准确率暴涨 **+14.7 至 +23.0 pp**（SymPy `51.36% → 72.90%`、`math_verify` `54.02% → 77.01%`），把 `PRM ≥ 0.95` 的神谕上限直接从 **-1.41 pp 翻正为 +3.15 pp**！
+- **FH-Audit：省去 71%–96% 真值标注，有限样本 0 错误一票否决所有未训练重排器**：论文证明“每题只标 1 个候选”在极小极大下根本无法认证重排器上限符号（Proposition 4.1）。为此提出 **First-Hit Maclaurin Audit（FH-Audit）**——每题洗牌验证通过者、懒加载真值直到**首次命中正确解**即停，搭配 Maclaurin 电子值赌注（e-value）与多轮缓存复用：相比全量 $33M$ 标注省去 **71.2%–95.8%** 标注量，功效高出经典经验 Bernstein 界 **21.5–22.0 倍**，在 42 套基准配置上直接排除了 **22/42（零成本）与 38/42（含成本）** 整个无限重排器族 $\Psi$，**336 次盲测认证出 248 个符号且错误数为 0**（288,000 次含成本仿真同样 **0 错**）！
+- **零标注剪枝 + 80 标注校准，省 71%–92% Token 同时效用暴涨 +3.6 至 +81.2 pp**：上线选型只需三步——先用 **零真值标注 TV-Cost 剪枝**（Theorem 4.4）一举砍掉 **76.9%（2,336/3,036）** 必然被支配的策略（100% 保留真最优），再用 FH-Audit 排查是否该修门控或放弃级联，最后用 **80 标注 2 折交叉拟合 CF-PPI** 精准选出最优定价策略：在 LiveCodeBench、MATH-500、EvalPlus 上将 Token 消耗大砍 **71%–92%**，留出效用暴增 **+3.59 至 +81.19 pp**！
+
+## 一句话结论
+
+**在砸算力训练新重排器或奖励模型之前，必须先分清瓶颈是“选错了（$D_k$）”还是“门放错了（$E_k$）”——本文用部分识别理论、精确固定门控上限与省九成标注的 FH-Audit，给验证器级联评测建立了一套完整的有限样本审计科学。**
+
+---
+
+## 一、问题背景：为什么 `pass@32` 涨了 75 个点，神谕级联反倒暴跌？
+
+**本节导读：把快慢模型级联中“错误放行”的影响拆开来看，你会立刻明白为什么只盯着 `pass@k` 调参常常越调越糟。**
+
+考虑生产环境中最典型的**快慢推理级联（Fast-to-Slow Cascade）**：先让便宜的快模型无放回采样 $k$ 条回答；若至少 1 条通过二值验证器 $\tilde{Y}_{ti}$（如公开单元测试或 PRM 阈值 $\ge \theta$），系统就**强制快速退出**并由某个固定门控重排器 $\psi \in \Psi$ 从通过者中挑出 1 条返回；只有 0 条通过时，才升级调用昂贵但可靠的慢模型兜底（正确概率 $p_t \in [0, 1]$）。
+
+设每题固定候选池大小为 $N$，其中通过验证器数 $n_t^W = \sum_i \tilde{Y}_{ti}$、真实正确数 $n_t^G = \sum_i Y_{ti}$、既通过又正确的交集数 $n_t^\cap = \sum_i \tilde{Y}_{ti} Y_{ti}$，通过者纯度 $r_t = n_t^\cap / n_t^W$。无放回抽 $k$ 个命中大小为 $m$ 集合的概率为：
+
+$$
+F_k(m) = 1 - \frac{\binom{N - m}{k}}{\binom{N}{k}}
+$$
+
+现在看 **LiveCodeBench Task 3469**（`Qwen3-8B-NT → 8B-Th`，$N=100, n_t^W=16, n_t^\cap=n_t^G=4, p_t=1.00$）：
+- 在 **$k=1$** 时，有 84% 的概率没通过公开测试，顺利交给 100% 正确的慢模型兜底，加上 4% 快模型直接做对，总准确率高达 **88.00%**（只有 12% 概率踩到那 12 个“通过公开测试却错掉隐藏测试”的错解）。
+- 拉高到 **$k=32$** 后，真值 `pass@32` 确实从 **4.00% 暴涨到 79.23%**！可同时，**踩中“至少 1 个错解通过且 0 个正解通过”的概率从 12.00% 胀到了 20.66%**——一旦发生这种情况，级联强制早退，把 100% 能做对的慢模型挡在门外！于是即便把全宇宙最强的神谕重排器装进来，准确率天花板也只能卡死在 **$79.3\% < 88.0\%$**，而普通均匀选取更是暴跌至 **25.08%（-62.92 pp）**！
+
+---
+
+## 二、核心理论与算法推导：部分识别界、固定门控上限与 FH-Audit
+
+**本节导读：论文的理论脉络像精密瑞士钟表一样环环相扣——Theorem 3.1 揭示汇总曲线的不可识别性，Theorem 3.3 给出固定门控重排器的精确上限，Proposition 4.1 证明单标注不可审计，Theorem 4.2 用首中懒采样 + Maclaurin 赌注破局，Theorem 4.4 用零标注 TV 剪枝收尾。**
+
+### 2.1 为什么汇总曲线 $(W_k, P_k)$ 无法决定部署准确率？（Theorem 3.1 & Prop. 3.2）
+
+二值验证器均匀选择部署准确率（Eq. 1）写为：
+
+$$
+V_k = \mathbb{E}_t\!\left[F_k(n_t^W)\, r_t\right] = \mathbb{E}_t\!\left[g_k(n_t^W)\, n_t^\cap\right], \qquad g_k(a) := \frac{F_k(a)}{a} \; (a \ge 1)
+$$
+
+- **Theorem 3.1（双反转与精确嵌套紧界）**：$(W_1,\dots,W_N)$ 和 $(P_1,\dots,P_N)$ 通过三角二项反演精确双射到边际直方图 $(\mu_{n^W}, \mu_{n^G})$，却完全丢失了任务内共现 $n_t^\cap$！对任意 $N \ge 3$ 都存在池子对 $(X, Z)$ 使得 $Z$ 在所有 $k$ 上同时压制 $X$ 的 $W_k$ 与 $P_k$，但真实部署精度 $V_k$ 却被完全包夹甚至反转（实测 `LiveCodeBench` 上 `Qwen3-14B-NT(0.6)` 与 `Qwen3-8B-NT(1.0)` 在 $k \in [16, 100]$ 出现严格双反转，且 30/30 同模式策略对在 $k=100$ 下全部区间重叠、宽达 **17.42 pp**！）。在嵌套验证器（$Y_{ti} \le \tilde{Y}_{ti}$，零假阴性）下，由于 $g_k(a)$ 对 $a$ 严格递减，**同单调配对**与**升序贪心配对**在所有 $k$ 上同时达到精确上下界 $[V_k^{\min}, V_k^{\max}]$（与精确二分线性规划吻合至 $2.22\times 10^{-16}$）。
+- **Proposition 3.2 & Prop. B.1（最小上报与投票边界）**：只要基准在 `pass@k` 外额外上报 $N-1$ 个按通过数分层的交集和 $m_a = \mathbb{E}_t[n_t^\cap \mathbf{1}\{n_t^W=a\}]$，即可通过 $V_k = \sum_{a=1}^N g_k(a) m_a$ 精确点识别全部 $V_k$。同时，**绝对多数投票 `StrictMaj@k` 可由 $(P_1,\dots,P_N)$ 点识别**，而**相对多数 `Plurality@k` 根本不可识别**（在 `MATH-500` 上后者比前者高出 `+12.00` 至 `+14.83 pp`）。
+
+### 2.2 固定门控级联的三项精确误差分解与重排器上限（Theorem 3.3，Eqs. 3–5）
+
+记无视门控的终极神谕精度为 $A_O(k) = \mathbb{E}_t[F_k(n_t^G) + (1 - F_k(n_t^G)) p_t]$。对任意固定门控重排器 $\psi \in \Psi$，精度缺口精确拆成三项非负误差之和 $A_O(k) - A_\psi(k) = M_k + D_k^\psi + E_k$：
+
+$$
+\begin{aligned}
+M_k &:= \mathbb{E}_t\!\left[\big(F_k(n_t^G) - F_k(n_t^\cap)\big)(1 - p_t)\right] \quad &&\text{（错杀漏失：非嵌套验证器误拒正解）} \\
+E_k &:= \mathbb{E}_t\!\left[\big(F_k(n_t^W) - F_k(n_t^\cap)\big)\, p_t\right] \quad &&\text{（误停阻塞：错解独自过关挡住慢兜底）} \\
+D_k^\psi &:= \mathbb{E}_t\!\left[F_k(n_t^\cap) - u_t^\psi\right] \quad &&\text{（选择稀释：同批有正解却选了错解）}
+\end{aligned}
+$$
+
+关键在于 **$M_k$ 与 $E_k$ 对所有重排器 $\psi \in \Psi$ 完全不变！** 重排器顶多把选择稀释 $D_k^\psi$ 压到 0，由此立即给出**全部固定门控重排器的精确精度上限（Eq. 3）、$1 \to K$ 缩放上限（Eq. 4）与相对“永远用慢模型 $\pi_0$”的定价优势上限（Eq. 5）**：
+
+$$
+\begin{aligned}
+A_\psi(k) &\le A_{\text{best}}(k) := \mathbb{E}_t\!\left[F_k(n_t^\cap) + \big(1 - F_k(n_t^W)\big)\, p_t\right], \\
+\Delta A_\psi(K) &\le \Delta A_{\text{ceil}}(K) := A_{\text{best}}(K) - A_W(1) = \Delta A_O(K) - \Delta M(K) - \Delta E(K), \\
+\max_{\psi \in \Psi}\!\left\{U_\lambda(\psi, K) - U_\lambda(\pi_0)\right\} &= \Delta_{\text{inc},\lambda}(K) := \mathbb{E}_t\!\left[F_K(n_t^\cap) - F_K(n_t^W) p_t - d_t\right]
+\end{aligned}
+$$
+
+其中 $d_t = \lambda[\text{cost}_t(K) - \text{cost}_t(\pi_0)]$ 为已知的每题成本差（实证按每千生成 Token 计价，默认 $\lambda_{\text{pp}} = 1.5$）。只要 $\Delta_{\text{inc},\lambda}(K) < 0$，就意味着**无论你花多少钱训练多强的重排器，只要不改退出门控，都不可能打赢“直接用慢模型”！**
+
+### 2.3 First-Hit Maclaurin Audit（FH-Audit，Prop. 4.1 & Theorem 4.2，Eqs. 6–7, 11）
+
+怎么在训练重排器之前，用尽量少的真值标注去严格认证 $\Delta A_{\text{ceil}}(K)$ 或 $\Delta_{\text{inc},\lambda}(K)$ 的正负号？
+
+- **Proposition 4.1（单标注极小极大不可能定理）**：每题最多只问 1 个通过候选的真值标签时，任何自适应审计规则的极小极大强判错率 $\ge 1/2$（因为 $F_K(n_t^\cap)$ 是 $n_t^\cap$ 的非线性函数，单点无偏估计不存在！）。
+- **Theorem 4.2（首中懒耦合 + Maclaurin 电子值赌注）**：
+  1. **首中无偏打分（Eq. 6）**：对每个活跃题（$n_t^W > 0$），记 $m_t = \min(K, n_t^W)$，超几何命中数 $J_t \sim \mathrm{Hypergeom}(N, n_t^W, K)$ 的精确尾概率 $\beta_j(t) = \Pr(J_t \ge j)$（$\beta_\infty = 0$），$q_t = F_K(n_t^W), a_t = n_t^W/N, b_t = q_t - a_t$。将全部通过者随机洗牌，**懒加载真值标签直到首次命中正确解位置 $L_t \le m_t$ 立刻停手**（若 $m_t$ 个全错记 $L_t=\infty$），仅在系数非零时查一次慢兜底 $P_t \sim \mathrm{Ber}(p_t)$，构造有界严格无偏统计量：
+
+     $$
+     D_t^{\text{scale}} := \beta_{L_t}(t) - a_t \mathbf{1}\{L_t = 1\} - b_t P_t, \qquad D_t^{\text{inc},\lambda} := \beta_{L_t}(t) - q_t P_t - d_t
+     $$
+
+     为什么极其省标注？只要通过者纯度 $r_t \ge 1/2$，单轮期望只查 $\le \min(K, 1/r_t) \le 2$ 个标签（而非全批 33 个！），却同时精准无偏地估计了 $F_K(n_t^\cap)$ 与 $k=1$ 项 $n_t^\cap/N$！
+  2. **多轮缓存复用 Maclaurin 电子值（Eq. 7）**：做 $R \ge 1$ 轮独立无放回抽题 $Q_r$（每轮 $M \le T$ 题），复用同一个确定性标签缓存 $\mathcal{C}$ 避免重复花钱查已标过的候选；在固定网格赌注 $\eta_j^+ = f_j / (-L^\star), \eta_j^- = f_j / U^\star$ 上构造电子值：
+
+     $$
+     E_\pm^{(R)} := \sum_{j=1}^G w_j \prod_{r=1}^R \prod_{t \in Q_r}\!\left(1 \pm \eta_j^\pm D_t^{(r)}\right)
+     $$
+
+     当 $E_+^{(R)} \ge 2/\delta$ 且 $E_-^{(R)} < 2/\delta$ 时认证正号（负号对称），否则弃权。借助 Maclaurin 不等式与跨轮独立性，对任意有限池 $(M, R)$ 严格保证 **有限样本错判概率 $\Pr(\text{wrong sign}) \le \delta$**！相比之下，经典无噪声 WSR-WOR 在存在题内随机洗牌噪声 $\varepsilon_t$ 时直接失去鞅性质，在合成零假设下 I 类错误飙升至 **29.92%（1,496/5,000 次误报！）**。
+
+### 2.4 零标注 TV-Cost 剪枝与 2 折交叉拟合 CF-PPI 选型工作流（Theorem 4.4 & Prop. D.1）
+
+对于在已知有限候选策略菜单（保留当前、永远用慢、换重排器、换门控/计数门控、降采样预算 $k$）中选最优上线方案，作者给出三段式“剪枝–审计–校准”闭环：
+1. **Stage 1 · 零真值标注 TV-Cost 剪枝（Theorem 4.4）**：两个策略的分布权重向量之差若满足成本差超过总变差距离 $\lambda\,\mathbb{E}_t[c_t(a)-c_t(j)] > \mathbb{E}_t[\frac{1}{2}\|v_{ta}-v_{tj}\|_1]$，则在**任何二值真值池上**策略 $j$ 必然严格支配策略 $a$——**不用 1 个真值标签**直接剪掉 **76.9%（2,336/3,036）** 的劣质配置且 100% 保留真最优！
+2. **Stage 2 · FH-Audit 排查无限重排器族 $\Psi$**：联合审计“相对永远用慢”和“相对 $k=1$”两个上限（$\delta=0.05$，双对比各分 $\delta/2=0.025$，阈值 $80$），一旦认证 $<0$ 立刻死刑否决所有固定门控重排器！
+3. **Stage 3 · 80 标注活跃分层 2 折 CF-PPI 校准（Algorithm 3）**：把活跃题分成两折 $S_1 \sqcup S_2$，用对折拟合的有界控制变量斜率 $\hat{\omega}_f \in [0, 1]$ 构造精确设计无偏估计，在仅需 59–79 个新增去重真值标签下锁定最优策略。
+
+<figure>
+  <img src="/paper-radar/images/better-pass-at-k-worse-decisions-verifier-auditing/verifier-paradox-and-gate-repair.svg" alt="Pass@k 越高决策越惨的机制拆解、跨基准固定门控上限与 MATH-500 零调用修门控暴涨 +23 pp" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：左面板解剖 LiveCodeBench Task 3469 惊悚悖论（Sec. 1）并汇总 7 类跨基准固定门控上限（Table 13 &amp; Fig. 4）；右面板展示 MATH-500 上仅加“必须存在解析答案”零调用修门控带来的 +14.7–23.0 pp 爆发与误停阻塞 E₃₂/稀释 D₃₂ 同步坍塌（Table 1）。</figcaption>
+</figure>
+
+**怎么看懂图 1**：先看左上角的 LCB Task 3469 三联箭头——`pass@32` 暴涨 75 点，但因为错解独自过关把误停阻塞 $E_k$ 推到 20.7 pp，神谕上限反而低于 $k=1$！再看左下角哑铃图，红色阴影区里的 `MATH PRM≥0.95`（`-1.41 pp`）和 `LCB 36 队中位数`（`-0.95 pp`，27/36 队为负）意味着花再多算力训重排器都是打水漂。最后看右半图最励志的工程翻转：查清 `PRM≥0.90` 里 3,279/3,695 个错解是截断无答案轨迹后，补一条零调用的解析答案门控，就把 $E_{32}$ 从 `11.25 → 1.15 pp`（`math_verify` 更降至 `0.10 pp`），准确率原地狂拉 **+21.5 至 +23.0 pp**！
+
+---
+
+## 三、核心实证结果：跨四大基准 42 套配置与 336 次零错误盲测审计
+
+**本节导读：横跨 LiveCodeBench（36 对）、MATH-500（2 套）、EvalPlus（HE+/MBPP+ 4 套）以及探索性非代码非数学 MMLU-Pro，论文把 FH-Audit 的统计功效、零标注剪枝与端到端留出效用收益全部拉满实测。**
+
+### 3.1 MATH-500 零调用修门控与跨基准误差机制（Table 1 & Tables 13–14）
+
+| 评判器 | 退出门控 | $A_W(32)$ | $\Delta A_W$ ($1\to 32$) | 顶分重排 $\Delta A_{\text{top}}$ | **固定门控上限 $\Delta A_{\text{ceil}}$** | 误停阻塞 $E_{32}$ | 选择稀释 $D_{32}$ |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| SymPy | `PRM ≥ 0.90` | 51.36% | -7.89 | +2.19 | +4.14 | 11.25 | 12.04 |
+| SymPy | **`+ 解析答案（0 调用）`** | **72.90%** | **+2.57** | **+2.32** | +3.17 | **1.15** | **0.60** |
+| SymPy | `PRM ≥ 0.95` | 58.27% | -8.62 | -3.17 | **-1.41（无药可救）** | 9.15 | 7.21 |
+| SymPy | **`+ 解析答案（0 调用）`** | **72.93%** | **+2.60** | **+2.30** | **+3.15（翻正!）** | **1.15** | **0.55** |
+| `math_verify` | `PRM ≥ 0.90` | 54.02% | -8.09 | +2.94 | +4.70 | 10.62 | 12.78 |
+| `math_verify` | **`+ 解析答案（0 调用）`** | **77.01%** | **+3.34** | **+3.21** | +3.66 | **0.10** | **0.32** |
+| `math_verify` | `PRM ≥ 0.95` | 61.43% | -8.60 | -2.72 | **-1.16（无药可救）** | 8.53 | 7.44 |
+| `math_verify` | **`+ 解析答案（0 调用）`** | **77.04%** | **+3.39** | **+3.20** | **+3.65（翻正!）** | **0.10** | **0.26** |
+
+而在 `EvalPlus` 上把人工公开单测换成 LLM 生成单测（`diverse-8 ≥ 6/8`）后，6/6 套测试的对齐双重差分全为负（`-1.20` 至 `-7.80 pp`），5/6 均匀缩放转负，在 `Mbpp/610` 上甚至出现全部 9 个通过者全错导致均匀、投票、神谕集体从 `71.88%` 归零至 `0.00%`（共 17/1,626 格踩中该致命陷阱）。
+
+### 3.2 FH-Audit 统计功效、无限重排器排除与留出部署效用（Tables 2–4 & Tables 22–26）
+
+- **功效吊打经典界且严守 I 类错误（Table 2，$K=32, \delta=0.05$）**：
+  - 合成带噪零假设：FH-Audit 单轮错判仅 **0.08%（4/5,000）**，而 `WSR-WOR` 崩至 **29.92%（1,496/5,000 误报）**！
+  - `LCB vs 永远用慢（λ=0）`：FH-Audit **75.5%** vs 经验 Bernstein **3.4%**（**22.0× 功效优势**）；含成本 `λ=1.5, M=50`（仅需 258 标注 $<0.4\%$ 候选池）即达 **81.0%**（**288,000 次仿真 0 错判**）！
+  - 缓存复用 $R=4$ 轮：LCB 14B 缩放功效从 `6.3% → 96.1%`（活跃普查达 `99.4%`，仍省 **91.0%** 标注），`MATH-500` 与 `HumanEval+` 双双飙至 **100.0%（0 错判）**！
+- **排除无限未见重排器族 $\Psi$（Table 4，42 套配置）**：相比只能靠慢模型上界排除的 Oracle Slow-Only，FH-Audit 在 $\lambda_{\text{pp}} = 0 / 0.5 / 1.5 / 3.0$ 分别多排除 **+22（22 vs 0）、+13（36 vs 23）、+5（38 vs 33）、+2（41 vs 39）** 套配置！跨 336 次盲测认证 **248/336（73.8%）符号、0 错误、0 留出反转**。
+- **盲测留出部署效用大爆发（Table 3 & Table 22，$\lambda_{\text{pp}}=1.5$）**：
+
+| 评测队列（配置数） | 排除全族 $\Psi$ | 均耗 Token（朴素 32 路 → 本文） | 本文留出 $\Delta U$ (pp) | 永远用慢 $\Delta U$ (pp) | 80 标 CF-PPI $\Delta U$ | 留出遗憾（本文 / 慢）$\downarrow$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **LiveCodeBench (36 对)** | **36 / 36** | `26.2k → 7.6k (-71%)` | **+34.90** | +34.26 | +34.65 | **0.40** / 1.03 |
+| **MATH-500 SymPy (1)** | **1 / 1** | `52.8k → 4.4k (-92%)` | **+81.19** | +81.19 | +81.19 | **0.00** / 0.00 |
+| **MATH-500 `math_verify` (1)** | **1 / 1** | `52.8k → 4.6k (-91%)` | +79.77 | **+80.93** | +80.93 | 1.16 / **0.00** |
+| **HumanEval+ (2)** | 0 / 2 (弃权) | `7.1k → 1.0k (-86%)` | **+9.40** | **-1.14（惨败）** | **+9.54** | **0.28** / 10.82 |
+| **MBPP+ (2)** | 0 / 2 (弃权) | `5.4k → 1.4k (-74%)` | **+3.59** *(N_s=8 升 +6.69)* | +2.72 | **+5.67** | **3.41** *(N_s=8 降至 0.36)* / 4.27 |
+
+- **探索性非代码/数学验证（MMLU-Pro，500 题，Table 23 & 26B）**：这里是“正空间”机制——Stage 2 精准认证对永远用慢存在 **`+14.42 → +13.84 pp`** 正空间（0 错），保全了重排器；更有意思的是，仅按生成 Token 计价时选出的 `rerank judge margin`（最高准确率 `71.20%`）因裁判/ORM 吃掉 20.8k/18.7k Prompt Token 出现 `9.83 pp` 遗憾，而一旦按 API 比例 $r=0.25\times$ 给 Prompt 计价，80 标 CF-PPI 立刻切向 `sequential 8`，把遗憾压到 **`0.06 pp`**（$r=1.0\times$ 时 `0.00 pp`）！
+
+<figure>
+  <img src="/paper-radar/images/better-pass-at-k-worse-decisions-verifier-auditing/fh-audit-power-and-deployment-gains.svg" alt="FH-Audit 统计功效对比、无限重排器族排除数以及五大评测队列的留出效用收益与 Token 降幅" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：左上为 FH-Audit vs WSR-WOR / Empirical Bernstein 统计功效与 I 类错误对比（Table 2）；右上为四个定价档位下排除整个无限重排器族 Ψ 的数量对比（Table 4）；底栏汇总 42 套配置留出盲测的效用暴涨（+3.59 至 +81.19 pp）、Token 削减 71%–92% 与 MMLU-Pro 提示词计价警示（Tables 3, 22, 26B）。</figcaption>
+</figure>
+
+**怎么看懂图 2**：左上角最醒目的红框是 `WSR-WOR` 在带噪零假设下的 `29.92%` 误报崩盘，反衬出 `FH-Audit` 既把 I 类错误死守在 `0.08%`、又靠缓存复用 $R=4$ 把 LCB 14B 功效拉到 `96.1%`、MATH/HE+ 拉满 `100%`；右上角折线图展示了 `FH-Audit` 如何在 $\lambda=0$ 处凭空比慢模型神谕多排除 **22 套**死胡同级联；底栏则把理论彻底变现成真金白银——切掉 71%–92% 废话 Token 的同时，避免盲目“永远用慢”在 HumanEval+ 上跌成 `-1.14 pp` 惨剧！
+
+---
+
+## 四、局限性与工程风险
+
+**本节导读：论文的统计保证极其严密，但每一条保证都有清晰的适用前提——跨越固定池、忽略验证器输入成本或遭遇分布漂移时都会打破边界。**
+
+1. **“零真值标注”绝不等于“零推理算力”**：Stage 1 TV-Cost 剪枝虽然不耗人工真值，但仍需先跑完快池与验证器推理；且正如 MMLU-Pro 暴露的，**若计价指标漏算了裁判/ORM 的 Prompt Token 开销（20.8k 级别），整个策略排榜会严重失真**（必须把 Prompt 计价写进 $c_t(\pi)$）。
+2. **仅覆盖固定候选池与单轮强制早退级联**：暂未覆盖多轮迭代修复（multi-turn repair）、允许验证器弃权不早退的可选门控（会改变 $\Psi$ 定义），以及校准集与线上流量存在分布漂移的情形（小样本 $T=82$ 的 HE+ 校准分片已显露波动）。
+3. **选有限菜单 vs 排无限重排器族的职能分界**：在 Table 25 中，如果目标只是从**已知有限候选列表**里挑上线方案，单纯用“TV-Cost 剪枝 + 80 标 CF-PPI”在留出效用上已追平甚至微超带 Stage 2 的完整流程；Stage 2 `FH-Audit` 的不可替代价值在于**动工训练新重排器之前，给出覆盖整个无限函数族 $\Psi$ 的免分布有限样本否决证书**。
+4. **MMLU-Pro 属于探索性验证且代码链接未印出**：上游模型/数据集 commit 未在运行前锁死，且预印本暂未放出 408 测试代码仓库 URL。
+
+---
+
+## 五、工程启示：测试时计算与验证器上线前的 3 步防踩坑标准作业
+
+**本节导读：不管你是做代码 Agent 单元测试重排，还是给数学/客服模型挂 PRM/LLM 裁判级联，直接照抄这套三步审计流，能省下数倍无效训模算力与线上推理账单。**
+
+1. **基准发布规范升级**：以后任何评测报告别再只贴 `pass@k`！顺手打印出按通过数分层的交集和 $(m_a)$（仅多 $N-1$ 个数字），让下游团队一眼算清真实部署准确率 $V_k$。
+2. **训重排器之前先查 $E_k$ 再动刀门控**：先用 **FH-Audit**（只需常规全量标注的 4%–29%）测出误停阻塞 $E_k$ vs 选择稀释 $D_k$。只要发现是 $E_k$ 占大头（或者 $\Delta A_{\text{ceil}} < 0$），**立刻停掉重排器训练立项，回头检查退出门控是否放进了畸形/截断/无答案样本**（像 MATH-500 这样一条零调用正则就能白捡 +23 pp！）。
+3. **上线路由调优用“TV 剪枝 + 80 标 CF-PPI + 计入裁判 Prompt 成本”**：先零标注筛掉 77% 必然亏本的配置，再仅花 80 个真值标注做活跃分层 2 折交叉拟合校准，务必把验证器/PRM 的输入 Prompt 成本折算进总费用！
+
+---
+
+## 六、综合推荐分与理由
+
+**推荐分：95 / 100**
+
+- **亮点**：罕见的“反直觉现象 × 顶级数学深度 × 炸裂工程回报”三合一神作——既有精确紧界与极小极大不可行性下界，又有解决带噪无放回鞅失效的 Maclaurin 首中审计（336 盲测与 28.8 万次仿真全 0 错误），更有 MATH-500 零调用 +23 pp 与省 71%–92% Token 的硬核实证，且对局限与 Stage 2 真实定位剖析得极其客观。
+- **扣分项**：预印本暂未印出代码仓库 URL；未打印作者单位；MMLU-Pro 未锁定上游版本。
+
+---
+
+## 七、可折叠深度思考题
+
+<details class="thought-question">
+<summary>Q1：直觉上“采样越多（k 越大），找到正确答案的概率越大，再加上一个偷看标准答案的神谕重排器，准确率怎么可能反而比 k=1 更低？”请用 Eq. (4) 的三项分解严格讲透。</summary>
+<div class="thought-answer">
+关键在于重排器被锁死在<strong>固定退出门控（fixed gate）</strong>之内：只要 $k$ 个样本里有哪怕 1 个通过了验证器，级联就<strong>必须快退，严禁调用高可靠慢模型兜底</strong>！<br />
+由 Theorem 3.3 Eq. (4)：$\Delta A_{\text{ceil}}(K) = \Delta A_O(K) - \Delta M(K) - \Delta E(K)$。就算神谕重排器把选择稀释 $D_K^\psi$ 降为 `0`，它也完全拦不住 <strong>误停阻塞增量 $\Delta E(K) = E_K - E_1$</strong>！<br />
+当某题慢模型极强（$p_t = 1$）、而快模型里存在很多“能骗过公开测试/PRM 却实际答错”的伪通过者（如 LCB Task 3469 里 12 个错通过者 vs 4 个真通过者）时，把 $k$ 从 1 增大到 32，虽然增大了命中真解的概率，却同时大幅拉高了“只抽到错通过者、没抽到真通过者”从而过早掐断慢模型的事件概率（$E_k: 12\% \to 20.66\%$）。一旦 $\Delta E(K) + \Delta M(K) > \Delta A_O(K)$，神谕上限 $\Delta A_{\text{ceil}}(K) < 0$，所有固定门控重排器全军覆没！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q2：在 FH-Audit 中，为什么“每题洗牌通过者、懒查真值直到首次命中正确解位置 $L_t$，然后填上精确超几何尾概率 $\beta_{L_t}(t) = \Pr(J_t \ge L_t)$”恰好是 $F_K(n_t^{\cap})$ 的严格无偏估计？</summary>
+<div class="thought-answer">
+设当前题 $N$ 个候选里有 $A = n_t^W$ 个通过者，其中 $C = n_t^\cap$ 个为真正正确。抽取均匀大小为 $K$ 的批次 $S$ 时，落入 $S$ 中的通过者总数 $J_t \sim \mathrm{Hypergeom}(N, A, K)$；在给定 $J_t = j$ 的条件下，这 $j$ 个通过者在全量 $A$ 个通过者里恰好服从均匀无放回抽样——分布上<strong>完全等价于取全量 $A$ 个通过者均匀随机排列的前 $j$ 个元素！</strong><br />
+因此，“批次 $S$ 里至少包含 1 个正确通过者”这个事件（其概率正是 $F_K(C)$），严格等价于“该随机排列中第一个正确通过者的位置 $L_t \le J_t$”！由全期望公式（先对独立的 $J_t$ 取条件期望）：<br />
+$$\mathbb{E}\!\left[\beta_{L_t}(t)\right] = \mathbb{E}_{L_t}\!\left[\Pr(J_t \ge L_t \mid L_t)\right] = \Pr(L_t \le J_t) = F_K(n_t^\cap)$$
+更妙的是，当且仅当 $L_t = 1$ 时首元素正确，其概率恰好是 $C/A$，乘上 $a_t = A/N$ 立刻免费得到 $k=1$ 项 $C/N$ 的无偏估计，一石二鸟！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q3：为什么在 Table 2 的合成带噪零假设测试中，经典无放回投注法 WSR-WOR 的 I 类错误飙升到了惊人的 29.92%（远超 δ=5%），而 FH-Audit 的 Maclaurin 电子值仅 0.08%？</summary>
+<div class="thought-answer">
+WSR-WOR 假设每个被抽中样本 $t$ 返回的是其<strong>确定性无噪声真实值</strong> $\mu_t$，因此在扣除已抽样本后动态更新剩余总体均值 $\mu_i^{\text{WOR}}$ 时能维持超鞅性质。<br />
+但在 FH-Audit 里，每题随机洗牌带来的标分 $D_t = \mu_t + \varepsilon_t$ 含有非零的<strong>题内采样噪声 $\varepsilon_t$</strong>！论文在 Appendix D.2 精确算出，当你把带噪历史值 $D_{tj}$ 塞进 WSR-WOR 的剩余总体扣除公式时，条件期望漂移为：<br />
+$$\mathbb{E}\!\left[D_{ti} - \mu_i^{\text{WOR}} \mid \mathcal{F}_{i-1}\right] = +\frac{1}{T - i + 1}\sum_{j < i} \varepsilon_{tj} \neq 0$$
+历史噪声被直接反转注入了后续步的条件均值，彻底破坏了超鞅性质导致高达 29.92% 的假阳性！而 FH-Audit 利用<strong>对称多项式 Maclaurin 不等式</strong> $\frac{e_M(g_1,\dots,g_T)}{\binom{T}{M}} \le \big(\frac{1}{T}\sum_t g_t\big)^M = (1+\eta\Delta)^M$，在固定赌注下对带题内噪声的无放回样本保持严格有限样本超鞅界，故误差严守 $\le \delta$！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q4：解释一下零标注 TV-Cost 剪枝（Theorem 4.4）的直觉：为什么连 1 个真值标签都不用看，只要 $\lambda \cdot [\mathrm{cost}(k) - \mathrm{cost}(j)] > \mathrm{TV}_{kj}$，就可以 100% 放心枪毙策略 $k$？</summary>
+<div class="thought-answer">
+因为真值标签 $Y_{ti}$ 只能取值在 $[0, 1]$ 之间！对任意两种在候选池上诱导选择概率向量 $w_k, w_j$ 的策略，不管背后的未知真值向量 $Y \in \{0, 1\}^N$ 长得有多刁钻极端，两者的准确率之差最多不可能超过它们选择分布的<strong>总变差距离（Total Variation Distance）</strong>：<br />
+$$\text{Acc}(k) - \text{Acc}(j) = (w_k - w_j)^\top Y \le \sum_{i : w_{k,i} > w_{j,i}} (w_{k,i} - w_{j,i}) = \frac{1}{2}\|w_k - w_j\|_1 = \mathrm{TV}_{kj}$$
+所以只要策略 $k$ 多花掉的成本惩罚 $\lambda[\text{cost}(k)-\text{cost}(j)]$ 已经严格大过它理论上最多可能多赚回来的准确率上限 $\mathrm{TV}_{kj}$，那么<strong>在宇宙中任何可能的真值标注下</strong>，$U_\lambda(k) < U_\lambda(j)$ 必然恒成立！这直接用零真值标注砍掉了 76.9% 的冗余策略菜单。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q5：对比 MATH-500 零调用修门控在 PRM≥0.90/0.95（狂涨 +14.7–23.0 pp）与 PRM≥0.99 对照组（仅微动 +0.37 pp）上的巨大反差，这给使用 PRM/奖励模型构建推理级联的工程师敲响了什么警钟？</summary>
+<div class="thought-answer">
+这揭露了 PRM 评测里一个极其隐蔽的工程暗坑：<strong>高步级 PRM 分数并不等价于轨迹已经收敛并得出有效最终答案！</strong><br />
+在 `PRM ≥ 0.90` 档位，模型写到截断上限、连 `</think>` 都没闭合的半截推理步骤，因为前半段推导看起来有条有理，末步 PRM 依然打出了 `~0.97` 的高分（3,279 / 3,695 个错解全属此类！）——结果这些连答案都没有的残骸触发了快退门控，白白挡住了 70% 正确率的 Gemma-4 慢模型！而把阈值拉高到 `0.99` 时，大部分残缺轨迹才被自然挡掉（剩下 156/174 是写出了完整但错误的答案），所以补解析门控只涨 `0.37 pp`。工程铁律：<strong>任何基于 PRM/ORM 的级联退出门控，必须把确定性格式/完结性校验（闭合思考标签 + 成功解析可提交答案）作为前置硬开关！</strong>
+</div>
+</details>
+
+---
+
+## 原始文献与核验链接
+
+- **论文页面（arXiv）**：[Better Pass@k, Worse Decisions: Identifiability and Auditing of Verifier-Guided Selection (`arXiv:2612.48338`)](https://arxiv.org/abs/2612.48338)
+- **PDF 原文**：[https://arxiv.org/pdf/2612.48338](https://arxiv.org/pdf/2612.48338)
+- **公开数据依赖**：[samuki-hf/thinking-rollouts (LiveCodeBench)](https://huggingface.co/datasets/samuki-hf/thinking-rollouts)、[EvalPlus MBPP+ v0.2.0](https://github.com/evalplus/mbppplus_release/releases/tag/v0.2.0)（论文提及含 408 测试的配套代码仓库，但预印本 PDF 暂未印出仓库 URL）。

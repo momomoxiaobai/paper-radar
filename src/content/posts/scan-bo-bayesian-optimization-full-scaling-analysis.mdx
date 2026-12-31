@@ -1,0 +1,288 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-31T08:35:00+08:00
+title: "ScAn-BO：超越传统 Scaling Law，用缩放感知贝叶斯优化在 20 倍外推下预测完整预训练配置"
+featured: false
+draft: false
+category: pretrain-eval
+tags:
+  - 预训练评测
+  - Scaling Law
+  - 全配置缩放分析
+  - 贝叶斯优化
+  - 预测性评测
+  - 表格基础模型
+description: "深度解读 arXiv:2612.47552（Frank Hutter 团队）：针对传统 Scaling Law 只预测损失与 N/D 切分却不管超参和架构细项的盲区，提出缩放感知高斯过程 + 目标导向联合熵搜索 ScAn-BO 及 3,288 配置表格基座代理基准 ScAn-Bench-TFM，在 20× 算力外推上实现最高 5.9×–11× 遗憾下降与 8× 预算节省。"
+paper:
+  title: "Bayesian Optimization for Full Scaling Analysis of Foundation Models"
+  venue: "arXiv:2612.47552 (2026-12-30)"
+  paperUrl: "https://arxiv.org/abs/2612.47552"
+  pdfUrl: "https://arxiv.org/pdf/2612.47552"
+  score: 91
+  scoreNote: "首次把“全配置缩放分析（Full Scaling Analysis）”严格形式化并给出超越随机搜索与 CARBS 的联合概率解法：漂移校正成本-形状核 + 目标尺度联合熵搜索设计克制优雅，配合 16,123 GPU-h 构建的 ScAn-Bench-TFM 代理基准极具方法学价值；扣分在仅停留在代理基准与验证损失，且暂未公布代码及超参细节。"
+---
+
+> [!NOTE]
+> **论文档案与来源核验**：本文精读 [Bayesian Optimization for Full Scaling Analysis of Foundation Models](https://arxiv.org/abs/2612.47552)（Nastaran Alipour、Donat Sinani、Johannes Hog、Steven Adriaensen、Jenia Jitsev、Frank Hutter、Danny Stoll，来自弗莱堡大学、于利希超算中心、LAION、Prior Labs 与图宾根 ELLIS 研究所，首次公开日期 **2026-12-30**，全文 15 页含附录 A–D）。预印本正文及附录中目前尚未公布公开代码仓库或基准下载链接，故本文不附 `codeUrl`。文中全部公式、基准范围、交叉验证误差与消融结论均核验自原文 Sections 1–6、Tables 1–5、Figs. 1–3 与 Appendices A–D。
+
+## 核心结论速览
+
+- **直指传统 Scaling Law 的最大工程盲区**：经典的 Chinchilla 式缩放律只能回答“目标算力 $C_T$ 下最优损失大概多少、模型参数量 $N$ 和数据量 $D$ 怎么分”，却根本不告诉你这个参数量该如何切分深度/宽度/头数，更不管学习率、批次大小等超参如何随算力联动迁移；而现有唯一支持“全配置外推”的算法 `CARBS` 在早期基准中甚至**无法稳定打赢随机搜索（`RS + Power Law`）**。
+- **把缩放结构直接焊进高斯过程（GP）内核**：**ScAn-BO** 不对每个参数各自拟合幂律，而是把所有尺度参数 $\lambda_s$ 与超参 $\lambda_h$ 统一映射到对数损失 $f(\lambda) = \log L(\lambda)$ 的单个联合 GP 中——① 先用帕累托前沿最小二乘幂律 $m(\lambda) = m_0 + m_1 \bar{C}(\lambda)$ 作均值先验；② 把配置正交拆成“归一化对数算力 $\bar{C}$ + 漂移校正形状 $\tilde{u} = u - a\bar{C}$”；③ 在 SE × ARD Matérn-5/2 核上叠加**不会随外推距离衰减的算力加权贝叶斯线性项** $\bar{C}\bar{C}'(v_1 + v_2 \tilde{u}^\top \tilde{u}')$，彻底解决标准平稳核在 $20\times$ 外推时回退到均值的通病。
+- **目标尺度导向的成本加权联合熵搜索（Target-Restricted JES）**：不同于标准多保真度 HPO 盲目在观测上限 $C_{\max} = C_T/20$ 内找最低点，ScAn-BO 在目标算力 $C_T$ 候选集 $\Lambda_T$ 上抽取幻想最优点 $(\lambda_{T,s}^\star, f_{T,s}^\star)$，以对数次线性成本归一化的信息增益 $\max\{\mathrm{IG}_T(\lambda), 0\} / c_{\text{norm}}(\lambda)$ 精准挑选对预测 $C_T$ 最优配置最有信息量的小实验。
+- **补齐表格基础模型缩放评测空白（`ScAn-Bench-TFM`）**：团队耗费 **16,123 GPU-h**（单配置均耗 4.9 GPU-h）训练了 **3,288 个 `nanoTabPFN` 配置**（最大达 34M 参数、30,664 个检查点），跨度覆盖 **$1.1\times 10^{10}$ 到 $1.1\times 10^{17}$ FLOPs（7 个数量级，ScAn-Bench 最宽）**；选用 `TabPFN-3.5` 作代理模型在 5 折交叉验证上取得 **RMSE `0.082 ± 0.003`、Spearman $\rho = 0.976 \pm 0.003$**，将单次评测压缩至 **0.0025 CPU core-h**。
+- **20 倍算力外推全面刷榜，但仍有三处现实边界**：跨 LLM、VLM、TFM 三大家族、6 档预算（$0.1\,C_T$ 至 $2\,C_T$，10 种子），ScAn-BO 在 **6/6 档预算拿下最佳平均排名**、**16/18 个单元录得最低相对遗憾**——在 LLM $0.5\,C_T$ 处分别比 `RS` 和 `CARBS` 遗憾低 **$11\times$ 和 $5.9\times$**；在 VLM 上仅用 **$0.25\,C_T$（$8\times$ 更少预算）** 即以不到一半的遗憾吊打所有基线在 $2\,C_T$ 处的表现；高预算 $2\,C_T$ 处三大基准均比 `CARBS` 遗憾低 **$\ge 5\times$**。但需清醒看到：结论目前仅基于代理验证损失、未覆盖真实千卡基座与下游任务，且 $0.1\,C_T$ 极低预算下帕累托均值先验反而略逊零均值。
+
+## 一句话结论
+
+**ScAn-BO 把“全配置缩放律外推”从逐参数手绘幂律升级为联合概率推理：借助漂移校正的成本-形状非平稳核与目标尺度联合熵搜索，在小 `20×` 的实验池里精准采样并整体外推目标算力的架构与超参配置。**
+
+---
+
+## 一、问题背景：为什么经典 Scaling Law 与标准 HPO 都搞不定“全配置外推”？
+
+**本节导读：训练一颗千亿级基础模型时，你不可能在目标算力 $C_T$ 上哪怕做一次网格搜索；传统 Scaling Law 漏掉了超参与架构比例，普通多保真度 HPO 又没法外推到从未观测过的高算力尺度。**
+
+设一个基础模型训练运行的完整配置为 $\lambda = (\lambda_s, \lambda_h) \in \Lambda$，其中 $\lambda_s$ 是决定计算量 $C(\lambda)$（单位 FLOPs）的**尺度参数**（模型层数、宽度、训练总 token 数/表格单元格数等），$\lambda_h$ 是不直接改变 FLOPs 或与规模耦合的**超参数**（学习率、批次大小、权重衰减等）。我们的终极目标是解如下受算力约束的优化问题（Eq. 1）：
+
+$$
+\lambda^\star \in \arg\min_{\lambda \in \Lambda} L(\lambda) \qquad \text{s.t.} \qquad C(\lambda) \le C_T
+$$
+
+然而在真实预训练评测与规划中，研究者手里只有一组小得多的可观测历史实验 $\mathcal{D} = \{(\lambda_i, y_i)\}_{i=1}^n$，同时受到两条硬约束：
+1. **单次实验算力封顶**：每次小实验的算力不超过 $C(\lambda_i) \le C_{\max} = C_T / \kappa$（本文统一设定外推跨度 $\kappa = 20$，即单次实验最大只有目标算力的 5%）；
+2. **总搜索算力预算**：所有小实验加起来的算力之和满足 $\sum_{i=1}^n C(\lambda_i) \le C_{\text{search}}$。
+
+作者清晰指出了该问题（**Full Scaling Analysis**）既不同于传统 Scaling Law，也不同于标准多保真度超参优化（MF-HPO）的三大结构性鸿沟（Sections 2.1–2.3 & Table 1）：
+
+| 方法类别 | 覆盖全部尺度+超参（D1） | 采集与外推均联合建模（D2） | 无固定网格的目标导向采集（D3） | 在 $C_T$ 稳定胜过随机搜索（D4） | 核心短板 |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| 经典部分缩放律（Chinchilla / SL² / PLES / NCPL） | ✕ | ✕ | ✕ / 部分 | — | 只拟合损失或粗略 $N/D$ 分配，默认其余超参已固定最优 |
+| `RS + Power Law`（随机采样 + 逐参数幂律） | ✓ | ✕ | ✕ | 基准 | 采样盲目；逐参数独立拟合割裂架构与超参交互 |
+| `CARBS`（Fetterman et al., 2023） | ✓ | 仅采集联合 / 外推割裂 | ✕（仅围着帕累托前沿局部搜索） | ✕ | 局部搜帕累托前沿缺乏远距外推信号，外推阶段仍拆成单参数拟合 |
+| **`ScAn-BO`（本文）** | **✓** | **✓（单 GP 贯通全程）** | **✓（目标尺度 JES）** | **✓（16/18 胜出）** | 仅面向验证损失、暂未验证千卡真实跑分与可变 $\kappa$ |
+
+> **工程直觉类比**：普通多保真度 HPO 像是“在 1 米深的浅水池里反复游，试图选出最快的泳姿”，而且最后你还能下深水池测两把；但基础模型全配置外推是“只允许你在 1 米浅水池练兵（$C \le C_T/20$），然后蒙眼一步跳进 20 米深海（$C_T$）决胜负，且最优泳姿本身会随水深漂移！”你真正该挑的不是浅水里游最快的动作，而是**最能帮你看清 20 米深海规律的那几次浅水探测**。
+
+---
+
+## 二、核心方法与公式推导：缩放感知 GP + 目标尺度联合熵搜索
+
+**本节导读：ScAn-BO 由三个无缝咬合的模块组成——“帕累托幂律先验 + 漂移校正成本-形状非平稳核”的联合高斯过程、在目标算力 $C_T$ 候选集上采样幻想最优点的成本加权 JES 采集函数，以及直接最小化同一 GP 后验均值的整体外推器。**
+
+### 2.1 联合缩放感知高斯过程模型（Section 3.1，Eqs. 2–3）
+
+为了把跨多个数量级的验证损失拉回光滑的线性缩放空间，ScAn-BO 统一对对数验证损失 $f(\lambda) = \log L(\lambda)$ 建模，且用**同一个联合 GP** 同时管住所有尺度参数 $\lambda_s$ 与超参数 $\lambda_h$：
+
+1. **帕累托前沿幂律均值先验（Eq. 2）**：
+   因为计算最优前沿遵循幂律 $L^\star(C) \approx A C^{-\alpha}$，取对数后恰为直线。令 $\bar{C}(\lambda) \in [0, 1]$ 为搜索空间内归一化后的对数算力，均值先验定义为：
+
+   $$
+   m(\lambda) = m_0 + m_1 \bar{C}(\lambda)
+   $$
+
+   每新增一条观测，先对当前所有**帕累托最优观测**（同算力下损失最低的点）做最小二乘重拟合得到 $(m_0, m_1)$，然后在学习核超参时保持 $(m_0, m_1)$ 固定。这样 GP 只需学习“偏离计算最优前沿的残差”，外推至 $C_T$ 时沿着幂律自然下滑，而不会像零均值 GP 那样惨烈回退到小实验的平均高损失。
+
+2. **成本–形状正交分解与线性漂移校正**：
+   配置 $\lambda$ 被重参数化为两个互补坐标：
+   - 归一化对数算力 $\bar{C} \in [0, 1]$；
+   - **形状向量（Shape）** $u$：把 $\lambda$ 投影到与 $\log C$ 最小二乘方向**正交**的子空间上（沿着 $u$ 移动时总算力近似不变，刻画模型/数据配比、宽深比以及学习率、批大小等超参）。
+   - 由于最优形状会随算力系统性漂移（例如更大算力往往需要更小学习率、更大批次或更深网络），作者引入可学习线性漂移向量 $a$，定义**漂移校正形状**：
+
+   $$
+   \tilde{u} = u - a\bar{C}
+   $$
+
+   物理意义极直观：只要 $a$ 学准了，“不同算力下相同的 $\tilde{u}$”就对应着**相对于移动最优谷底的同一个相对位置**！
+
+3. **不随外推衰减的复合非平稳核（Eq. 3）**：
+
+   $$
+   k(\lambda, \lambda') = k_C(\bar{C}, \bar{C}')\, k_u(\tilde{u}, \tilde{u}') + \bar{C}\bar{C}'\!\left(v_1 + v_2\, \tilde{u}^\top \tilde{u}'\right)
+   $$
+
+   - **第一项（乘积局部核）**：$k_C$ 为 $\bar{C}$ 上的平方指数核（SE），$k_u$ 为漂移校正形状 $\tilde{u}$ 上的 ARD Matérn-5/2 核。当 $k_C$ 具备较长相关尺度时，小算力上学到的形状地形图就能顺着漂移轨迹 $\tilde{u}$ 平滑迁移到 $C_T$。
+   - **第二项（算力加权贝叶斯线性核）**：数学上等价于在 $f$ 上叠加随机线性趋势 $w_1 \bar{C} + \bar{C} w_2^\top \tilde{u}$，其中 $w_1 \sim \mathcal{N}(0, v_1)$ 修正幂律斜率 $m_1$，$w_2 \sim \mathcal{N}(0, v_2 I)$ 捕捉随算力放大的形状斜率。最关键的是，**线性核不会随与已观测数据的距离衰减到 0**——即使远在 $20\times$ 外推点 $C_T$ 处，后验依然能根据观测趋势修正先验均值，而非盲目放弃推断！
+
+### 2.2 目标尺度导向的成本加权联合熵搜索（Section 3.2 & Appendix C.1，Eqs. 4, 7–8）
+
+怎样决定下一轮该花宝贵的 $C_{\text{search}}$ 跑哪个小配置 $\lambda_{n+1}$（且必须满足 $C(\lambda_{n+1}) \le C_{\max} = C_T/20$）？
+
+ScAn-BO 先在目标算力 $C_T$ 附近生成有限的准随机候选集 $\Lambda_T$，记目标最优对为 $\lambda_T^\star = \arg\min_{\lambda \in \Lambda_T} f(\lambda)$ 与 $f_T^\star = f(\lambda_T^\star)$。每轮从当前 GP 在 $\Lambda_T$ 上的联合多元高斯后验中精确抽取 $S$ 条函数样本，取其极小值点构成 $S$ 个**幻想最优点（Fantasized Optima）** $\{(\lambda_{T,s}^\star, f_{T,s}^\star)\}_{s=1}^S$。
+
+记增广数据集 $\mathcal{D}_T^\star = \mathcal{D} \cup \{(\lambda_T^\star, f_T^\star)\}$，一个候选小实验 $\lambda$ 对目标最优点 $(\lambda_T^\star, f_T^\star)$ 的互信息（**Target-Restricted Joint Entropy Search, Eq. 4**）写为：
+
+$$
+\mathrm{IG}_T(\lambda) = H\!\left[p(y_\lambda \mid \mathcal{D})\right] - \mathbb{E}_{\lambda_T^\star, f_T^\star}\!\Big[H\!\left[p\!\left(y_\lambda \mid \mathcal{D}_T^\star,\; f(\lambda) \ge f_T^\star\right)\right]\Big]
+$$
+
+这里藏着一个极其精妙的合理性论证（Appendix C.1）：普通 JES 的下界约束 $f(\lambda) \ge f^\star$ 在全局成立；在全配置外推中，所有可观测实验都满足 $C(\lambda) \le C_{\max} < C_T$，算力更小的可行解自然不可能击败更大算力 $C_T$ 下的真正全局最优，因此 $f(\lambda) \ge f_T^\star$ 在所有候选 $\lambda$ 上近似自然成立！对 $(\lambda_T^\star, f_T^\star)$ 的条件化通过精确秩-1 更新完成，截断预测分布的微分熵由重要性加权蒙特卡洛估计。
+
+如果直接用 $\mathrm{IG}_T(\lambda) / C(\lambda)$ 除以原始 FLOPs，跨 4–7 个数量级的算力差会让算法疯狂沉迷于最便宜的微型玩具实验；因此作者引入**对数次线性成本归一化（Eqs. 7–8）**：
+
+$$
+c_{\text{norm}}(\lambda) = \frac{\max\!\left\{\log_{10}\!\left(C(\lambda) / C_{\min}\right),\, 0\right\} + \delta}{\log_{10}(C_{\max} / C_{\min}) + \delta}, \qquad \lambda_{n+1} = \arg\max_{\lambda : C(\lambda) \le C_{\max}} \frac{\max\!\left\{\mathrm{IG}_T(\lambda),\, 0\right\}}{c_{\text{norm}}(\lambda)}
+$$
+
+其中 $\delta > 0$ 控制最便宜实验相对于最大允许实验 $C_{\max}$ 的最高相对偏好上限，对 $\mathrm{IG}_T$ 截断于 0 消除蒙特卡洛负噪声。
+
+### 2.3 联合 GP 后验整体外推（Section 3.3，Eq. 5）
+
+当搜索预算 $C_{\text{search}}$ 耗尽，ScAn-BO **彻底抛弃逐参数幂律回归**，直接用同一颗拟合了全部观测数据的 GP 在目标候选集 $\Lambda_T$ 上寻找后验均值最小点（全局奖励推荐，Eq. 5）：
+
+$$
+\hat{\lambda}_T = \arg\min_{\lambda \in \Lambda_T} \mu_n(\lambda)
+$$
+
+预测目标损失为 $\exp \mu_n(\hat{\lambda}_T)$（对数正态分布的中位数），且附带由后验方差 $k_n(\hat{\lambda}_T, \hat{\lambda}_T)$ 给出的完整不确定性置信区间。
+
+<figure>
+  <img src="/paper-radar/images/scan-bo-bayesian-optimization-full-scaling-analysis/scan-bo-architecture-and-desiderata.svg" alt="ScAn-BO 三阶段缩放感知贝叶斯优化闭环、成本-形状非平稳核与方法能力矩阵" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：ScAn-BO 闭环全貌——缩放感知联合 GP（Eqs. 2–3）、目标尺度联合熵搜索（Eqs. 4, 7–8）与联合后验外推（Eq. 5），底部对照 Table 1 的四大方法学准则（D1–D4）。</figcaption>
+</figure>
+
+**怎么看懂图 1**：从左往右走完三步即可吃透全文核心——① 左侧展示 ScAn-BO 为何能跨过 $20\times$ 算力鸿沟：先用帕累托直线奠定均值趋势，再把配置正交拆成成本 $\bar{C}$ 与漂移校正形状 $\tilde{u}=u-a\bar{C}$，用不衰减的贝叶斯线性核把小实验趋势一路送到 $C_T$；② 中间展示目标导向 JES：它先在看不见的 $C_T$ 处“幻想”几个可能的最优点，反推回来挑能最大程度消除 $C_T$ 不确定性的低成本小实验；③ 右侧直接从同一后验里读取 $\arg\min \mu_n(\lambda)$，底部矩阵则一目了然地标出为何只有 ScAn-BO 同时满足 D1–D4 四项要求。
+
+---
+
+## 三、ScAn-Bench-TFM 代理基准与全维度实证结果
+
+**本节导读：作者不仅斥资 16,123 GPU-h 建成了跨 7 个数量级的表格基座缩放基准 `ScAn-Bench-TFM`，还在 LLM、VLM、TFM 三大代理基准的 20 倍外推任务上全面检验了 ScAn-BO 并通过三组消融精准拆分出每个组件的贡献。**
+
+### 3.1 `ScAn-Bench-TFM`：补齐表格基础模型缩放基准（Section 4 & Tables 2, 5）
+
+此前 `ScAn-Bench` 仅包含语言模型（LLM）与视觉语言模型（VLM）。本文基于开源 TabPFNv2 复现 **`nanoTabPFN`**（扩展至最大 **34M 参数**，超越原版 TabPFNv2 的 7M 分类 / 11M 回归），构建了首个表格基础模型全配置缩放基准：
+- **训练规模**：**3,288 个完整训练配置**、留出合成先验集上的 **30,664 个检查点**，算力横跨 **$1.1\times 10^{10}$ 至 $1.1\times 10^{17}$ FLOPs（7 个数量级）**，原始 GPU 消耗 **16,123 GPU-h**（均耗 `4.9 GPU-h/配置`）。
+- **搜索空间（7 维）**：2 个超参（学习率 $[10^{-4}, 5\times 10^{-2}]$、有效批大小 $\{16,\dots,256\}$）+ 5 个尺度参数（总单元格数 $[2^{20}, 2^{35}]$、嵌入维 $\{4,\dots,256\}$、层数 $\{2,\dots,32\}$、最大特征数 $\{32, 64, 128\}$、最大样本数 $\{128, 256, 512\}$；*注：Section 5 实验搜索了其中 2 超参 + 3 尺度参数，未搜索后两项*）。
+- **代理模型精度（5 折配置级交叉验证，按 FLOPs 四分位分层，Table 2）**：
+
+| 候选代理模型 | 5 折交叉验证 RMSE ($\downarrow$) | Spearman 秩相关 $\rho$ ($\uparrow$) | 单配置代理评测耗时 |
+| :--- | :---: | :---: | :---: |
+| **`TabPFN-3.5`（最终选用，独立于 nanoTabPFN）** | **`0.082 ± 0.003`** | **`0.976 ± 0.003`** | **0.0025 CPU core-h**（8 核） |
+| `AutoGluon` | `0.096 ± 0.003` | `0.968 ± 0.004` | — |
+| `Ensemble XGBoost` | `0.136 ± 0.002` | `0.942 ± 0.005` | — |
+| `Ensemble Mix`（Linear+Ridge+RF+XGB+LGBM） | `0.162 ± 0.001` | `0.936 ± 0.005` | — |
+| `Ensemble LightGBM` | `0.167 ± 0.001` | `0.936 ± 0.005` | — |
+
+### 3.2 实验设置、基线修复与公平性审计（Section 5.1 & Tables 3–4, Appendices A–B）
+
+三大代理基准均采用统一 $20\times$ 外推跨度（$C_{\max} = C_T/20$）、6 档搜索预算 $C_{\text{search}} \in \{0.1, 0.25, 0.5, 0.75, 1, 2\}\,C_T$（共 $3\times 6=18$ 组场景）与 **10 个随机种子**，指标为相对遗憾（Eq. 6）：
+
+$$
+r(\hat{\lambda}_T) = \frac{L(\hat{\lambda}_T) - L^\star}{L^\star}
+$$
+
+| 基准家族 | 参与搜索维数 | $C_{\min}$ (FLOPs) | $C_{\max} = C_T/20$ | 目标算力 $C_T$ | 总搜索预算 $C_{\text{search}}$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **ScAn-Bench-LLM** | 5 超参 + 4 尺度 | $2.5\times 10^{16}$ | $1.0\times 10^{19}$ | $2.0\times 10^{20}$ | $2.0\times 10^{19}\text{--}4.0\times 10^{20}$ |
+| **ScAn-Bench-VLM** | 6 超参 + 3 尺度 | $3.6\times 10^{13}$ | $2.0\times 10^{16}$ | $4.0\times 10^{17}$ | $4.0\times 10^{16}\text{--}8.0\times 10^{17}$ |
+| **ScAn-Bench-TFM** | 2 超参 + 3 尺度（共 5 尺度） | $8.5\times 10^{10}$ | $2.8\times 10^{14}$ | $5.6\times 10^{15}$ | $5.6\times 10^{14}\text{--}1.1\times 10^{16}$ |
+
+**基线公平性审计**：
+- **加分项（主动修强基线 Bug）**：作者在复现原 `ScAn-Bench` 里的 `CARBS` 时发现一个历史 Bug——原代码未将建议 ID 回传给 CARBS，导致所有已完成实验被当成“进行中（pending）”并叠加伪造预测损失。本文**主动修复了这一 Bug**（每次建议前用已完成实验重建 CARBS），让 `CARBS + Power Law` 基线显著变强；同时 Fig. 3a–b 将采集与外推彻底解耦，允许 `RS` 和 `CARBS` 也搭上 ScAn-BO 的联合 GP 后验做公平对照。
+- **需注意的口径局限**：① 仅对比了 `RS + Power Law` 与 `CARBS + Power Law` 两个基线（未纳入如 $\mu$P 迁移或 PLES 等工程启发式）；② 论文未提供 18 个单元的精确遗憾数值表，所有具体比例结论均取自正文与 Fig. 2/3；③ 关键超参（幻想样本数 $S$、候选池规模 $|\Lambda_T|$、成本偏置 $\delta$、热启动次数）未在正文或附录中给出具体数值；④ TFM 实验略去了 5 个尺度参数中的 2 个（`max features` 与 `max datapoints`）而未说明原因。
+
+### 3.3 核心主结果与三组组件消融（Sections 5.2–5.3 & Figs. 2–3）
+
+- **20× 全配置外推主战绩（Fig. 2）**：
+  - **全场统治力**：ScAn-BO 在 **全部 6/6 档搜索预算上排名平均第一**，并在 **16/18 个基准×预算组合**上录得最低相对遗憾。
+  - **ScAn-Bench-LLM（$0.5\,C_T$ 处）**：相对遗憾比 `RS + Power Law` 低 **$11\times$**，比修复后的 `CARBS + Power Law` 低 **$5.9\times$**！
+  - **ScAn-Bench-VLM（$8\times$ 预算省钱神迹）**：ScAn-BO 仅花 **$0.25\,C_T$** 搜索预算取得的相对遗憾，**不到两个基线哪怕花满 $2\,C_T$（8 倍算力）后遗憾的一半**！
+  - **高预算拉大差距（$2\,C_T$ 处）**：随着预算增加，ScAn-BO 遗憾持续下降，而 `CARBS` 几乎停滞——在 $2\,C_T$ 处，ScAn-BO 在 **LLM、VLM、TFM 全部三个基准上遗憾至少比 `CARBS` 低 $5\times$**！
+- **三组解耦消融揭晓“谁真正在出力”（Fig. 3a–c）**：
+  1. **采集策略消融（Fig. 3a，三者统一配 ScAn-BO GP 后验外推）**：ScAn-BO 的目标导向 JES 在 **6/6 档预算全胜**。有趣的是，一旦给 `RS` 配上联合 GP 后验，`RS` 在 TFM 和 VLM 上也开始随预算稳定降遗憾（说明均匀探索其实采集到了宝贵的全局信号，以前只是被逐参数幂律浪费了）；反观 `CARBS` 即便换上联合 GP 后验依然停滞，证实其“围着小算力帕累托前沿局部扎堆采样”的策略天生缺乏远距外推信息！
+  2. **外推方式消融（Fig. 3b，同批 ScAn-BO 观测下比 GP 后验 vs 逐参数幂律）**：联合 GP 后验在 **VLM 6/6 档**、**LLM 5/6 档（仅 $1\,C_T$ 例外）** 全面胜出，TFM 互有胜负；综合平均排名在 **$0.1\,C_T$ 至 $0.75\,C_T$ 明显领先**、$1\,C_T$ 起持平——证明**越是预算吃紧，保留跨参数交互的联合后验外推越关键**！
+  3. **GP 结构消融（Fig. 3c，完整 GP vs 零均值 vs CARBS 的 Matérn+Linear 核）**：完整缩放感知 GP 在 **$0.25\,C_T$ 至 $2\,C_T$（5/6 档）排名第一**，且在 $2\,C_T$ 处优势最大（两个残缺核此时甚至跌破了 `RS + GP Posterior`）；唯独在极低预算 **$0.1\,C_T$** 时，零均值先验在 LLM/VLM 上略占优势——因为观测点太少时帕累托前沿最小二乘直线本身拟合噪声偏大。
+
+<figure>
+  <img src="/paper-radar/images/scan-bo-bayesian-optimization-full-scaling-analysis/scan-bo-benchmarks-surrogate-and-ablations.svg" alt="ScAn-BO 三大家族算力跨度、ScAn-Bench-TFM 代理精度、20 倍外推主战绩与三组组件消融矩阵" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：四象限实证汇总——左上：LLM/VLM/TFM 算力跨度与 20× 外推区间（Tables 3–5）；右上：ScAn-Bench-TFM 5 折交叉验证代理精度（Table 2）；左下：20× 外推主战绩核心指标（Sec. 5.2 &amp; Fig. 2）；右下：采集/外推/GP 结构三组消融跨预算胜负矩阵（Sec. 5.3 &amp; Fig. 3）。</figcaption>
+</figure>
+
+**怎么看懂图 2**：左上角直观展示了三个模型家族横跨 $10^{10}$ 到 $10^{20}$ FLOPs 的十个数量级跨度，每一条都从 $C_{\max}$ 硬跨 $20\times$ 虚线跳向 $C_T$；右上角印证了 `TabPFN-3.5`（RMSE `0.082`, $\rho=0.976$）为何足够支撑高保真代理实验；左下角凝练出最具冲击力的四组核验数字（16/18 胜出、LLM `11×/5.9×`、VLM `8×` 省算力、高预算全线 `≥5×`）；右下角矩阵则帮你一眼记住两条重要边界——① 联合外推红利集中在低/中预算（$0.1\text{--}0.75\,C_T$），② 极低预算（$0.1\,C_T$）下帕累托均值先验存在过拟合抖动。
+
+---
+
+## 四、局限性与工程风险
+
+**本节导读：ScAn-BO 为全配置缩放律铺出了一条极其干净的概率建模主干，但离直接指挥万卡前沿基座预训练还有五道现实关卡。**
+
+1. **纯代理基准验证，尚未跨越真实大模型实训检验（Section 6）**：全部实验在 $C_T \in [5.6\times 10^{15}, 2.0\times 10^{20}]$ FLOPs 的代理模型上完成，既未将代理本身误差（如 TFM 上 `0.082` RMSE）折算进遗憾界，也尚未验证在 $10^{23}\text{--}10^{25}$ FLOPs 真实千卡集群（伴随通信拓扑、显存墙、FP8 稳定性与 MoE 路由波动）下的鲁棒性。
+2. **仅优化验证损失，与下游任务最优配置可能分叉（Section 6）**：已有研究表明最小化预训练验证损失选出的配置未必最大化下游基准得分（如代码/数学推理对深度或词表配比的特殊偏好）。
+3. **极低预算先验不稳定与结构假设简化**：① $0.1\,C_T$ 时帕累托最小二乘均值先验略逊于零均值；② 均值公式 $m_0 + m_1 \bar{C}$ 忽略了 Chinchilla 不可约熵下界 $E$（当 $C_T$ 逼近饱和区时纯直线会过乐观）；③ 假设形状最优漂移严格线性 $\tilde{u}=u-a\bar{C}$ 且外推跨度固定在 $\kappa=20$（未测 $\kappa=50, 100$）。
+4. **复现透明度缺口**：预印本未公布开源代码、未给出 $S, |\Lambda_T|, \delta$ 等实现超参、未报告 GP 拟合与 JES 采样的 CPU 墙钟开销，且未放出图 2–3 的原始遗憾数值表。
+
+---
+
+## 五、工程启示：预训练团队今天就能借用的 3 条 Scaling 评测原则
+
+**本节导读：即使暂不直接部署整套 JES，ScAn-BO 拆解出的三个建模洞见也能立刻改进团队内部的预训练小模型扫参（Scaling Sweep）流程。**
+
+1. **小模型扫参千万别只围着“当前最优帕累托前沿”局部微调**：Fig. 3a 的消融给出了血淋淋的教训——像 `CARBS` 那样把算力全砸在局部帕累托前沿附近，换来的是毫无外推辨识度的扎堆数据，连 `RS + 联合 GP` 都打不过！做小规模缩放实验时，刻意保留跨尺度与正交形状方向的分散覆盖，对远距外推价值大得多。
+2. **用“算力正交分解 + 漂移向量”替代逐参数独立拟合幂律**：把超参拆成 $\bar{C}$ 与 $\tilde{u} = u - a\bar{C}$ 并联合拟合，在预算最紧张的 $0.1\text{--}0.75\,C_T$ 区间收益最大——正好对应工业界最常面临的“只够花目标训练预算的 10%–50% 做先导小实验”的真实场景。
+3. **在任何缩放律工具里，给极低样本先验加上正则化阻尼**：既然 $0.1\,C_T$ 时直接对少数帕累托点做最小二乘直线会引入斜率方差，工程落地时可对 $(m_0, m_1)$ 加弱岭回归/贝叶斯先验，等帕累托点数超过阈值再完全放开。
+
+---
+
+## 六、综合推荐分与理由
+
+**推荐分：91 / 100**
+
+- **亮点**：精准定义了“全配置缩放分析”的四个硬性准则，用极简优雅的数学结构（帕累托均值 + 漂移校正成本-形状核 + 非衰减贝叶斯线性项 + 目标尺度 JES）一次性打通采集与外推两大环节，主动修好 CARBS 历史 Bug 并给出干净解耦消融，同时贡献了 16,123 GPU-h 级别的 `ScAn-Bench-TFM` 代理基准。
+- **扣分项**：暂未放出代码与精确数值表、缺失 $S/|\Lambda_T|/\delta$ 等实现超参、仅在验证损失代理基准上验证（未做真实大训练外推检验），且 TFM 略去了 2 个尺度参数。
+
+---
+
+## 七、可折叠深度思考题
+
+<details class="thought-question">
+<summary>Q1：为什么标准平稳核（如纯 Matérn-5/2 或 RBF）加常数均值的高斯过程在 20× 算力外推任务上注定惨败？ScAn-BO 的 Eq. (2)–(3) 是如何分三步化解这一死穴的？</summary>
+<div class="thought-answer">
+平稳核的协方差 $k(\lambda, \lambda')$ 仅依赖两点距离 $\|\lambda - \lambda'\|$。当目标点 $\lambda \in \Lambda_T$ 的算力远高于全部观测点（$20\times$ 外推）时，它与历史数据的距离极大，核函数值迅速衰减趋近于 `0`，GP 后验均值便机械地<strong>回退（revert）到常数均值</strong>——也就是退化成小算力实验的平均高损失，不仅预测值错得离谱，而且不同配置在 $C_T$ 处失去区分度！<br />
+ScAn-BO 分三步破局：<br />
+1. <strong>帕累托幂律均值先验（Eq. 2）</strong> $m(\lambda) = m_0 + m_1 \bar{C}(\lambda)$：先把沿算力轴的主趋势设为直线，外推时不回退到小实验均值；<br />
+2. <strong>漂移校正坐标 $\tilde{u} = u - a\bar{C}$ 配合长相关尺度 $k_C$</strong>：让小算力上学到的形状地形图沿着移动最优轨迹平移到 $C_T$；<br />
+3. <strong>算力加权贝叶斯线性核 $\bar{C}\bar{C}'(v_1 + v_2 \tilde{u}^\top \tilde{u}')$</strong>：线性核不随距离衰减，使后验即使在 $20\times$ 远距处依然保留对斜率与形状趋势的修正能力！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q2：在目标导向联合熵搜索（Eq. 4）中，为什么作者敢给可观测小实验 λ 强加截断条件 f(λ) ≥ f_T*？在什么极端情况下这个近似约束可能失效？</summary>
+<div class="thought-answer">
+因为所有允许运行的小实验都受到硬上限约束 $C(\lambda) \le C_{\max} = C_T / 20 < C_T$。在单调可扩展的模型族里，一个只用不到 5% 算力的配置，理论上不可能跑出比目标算力 $C_T$ 下真正最优配置 $f^\star(C_T)$ 更低的验证损失，所以把截断约束 $f(\lambda) \ge f_T^\star$ 套在便宜候选点上在物理上高度合理。<br />
+<strong>两种可能失效的边界场景</strong>：① 候选集 $\Lambda_T$ 太稀疏导致近似最优 $f_T^\star$ 明显劣于真实最优，或者某次幻想样本恰好在 $C_T$ 上采到了偏高的 $f_{T,s}^\star$；② 存在严重“双下降 / 过训练退化 / 训练发散”的非单调区域，使得小算力无发散配置的损失真的低于 $C_T$ 上某些高算力配置（但通常仍不会低于 $C_T$ 的全局最优）。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q3：在 Fig. 3a 的采集策略消融中，把 CARBS 和随机搜索（RS）都换成 ScAn-BO 的联合 GP 后验外推后，为什么 RS 随预算增加持续变好，而 CARBS 反而停滞不前？</summary>
+<div class="thought-answer">
+核心在于<strong>观测点在算力–形状空间里的几何分布</strong>！<br />
+• <code>CARBS</code> 的设计初衷是在已知算力范围内“围着当前的帕累托前沿做局部寻优”（初始搜索半径 `0.3` 围绕前沿收敛）。结果随着预算变大，它采集的大量实验都死死扎堆在狭窄的局部前沿带里，缺乏对高维形状空间和跨尺度漂移斜率 $a, w_2$ 的杠杆观测（leverage points）——即使换上最好的联合 GP 也“巧妇难为无米之炊”！<br />
+• 反观均匀随机搜索 <code>RS</code> 虽然盲目，却天然覆盖了广阔的成本与形状区域，给了联合 GP 足够稳定的全局斜率与曲率信息；而 <code>ScAn-BO</code> 更进一步，通过 JES 专门挑选最能压低 $C_T$ 最优点后验熵的高杠杆小实验，因此在 6/6 档预算全面夺冠。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q4：为什么 Fig. 3c 显示在最低预算 0.1 C_T 时，使用“零均值先验”反而略胜过 ScAn-BO 的“帕累托幂律均值先验”，而在 0.25–2 C_T 时后者全面反超？</summary>
+<div class="thought-answer">
+在极低搜索预算 $0.1\,C_T$ 下，整个历史观测集 $\mathcal{D}$ 里跑完的小实验寥寥无几，落在帕累托前沿上的点可能只有 **2–4 个**！对极少数带噪声的帕累托点做无正则最小二乘直线拟合 $m_0 + m_1 \bar{C}$，斜率估计 $m_1$ 的方差会非常大；而 ScAn-BO 在训练核超参时又是<strong>把 $(m_0, m_1)$ 锁死</strong>的，一个歪斜的先验直线外推 $20\times$ 就会带来显著偏差！一旦预算达到 $0.25\,C_T$ 以上，帕累托前沿点数足够把斜率稳住，先验均值立刻变成强助攻，并在 $2\,C_T$ 处甩开零均值一大截。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q5：对比公式 Eq. (2) 的幂律先验 log L*(C) = m0 + m1·C_bar 与经典的 Chinchilla 不可约损失形式 L*(C) = E + A·C^(-α)，当目标算力 C_T 推进到接近语料熵下界 E 的超大规模时，Eq. (2) 会产生什么系统性偏差？该如何改进？</summary>
+<div class="thought-answer">
+在双对数坐标下，$L^\star(C) = E + A C^{-\alpha}$ 并不是一条直线，而是随着算力 $C$ 增大逐渐<strong>向下弯曲变平（斜率绝对值越来越小，渐近水平线 $\log E$）</strong>！<br />
+若直接用线性均值先验 $m_0 + m_1 \bar{C}$ 拟合中小算力段（此时 $A C^{-\alpha} \gg E$，斜率较陡）并硬性外推到接近熵下界 $E$ 的超大算力 $C_T$，线性先验会<strong>系统性低估目标损失</strong>，并可能高估继续扩大模型/数据带来的边际收益（进而扭曲对高成本候选点的信息增益估计）。<br />
+<strong>改进思路</strong>：将均值函数替换为带非负下界参数的非线性饱和形式 $m(\lambda) = \log\!\big(E_0 + \exp(m_0 + m_1 \bar{C}(\lambda))\big)$（对帕累托前沿做约束非线性最小二乘或分层贝叶斯拟合），在未饱和区自动退化为线性先验，在逼近熵底时自然平缓过渡！
+</div>
+</details>
+
+---
+
+## 原始文献与核验链接
+
+- **论文页面（arXiv）**：[Bayesian Optimization for Full Scaling Analysis of Foundation Models (`arXiv:2612.47552`)](https://arxiv.org/abs/2612.47552)
+- **PDF 原文**：[https://arxiv.org/pdf/2612.47552](https://arxiv.org/pdf/2612.47552)
+- **代码与基准**：预印本（v1，2026-12-30）暂未公开官方代码仓库或 `ScAn-Bench-TFM` 下载链接。

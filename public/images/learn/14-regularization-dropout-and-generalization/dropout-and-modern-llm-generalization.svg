@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Dropout 反向缩放手算与现代大模型泛化真相：什么时候开、什么时候关？">
+  <rect x="0" y="0" width="1600" height="900" fill="#f8fafc"/>
+  <rect x="40" y="22" width="1520" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="22" width="8" height="82" rx="4" fill="#0d9488"/>
+  <text x="68" y="57" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0f172a">Dropout 反向缩放手算与现代大模型泛化真相：什么时候开、什么时候关？</text>
+  <text x="68" y="86" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.5" fill="#475569">左：向量 [2, 4, 6, 8] 演示 Inverted Dropout 训练态 ×2 与推理态直通；右：小数据 vs 预训练 vs 微调三场景对比</text>
+  <rect x="40.0" y="122.0" width="745.0" height="738.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="60.0" y="153.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.8" font-weight="700" fill="#0f172a">一、Dropout 与 Inverted Dropout 手算（p = 0.5）</text><line x1="58.0" y1="167.0" x2="767.0" y2="167.0" stroke="#e2e8f0" stroke-width="1.2"/><rect x="671.3" y="134.0" width="97.7" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="720.2" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#0d9488">train vs eval</text>
+  <text x="64.0" y="198.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">输入隐藏层 4 个神经元（总和 = 20）：</text>
+  <rect x="100.0" y="214.0" width="120.0" height="48.0" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="160.0" y="245.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#1e3a8a">2</text>
+  <rect x="260.0" y="214.0" width="120.0" height="48.0" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="320.0" y="245.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#1e3a8a">4</text>
+  <rect x="420.0" y="214.0" width="120.0" height="48.0" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="480.0" y="245.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#1e3a8a">6</text>
+  <rect x="580.0" y="214.0" width="120.0" height="48.0" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="640.0" y="245.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#1e3a8a">8</text>
+  <rect x="64.0" y="286.0" width="696.0" height="282.0" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+  <text x="84.0" y="314.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.0" font-weight="700" fill="#115e59">阶段 1 · 训练态 model.train()：随机扔硬币关掉 50%，活下来的自动 ÷(1-p)！</text>
+  <rect x="100.0" y="332.0" width="120.0" height="38.0" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="1.4"/>
+  <text x="160.0" y="356.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#065f46">1 (保留)</text>
+  <line x1="160.0" y1="370.0" x2="160.0" y2="404.0" stroke="#0d9488" stroke-width="2.0"/><polygon points="160.0,404.0 155.9,394.9 164.1,394.9" fill="#0d9488"/>
+  <rect x="260.0" y="332.0" width="120.0" height="38.0" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="320.0" y="356.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#64748b">0 (清零)</text>
+  <line x1="320.0" y1="370.0" x2="320.0" y2="404.0" stroke="#64748b" stroke-width="2.0"/><polygon points="320.0,404.0 315.9,394.9 324.1,394.9" fill="#64748b"/>
+  <rect x="420.0" y="332.0" width="120.0" height="38.0" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="1.4"/>
+  <text x="480.0" y="356.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#065f46">1 (保留)</text>
+  <line x1="480.0" y1="370.0" x2="480.0" y2="404.0" stroke="#0d9488" stroke-width="2.0"/><polygon points="480.0,404.0 475.9,394.9 484.1,394.9" fill="#0d9488"/>
+  <rect x="580.0" y="332.0" width="120.0" height="38.0" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="640.0" y="356.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#64748b">0 (清零)</text>
+  <line x1="640.0" y1="370.0" x2="640.0" y2="404.0" stroke="#64748b" stroke-width="2.0"/><polygon points="640.0,404.0 635.9,394.9 644.1,394.9" fill="#64748b"/>
+  <rect x="100.0" y="408.0" width="120.0" height="50.0" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="160.0" y="439.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.2" font-weight="700" fill="#115e59">2 ÷ 0.5 = 4</text>
+  <rect x="260.0" y="408.0" width="120.0" height="50.0" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="320.0" y="439.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16.0" font-weight="700" fill="#dc2626">0</text>
+  <rect x="420.0" y="408.0" width="120.0" height="50.0" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="480.0" y="439.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.2" font-weight="700" fill="#115e59">6 ÷ 0.5 = 12</text>
+  <rect x="580.0" y="408.0" width="120.0" height="50.0" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="640.0" y="439.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16.0" font-weight="700" fill="#dc2626">0</text>
+  <rect x="84.0" y="476.0" width="656.0" height="74.0" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
+  <text x="102.0" y="502.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.4" font-weight="700" fill="#115e59">为什么必须顺手除以 (1 - p) = 0.5（即存活值 ×2）？</text>
+  <text x="102.0" y="524.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#0f172a">• 只保留一半人但每人音量翻倍 → 期望总和 = 0.5×(4+8+12+16) = 20（与原总和 20 分毫不差！）</text>
+  <text x="102.0" y="542.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="600" fill="#115e59">• 这样上线推理时什么都不用乘，直接关闭 Dropout 就完事（Inverted Dropout）！</text>
+  <rect x="64.0" y="588.0" width="696.0" height="138.0" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="84.0" y="616.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.0" font-weight="700" fill="#065f46">阶段 2 · 推理/评测态 model.eval()：彻底关闭 Dropout，全员满编上场！</text>
+  <rect x="100.0" y="634.0" width="120.0" height="46.0" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
+  <text x="160.0" y="663.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#065f46">2</text>
+  <rect x="260.0" y="634.0" width="120.0" height="46.0" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
+  <text x="320.0" y="663.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#065f46">4</text>
+  <rect x="420.0" y="634.0" width="120.0" height="46.0" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
+  <text x="480.0" y="663.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#065f46">6</text>
+  <rect x="580.0" y="634.0" width="120.0" height="46.0" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
+  <text x="640.0" y="663.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#065f46">8</text>
+  <text x="412.0" y="706.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.0" font-weight="700" fill="#065f46">输出恒定 [2, 4, 6, 8]，总和 = 20，零随机抖动，问一百次答案都一样！</text>
+  <rect x="64.0" y="744.0" width="696.0" height="96.0" rx="10" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="84.0" y="772.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.0" font-weight="700" fill="#7f1d1d">新手头号 Bug 警报：上线推理或跑验证集忘了写 model.eval()！</text>
+  <text x="84.0" y="798.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#7f1d1d">• 后果：Dropout 继续随机关掉一半神经元 → 同一个问题问两次答案完全不同、准确率暴跌！</text>
+  <text x="84.0" y="822.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#7f1d1d">• 铁律：开始训练前写 model.train()，验证/测试/部署推理前必须写 model.eval()！</text>
+  <rect x="815.0" y="122.0" width="745.0" height="738.0" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="835.0" y="153.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="15.8" font-weight="700" fill="#0f172a">二、时代分水岭：为什么百亿大模型预训练把 Dropout 设为 0？</text><line x1="833.0" y1="167.0" x2="1542.0" y2="167.0" stroke="#e2e8f0" stroke-width="1.2"/><rect x="1431.3" y="134.0" width="112.7" height="24" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="1487.7" y="150.0" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="600" fill="#2563eb">Pretrain vs SFT</text>
+  <rect x="840.0" y="186.0" width="696.0" height="152.0" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+  <text x="860.0" y="214.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="700" fill="#92400e">场景 A · 传统中小数据训练（如 5 万张图 / 文本分类）</text>
+  <text x="860.0" y="244.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.0" font-weight="600" fill="#0f172a">• 数据轮数：同一批样本反复刷 50–200 Epochs</text>
+  <text x="860.0" y="272.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.0" font-weight="400" fill="#0f172a">• 过拟合风险：极高！参数稍微多一点就把训练集背下来了</text>
+  <rect x="858.0" y="290.0" width="660.0" height="34.0" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4"/>
+  <text x="872.0" y="312.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#92400e">推荐配方：Weight Decay + Dropout (0.1~0.5) + 数据增强 + 早停</text>
+  <rect x="840.0" y="356.0" width="696.0" height="152.0" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="860.0" y="384.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="700" fill="#1e3a8a">场景 B · 现代大模型万亿 Token 预训练（Llama / Qwen / DeepSeek）</text>
+  <text x="860.0" y="414.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.0" font-weight="600" fill="#0f172a">• 数据轮数：10T–30T Token，绝大多数文本只看 ~1 Epoch（几乎全是新题！）</text>
+  <text x="860.0" y="442.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.0" font-weight="400" fill="#0f172a">• 核心真相：没机会反复背旧题 → 训练 Loss ≈ 验证 Loss，海量新数据本身就是最强正则！</text>
+  <rect x="858.0" y="460.0" width="660.0" height="34.0" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="872.0" y="482.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#1e3a8a">推荐配方：dropout = 0.0（别浪费有效容量！）+ AdamW weight_decay = 0.01~0.1</text>
+  <rect x="840.0" y="526.0" width="696.0" height="152.0" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="860.0" y="554.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="700" fill="#7f1d1d">场景 C · 小样本 SFT / LoRA 业务微调（如 3,000–50,000 条指令）</text>
+  <text x="860.0" y="584.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.0" font-weight="600" fill="#0f172a">• 数据轮数：拿百亿大模型反复刷小数据集 5–20 轮，过拟合立刻卷土重来！</text>
+  <text x="860.0" y="612.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.0" font-weight="400" fill="#0f172a">• 典型症状：只会死背固定话术、复读模板、通用能力灾难性遗忘</text>
+  <rect x="858.0" y="630.0" width="660.0" height="34.0" rx="6" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="872.0" y="652.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#7f1d1d">推荐配方：严格控 1–3 Epochs + 验证集早停 + Weight Decay + lora_dropout (0.05) + 混通用数据</text>
+  <rect x="840.0" y="704.0" width="696.0" height="136.0" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="860.0" y="732.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="13.4" font-weight="700" fill="#0f172a">泛化终极心法：排一排“防过拟合武器”的真实战斗力</text>
+  <text x="860.0" y="762.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#1e3a8a">第 1 名：更多、更干净、更多样的数据（永远是天花板最高的正则化！）</text>
+  <text x="860.0" y="788.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.0" font-weight="600" fill="#115e59">第 2 名：合理 Epoch 控制与早停（Early Stopping）+ AdamW Weight Decay</text>
+  <text x="860.0" y="814.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="12.0" font-weight="400" fill="#475569">第 3 名：Dropout / 标签平滑（小数据微调救场神器，万亿单轮预训练主动关闭）</text>
+  <text x="44" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Segoe UI', sans-serif" font-size="11.8" fill="#64748b">系统学习 · 第 14 讲 · 正则化、Dropout 与泛化现象（对应正文第三节与第四节）</text>
+  <text x="1556" y="882" text-anchor="end" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" fill="#64748b">Paper Radar /learn · 第 14 讲 · 图 2</text>
+</svg>

@@ -1,0 +1,237 @@
+---
+author: Yanjie Liang
+pubDatetime: 2026-12-31T08:00:00+08:00
+title: "Xing4.1-Flash 模型档案：8,192 张昇腾 910C + MindSpore 炼出 285B/17B 宽浅 MoE，IndexShare 省 75% 索引算力直指 1M 编程 Agent"
+featured: false
+draft: false
+category: foundation-models
+tags:
+  - 模型档案
+  - Xing4.1-Flash
+  - 昇腾910C
+  - MindSpore
+  - IndexShare
+  - MLA稀疏注意力
+  - MoE架构
+description: "严格按 30 天（2026-12-01 至 2026-12-31）最新优先审计锁定中电信人工智能科技 XingChen-AGI/Xing4.1-Flash（2026-12-30 公开，Apache-2.0）：逐行审计 config.json 与 modeling_xing4_1_flash.py 源码，联读星辰 4 号（2611.22115）与 IndexCache（2603.12201），完整拆解 45 层宽浅 MoE、12F/33S 精确 IndexShare 布局、双 RoPE、Owner-based Muon、23 项完整胜负表与未披露黑箱。"
+paper:
+  title: "Xing4.1-Flash: Advancing Frontier Agentic Models On Domestic Chips And Framework"
+  venue: "XingChen-AGI/Xing4.1-Flash (2026-12-30, Apache-2.0) · 联读 Xing 4 Tech Report arXiv:2611.22115 & IndexCache arXiv:2603.12201"
+  paperUrl: "https://huggingface.co/XingChen-AGI/Xing4.1-Flash"
+  pdfUrl: "https://arxiv.org/pdf/2611.22115"
+  score: 92
+  scoreNote: "2026 年底最具产业与架构代表性的国产全栈前沿开源基座之一：在 8,192 张昇腾 910C + MindSpore 上完成面向硬件 Cube/Vector 比例的正向协同设计（45 层宽浅 285B/17B MoE + 12F/33S IndexShare + 定制编程词表），在独立 AA Terminal-Bench 4.1/Science 强势领跑，但 1M 长文专项基准、预训练 Token 量与实机推理吞吐尚未公开。"
+---
+
+> [!NOTE]
+> **论文档案、时效核验与三层信息溯源声明**：本文为「05 模型档案」专栏严格按最近 30 天（`2026-12-01` 至 `2026-12-31`）首次正式公开时间由新到旧筛选锁定的最新开源基座模型——中电信人工智能科技有限公司（星辰 AGI 实验室）发布的 **`XingChen-AGI/Xing4.1-Flash`**（Apache-2.0 开源）。Hugging Face 权重仓库 [huggingface.co/XingChen-AGI/Xing4.1-Flash](https://huggingface.co/XingChen-AGI/Xing4.1-Flash) 首次公开于 **2026-12-30 07:27 UTC**（最近更新于 **2026-12-31 03:50 UTC**，已核验 `HTTP 200`）。因官方尚未发布 `Xing4.1-Flash` 独立长篇技术报告 PDF，本文严格组合并**三层分界标注**所有事实来源：① **A 类·直接一手披露**（实仓下载逐行核验 `README.md`、`README_ZH.md`、`config.json`、`configuration_xing4_1_flash.py`、`modeling_xing4_1_flash.py`、`generation_config.json`、`tokenizer_config.json` 与 `.eval_results/eval_results.yaml`）；② **B 类·官方 README 直接引用的前代/组件论文背景**（星辰 4 号系统报告 [arXiv:2611.22115](https://arxiv.org/abs/2611.22115) 与 IndexCache 论文 [arXiv:2603.12201](https://arxiv.org/abs/2603.12201)，严禁将其仿真/前代指标混充为终版实测）；③ **C 类·尚未披露黑箱**（逐条列出）。*(注：README 中天翼开放平台与 MindFormers GitCode 链接对自动化请求返回 403，均不纳入 `codeUrl`。)*
+
+## 本期 30 天候选模型严格时效审查（2026-12-01 至 2026-12-31）
+
+**本节导读：严格执行“按首次正式公开日期从新到旧排序、资料完整度仅用于同等时效候选排序、不固定追踪单一厂商”的纪律，我们在最近 30 天公开的全部基座模型中逐一核查时间线与去重记录，最终在同日（2026-12-30）两款最新候选里锁定 `XingChen-AGI/Xing4.1-Flash`。**
+
+| 候选模型 / 家族 | 首次正式公开日期 | 核心架构与定位 | 一手技术材料完整度 | 审查结论 |
+| :--- | :---: | :--- | :--- | :--- |
+| **`XingChen-AGI/Xing4.1-Flash`** | **2026-12-30** (`07:27Z`, 更新 `12-31 03:50Z`) | **285B/17B 45 层宽浅 MoE + MLA/DSA/IndexShare，8,192 昇腾 910C + MindSpore 原生 1M 上下文（Apache-2.0）** | **24 KB 双语模型卡 + 完整 `config.json` + 40 KB `modeling_xing4_1_flash.py` 源码 + `.eval_results` YAML + 23 项完整基准 + 官方联结 2 篇配套报告** | **本期入选（同日最新、全栈正向从头设计且材料最完整）** |
+| `inclusionAI/LLaDA3.0-Air-Preview` | 2026-12-30 (`08:16Z`) | 基于 `Ling-3.2-Air` 124B-A5.5B 续训的块扩散自投机 VLM 预览版（MIT） | 11.6 KB 模型卡 + SGLang 指南，独立报告未出；且本站已连续两日收录同厂 `Ling-3.3-flash`（12-29）与 `LLaDA3.0-Live`（12-30） | 同日（12-30）同等时效排序次之，留作下期候选 |
+| `SimeronAI/Marlin-4B` | 2026-12-29 (`10:21Z`) | 基于 `Qwen3.5-4B` 微调的静默推理轻量模型 | 微调衍生模型，非独立新基座 | 非独立基座过滤 |
+| `inclusionAI/LLaDA3.0-Live` | 2026-12-28 | 7.9B/1.3B 混合线性 MoE 全双工语音基座 | 26 页报告 + HF | 本站已于 2026-12-30 深度解读（去重跳过） |
+| `openbmb/MiniCPM-o-5_5` | 2026-12-23 API / 12-28 HF | 35B-A3B 全模态 MoE（Apache-2.0） | 40 KB 模型卡 + 权重，首次公开早于 12-30 | 顺延留作备选 |
+| `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B` | 2026-12-20 HF / 12-29 arXiv `2612.47240` | 4B 循环语言模型（Gated DeltaProduct + Attention） | 权重首次公开于 12-20，早于 12-30 | 按首次公开日排序晚于 12-30 候选 |
+| `Ling-3.3-flash` / `Hy4.1-flash` / `Sage-NCP-9B` / `Mi:dm K 3.0 Pro` | 2026-12-22 至 12-24 | 多家近期基座 | 已发布档案 | 本站均已完成深度解读（去重跳过） |
+
+本期**无需放宽至 90 天窗口**，严格锁定 **24 小时内**最新正式公开的开源前沿基座！
+
+---
+
+## 核心结论速览
+
+- **面向 8,192 张昇腾 910C + MindSpore 的“正向软硬件协同设计”**：`Xing4.1-Flash` 不是把 NVIDIA 构型硬搬到国产芯片，而是紧扣昇腾 910C **Cube（矩阵单元）强、Vector（向量单元）相对受限** 与超节点统一内存编址的物理特性，正向设计出 **45 层宽浅型 285B 总参 / 17B 激活 MoE**（`hidden_size=4096`，前 3 层稠密 FFN `18432` + 后 42 层 `256 路由 / Top-8 + 1 共享 @ 2048`），相比同级 60 层基线在伴随报告中显著拉高矩阵算术强度并减少逐层 Vector 串行开销。
+- **源码逐行实锤 12 Full / 33 Shared 的精确 `IndexShare` 与多处“教科书级”工程暗细节**：直接扒开 40 KB `modeling_xing4_1_flash.py` 与 `config.json` 发现：① 官方按 `index_topk_freq=4, index_skip_topk_offset=2` 排布出 **Layer 0 独立 Full + 后续 11 组 4 层 `[F, S, S, S]`（共 12 层 Full、33 层 Shared）**，33 个共享层直接设 `self.indexer = None`（零索引器权重，全局砍掉 **73.33%** 索引器、每组砍 **75%**！）；② **双 RoPE 排布混用**：主 MLA 用交错式（interleaved）RoPE，DSA 索引器用非交错半切（half-split）RoPE；③ **无辅助损失全局 Top-8 路由（`noaux_tc`）**：虽然保留了分组字段，但 `n_group=1, topk_group=1` 实为全 256 专家全局选 Top-8，FP32 偏置仅用于选专家、聚合仍取无偏 Sigmoid 归一化再乘 `2.5`；④ **第 45 层 MTP 权重已随盘发布**，但 HF 加载代码用正则忽略，留给训练及 SGLang/vLLM 投机解码。
+- **定制 Agent/Coding 词表 + 国产训练栈 5 大系统优化**：在 `131,072` 词表恒定下，通过 Agent 轨迹与代码仓互信息高频片段合并，实现 **Agent 场景 Token 压缩率 +16%、Coding 场景 +23%**。训练侧叠加超节点内分片/跨超节点复制 HSDP（消除 PP 气泡，伴随报告 1,024 NPU 实测提速 `+14.5%`）、Owner-based Muon（分片组单卡聚合算一次 Newton–Schulz，再降步时 `-9.1%`）、0–1 背包细粒度选择性重计算、索引器逐层提前反传、宿主机核池隔离（8,192 卡提速 `+5–10%`）及异步 `TeleGym` 强化学习流水线。
+- **23 项完整基准坦诚全记录——编程与终端 Agent 强势破局，通用推理与 3D 存在清晰短板**：横跨 23 项基准，`Xing4.1-Flash` 对 `DeepSeek-V4.1-Flash-1017` 录得 **14 胜 2 平 7 负**、对 `GLM-5.3` 录得 **20 胜 0 平 2 负**！在独立 Artificial Analysis（`†`）榜单的终端编程大杀四方：**`Terminal-Bench 4.1` 50（领先 DS +17.7、GLM +9.1）**、**`Terminal-Bench-Science 0.1` 32（领先 DS +18.2、GLM +22.5）**，内部 SWE-Bench ProMax **65.6（+20.6）** 与 SWE-Bench Science **56.3（+26.3）**；但也毫不避讳地录得 7 项落后于 DS（如 `AutomationBench-AA†` `70 vs 73.5`、`CyberGym-E2E-AA` `72.3 vs 74.62/75.38`、`BlenderWorld` `57.39 vs 61.9`、`MMLU-Pro` `86.8 vs 87.8/88`、`IMOAnswerBench` `94 vs 95.25`、`DeepSWE v1.1` `73.5 vs 74.3`、`HLE-Diamond` `70 vs 70.5`）。
+- **必须标明的八大未披露黑箱**：尽管原生配置了 1M（`1,048,576`）YaRN 上下文，但**全表没有任何一条 256K–1M 长文专项基准**（无 RULER/MRCR/LongBench v2）；预训练总 Token 数、语料配比、8,192 卡实测 MFU、TeleGym 具体 RL 算法、IndexShare 是否从头训练抑或蒸馏续训、`Xing4.1-Flash` 终版实机 TTFT/TPOT 及 MTP 接受率均尚未公开。
+
+## 一句话结论
+
+**`Xing4.1-Flash` 是目前源码最透明、软硬件协同逻辑最清晰的国产全栈（8,192 昇腾 910C + MindSpore）前沿编程/智能体开源 MoE 基座——用 45 层宽浅构型、12F/33S IndexShare 与定制词表把终端/仓库级编码能力拉到了第一梯队，但长文 1M 实测与训练数据配比仍待独立技术报告补全。**
+
+---
+
+## 一、源码逐行解剖：`Xing4.1-Flash` 的精确架构蓝图（A 类直接核验）
+
+**本节导读：不轻信宣传口径，直接逐行核对 Hugging Face 实仓下载的 `config.json`、`configuration_xing4_1_flash.py` 与 40 KB `modeling_xing4_1_flash.py`（源码注记显示其基于 HF `deepseek_v32/modular_deepseek_v32.py` 适配定制），把每一个张量维度、数值精度与层调度规律原原本本呈现出来。**
+
+### 1.1 核心张量与参数规格全表（100% 核验自 `config.json` 与 `modeling_xing4_1_flash.py`）
+
+| 架构模块 | 精确配置参数 | `modeling_xing4_1_flash.py` 源码级核验细节 |
+| :--- | :--- | :--- |
+| **整体深度与宽度** | `num_hidden_layers = 45`，`hidden_size = 4096`，`vocab_size = 131,072` | 45 层宽浅拓扑（层索引 `0..44`），**采用标准 Pre-RMSNorm 残差**（未启用星辰 4 号报告里讨论的 mHC/cmHC）；按 `config.json` 自洽核算：层 `0..44` 约 `279.4B` + 第 45 层 MTP 约 `6.6B` $\approx$ **`286B` 总参**，单 Token 激活约 **`17.3B`**（与官方 `285B / 17B` 吻合） |
+| **稠密 + 稀疏 MoE 排布** | `first_k_dense_replace = 3`，`moe_layer_freq = 1`；`n_routed_experts = 256`，`num_experts_per_tok = 8`，`n_shared_experts = 1` | **Layer 0–2**：稠密 SwiGLU FFN（`intermediate_size = 18432`，`silu`，无偏置）；**Layer 3–44**（42 层）：`nn.ModuleList` 存放 256 个独立路由专家（`moe_intermediate_size = 2048`）+ 1 个常开共享专家（`2048`） |
+| **无辅助损失全局路由** | `topk_method = "noaux_tc"`，`scoring_func = "sigmoid"`，`norm_topk_prob = true`，`routed_scaling_factor = 2.5`，`n_group = 1, topk_group = 1` | 路由计算严格在 **FP32** 下完成：`sigmoid(logits)` 加 FP32 缓冲区 `e_score_correction_bias` 选出 Top-8 索引，再回取**无偏原始 Sigmoid 权重**做 L1 归一化（`+1e-20`）并乘 **`2.5`**；因 `n_group=1, topk_group=1`，分组掩码为恒等操作，实为全 256 专家**全局 Top-8**！ |
+| **MLA 低秩压缩注意** | `num_attention_heads = 128`，`q_lora_rank = 1536`，`kv_lora_rank = 512`，`qk_nope = 128`，`qk_rope = 64`，`v_head = 128` | `q_a_proj (4096→1536) → RMSNorm` 产出 `q_resid`（同时喂给主 `q_b_proj` 与索引器 `wq_b`！）；`kv_a_proj_with_mqa (4096→512+64)` 切出低秩潜在态 `512` 与共享 MQA `k_rot (64)`；*源码微差*：块主干 RMSNorm 用 `eps=1e-5`，而 `q_a_layernorm` 与 `kv_a_layernorm` 缺省调用默认 `eps=1e-6`！ |
+| **原生 1M YaRN 双 RoPE** | `max_position_embeddings = 1,048,576`，`rope_theta = 100000`，YaRN `original = 32768`, `factor = 32.0`, `beta_fast = 32`, `beta_slow = 1` | 缩放系数 $192^{-1/2} \cdot (0.1\ln 32 + 1)^2 \approx 0.13086$。**极关键源码细节——双 RoPE 排布混用**：主 MLA 对尾部 64 维执行**交错式 RoPE（`apply_rotary_pos_emb_interleave`）**，而 DSA 索引器对头部 64 维执行**非交错半切式 RoPE（`apply_rotary_pos_emb`）**！ |
+| **DSA 闪电索引器** | `index_n_heads = 64`，`index_head_dim = 128`，`index_topk = 2048`，`use_index_cache = true` | 查询 `q = wq_b(q_resid)` `[B,S,64,128]`，单头 MQA 键 `k = LayerNorm(wk(x), 1e-6)` `[B,S,1,128]`；FP32 计算 $\operatorname{ReLU}(q k^\top/\sqrt{128})$ 后经 FP32 `weights_proj(x)/√64` 跨 64 头加权求和，施加因果掩码取 **`Top-2048`（`int32`）** *(HF 参考代码用 bf16/fp32，未含 Hadamard + FP8 算子)* |
+| **精确 `IndexShare` 排布** | `index_topk_freq = 4`，`index_skip_topk_offset = 2`，45 项显式 `indexer_types` | 规则：`"full" if max(i - 2 + 1, 0) % 4 == 0 else "shared"` → **Layer 0 独立 `Full`，随后 11 组 4 层 `[1..4], [5..8], …, [41..44]` 严格按 `[Full, Shared, Shared, Shared]` 交替**！共计 **12 层 Full（`{0,1,5,9,13,17,21,25,29,33,37,41}`）+ 33 层 Shared（`self.indexer = None`，零权重，直接复用上一 Full 层 `prev_topk_indices`）**，全局减掉 **73.33%** 索引器、每组减 **75%**！ |
+| **MTP 与部署格式** | `num_nextn_predict_layers = 1`，BF16 `safetensors`（MindSpore 转换） | 权重含 `model.layers.45.*` 单层 MTP，HF 加载时经 `_keys_to_ignore_on_load_unexpected` 忽略；支持 SGLang（`PR #63234`, 2026-12-30）、vLLM 插件与 vLLM-Ascend，BF16 需 8×80 GB（`tp=8`）；思考模式仅支持开/关两档，推荐编程/Agent 采样 `temp=0.8, top_p=0.95, rep_pen=1.05` |
+
+### 1.2 为什么 `IndexShare` 能省 75% 索引算力还不掉点？（联读 B 类 `arXiv:2603.12201` 数学直觉）
+
+在 DeepSeek Sparse Attention（DSA）把核心注意力从 $O(L^2)$ 压成 $O(L \cdot 2048)$ 后，每层独立跑一遍 $O(L^2)$ 闪电索引器反倒成了长文本的新瓶颈——配套论文 `arXiv:2603.12201`（原名 **IndexCache**，星辰称作 **IndexShare**）在 30B DSA 上实测，索引器占 Prefill 耗时从 10K 的 `27%` 一路飙到 200K 的 **`81%`**！同时相邻层的 Top-$k$ 索引重叠率高达 **`70%–100%`**。
+
+更关键的是 **Training-Aware 多层 KL 蒸馏（Proposition 1）**：如果只是推理期免训练均匀隔 4 层复用，长文得分会暴跌（30B `50.2 → 43.0`）；但只要在训练期让共享组首层索引器 $\mathbf{q}_t^{(\ell)}$ 最小化对组内 $m+1$ 层注意力分布的均值 KL 散度：
+
+$$
+\mathcal{L}^{\text{I}}_{\text{multi}} = \sum_{j=0}^{m} \frac{1}{m+1} \sum_{t} D_{\mathrm{KL}}\!\left(\mathbf{p}_t^{(\ell+j)} \,\Big\|\, \mathbf{q}_t^{(\ell)}\right), \qquad \nabla_\theta \mathcal{L}^{\text{I}}_{\text{multi}} = \nabla_\theta \sum_t D_{\mathrm{KL}}\!\left(\bar{\mathbf{p}}_t \,\Big\|\, \mathbf{q}_t^{(\ell)}\right)
+$$
+
+梯度精确等价于拟合组内质心分布 $\bar{\mathbf{p}}_t$ 且不额外存跨层注意力矩阵——训练感知蒸馏后**层型敏感度彻底消失**，简洁的均匀 4 层周期 `[F, S, S, S]` 就能追平完整 DSA（`50.6` vs `51.0`），这正是 `Xing4.1-Flash` 选用规整 12F/33S 布局的理论底气！
+
+<figure>
+  <img src="/paper-radar/images/xing4-1-flash-285b-ascend-mindspore-moe-model-archive/xing4-1-flash-architecture-blueprint.svg" alt="Xing4.1-Flash 45 层宽浅 MoE、12 Full / 33 Shared 精确 IndexShare 布局、双 RoPE MLA 与全局 Top-8 路由源码级蓝图" width="1600" height="900" loading="lazy" />
+  <figcaption>图 1：100% 核验自实仓 config.json 与 modeling_xing4_1_flash.py 的架构蓝图——左：45 层 FFN 与 12F/33S IndexShare 完整排布；中：MLA 与 DSA Indexer 共享 q_resid 及交错/非交错双 RoPE 细节；右：FP32 全局 Top-8 路由与配套星辰 4 号（2611.22115）Zhanlu 256K 仿真背景（明确标注来源边界）。</figcaption>
+</figure>
+
+**怎么看懂图 1**：左栏一镜到底画出了全部 45 层（+ 顶部虚线第 45 层 MTP）：左色带标清前 3 层稠密、后 42 层 MoE，右色带则把 `L0` 独立 Full 加 11 组 `[F, S, S, S]` 索引继承链画得明明白白。中栏最值得开发者细看两个红色高亮微坑：① `q_resid` 经 `q_a_proj → RMSNorm(1e-6)` 后同时分叉喂给主 MLA 和 DSA 索引器；② 主 MLA 用交错 RoPE、索引器用半切非交错 RoPE，手写自定义推理内核千万别混！右下框特意用橙色虚线标注来源：`4.68×` Prefill 加速来自配套星辰 4 号报告的 Zhanlu 32×910C 仿真，并非终版权重实机测试。
+
+---
+
+## 二、国产全栈软硬件协同：8,192 张昇腾 910C + MindSpore + TeleGym（A+B 类分界拆解）
+
+**本节导读：将 `Xing4.1-Flash` 模型卡直接披露的六大工程优化（A 类）与伴随星辰 4 号报告 `arXiv:2611.22115` 在同构 285B 底座上的 1,024/8,192 卡实测拆解（B 类）清晰分界呈现，看懂国产超节点到底怎么把千亿 MoE 训快训稳。**
+
+1. **矮胖宽浅架构迎合昇腾 910C Cube/Vector 比例**：`Xing4.1-Flash` 选择 **45 层 × 4096 宽 × 8 激活专家（2048）** 而非深瘦 60 层（6 激活 @ 1536），大幅提高核心矩阵乘在昇腾 Cube 单元的算术强度，同时压减逐层归一化/激活/调度的 Vector 串行开销（B 类伴随报告 `2611.22115` Tables 3–4 对比 45L vs 60L 显示 Prefill `+20%`、Decode `+11%`、大规模训练吞吐约 **`+10%`**）。
+2. **定制 Agent/Coding 词表（A 类，`Xing4.1-Flash` 新增）**：在 `131,072` 词表不变的前提下，基于海量 Agent 轨迹、工具调用与代码库按频次与互信息优先合并高频连续片段，实现 **Agent 场景 Token 压缩率 +16%、Coding 场景 +23%**——在同等上下文与解码步数下直接拉高有效信息密度。
+3. **MindSpore HyperParallel 四大训练加速组合（B 类 `2611.22115` 1,024 张 910C、`seq=262,144`、`TP4/EP64/CP32` 剖析）**：
+   - **超节点内分片/跨超节点复制 HSDP 替代流水线并行**：直接消除 PP 气泡，省去参数中间缓冲 copy-in/out，将超节点内 AllGather / ReduceScatter 与跨超节点融合 AllReduce 同反向计算**三重异步掩盖** → 单步耗时从 `PP-1F1B` **36.4 s**（`PP-Interleaved` `34.2 s`）降至 **`31.8 s`（`-12.6%` / 吞吐 `+14.5%`）**；
+   - **Owner-based Muon 优化器**：保持参数/动量分片不动，每个 2D 矩阵指定分片组内单一 Owner 卡 P2P 聚合后按形状批处理算一次 Newton–Schulz 正交化再分发 → 单步再降 **`-9.1%` 至 `28.9 s`**；
+   - **两项独立加测优化（*注意：伴随报告未测两者叠加*）**：① 基于 0–1 背包的细粒度选择性重计算 + 边界占位释放恢复降至 **`26.9 s`（`-6.9%`）**；② 索引器逐层提前反向传播（尽早释放辅助图）降至 **`24.5 s`（`-15.2%`）**；外加三级 Q 块负载均衡与文档级 KV 裁剪。
+4. **宿主机侧 CPU 亲和性与中断核池隔离（A 类机制 + B 类实测）**：将 MindSpore 三类线程按设备池绑核并把系统服务与可迁移中断隔离至互斥核池（$H \cap T = \emptyset$），在 512 卡提速 `+1–2%`，在 **8,192 张昇腾 910C 超大集群上直接把有效训练吞吐拉升 `+5–10%`**！
+5. **TeleGym + Slime 异步智能体 RL 流水线（A+B 类）**：`TeleGym` 统一对接 Codex / OpenCode / Claude Code / Pi / WorkBuddy 与自研 TeleAgent 及隔离容器沙盒，经中间服务器记录采样时行为策略对数概率与版本，对接 `Slime` 异构解耦训练池，支持**异步执行、有限超额采样与跨策略更新的部分轨迹续跑**（在途长程 Agent 任务不被策略更新打断浪费）。
+
+---
+
+## 三、全量 23 项基准评测诚实复盘：强势领跑与真实短板（A 类核验）
+
+**本节导读：逐条核对 `README.md`、`README_ZH.md` 与 `.eval_results/eval_results.yaml`（6 项 YAML 数值与 README 100% 一致），如实列出全部 23 项胜负、标注独立 AA 榜单（`†`）及每一处口径不对称，不报喜不报忧。**
+
+| 赛道 | 基准名称 | **`Xing4.1-Flash`** | `DeepSeek-V4.1-Flash-1017` | `GLM-5.3` | 对比胜负（vs DS / vs GLM） | 脚手架 / 裁判 / 口径备注 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **编程** | **`Terminal-Bench 4.1 †`** | **50** | 32.3 | 40.9 | **胜 (+17.7) / 胜 (+9.1)** | 独立 AA 官方榜单 |
+| 编程 | **`Terminal-Bench-Science 0.1 †`** | **32** | 13.8 | 9.5 | **胜 (+18.2) / 胜 (+22.5)** | 独立 AA 官方榜单 |
+| 编程 | `SWE-Bench ProMax` | **65.6** | 45 | 61.8 | **胜 (+20.6) / 胜 (+3.8)** | 内部 mini-swe-agent 2.4.6, 300 turns, 200K |
+| 编程 | `SWE-Bench Science` | **56.3** | 30 | 42.9 | **胜 (+26.3) / 胜 (+13.4)** | 内部 OpenCode 1.14.50, 512K ctx, 2h |
+| 编程 | `Active-SWE` (Resolved/Revealed) | **24.39 / 68.29** | 15.0 / 50.0 | 11.79 / 23.58 | **胜 (+9.4) / 胜 (+12.6)** | Claude Code, 裁判 `DS-V4.1-Flash-1214` |
+| 编程 | `DeepSWE v1.1` | 73.5 | **74.3** | 66.9 | **负 (-0.8)** / 胜 (+6.6) | *混合口径*：DS & GLM 引自官方技术报告 |
+| 编程 | `SWE-Atlas v1.1` (QA / TW / RF) | **71.77 / 59.55 / 51.43** | 71.77 / 53.33 / 46.38 | 66.94 / 59.09 / 50 | **平 / 胜 / 胜** | mini-swe-agent 2.1.0, `gpt-6.1-sol` 3 票裁判 |
+| **网安** | `CyberGym` / `CyberGym-E2E-AA` | **89.8** / 72.3 | 84.8 / 74.62 | 82.8 / **75.38** | **胜 (+5.0)** / **双负 (-2.3/-3.1)** | OpenCode 官方方法（E2E 为 AA 131 题子集） |
+| **3D** | `BlenderWorld` | 57.39 | **61.9** | 46.87 | **负 (-4.51)** / 胜 (+10.52) | OpenCode 78 题纯文本，`gpt-6.1-sol` 裁判 |
+| **Agent** | **`AutomationBench-AA †`** | 70 | **73.5** | — | **负 (-3.5)** / — | 独立 AA 官方榜单 |
+| Agent | `Spreadsheet-v2` / `apex-agents-v1.1` | **43 / 58.3** | 37.7 / 57.1 | 40.5 / 56.6 | **双胜 / 双胜** | SWE-agent / Harbor 100 turns 离线 |
+| Agent | `Agent's Last Exam` / `Toolathlon` | **34.88 / 78.09** | 34.88 / 77.14 | 28.5 / 73 | **平 / 胜** | ALE 仅 86 Linux 子集；*Toolathlon GLM 引自官博* |
+| Agent | `WorkspaceBench-lite` | **65.35** | 64 | 57.1 | **胜 (+1.35) / 胜 (+8.25)** | *不对称*：Xing & GLM 限纯文本，DS 不限 |
+| **推理** | **`AA-Omniscience v1.1 Acc †`** | **41** | 39.6 | 32 | **胜 (+1.4) / 胜 (+9.0)** | 独立 AA 官方榜单 |
+| 推理 | `IFBench` | **80** | 78 | 65.33 | **胜 (+2.0) / 胜 (+14.67)** | 官方 prompt-level loose |
+| 推理 | `MMLU-Pro` / `IMOAnswerBench` / `HLE-D` | 86.8 / 94 / 70 | 87.8 / **95.25 / 70.5** | **88** / 75.25 / 48.6 | **三项小负 DS (-0.5 至 -1.25)** | MMLU-Pro 双负；IMO & HLE 大幅领先 GLM |
+
+**客观总评**：在 23 项全量对比中，`Xing4.1-Flash` 对 `DeepSeek-V4.1-Flash-1017` 为 **14 胜 2 平 7 负**、对 `GLM-5.3` 为 **20 胜 0 平 2 负**；在 4 项最公允的独立 AA 榜单（`†`）上对 DS **3 胜 1 负**、对 GLM **3 胜 0 负**！优势高度集中在**终端系统运维、科学计算编程、长程仓库工程与多 Harness 适配**（尤其在 `WorkspaceBench-lite` 被限纯文本的情况下仍逆胜不限模态的 DS）；相对短板则清晰落在**端到端自动化网安（`CyberGym-E2E-AA`）、通用自动化（`AutomationBench-AA`）、3D 建模（`BlenderWorld`）以及顶尖纯文本综合知识/竞赛数学（`MMLU-Pro / IMO / HLE-Diamond`）**上。
+
+<figure>
+  <img src="/paper-radar/images/xing4-1-flash-285b-ascend-mindspore-moe-model-archive/xing4-1-flash-systems-and-benchmarks.svg" alt="昇腾 910C 1024 卡步时优化瀑布、TeleGym+Slime 异步 RL 与 23 项基准全面胜负对比" width="1600" height="900" loading="lazy" />
+  <figcaption>图 2：左上半栏为配套星辰 4 号（2611.22115）在 1,024 张昇腾 910C / 256K 长度下的训练步时阶梯（明确标注选择性重计算与索引器提前反传为各自独立运行未叠加），左下半栏为 TeleGym + Slime 异步智能体 RL 闭环；右半栏为 Xing4.1-Flash 全部 23 项基准相对 DeepSeek-V4.1-Flash-1017 与 GLM-5.3 的诚实胜负分布（核验自 README 与 eval_results.yaml）。</figcaption>
+</figure>
+
+**怎么看懂图 2**：左半图把“昇腾 910C 为什么能把 285B 256K 训快”拆解得清清楚楚（36.4 s 一步步压到 28.9 s，再到独立优化的 26.9 s 与 24.5 s，叠加 8,192 卡 CPU 隔离 +5–10%）；右半图则一眼看穿 `Xing4.1-Flash` 的能力画像——最顶部编程区一片深蓝领跑（Terminal-Bench 4.1 领先 17.7 分、SWE-Bench Science 领先 26.3 分），而在网安 E2E、BlenderWorld、AutomationBench† 与 MMLU-Pro/IMO 处标出的红色负差值同样清清楚楚，毫无粉饰！
+
+---
+
+## 四、严格透明审计：尚未披露的 8 项关键信息（C 类黑箱清单）
+
+**本节导读：按照「05 模型档案」专栏纪律，凡是当前官方模型卡、源码与配套报告中未明确披露的细节，以下全部逐条列出，严禁推测补全。**
+
+1. **预训练总规模与语料配方**：总训练 Token 数、中英/代码/Agent 语料配比、去重与中训退火策略、总训练时长及 8,192 卡实测 MFU 全部未披露。
+2. **训练超参与 `IndexShare` / 1M 演进路线**：学习率调度、Muon 与 AdamW 参数划分范围、32K→1M YaRN 渐进拉长配方，以及 `Xing4.1-Flash` 的 12F/33S `IndexShare` 是从零联合预训练还是从星辰 4 号预览版做训练感知多层级联蒸馏续训，均未说明。
+3. **后训练 SFT / RL 配方**：SFT 数据量、`TeleGym` 沙盒任务总量、具体 RL 目标函数（GRPO/PPO/裁剪/KL 系数）与安全对齐评测全部未公开。
+4. **终版权重实机推理延迟与吞吐**：`Xing4.1-Flash` 自身在昇腾 910C 或 H100/H200 上的真实 TTFT、TPOT 与高并发 TPS 尚未公布（`2611.22115` 的 `4.68×/1.27×` 为 Zhanlu 仿真，`2603.12201` 的 `1.82×/1.48×` 为 30B 模型 H100 实测）。
+5. **1M 原生长上下文专项基准空白**：虽然 `config.json` 配置了原生 1M（`1,048,576`）YaRN 窗口，但全表未公布任何一项 256K–1M 专项长文测试（如 RULER、MRCR v2、LongBench v2、AA-LCR；目前公开基准最高只测到 512K）。
+6. **两项训练系统优化叠加效应未知**：在 `2611.22115` 中，选择性重计算（`26.9 s`）与索引器逐层提前反传（`24.5 s`）是相对 `28.9 s` 分别独立测量的，两者同时开启的真实合流步时未披露。
+7. **MTP 第 45 层的推理加速收益未披露**：权重包含 `model.layers.45.*` 单层 MTP，但 HF 代码加载即丢弃，且无任何投机解码接收率或端到端提速数据。
+8. **评测口径混用与裁判同源注记**：23 项中有 19 项为内部评测；`DeepSWE v1.1` 与 `Toolathlon`（GLM）混用了自测与竞品官报数据；`Active-SWE` 使用竞品 `DeepSeek-V4.1-Flash-1214` 作裁判。
+
+---
+
+## 五、工程选型与架构启示
+
+**本节导读：无论你是评估是否把 `Xing4.1-Flash` 接入内部编程 Agent 脚手架，还是在自研国产算力集群上规划下一代 MoE 架构，这份档案都有三条立即可用的实战结论。**
+
+1. **编程与终端 Agent 场景值得优先实测，但部署需备足 8×80 GB 并紧跟最新推理框架**：在 `Terminal-Bench 4.1`（50）与多款主流 Harness（Claude Code / OpenCode / Codex）下展现出极强竞争力，且 Apache-2.0 商用无忧；由于采用了非标准 12F/33S `IndexShare` + 双 RoPE 排布，上线请直接使用合入支持的 SGLang（`PR #63234`）、`XingChen-AGI/xing4-vllm-plugin` 或 vLLM-Ascend，切勿直接拿默认 HF 参考 `Xing4_1FlashAttention` 跑高并发（参考实现缓存的是展开后全量 KV，未启用潜在缓存和 FP8 稀疏核）。
+2. **用 `IndexShare` 破除 DSA 长上下文的 81% 索引器墙**：对于任何计划采用 DeepSeek-V3.2 式 DSA 的团队，请直接将 4 层周期 `[F, S, S, S]` + 多层 KL 训练感知蒸馏纳入设计，一步省掉 75% 索引器算力与显存。
+3. **非 NVIDIA 芯片训千亿模型必须做硬件正向架构设计**：面对矩阵/向量算力比更高的芯片，优先选用“适度宽浅（45L vs 60L）+ HSDP 消气泡 + Owner-based Muon 批处理正交化 + 宿主机核池隔离”，远比生搬硬套 CUDA 构型收益大得多。
+
+---
+
+## 六、综合推荐分与理由
+
+**推荐分：92 / 100**
+
+- **亮点**：严格落在 24 小时内的最新开源重磅基座（Apache-2.0）；从 45 层宽浅 MoE、12F/33S `IndexShare`、Agent/Code 定制词表到 8,192 张昇腾 910C + MindSpore 全栈优化，逻辑高度自洽且实仓源码完全开放可验证；在独立 AA 终端编程基准上实现大幅突破。
+- **扣分项**：独立完整技术报告 PDF 尚未发布；缺失任何 256K–1M 专项长文实测、预训练数据/Token 规模、RL 算法配方与终版实机吞吐基准。
+
+---
+
+## 七、可折叠深度思考题
+
+<details class="thought-question">
+<summary>Q1：为什么 Xing4.1-Flash 在 45 层网络里偏偏把 Layer 0 和 Layer 1 都设成 Full Indexer，从 Layer 1 往后才严格按 4 层周期 [F, S, S, S] 排布（总共 12 Full + 33 Shared，占 73.33% 而非正好 75%）？</summary>
+<div class="thought-answer">
+核查 `config.json` 中的公式 `"full" if max(i - index_skip_topk_offset + 1, 0) % 4 == 0 else "shared"`（其中 `index_skip_topk_offset = 2`）：<br />
+• 当 `i = 0` 时，`max(-1, 0) % 4 = 0` → <strong>Layer 0 强制独立 Full</strong>；<br />
+• 当 `i = 1` 时，`max(0, 0) % 4 = 0` → <strong>Layer 1 开启第 1 个 4 层共享组 `[1, 2, 3, 4]`</strong>；随后 `5, 9, 13, …, 41` 恰好把剩余 44 层严丝合缝切成 <strong>11 组完整 4 层块</strong>！<br />
+<strong>架构原因</strong>：第 0 层刚从原始词嵌入进入网络，语义表征还在剧烈重构，相邻层的 Top-$k$ 注意力分布变化最大（`arXiv:2603.12201` 亦证实最浅层索引重叠率最低），因此把第 0 层单独保留为独立 Full 索引器、不强迫第 1–3 层复用它的粗粒度索引，用区区 1 层的代价守住了底层特征提取精度！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q2：在源码 modeling_xing4_1_flash.py 中，为什么主 MLA 注意力和 DSA 索引器竟然混用了两种不同的 RoPE 排布（主 MLA 用交错 interleaved RoPE，索引器用非交错半切 half-split RoPE）？工程移植时如果写错会有什么后果？</summary>
+<div class="thought-answer">
+这是因为 `Xing4.1-Flash` 的注意力基座直接承袭了 DeepSeek-V3.2 的 DSA 实现规范：主 MLA 为兼容早期 MLA 旋转维度与权重切分沿用了交错偶数/奇数位旋转（`apply_rotary_pos_emb_interleave`），且作用在 `qk_head_dim=192` 的<strong>尾部 64 维</strong>；而后续新增的闪电索引器采用现代标准半切旋转（`apply_rotary_pos_emb`），且作用在 `index_head_dim=128` 的<strong>头部 64 维</strong>！<br />
+<strong>写错的后果</strong>：如果自定义推理引擎把两者混成同一种 RoPE，短文本（$<2048$）因为 Top-2048 覆盖全部 token 可能完全看不出异常，但一旦输入长度跨过 `2,048` 触发稀疏筛选，索引器打出的位置相关性将瞬间错乱，导致长文本准确率断崖崩盘——这是自研推理内核极易踩中的隐蔽雷区！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q3：在训练系统优化中，为什么要设计“Owner-based Muon”而不是让每张卡各自 AllGather 完整 2D 矩阵后再分别做 Newton–Schulz 正交化？</summary>
+<div class="thought-answer">
+在 HSDP（超节点内参数分片）下，一个大权重矩阵 $W \in \mathbb{R}^{m\times n}$ 被切片分散存在分片组内的多张昇腾 NPU 上。Muon 优化器每步必须对完整 2D 动量矩阵做多次矩阵乘迭代（Newton–Schulz 正交化），不能逐元素独立更新：<br />
+• <strong>朴素做法</strong>：每张卡各自 AllGather 完整矩阵再算一遍 Newton–Schulz，既让相同矩阵被重复算了 $P$ 遍（严重浪费 Cube 算力），又造成瞬时显存尖峰；<br />
+• <strong>Owner-based Muon</strong>：保持参数和动量的分片布局原封不动，给每个 2D 矩阵在分片组内指定<strong>唯一一张 Owner 卡</strong>，经 P2P 汇聚后按相同矩阵形状打包批处理<strong>只算一次 Newton–Schulz</strong> 再分发切片——不同矩阵的 Owner 均匀错峰铺满各卡，在伴随报告 1,024 卡实测中一举把单步耗时从 `31.8 s` 再砍 **`-9.1%` 至 `28.9 s`**！
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q4：对比 Xing4.1-Flash 在 23 项基准上的表现，为什么它在 Terminal-Bench 4.1 (+17.7) 和 SWE-Bench Science (+26.3) 暴打 DeepSeek-V4.1-Flash-1017，却在 MMLU-Pro (-1.0)、IMOAnswerBench (-1.25) 和 BlenderWorld (-4.51) 略逊一筹？</summary>
+<div class="thought-answer">
+这非常真实地反映了<strong>架构、词表与后训练算力投入的精准定向倾斜</strong>：<br />
+1. <strong>定制词表直接偏置向编程与 Agent</strong>：Agent `+16%`、Coding `+23%` 的子词合并红利，在终端命令、长代码 diff 和多步工具轨迹里直接换来更短的轨迹长度与更高的多轮状态保持力；<br />
+2. <strong>TeleGym 多 Harness 异步强化学习</strong>：后训练重兵投入在容器沙盒里的长程终端/仓库任务（300–500 轮、2–4 小时超时），直接打穿了 `Terminal-Bench`、`SWE-Bench`、`Active-SWE` 与 `Toolathlon`；<br />
+3. <strong>容量与专项取舍</strong>：285B/17B 激活规模下，把更多词表容量与 RL 算力预算倾注给真实 CLI/代码环境，自然会在纯通用知识百科（`MMLU-Pro`）、纯竞赛数学（`IMO`）和 3D 空间脚本（`BlenderWorld`）上相对竞品略有让步——反倒印证了该榜单数据的真实可信度。
+</div>
+</details>
+
+<details class="thought-question">
+<summary>Q5：假设你准备把 Xing4.1-Flash 接入公司内部的超长代码库分析系统（目标上下文 256K–1M），在正式全量上线前，基于本文第 4 节的“未披露黑箱清单”，哪三项验收压测是绝对不能跳过的？</summary>
+<div class="thought-answer">
+必须补齐官方尚未披露的三项硬核压测：<br />
+1. <strong>256K–1M 长文大海捞针与多跳推理压测（如 RULER / MRCR v2 / 真实跨仓代码检索）</strong>：目前官方配置了 1M YaRN（`factor=32`），但公开基准最高只测到 512K 且无长文专项得分，必须实测 12F/33S `IndexShare`（Top-2048）在 512K–1M 下是否出现跨文件漏召回；<br />
+2. <strong>目标硬件实机高并发 TTFT/TPOT 与显存压测</strong>：不能拿伴随报告的 Zhanlu 仿真数字当 SLA，必须在真实 SGLang/vLLM（8×80 GB BF16 或量化版）上实测多并发长前缀下的真实延迟与吞吐；<br />
+3. <strong>开启第 45 层 MTP 投机解码的一致性与接受率验收</strong>：确认所用推理引擎是否已真正加载 `model.layers.45.*`、开启后在自家代码库分布上的平均接收长度（TPF）与无损一致性。
+</div>
+</details>
+
+---
+
+## 原始文献与核验链接
+
+- **官方 Hugging Face 模型仓库（权重 / 模型卡 / 源码 / 评测 YAML）**：[https://huggingface.co/XingChen-AGI/Xing4.1-Flash](https://huggingface.co/XingChen-AGI/Xing4.1-Flash)
+- **伴随参考：星辰 4 号系统技术报告（架构仿真与国产集群系统剖析）**：[TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks (`arXiv:2611.22115`)](https://arxiv.org/abs/2611.22115)
+- **伴随参考：IndexCache / IndexShare 原始方法论文**：[IndexCache: Accelerating Sparse Attention via Cross-Layer Index Reuse (`arXiv:2603.12201`)](https://arxiv.org/abs/2603.12201)
